@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fileCount": 5485,
-  "totalBytes": 43173379,
+  "fileCount": 5491,
+  "totalBytes": 43183731,
   "files": [
     {
       "path": ".superpowers/brainstorm/15961-1785053529/content/rag-ep01-storyline.html",
@@ -6787,6 +6787,11 @@
       "path": "create_flutter_series_source.mjs",
       "bytes": 62368,
       "sha256": "21248a700672a73a75d0788fbba141cf9a858d98ccef4bce761f24fe459166d1"
+    },
+    {
+      "path": "docs/skill-tests/technology-series-workspace.md",
+      "bytes": 2345,
+      "sha256": "4c3654277ecb19a2d7f558cc8e418912a8dcd74f2118929ecd2558fddd88b766"
     },
     {
       "path": "docs/superpowers/plans/2026-08-07-portable-technology-workspace.md",
@@ -19429,6 +19434,11 @@
       "sha256": "c4a40ea8fe35627476f7f8cb9e1fc7f8898f428c6d1ff18b0bc5479d5db39c5f"
     },
     {
+      "path": "python-basics-v2-pilot/ep01/full/assets/audio/voice-settings.json",
+      "bytes": 74,
+      "sha256": "9d334778c8730259dc75c0c7fc58aa42a32c3352cea02d0e9882a2693d7be01b"
+    },
+    {
       "path": "python-basics-v2-pilot/ep01/full/assets/data/episode-data.js",
       "bytes": 18304,
       "sha256": "be8f96cf46cd3964ba63e002311b6074345600fb51a2d0b37e35e92d41e1c247"
@@ -19466,7 +19476,7 @@
     {
       "path": "python-basics-v2-pilot/ep01/full/qa-report.md",
       "bytes": 1219,
-      "sha256": "1bdcdc920e687ac4df35622b7f8c6e4d27e514330505ec953a5e22afb8b4ee7b"
+      "sha256": "6d1f0136ad88e291024b839a7eb78ea1c1e6586bbfe4ccb620d6afef3cdbfdaa"
     },
     {
       "path": "python-basics-v2-pilot/ep01/full/qa/extract-frames.sh",
@@ -23957,6 +23967,26 @@
       "path": "SERIES_INDEX.md",
       "bytes": 3438,
       "sha256": "e9695263a180244eda6ea33ec64c36993789dc341c50cc54d27be977caa63e97"
+    },
+    {
+      "path": "skills/technology-series-workspace/agents/openai.yaml",
+      "bytes": 297,
+      "sha256": "6082387f3c483725419c44ffbe534513fd58ebff56d72edae3eada6c52295024"
+    },
+    {
+      "path": "skills/technology-series-workspace/references/quality-and-publishing.md",
+      "bytes": 2371,
+      "sha256": "e2a26d4116f905316baf06f306a5adbde9bb4dbc2c29d5c9401cf2704a8ed034"
+    },
+    {
+      "path": "skills/technology-series-workspace/references/workspace-map.md",
+      "bytes": 1958,
+      "sha256": "b41f7863c46e7a6e356823b88316f6a97a7e639ef66de1979c412c8ee3677ce7"
+    },
+    {
+      "path": "skills/technology-series-workspace/SKILL.md",
+      "bytes": 3307,
+      "sha256": "988aee795a1bb326c9729f4d0467998fbab65ffaf88e55ff9e3beadad7d64dd2"
     },
     {
       "path": "spring-blog-examples/pom.xml",

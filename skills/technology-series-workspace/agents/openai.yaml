@@ -1,0 +1,4 @@
+interface:
+  display_name: "技术科普工作区"
+  short_description: "继承并继续技术科普系列工作区的记忆、制作、QA 与发布状态"
+  default_prompt: "Use $technology-series-workspace to inherit this repository and continue the selected technical explainer series safely."
