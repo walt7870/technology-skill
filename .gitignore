@@ -1,0 +1,84 @@
+# macOS and editor state
+.DS_Store
+._*
+*.swp
+*.swo
+
+# Local plans, caches, and temporary files
+.superpowers/
+tmp/
+*.log
+*.tmp
+*.temp
+*.bak
+*~
+
+# Dependencies and virtual environments
+node_modules/
+.venv/
+.venv-*/
+venv/
+env/
+.python-version
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.npm/
+.cache/
+
+# Build and browser output
+dist/
+build/
+coverage/
+.nyc_output/
+.parcel-cache/
+.vite/
+.next/
+.hyperframes/cache/
+
+# Audio and video are intentionally local-only
+*.[mM][pP]3
+*.[mM][pP]4
+*.[mM]4[aAvV]
+*.[mM][oO][vV]
+*.[wW][aA][vV]
+*.[aA][aA][cC]
+*.[fF][lL][aA][cC]
+*.[oO][gG][gG]
+*.[wW][eE][bB][mM]
+
+# Generated frame dumps; contact sheets and authored images remain eligible
+**/qa/midpoints/
+**/qa/transitions/
+**/qa/frames/
+**/frames/
+**/screenshots/
+
+# System/bundled font copies are environment dependencies
+*.[tT][tT][cC]
+*.[tT][tT][fF]
+*.[oO][tT][fF]
+*.[wW][oO][fF]
+*.[wW][oO][fF]2
+
+# Credentials and machine-local authentication
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.p12
+*.pfx
+*.key
+cookies.json
+cookies-*.json
+credentials.json
+credentials-*.json
+secrets.json
+secrets-*.json
+auth.json
+auth-*.json
+token.json
+tokens.json
