@@ -1,0 +1,3 @@
+排查 API 并发时，先看成功率和错误分类，再看 P95、P99 和 429。
+接着看 charged_failed、duplicate 和 cost_total。
+如果延迟和 429 同时上涨，优先降并发窗口和拉长退避。

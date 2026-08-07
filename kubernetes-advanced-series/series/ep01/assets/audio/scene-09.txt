@@ -1,0 +1,1 @@
+样片实验可以在 Kind 中完成。先创建三副本 Deployment，记录三个对象层级；然后删除一个 Pod，并同时运行四个观察窗口：kubectl get deployment、replicaset、pod 加 watch，kubectl get events 按时间排序，以及控制器或 kubelet 的相关日志。你会看到 ReplicaSet 的期望副本没有变化，Pod 实际数量短暂下降，ReplicaSet 控制器创建替代对象，调度器绑定节点，最后 Ready 副本恢复。实验重点不是记命令，而是把每条证据放回控制链。

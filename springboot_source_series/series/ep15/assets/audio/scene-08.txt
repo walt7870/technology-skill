@@ -1,0 +1,1 @@
+早期引用并不能解决所有循环。构造器 A 和 B 互相依赖时，A 在原始实例出现之前就需要 B，根本没有可暴露的 A。prototype 不使用这套单例早期缓存。如果依赖方拿到 raw object，但最终 Bean 又被包装成另一个代理，Framework 默认也不接受这种不一致。Framework 底层允许循环引用的开关默认为 true。这个开关叫 allowCircularReferences。Spring Boot 的应用级开关则默认为 false。因此现代 Boot 应用默认会更早拒绝循环，促使代码重构。

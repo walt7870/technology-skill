@@ -1,0 +1,1 @@
+这一集把 Key、Offset 和顺序放在一起看。Producer 写消息时，可以带一个 Key，比如用户编号或者订单编号。Kafka 会根据 Key 选择 Partition，所以同一个 Key 的消息通常会进入同一个分区。这样就能保证这个业务维度内的顺序。注意，这不是整个 Topic 的全局顺序。因为一个 Topic 由多个 Partition 组成，不同分区可以并行写入、并行消费。Offset 是消费者在某个 Partition 上读到的位置，它只在单个分区内有意义。消费者提交 Offset，Kafka 就知道下一次从哪里继续读。所以顺序、回放和消费进度，都要带着 Partition 一起理解。

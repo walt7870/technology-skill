@@ -1,0 +1,1 @@
+客户端收到 SYN-ACK 后，确认号 y 加一，并发送第三个 ACK。客户端可以进入 ESTABLISHED，最终 ACK 也可以携带应用数据。服务器收到后，从 SYN-RECEIVED 进入 ESTABLISHED。连接随后进入已完成队列，等待应用 accept。到这里，两端都确认了对方的发送能力和自己的接收能力。

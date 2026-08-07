@@ -1,0 +1,1 @@
+RocketMQ 高可用主要围绕 Broker 主从复制和故障切换。传统部署里 Broker 可以有 Master 和 Slave，Master 处理写入，Slave 复制数据并承担读流量或容灾。复制可以同步也可以异步，同步更可靠，异步吞吐和延迟更友好但故障时风险更高。新一些的部署也会使用 DLedger 等方式做自动选主。对比 Kafka，Kafka 的副本是 Partition 级别，Leader 和 Follower 围绕分区工作；RocketMQ 常从 Broker 组的主从关系理解。核心问题一样：写入确认、复制延迟、故障切换和数据丢失边界。

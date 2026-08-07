@@ -1,0 +1,1 @@
+Boot 提供 ConditionalOnClass 等条件注解。ConditionalOnMissingBean 也是其中之一。它们都是便于阅读的组合入口，并通过 Framework 的 Conditional 指向具体实现类。类路径条件交给 OnClassCondition。Bean 条件交给 OnBeanCondition。ConditionEvaluator 不需要认识每个 Boot 注解的业务含义。它只读取 Conditional 中声明的实现类，实例化并排序，然后调用 matches。这样，Framework 提供统一协议。Boot 在协议之上扩展类路径、属性、Bean 和 Web 应用等判断。

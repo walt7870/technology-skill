@@ -1,0 +1,133 @@
+{
+  "dir": "rocketmq-deep-ep01-architecture",
+  "label": "RocketMQ 深入原理 / 第01集",
+  "title": "整体架构为什么这样分层",
+  "theme": "从路由、存储到客户端直连",
+  "duration": 303,
+  "script": "这一集从全局架构开始，把 RocketMQ 为什么这样分层讲清楚。先看四个角色：NameServer、Broker、Producer 和 Consumer。很多人会把 NameServer 理解成一个很重的协调中心，其实它更像轻量路由目录。Broker 启动后把自己的 Topic、队列和地址信息注册到 NameServer，Producer 和 Consumer 定期从 NameServer 拉取路由，然后直接连接 Broker 发送和拉取消息。也就是说，消息的真正读写不经过 NameServer，NameServer 只参与发现路径，这样它自身可以做得很轻，多个 NameServer 之间也不需要强同步。\n\n为什么要这样设计？核心原因是消息系统最怕控制面拖住数据面。如果所有发送和消费都要先经过一个中心节点，中心节点就会变成吞吐瓶颈，也会放大故障影响。RocketMQ 把路由发现和消息读写拆开，客户端拿到路由后直连 Broker，Broker 承担真正的网络请求、消息存储、索引派发、消费拉取、重试死信、定时投递和复制。这个边界很重要：NameServer 解决去哪找节点，Broker 解决消息怎么可靠存下来、怎么被消费。\n\n再看 Producer。Producer 发送前会先拿 Topic 路由，路由里包含哪些 Broker 上有这个 Topic、每个 Broker 上有多少 MessageQueue。普通消息可以轮询选择队列，顺序消息会按业务 Key 固定到某个队列。发送失败时，Producer 会结合路由刷新、故障规避和重试策略寻找可用 Broker。这里能看出 RocketMQ 的设计倾向：客户端不是完全无脑的管道，它会承担一部分路由缓存、队列选择和失败恢复逻辑，从而减少中心组件压力。\n\nConsumer 也是类似。PushConsumer 表面像服务端推送，底层仍然是客户端拉取加长轮询。Consumer 从 NameServer 获取路由，再和 Broker 建立拉取关系。Broker 如果立刻有消息就返回，没有消息就挂起请求，等新消息到达或超时再返回。这样比不停空轮询更省资源，也比纯定时拉取延迟更低。Consumer Group 内部再把 MessageQueue 分配给不同实例，形成并行消费。\n\n这种架构的优势在业务消息场景里很明显。第一，路由发现简单，NameServer 容易水平部署，故障时影响范围有限。第二，Broker 专注存储和消费，能够围绕 CommitLog、ConsumeQueue、Page Cache 和刷盘复制做深度优化。第三，客户端直连 Broker，减少转发链路，发送和拉取消耗更可控。第四，业务消息能力可以集中沉淀在 Broker 侧，比如事务回查、延迟投递、重试和死信，而不是让每个业务系统自己重复实现。\n\n当然，这种设计也有取舍。NameServer 多节点之间不做强一致同步，就意味着客户端看到的路由可能存在短暂滞后。Broker 刚下线、Topic 刚扩容、队列刚变化时，客户端需要靠定期刷新和失败重试逐步收敛。这个取舍不是缺陷，而是把强一致控制面的复杂度换成更简单的路由模型和更高的数据面吞吐。只要客户端重试、超时、路由刷新配置合理，短暂不一致可以被工程机制吸收。\n\n和 Kafka 对比会更清楚。Kafka 的元数据更多围绕 Broker 和 Controller 体系展开，Partition Leader、ISR、高水位这些概念和日志复制强绑定。RocketMQ 则把路由发现单独抽成 NameServer，把业务消息能力更多放在 Broker 和客户端协议里。两者都可以做高吞吐消息系统，但默认思路不同：Kafka 更像分布式日志平台，RocketMQ 更像面向业务流程的可靠消息系统。\n\n最后落到容量和并发。讨论 RocketMQ 能承受多少并发，不能只问几台机器能跑多少 TPS。架构层先看数据面是否被中心节点卡住；RocketMQ 的发送和消费直连 Broker，所以容量主要从 Broker 数量、每个 Topic 的 MessageQueue 数、消息大小、刷盘策略、复制模式、网络带宽、磁盘能力和客户端并发来推。NameServer 通常不是吞吐瓶颈，Broker 才是容量评估核心。理解这条边界，后面看存储、消费和高可用就不会散。",
+  "scenes": [
+    [
+      "开场",
+      "四个角色先分清",
+      "NameServer 管路由，Broker 管数据，Producer 和 Consumer 直连 Broker。",
+      "flow",
+      [
+        "NameServer::路由目录",
+        "Producer::发送",
+        "Broker::存储读写",
+        "Consumer::拉取"
+      ]
+    ],
+    [
+      "路由",
+      "NameServer 是轻量目录",
+      "Broker 注册路由，客户端拉取路由，消息读写不经过 NameServer。",
+      "storage",
+      [
+        "Broker 注册::Topic、队列、地址",
+        "客户端拉取::缓存路由表",
+        "数据面直连::发送和消费走 Broker"
+      ]
+    ],
+    [
+      "边界",
+      "控制面不能拖住数据面",
+      "路由发现和消息读写拆开，避免中心节点成为吞吐瓶颈。",
+      "compare",
+      [
+        "中心化转发::路由发现 + 直连",
+        "路径更长::数据面更短",
+        "中心压力大::Broker 承担数据面",
+        "故障放大::客户端重试收敛"
+      ],
+      "重控制面",
+      "RocketMQ"
+    ],
+    [
+      "Broker",
+      "Broker 才是核心工作节点",
+      "网络请求、CommitLog、索引派发、重试、定时和复制都集中在 Broker。",
+      "grid",
+      [
+        "请求处理::发送与拉取",
+        "存储内核::CommitLog",
+        "消费视图::ConsumeQueue",
+        "高级能力::事务定时"
+      ]
+    ],
+    [
+      "Producer",
+      "发送端不只是管道",
+      "Producer 缓存路由、选择队列、处理失败和重试。",
+      "flow",
+      [
+        "拉取路由",
+        "选择队列",
+        "发送 Broker",
+        "失败重试"
+      ]
+    ],
+    [
+      "Consumer",
+      "Push 背后仍是拉取",
+      "Consumer 通过长轮询降低空转，同时保持较低消费延迟。",
+      "flow",
+      [
+        "拉取请求",
+        "Broker 挂起",
+        "新消息/超时",
+        "返回处理"
+      ]
+    ],
+    [
+      "优势",
+      "业务能力沉到 Broker",
+      "事务、定时、重试、死信这些能力由消息系统统一承载。",
+      "grid",
+      [
+        "事务回查::补本地状态",
+        "定时投递::未来触发",
+        "重试死信::失败隔离",
+        "消息轨迹::排查链路"
+      ]
+    ],
+    [
+      "取舍",
+      "路由可能短暂滞后",
+      "多 NameServer 简化部署，也要求客户端靠刷新和重试收敛。",
+      "grid",
+      [
+        "优点::简单、轻量、易扩展",
+        "代价::短暂路由滞后",
+        "补偿::超时、重试、刷新",
+        "边界::不承载消息读写"
+      ]
+    ],
+    [
+      "对比",
+      "Kafka 与 RocketMQ 思路不同",
+      "Kafka 更偏日志平台，RocketMQ 更偏业务消息流程。",
+      "compare",
+      [
+        "Broker/Controller 元数据::NameServer 路由发现",
+        "Partition 日志::MessageQueue + CommitLog",
+        "日志流处理生态::业务消息能力",
+        "高吞吐日志订阅::事务、定时、重试"
+      ],
+      "Kafka",
+      "RocketMQ"
+    ],
+    [
+      "容量",
+      "并发主要看 Broker 数据面",
+      "容量评估要看 Broker、队列数、消息大小、刷盘复制、网络磁盘和客户端并发。",
+      "grid",
+      [
+        "Broker 数量::横向扩展",
+        "MessageQueue::并行边界",
+        "刷盘复制::可靠性成本",
+        "压测指标::TPS、RT、堆积"
+      ]
+    ]
+  ]
+}

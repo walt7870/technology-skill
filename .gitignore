@@ -45,14 +45,21 @@ coverage/
 *.[mM][oO][vV]
 *.[wW][aA][vV]
 *.[aA][aA][cC]
+*.[aA][iI][fF]
+*.[aA][iI][fF][fF]
 *.[fF][lL][aA][cC]
 *.[oO][gG][gG]
+*.[oO][pP][uU][sS]
 *.[wW][eE][bB][mM]
 
 # Generated frame dumps; contact sheets and authored images remain eligible
 **/qa/midpoints/
+**/qa/scene-midpoints/
+**/qa/*-midpoints/
 **/qa/transitions/
+**/qa/*-transitions/
 **/qa/frames/
+**/qa/*-frames/
 **/frames/
 **/screenshots/
 
@@ -62,6 +69,14 @@ coverage/
 *.[oO][tT][fF]
 *.[wW][oO][fF]
 *.[wW][oO][fF]2
+
+# Compiled/native binaries
+*.class
+*.so
+*.dylib
+*.dll
+*.exe
+*.bin
 
 # Credentials and machine-local authentication
 .env

@@ -1,0 +1,1 @@
+上一集的 refresh 全图里，第四个关键动作是 prepareBeanFactory。此时，内部工厂已经能保存 BeanDefinition。可是它还不知道，怎样把当前 ApplicationContext 交给业务对象。假设一个 Bean 实现 ApplicationContextAware。它的定义里没有 applicationContext 这项普通依赖。容器也没有为当前 Context 再创建业务 BeanDefinition。但在初始化前，它仍会收到 setApplicationContext 回调。答案就在 prepareBeanFactory 提前登记的处理器和特殊依赖里。

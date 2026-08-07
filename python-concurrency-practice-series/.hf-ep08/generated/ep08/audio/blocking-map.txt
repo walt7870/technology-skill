@@ -1,0 +1,4 @@
+识别阻塞来源之后，解决工具才会清楚。
+同步 requests 等网络，就换 httpx.AsyncClient 或 aiohttp 这类异步客户端。
+普通数据库客户端如果没有异步版本，就要用线程池隔离，或换成异步驱动。
+大文件同步读写可以用 asyncio.to_thread；CPU 密集计算则更接近 ProcessPoolExecutor。

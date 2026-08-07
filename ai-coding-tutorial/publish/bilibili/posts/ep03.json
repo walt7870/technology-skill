@@ -1,0 +1,24 @@
+{
+  "video": "/Users/niu/project/AI/技术科普/ai-coding-tutorial/video/ep03/output/context-engineering-for-agents.mp4",
+  "cover": "/Users/niu/project/AI/技术科普/ai-coding-tutorial/video/ep03/output/covers/cover-01.png",
+  "title": "Context Engineering 实战：让 Agent 读到正确的信息",
+  "description": "本视频含 AI 辅助生成内容，旁白为合成语音。\n\n上下文工程不是塞入更多材料，而是让正确证据在正确时机进入，并让过期、冲突和敏感信息及时退出。\n\n你会看到：\n• 五层上下文如何分工\n• 检索、压缩和污染怎样影响决策\n• AGENTS.md、Rules、Skills、Hooks 的边界\n• 如何调试并治理上下文生命周期\n\nAI 编程深度系列持续更新：不追逐神奇 Prompt，重点讨论任务契约、上下文、工具、权限、验证和工程责任。",
+  "dynamic": "Context Engineering 实战：让 Agent 读到正确的信息\n用工程证据讨论 AI 编程，不把生成代码等同于完成。",
+  "tags": [
+    "AI编程",
+    "人工智能",
+    "软件工程",
+    "程序员",
+    "ContextEngineering",
+    "AGENTSmd",
+    "CodingAgent",
+    "开发效率",
+    "提示词"
+  ],
+  "tid": 231,
+  "copyright": "original",
+  "source": "",
+  "no_reprint": 1,
+  "scheduled_at": "2026-07-23 14:53:00",
+  "dtime": 1784789580
+}

@@ -1,0 +1,1 @@
+代理对象生成后，增强还没有执行。调用者真正调用 save 时，JDK 代理的 invoke 或 CGLIB 的 intercept 才接管请求。框架根据当前方法取得匹配的拦截器链，并创建 MethodInvocation。ReflectiveMethodInvocation 的索引从负一开始。每次 proceed 都取出下一个拦截器。拦截器可以在继续前后加入行为。索引到达链尾时，invokeJoinpoint 才通过反射调用目标方法。

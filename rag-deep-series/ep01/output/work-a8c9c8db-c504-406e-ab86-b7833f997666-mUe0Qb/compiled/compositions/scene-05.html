@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-composition-variables="[{&quot;id&quot;:&quot;sceneIndex&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Scene&quot;,&quot;default&quot;:5},{&quot;id&quot;:&quot;sceneDuration&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Duration&quot;,&quot;default&quot;:180},{&quot;id&quot;:&quot;cuesJson&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Cues&quot;,&quot;default&quot;:&quot;[]&quot;}]">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="compositions/shared.css">
+  <style>
+    .prompt{position:absolute;left:0;top:116px;width:1140px;height:560px;border:3px solid var(--ink);background:var(--canvas)}
+    .prompt-head{height:66px;padding:18px 26px;border-bottom:3px solid var(--ink);font:650 21px "SF Mono","Menlo",monospace;display:flex;justify-content:space-between}
+    .zone{padding:20px 26px;border-bottom:2px solid var(--structure);font-size:23px;line-height:1.4}.zone b{display:inline-block;width:170px;font:650 18px "SF Mono","Menlo",monospace;color:var(--ink-secondary)}
+    .zone.evidence{height:170px;border-left:8px solid var(--evidence);background:var(--canvas)}
+    .budget{position:absolute;right:0;top:116px;width:400px;height:560px;padding:32px;border:3px solid var(--ink)}
+    .budget h2{font-size:38px;margin:8px 0 28px}.meter{height:360px;display:flex;align-items:flex-end;gap:12px;border-bottom:4px solid var(--ink)}
+    .meter span{flex:1;border:2px solid var(--structure);background:var(--structure)}.meter .sys{height:28%}.meter .hist{height:40%}.meter .q{height:18%;background:var(--ink-secondary)}.meter .ev{height:62%;background:var(--evidence);border-color:var(--evidence)}.meter .out{height:34%}
+    .budget-labels{display:flex;justify-content:space-between;margin-top:12px;font:500 14px "SF Mono","Menlo",monospace;color:var(--ink-secondary)}
+    .boundary-note{position:absolute;left:0;bottom:4px;font-size:24px;font-weight:800;color:var(--evidence)}
+  </style>
+</head>
+<body>
+  <div data-hf-id="hf-yr20" id="scene-05" data-composition-id="scene-05" data-start="0" data-duration="180" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-cn5c" class="scene-content">
+      <div data-hf-id="hf-46f0" class="trace-rail"><div data-hf-id="hf-se83" class="trace-id">TRACE-RAG-001 / CONTEXT</div><div data-hf-id="hf-w2vq" class="scene-index">05 / AUGMENT INPUT</div></div>
+      <div data-hf-id="hf-31a5" class="camera-frame">
+        <div data-hf-id="hf-3u2l" class="ghost-label finite-ambient" data-layout-allow-overlap="" style="position:absolute;left:0;top:18px">PROMPT / CONTEXT</div>
+        <section data-hf-id="hf-prcf" class="prompt" data-animate="" data-cue-action="open-prompt-window">
+          <div data-hf-id="hf-i4vx" class="prompt-head"><span data-hf-id="hf-3ism">MODEL INPUT</span><span data-hf-id="hf-25ic">CONTEXT WINDOW</span></div>
+          <div data-hf-id="hf-nzb7" class="zone" data-cue-action="place-system-question-and-source-zones"><b data-hf-id="hf-2jr0">SYSTEM</b>仅依据给定制度回答，并给出来源。</div>
+          <div data-hf-id="hf-krcy" class="zone"><b data-hf-id="hf-b7j9">QUESTION</b>Q-001 / 华东区 · 深圳 · 2026</div>
+          <div data-hf-id="hf-b6eb" class="zone evidence" data-cue-action="augment-with-evidence"><b data-hf-id="hf-eres">EVIDENCE</b><span data-hf-id="hf-4j3d" class="evidence-chip">DOC-2026-TRAVEL §3.2</span><p data-hf-id="hf-lkfa">住宿上限 800 元；2026-01-01 生效。</p></div>
+          <div data-hf-id="hf-ozrc" class="zone"><b data-hf-id="hf-l0e0">SOURCE</b>文件、条款、版本、生效日期</div>
+        </section>
+        <section data-hf-id="hf-oexw" class="budget" data-animate="" data-cue-action="lock-parameters-and-reveal-budget crowd-window-with-noise warn-position-use"><div data-hf-id="hf-jv2z" class="eyebrow">TOKEN BUDGET</div><h2 data-hf-id="hf-dnur">共享容量</h2><div data-hf-id="hf-rq4r" class="meter"><span data-hf-id="hf-9wx0" class="sys"></span><span data-hf-id="hf-67wx" class="hist"></span><span data-hf-id="hf-5n86" class="q"></span><span data-hf-id="hf-5ie0" class="ev"></span><span data-hf-id="hf-vdrn" class="out"></span></div><div data-hf-id="hf-zwrt" class="budget-labels"><span data-hf-id="hf-kw6i">SYS</span><span data-hf-id="hf-065r">HIS</span><span data-hf-id="hf-gf9s">Q</span><span data-hf-id="hf-veby">EV</span><span data-hf-id="hf-thdn">OUT</span></div></section>
+        <div data-hf-id="hf-u47a" class="boundary-note" data-animate="" data-cue-action="focus-valid-context">足够完整，也足够聚焦；装得下不等于用得好。</div>
+      </div>
+    </div>
+  </div>
+  <script src="compositions/scene-runtime.js"></script>
+</body>
+</html>

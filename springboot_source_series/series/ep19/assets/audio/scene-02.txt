@@ -1,0 +1,1 @@
+EP08 看过，refresh 为子类保留 onRefresh。Servlet Web 上下文覆盖这个方法。它先调用父类实现，再进入 createWebServer。如果这一步失败，会包装成 Unable to start web server。通用 ApplicationContext 因此不必知道 Tomcat。Web 上下文则把服务器创建安排在 BeanFactory 后处理器完成之后、普通单例预实例化之前。

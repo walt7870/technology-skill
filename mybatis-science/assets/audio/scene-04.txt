@@ -1,0 +1,1 @@
+Mapper 接口会被创建成动态代理。方法调用先被 MapperProxy 拦截。接口全限定名加方法名，组成语句标识。这也是 XML namespace 常对应接口全限定名的原因。代理找到对应映射，再调用 SqlSession 执行。

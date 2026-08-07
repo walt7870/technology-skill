@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-composition-variables="[{&quot;id&quot;:&quot;sceneIndex&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Scene&quot;,&quot;default&quot;:8},{&quot;id&quot;:&quot;sceneDuration&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Duration&quot;,&quot;default&quot;:180},{&quot;id&quot;:&quot;cuesJson&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Cues&quot;,&quot;default&quot;:&quot;[]&quot;}]">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="compositions/shared.css">
+  <style>
+    .rail-label{position:absolute;left:0;font:650 20px "SF Mono","Menlo",monospace;color:var(--ink-secondary)}.offline-label{top:112px}.online-label{top:410px}.offline-rail{left:80px;top:186px;width:1420px}.online-rail{left:120px;top:496px;width:1340px}
+    .station{position:absolute;top:144px;width:168px;height:90px;padding:24px 10px}.doc{left:0}.parse{left:280px}.chunk{left:570px}.embed{left:860px}.index{left:1160px}.evidence{left:1420px;width:190px}
+    .online-node{top:454px}.query{left:40px}.retrieve{left:370px}.context{left:710px}.generate{left:1050px}.cite{left:1380px}
+    .fault{position:absolute;width:250px;padding:15px 18px;border:3px solid var(--evidence);background:var(--canvas);color:var(--ink);font-size:20px;font-weight:750}.fault b{color:var(--evidence);font:800 24px "SF Mono","Menlo",monospace}.f1{left:0;top:260px}.f2{left:500px;top:260px}.f3{left:330px;top:586px}.f4{left:1040px;top:586px}
+    .stale-chip{position:absolute;left:370px;top:392px}.wrong-answer{position:absolute;left:1050px;top:392px;color:var(--evidence);font-size:24px;font-weight:850}.fault-summary{position:absolute;right:0;top:20px;font-size:24px;font-weight:800;color:var(--evidence)}
+  </style>
+</head>
+<body>
+  <div data-hf-id="hf-p20w" id="scene-08" data-composition-id="scene-08" data-start="0" data-duration="180" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-cn5c" class="scene-content">
+      <div data-hf-id="hf-46f0" class="trace-rail"><div data-hf-id="hf-gzp1" class="trace-id">TRACE-RAG-001 / FAULT INJECTION</div><div data-hf-id="hf-pp4e" class="scene-index">08 / FOUR FAILURE LAYERS</div></div>
+      <div data-hf-id="hf-31a5" class="camera-frame">
+        <div data-hf-id="hf-q11h" class="ghost-label finite-ambient" data-layout-allow-overlap="" style="position:absolute;left:0;top:20px">FAULT INJECTION</div><div data-hf-id="hf-1ag4" class="fault-summary">同一个错误答案，四个不同根因</div>
+        <div data-hf-id="hf-5aal" class="rail-label offline-label">OFFLINE / BUILD KNOWLEDGE</div><div data-hf-id="hf-4yua" class="system-rail offline-rail"></div>
+        <div data-hf-id="hf-bqdn" class="system-node station doc" data-animate="" data-cue-action="inject-missing-corpus propagate-missing-evidence-and-map-remedy">DOCUMENT</div><div data-hf-id="hf-tru8" class="system-node station parse">PARSE</div><div data-hf-id="hf-ej3b" class="system-node station chunk" data-animate="" data-cue-action="introduce-broken-chunk describe-broken-chunk-loss close-broken-chunk-and-open-stale-failure">CHUNK</div><div data-hf-id="hf-dvh0" class="system-node station embed">EMBED</div><div data-hf-id="hf-m3f0" class="system-node station index">INDEX</div><div data-hf-id="hf-vnco" class="evidence-chip station evidence">DOC-2026 §3.2</div>
+        <div data-hf-id="hf-5h07" class="rail-label online-label">ONLINE / ANSWER QUESTION</div><div data-hf-id="hf-fu52" class="system-rail online-rail"></div>
+        <div data-hf-id="hf-38ra" class="system-node online-node query">QUERY</div><div data-hf-id="hf-u62r" class="system-node online-node retrieve" data-animate="" data-cue-action="inject-stale-retrieval">RETRIEVE</div><div data-hf-id="hf-su05" class="system-node online-node context" data-animate="" data-cue-action="route-old-evidence-to-prompt">CONTEXT</div><div data-hf-id="hf-tu0w" class="system-node online-node generate" data-animate="" data-cue-action="introduce-unfaithful-generation inject-unfaithful-generation compare-answer-with-evidence">GENERATE</div><div data-hf-id="hf-ir9k" class="system-node online-node cite">CITE</div>
+        <div data-hf-id="hf-eslv" class="evidence-chip rejected stale-chip">DOC-2024 §3.2</div><div data-hf-id="hf-90bd" class="wrong-answer">600 元</div>
+        <div data-hf-id="hf-tr7o" class="fault f1"><b data-hf-id="hf-27a2">01</b> 语料缺失</div><div data-hf-id="hf-zquk" class="fault f2"><b data-hf-id="hf-2ll3">02</b> 切块断义</div><div data-hf-id="hf-cg4g" class="fault f3"><b data-hf-id="hf-2zw4">03</b> 召回旧版</div><div data-hf-id="hf-o11u" class="fault f4"><b data-hf-id="hf-3e75">04</b> 生成不忠实</div>
+        <div data-hf-id="hf-bczt" class="body-copy" style="position:absolute;left:630px;bottom:0;width:720px" data-animate="" data-cue-action="compare-four-failure-layers map-remedies-to-layers">先定位故障层，再补文档、改切块、处理版本，或约束生成。</div>
+      </div>
+    </div>
+  </div>
+  <script src="compositions/scene-runtime.js"></script>
+</body>
+</html>

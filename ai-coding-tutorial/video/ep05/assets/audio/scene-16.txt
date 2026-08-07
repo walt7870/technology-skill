@@ -1,0 +1,3 @@
+INVALID ARGUMENT 表示修正字段，不要原样重试。NOT FOUND 表示核对标识。RATE LIMITED 可以根据 retry after 等待。PARTIAL SUCCESS 要先检查已经完成的项目。TIMEOUT UNKNOWN 必须查询幂等键。POLICY DENIED 明确要求停止，不能尝试换工具绕过策略。
+
+稳定错误码和 retryable 字段让模型知道应该修参数、等待、查询还是结束。自然语言摘要可以解释给人听，但不能替代机器状态。部分失败尤其要明确哪些对象已改变，否则重试可能重复执行。服务端还要脱敏内部堆栈，只把必要恢复信息交给 Agent，把详细诊断留在受控日志。

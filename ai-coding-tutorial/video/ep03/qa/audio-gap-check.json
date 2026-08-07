@@ -1,0 +1,182 @@
+[
+  {
+    "boundary": 1,
+    "fromScene": 1,
+    "toScene": 2,
+    "chapterChange": false,
+    "midpoint": 52.748,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 2,
+    "fromScene": 2,
+    "toScene": 3,
+    "chapterChange": false,
+    "midpoint": 107.196,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 3,
+    "fromScene": 3,
+    "toScene": 4,
+    "chapterChange": false,
+    "midpoint": 159.796,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 4,
+    "fromScene": 4,
+    "toScene": 5,
+    "chapterChange": true,
+    "midpoint": 213.572,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 5,
+    "fromScene": 5,
+    "toScene": 6,
+    "chapterChange": false,
+    "midpoint": 270.396,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 6,
+    "fromScene": 6,
+    "toScene": 7,
+    "chapterChange": false,
+    "midpoint": 319.732,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 7,
+    "fromScene": 7,
+    "toScene": 8,
+    "chapterChange": false,
+    "midpoint": 372.596,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 8,
+    "fromScene": 8,
+    "toScene": 9,
+    "chapterChange": false,
+    "midpoint": 422.628,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 9,
+    "fromScene": 9,
+    "toScene": 10,
+    "chapterChange": false,
+    "midpoint": 471.652,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 10,
+    "fromScene": 10,
+    "toScene": 11,
+    "chapterChange": true,
+    "midpoint": 519.332,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 11,
+    "fromScene": 11,
+    "toScene": 12,
+    "chapterChange": false,
+    "midpoint": 573.9,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 12,
+    "fromScene": 12,
+    "toScene": 13,
+    "chapterChange": false,
+    "midpoint": 625.972,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 13,
+    "fromScene": 13,
+    "toScene": 14,
+    "chapterChange": false,
+    "midpoint": 678.476,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 14,
+    "fromScene": 14,
+    "toScene": 15,
+    "chapterChange": false,
+    "midpoint": 734.628,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 15,
+    "fromScene": 15,
+    "toScene": 16,
+    "chapterChange": false,
+    "midpoint": 784.684,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 16,
+    "fromScene": 16,
+    "toScene": 17,
+    "chapterChange": true,
+    "midpoint": 838.028,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 17,
+    "fromScene": 17,
+    "toScene": 18,
+    "chapterChange": false,
+    "midpoint": 888.204,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 18,
+    "fromScene": 18,
+    "toScene": 19,
+    "chapterChange": false,
+    "midpoint": 937.516,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 19,
+    "fromScene": 19,
+    "toScene": 20,
+    "chapterChange": false,
+    "midpoint": 987.932,
+    "maxDb": -91,
+    "pass": true
+  },
+  {
+    "boundary": 20,
+    "fromScene": 20,
+    "toScene": 21,
+    "chapterChange": false,
+    "midpoint": 1037.508,
+    "maxDb": -91,
+    "pass": true
+  }
+]

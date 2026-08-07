@@ -1,0 +1,1 @@
+上一集启动的 Connector 收到请求后，Tomcat 根据主机、上下文路径和 Servlet 映射定位 Web 应用。它创建请求和响应对象，并构造当前 FilterChain。安全、编码、日志等 Filter 可以在 chain.doFilter 前后工作。链最终进入 DispatcherServlet.service。响应返回时又按调用栈反向穿过 Filter，最后由 Connector 写回客户端。

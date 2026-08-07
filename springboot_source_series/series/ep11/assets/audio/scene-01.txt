@@ -1,0 +1,1 @@
+先看整体顺序。processConfigurationClass 先判断这个候选在解析阶段是否应被跳过，并处理它和已有模型之间的关系。随后 doProcessConfigurationClass 按源码顺序处理成员配置类和属性源。然后它处理 ComponentScan、Import、ImportResource 和 Bean 方法。它还会检查接口上的默认 Bean 方法，最后继续处理父类。这是一张顺序地图：扫描和导入负责找到新节点，模型负责记住结果。

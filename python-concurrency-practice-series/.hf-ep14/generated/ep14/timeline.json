@@ -1,0 +1,456 @@
+{
+  "duration": 159.982,
+  "scenes": [
+    {
+      "id": "intro",
+      "sceneIndex": 0,
+      "start": 0,
+      "end": 19.402,
+      "duration": 19.402,
+      "audioDuration": 19.152
+    },
+    {
+      "id": "incident",
+      "sceneIndex": 1,
+      "start": 19.402,
+      "end": 38.492,
+      "duration": 19.09,
+      "audioDuration": 18.84
+    },
+    {
+      "id": "async-call",
+      "sceneIndex": 2,
+      "start": 38.492,
+      "end": 56.742,
+      "duration": 18.25,
+      "audioDuration": 18
+    },
+    {
+      "id": "state",
+      "sceneIndex": 3,
+      "start": 56.742,
+      "end": 74.92,
+      "duration": 18.178,
+      "audioDuration": 17.928
+    },
+    {
+      "id": "retry",
+      "sceneIndex": 4,
+      "start": 74.92,
+      "end": 91.442,
+      "duration": 16.522,
+      "audioDuration": 16.272
+    },
+    {
+      "id": "cost",
+      "sceneIndex": 5,
+      "start": 91.442,
+      "end": 109.26,
+      "duration": 17.818,
+      "audioDuration": 17.568
+    },
+    {
+      "id": "diagnose",
+      "sceneIndex": 6,
+      "start": 109.26,
+      "end": 129.43,
+      "duration": 20.17,
+      "audioDuration": 19.92
+    },
+    {
+      "id": "close",
+      "sceneIndex": 7,
+      "start": 129.43,
+      "end": 159.982,
+      "duration": 30.552,
+      "audioDuration": 30.552
+    }
+  ],
+  "captions": [
+    {
+      "id": "intro_0_0",
+      "sceneIndex": 0,
+      "start": 0.05,
+      "end": 4.058,
+      "text": "这一集讲 ASR 和 TTS API 的并发实战"
+    },
+    {
+      "id": "intro_0_1",
+      "sceneIndex": 0,
+      "start": 4.058,
+      "end": 4.225,
+      "text": "。"
+    },
+    {
+      "id": "intro_1_0",
+      "sceneIndex": 0,
+      "start": 4.225,
+      "end": 7.216,
+      "text": "它解决的是外部服务边界："
+    },
+    {
+      "id": "intro_1_1",
+      "sceneIndex": 0,
+      "start": 7.216,
+      "end": 11.453,
+      "text": "配额、超时、重试、费用和重复调用。"
+    },
+    {
+      "id": "intro_2_0",
+      "sceneIndex": 0,
+      "start": 11.453,
+      "end": 16.535,
+      "text": "核心工具是 asyncio 并发窗口、超时、退避"
+    },
+    {
+      "id": "intro_2_1",
+      "sceneIndex": 0,
+      "start": 16.535,
+      "end": 19.076,
+      "text": "、任务状态表和费用账本。"
+    },
+    {
+      "id": "incident_0_0",
+      "sceneIndex": 1,
+      "start": 19.452,
+      "end": 21.352,
+      "text": "转写任务刚开始很快，"
+    },
+    {
+      "id": "incident_0_1",
+      "sceneIndex": 1,
+      "start": 21.352,
+      "end": 23.252,
+      "text": "几分钟后错误率上升，"
+    },
+    {
+      "id": "incident_0_2",
+      "sceneIndex": 1,
+      "start": 23.252,
+      "end": 27.051,
+      "text": "日志里出现 timeout 和 429。"
+    },
+    {
+      "id": "incident_1_0",
+      "sceneIndex": 1,
+      "start": 27.051,
+      "end": 28.794,
+      "text": "这时继续加并发，"
+    },
+    {
+      "id": "incident_1_1",
+      "sceneIndex": 1,
+      "start": 28.794,
+      "end": 30.754,
+      "text": "不一定能提高吞吐，"
+    },
+    {
+      "id": "incident_1_2",
+      "sceneIndex": 1,
+      "start": 30.754,
+      "end": 33.804,
+      "text": "反而会让重试和排队继续上升。"
+    },
+    {
+      "id": "incident_2_0",
+      "sceneIndex": 1,
+      "start": 33.804,
+      "end": 38.179,
+      "text": "客户端要先把服务配额当成系统容量。"
+    },
+    {
+      "id": "async-call_0_0",
+      "sceneIndex": 2,
+      "start": 38.542,
+      "end": 40.224,
+      "text": "API 调用模板里，"
+    },
+    {
+      "id": "async-call_0_1",
+      "sceneIndex": 2,
+      "start": 40.224,
+      "end": 43.083,
+      "text": "每个任务都要带 item_id 和"
+    },
+    {
+      "id": "async-call_0_2",
+      "sceneIndex": 2,
+      "start": 43.083,
+      "end": 45.774,
+      "text": "idempotency_key。"
+    },
+    {
+      "id": "async-call_1_0",
+      "sceneIndex": 2,
+      "start": 45.774,
+      "end": 48.432,
+      "text": "请求外面包 timeout，"
+    },
+    {
+      "id": "async-call_1_1",
+      "sceneIndex": 2,
+      "start": 48.432,
+      "end": 49.76,
+      "text": "异常转成状态，"
+    },
+    {
+      "id": "async-call_1_2",
+      "sceneIndex": 2,
+      "start": 49.76,
+      "end": 52.228,
+      "text": "而不是让一个任务拖垮整批。"
+    },
+    {
+      "id": "async-call_2_0",
+      "sceneIndex": 2,
+      "start": 52.228,
+      "end": 56.426,
+      "text": "批量调用再通过 Semaphore 控制窗口。"
+    },
+    {
+      "id": "state_0_0",
+      "sceneIndex": 3,
+      "start": 56.792,
+      "end": 61.171,
+      "text": "ASR 和 TTS 批处理不要只保存最终文本。"
+    },
+    {
+      "id": "state_1_0",
+      "sceneIndex": 3,
+      "start": 61.171,
+      "end": 64.027,
+      "text": "任务表要记录 pending、running、"
+    },
+    {
+      "id": "state_1_1",
+      "sceneIndex": 3,
+      "start": 64.027,
+      "end": 66.51,
+      "text": "done、failed、charged、"
+    },
+    {
+      "id": "state_1_2",
+      "sceneIndex": 3,
+      "start": 66.51,
+      "end": 68.372,
+      "text": "attempt 和 cost。"
+    },
+    {
+      "id": "state_2_0",
+      "sceneIndex": 3,
+      "start": 68.372,
+      "end": 71.359,
+      "text": "这样重启后能跳过已完成，"
+    },
+    {
+      "id": "state_2_1",
+      "sceneIndex": 3,
+      "start": 71.359,
+      "end": 74.595,
+      "text": "定位已扣费但未落盘的任务。"
+    },
+    {
+      "id": "retry_0_0",
+      "sceneIndex": 4,
+      "start": 74.97,
+      "end": 77.596,
+      "text": "错误分类决定恢复方式。"
+    },
+    {
+      "id": "retry_1_0",
+      "sceneIndex": 4,
+      "start": 77.596,
+      "end": 78.988,
+      "text": "429 先退避，"
+    },
+    {
+      "id": "retry_1_1",
+      "sceneIndex": 4,
+      "start": 78.988,
+      "end": 81.597,
+      "text": "timeout 可以少量重试，"
+    },
+    {
+      "id": "retry_1_2",
+      "sceneIndex": 4,
+      "start": 81.597,
+      "end": 84.729,
+      "text": "坏音频和权限问题直接 failed。"
+    },
+    {
+      "id": "retry_2_0",
+      "sceneIndex": 4,
+      "start": 84.729,
+      "end": 88.158,
+      "text": "TTS 还要特别小心重复生成，"
+    },
+    {
+      "id": "retry_2_1",
+      "sceneIndex": 4,
+      "start": 88.158,
+      "end": 91.129,
+      "text": "幂等键和结果缓存要一起用。"
+    },
+    {
+      "id": "cost_0_0",
+      "sceneIndex": 5,
+      "start": 91.492,
+      "end": 94.512,
+      "text": "外部 API 的成本也是资源。"
+    },
+    {
+      "id": "cost_1_0",
+      "sceneIndex": 5,
+      "start": 94.512,
+      "end": 100.116,
+      "text": "每个任务要记录音频时长、请求次数、返回状态和估算"
+    },
+    {
+      "id": "cost_1_1",
+      "sceneIndex": 5,
+      "start": 100.116,
+      "end": 100.817,
+      "text": "费用。"
+    },
+    {
+      "id": "cost_2_0",
+      "sceneIndex": 5,
+      "start": 100.817,
+      "end": 104.163,
+      "text": "当失败率升高或费用超过预算，"
+    },
+    {
+      "id": "cost_2_1",
+      "sceneIndex": 5,
+      "start": 104.163,
+      "end": 106.552,
+      "text": "系统应该暂停或降速，"
+    },
+    {
+      "id": "cost_2_2",
+      "sceneIndex": 5,
+      "start": 106.552,
+      "end": 108.942,
+      "text": "而不是继续自动重试。"
+    },
+    {
+      "id": "diagnose_0_0",
+      "sceneIndex": 6,
+      "start": 109.31,
+      "end": 111.564,
+      "text": "排查 API 并发时，"
+    },
+    {
+      "id": "diagnose_0_1",
+      "sceneIndex": 6,
+      "start": 111.564,
+      "end": 113.819,
+      "text": "先看成功率和错误分类，"
+    },
+    {
+      "id": "diagnose_0_2",
+      "sceneIndex": 6,
+      "start": 113.819,
+      "end": 117.303,
+      "text": "再看 P95、P99 和 429。"
+    },
+    {
+      "id": "diagnose_1_0",
+      "sceneIndex": 6,
+      "start": 117.303,
+      "end": 119.676,
+      "text": "接着看 charged_failed、"
+    },
+    {
+      "id": "diagnose_1_1",
+      "sceneIndex": 6,
+      "start": 119.676,
+      "end": 122.548,
+      "text": "duplicate 和 cost_total。"
+    },
+    {
+      "id": "diagnose_2_0",
+      "sceneIndex": 6,
+      "start": 122.548,
+      "end": 126.071,
+      "text": "如果延迟和 429 同时上涨，"
+    },
+    {
+      "id": "diagnose_2_1",
+      "sceneIndex": 6,
+      "start": 126.071,
+      "end": 129.124,
+      "text": "优先降并发窗口和拉长退避。"
+    },
+    {
+      "id": "close_0_0",
+      "sceneIndex": 7,
+      "start": 129.48,
+      "end": 131.78,
+      "text": "最后把这一集收回来。"
+    },
+    {
+      "id": "close_1_0",
+      "sceneIndex": 7,
+      "start": 131.78,
+      "end": 135.992,
+      "text": "ASR/TTS API 并发不能只看请求数量。"
+    },
+    {
+      "id": "close_2_0",
+      "sceneIndex": 7,
+      "start": 135.992,
+      "end": 139.653,
+      "text": "先用 Semaphore 和 timeout 控"
+    },
+    {
+      "id": "close_2_1",
+      "sceneIndex": 7,
+      "start": 139.653,
+      "end": 140.568,
+      "text": "制请求边界，"
+    },
+    {
+      "id": "close_2_2",
+      "sceneIndex": 7,
+      "start": 140.568,
+      "end": 144.076,
+      "text": "再用 backoff、retry budget"
+    },
+    {
+      "id": "close_2_3",
+      "sceneIndex": 7,
+      "start": 144.076,
+      "end": 145.602,
+      "text": "和错误分类控制恢复，"
+    },
+    {
+      "id": "close_2_4",
+      "sceneIndex": 7,
+      "start": 145.602,
+      "end": 148.805,
+      "text": "接着用状态表、幂等键和缓存避免重复副作用。"
+    },
+    {
+      "id": "close_3_0",
+      "sceneIndex": 7,
+      "start": 148.805,
+      "end": 151.712,
+      "text": "上线前要用成功率、429、P95、"
+    },
+    {
+      "id": "close_3_1",
+      "sceneIndex": 7,
+      "start": 151.712,
+      "end": 155.815,
+      "text": "duplicate、charged_failed"
+    },
+    {
+      "id": "close_3_2",
+      "sceneIndex": 7,
+      "start": 155.815,
+      "end": 159.919,
+      "text": "和 cost_total 验证系统是否真的稳定。"
+    }
+  ]
+}

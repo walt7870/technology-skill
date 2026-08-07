@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-composition-variables="[{&quot;id&quot;:&quot;sceneIndex&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Scene&quot;,&quot;default&quot;:3},{&quot;id&quot;:&quot;sceneDuration&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Duration&quot;,&quot;default&quot;:180},{&quot;id&quot;:&quot;cuesJson&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Cues&quot;,&quot;default&quot;:&quot;[]&quot;}]">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="compositions/shared.css">
+  <style>
+    .plot{position:absolute;left:100px;top:150px;width:1160px;height:520px;border-left:4px solid var(--ink);border-bottom:4px solid var(--ink)}
+    .axis-label{position:absolute;font:600 18px "SF Mono","Menlo",monospace;color:var(--ink-secondary)}.x-label{right:12px;bottom:12px}.y-label{left:12px;top:12px}
+    .point{position:absolute;width:260px;height:52px}.point::before{content:"";position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 10px var(--canvas),0 0 0 13px var(--structure)}
+    .point label{position:absolute;left:42px;top:9px;width:210px;font-size:21px;font-weight:700}.query-point{left:520px;top:210px}.query-point::before{background:var(--evidence)}.new-point{left:620px;top:250px}.old-point{left:450px;top:310px}.meal-point{left:930px;top:88px}
+    .rank{position:absolute;right:54px;top:142px;width:290px;padding:24px;border:3px solid var(--structure);font-size:23px;line-height:1.7}.rank strong{color:var(--evidence)}
+    .boundary-zone{position:absolute;right:40px;bottom:6px;width:330px;padding:26px;border:3px dashed var(--evidence);font-size:34px;font-weight:850;color:var(--evidence);text-align:center}
+    .metaphor{position:absolute;right:36px;top:22px;padding:10px 14px;border:2px solid var(--structure);font-size:18px;color:var(--ink-secondary)}
+  </style>
+</head>
+<body>
+  <div data-hf-id="hf-6urk" id="scene-03" data-composition-id="scene-03" data-start="0" data-duration="180" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-cn5c" class="scene-content">
+      <div data-hf-id="hf-46f0" class="trace-rail"><div data-hf-id="hf-itnc" class="trace-id">Q-001 / SEMANTIC PROJECTION</div><div data-hf-id="hf-xqgt" class="scene-index">03 / RELEVANCE ≠ TRUTH</div></div>
+      <div data-hf-id="hf-31a5" class="camera-frame">
+        <div data-hf-id="hf-1tfc" class="ghost-label finite-ambient" data-layout-allow-overlap="" style="position:absolute;left:0;top:22px">SEMANTIC SPACE</div>
+        <div data-hf-id="hf-qjiv" class="metaphor" data-animate="" data-cue-action="project-query-and-label-teaching-space">二维投影仅作示意</div>
+        <div data-hf-id="hf-vp6o" class="plot" data-animate="">
+          <div data-hf-id="hf-b2jr" class="axis-label x-label">semantic direction A →</div><div data-hf-id="hf-eoge" class="axis-label y-label">semantic direction B ↑</div>
+          <div data-hf-id="hf-4r7e" class="point query-point" data-cue-action="place-policy-candidates"><label data-hf-id="hf-xrij">Q-001 / 酒店报销</label></div>
+          <div data-hf-id="hf-59vl" class="point new-point" data-cue-action="rank-candidates-without-truth-axis"><label data-hf-id="hf-655x">1　新版 800 元</label></div>
+          <div data-hf-id="hf-p3dm" class="point old-point" data-cue-action="show-stale-but-relevant-policy"><label data-hf-id="hf-ucbr">2　旧版 600 元</label></div>
+          <div data-hf-id="hf-hlaa" class="point meal-point"><label data-hf-id="hf-ph4h">3　餐费制度</label></div>
+        </div>
+        <div data-hf-id="hf-91kk" class="rank" data-animate="" data-cue-action="list-validity-checks"><strong data-hf-id="hf-7ec7">排名信号</strong><div data-hf-id="hf-wkfj">语义相关</div><div data-hf-id="hf-ya5x">来源可信</div><div data-hf-id="hf-9fmt">版本有效</div><div data-hf-id="hf-yrrs">地区匹配</div></div>
+        <div data-hf-id="hf-tj7a" class="boundary-zone" data-animate="" data-cue-action="stamp-relevance-not-truth close-fact-judgment-boundary">相关 ≠ 真实</div>
+      </div>
+    </div>
+  </div>
+  <script src="compositions/scene-runtime.js"></script>
+</body>
+</html>

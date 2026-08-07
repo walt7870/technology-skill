@@ -1,0 +1,1 @@
+这里最容易误解。TomcatWebServer 的构造方法会调用 initialize，内部甚至执行 tomcat.start。但 Context 的启动监听器会先把 Service Connector 移除，并把 bindOnInit 设为 false。这样可以触发 Servlet Context 初始化和启动异常检查，却不会让 HTTP Connector 提前绑定端口。也就是说，Tomcat 的内部容器已经做过初始化，不代表对外端口已经开放。

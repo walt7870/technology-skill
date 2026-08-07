@@ -1,0 +1,1 @@
+浏览器访问 users 路径时，Controller 并不会直接从网卡读取数据。Tomcat Connector 先接收连接并解析 HTTP。Servlet 容器再找到当前 Web 应用和 Servlet 映射，让请求经过 FilterChain。Spring MVC 的总入口 DispatcherServlet 就在这条链里。它继续查找处理方法、组织参数并调用 Controller。所以一次请求会连续跨过网络容器、Servlet 规范和 MVC 框架三层。

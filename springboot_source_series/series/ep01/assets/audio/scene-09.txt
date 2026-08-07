@@ -1,0 +1,1 @@
+现在再看应用启动，主线已经清楚了。它先整理配置，再登记需要创建的类。随后由 Spring 容器创建并连接对象，最后启动 WebServer 对外监听。Environment 和 BeanDefinition，对应配置与对象说明书。ApplicationContext 和 Bean，对应容器与被管理的对象。SpringApplication.run 的职责，就是把这些阶段按正确顺序组织起来。接下来，我们沿着 run 方法的真实源码，从第一行开始，看这条启动主线怎样落到具体调用。

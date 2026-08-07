@@ -1,0 +1,1 @@
+prepareBeanFactory 还提前加入 ApplicationListenerDetector。普通顶层监听器通常能按类型找到，但内部 Bean 或 FactoryBean 产物未必能被稳定发现。检测器在合并定义阶段记录监听器是否为单例。对象初始化后，如果它实现 ApplicationListener，就把可用的单例监听器加入 Context。对象销毁前，再从事件广播器移除。后面的 registerListeners 负责静态监听器和监听器 Bean 名称。这个 Detector 则补齐贴近 Bean 生命周期的边界情况。

@@ -1,0 +1,953 @@
+{
+  "episode": {
+    "id": "ep15",
+    "number": 15,
+    "title": "依赖注入与循环依赖边界",
+    "subtitle": "从注入点解析到早期单例引用",
+    "coverTitle": "Spring 怎样找到要注入的 Bean",
+    "coverSubtitle": "候选裁决与循环边界"
+  },
+  "sourceBaseline": {
+    "springBoot": "4.1.0",
+    "springFramework": "7.0.8",
+    "java": "25"
+  },
+  "scenes": [
+    {
+      "kicker": "一个字段为什么会有值",
+      "heading": "@Autowired 不是按类型随便拿一个对象",
+      "summary": "容器要先读懂注入点，再从候选中选出唯一结果",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "injection point",
+            "type + name"
+          ],
+          [
+            "candidates",
+            "matching beans"
+          ],
+          [
+            "selection",
+            "primary + priority"
+          ],
+          [
+            "getBean",
+            "usable object"
+          ]
+        ],
+        "active": 0
+      },
+      "text": "UserController 只声明了一个 UserService 字段，启动后却能直接调用它。这个值不是反射看到类型后随便塞进来的。Spring 要先把字段、方法参数或构造参数描述成注入点。它再搜集类型兼容且具备候选资格的 Bean，并结合 Primary、名称与 Priority 做决定。只有得到明确结果，容器才会调用 getBean 取出或创建对象。",
+      "index": 0,
+      "start": 0,
+      "end": 34.032,
+      "duration": 34.032
+    },
+    {
+      "kicker": "先看完整地图",
+      "heading": "发现注入点、描述需求、搜索候选、选中 Bean，最后写入",
+      "summary": "循环依赖不是另一套流程，而是递归 getBean 时出现的特殊时序",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "find point",
+          "describe need",
+          "special type?",
+          "find matches",
+          "pick one",
+          "getBean",
+          "inject",
+          "track dependency"
+        ],
+        "active": 3
+      },
+      "text": "先看完整流程。注入处理器发现构造器、字段和方法上的注解。每个位置都会变成 DependencyDescriptor。BeanFactory 先处理 Optional、ObjectProvider 和懒代理等特殊需求，再按类型找候选。如果多个 Bean 都符合，就继续裁决。选定后通过 getBean 获取实例，写入目标，并记录 Bean 之间的依赖关系。循环依赖正是这个 getBean 再次进入创建链时出现的时序问题。",
+      "index": 1,
+      "start": 34.252,
+      "end": 72.1,
+      "duration": 37.848
+    },
+    {
+      "kicker": "注入时机不同",
+      "heading": "构造器在实例化时解析，字段和方法在属性填充时注入",
+      "summary": "前者决定对象能否出现，后者在原始实例已经存在后工作",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "constructor",
+            "choose + resolve"
+          ],
+          [
+            "instantiate",
+            "raw object"
+          ],
+          [
+            "field points",
+            "scan metadata"
+          ],
+          [
+            "method points",
+            "resolve + write"
+          ]
+        ],
+        "active": 1
+      },
+      "text": "三种常见注入方式的执行时机不同。AutowiredAnnotationBeanPostProcessor 会在 createBeanInstance 调用前提供候选构造器。ConstructorResolver 必须先解决构造参数，才能创建原始对象。字段和方法注入则在 populateBean 阶段工作。此时原始对象已经出现，处理器可以把解析后的依赖写入字段，或作为参数调用方法。这个时间差，也是后面循环依赖边界的根源。",
+      "index": 2,
+      "start": 72.32,
+      "end": 107.432,
+      "duration": 35.112
+    },
+    {
+      "kicker": "先把注解变成可执行元数据",
+      "heading": "InjectionMetadata 记录注入元素，DependencyDescriptor 描述每一个需求",
+      "summary": "类扫描结果可以缓存，但实际候选仍要根据当前 BeanFactory 解析",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "class scan",
+            "fields + methods"
+          ],
+          [
+            "inject metadata",
+            "ordered points"
+          ],
+          [
+            "dependency",
+            "type + name"
+          ],
+          [
+            "BeanFactory",
+            "resolve candidates"
+          ]
+        ],
+        "active": 2
+      },
+      "text": "注解处理器不会每次都重新扫描整个类。处理合并 BeanDefinition 时，它就查找类和父类中的注入成员。静态字段和静态方法不支持这种注入。结果被整理为 InjectionMetadata。到 postProcessProperties 阶段，metadata.inject 遍历这些元素。每个字段或方法参数都生成 DependencyDescriptor。它保存需要的类型、注入点名称、是否必需和泛型信息。元数据可以缓存，但候选 Bean 仍要对当前注册表实时解析。",
+      "index": 3,
+      "start": 107.652,
+      "end": 150.468,
+      "duration": 42.816
+    },
+    {
+      "kicker": "有些需求不是立即拿对象",
+      "heading": "resolveDependency 先区分立即获取与延迟获取",
+      "summary": "特殊容器类型改变的是获取时机或结果形式，并没有绕开候选规则",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "Optional",
+            "nullable result"
+          ],
+          [
+            "Provider",
+            "lookup later"
+          ],
+          [
+            "lazy point",
+            "proxy first"
+          ],
+          [
+            "plain type",
+            "resolve now"
+          ]
+        ],
+        "active": 2
+      },
+      "text": "DefaultListableBeanFactory 的 resolveDependency 会先识别特殊需求。Optional 需要封装可有可无的结果。ObjectFactory、ObjectProvider 和常见 Provider 返回一个可以稍后查找的入口。支持懒解析的注入点，可以先拿到代理。其他需求才立即进入 doResolveDependency。数组、Collection、Map 和 Stream 还会收集多个候选。这些分支改变获取时机或结果形式，但底层仍然要按候选资格和类型规则找 Bean。",
+      "index": 4,
+      "start": 150.688,
+      "end": 189.304,
+      "duration": 38.616
+    },
+    {
+      "kicker": "多个实现时怎样选",
+      "heading": "先找 Primary，再看名称和 Priority，仍无法唯一就报错",
+      "summary": "候选裁决是有顺序的，不会依赖扫描或注册的偶然次序",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "type match",
+            "eligible beans"
+          ],
+          [
+            "Primary",
+            "preferred bean"
+          ],
+          [
+            "point name",
+            "name match"
+          ],
+          [
+            "Priority",
+            "lowest value"
+          ],
+          [
+            "unique?",
+            "select or fail"
+          ]
+        ],
+        "active": 1
+      },
+      "text": "doResolveDependency 会先按目标类型和 autowire candidate 资格收集候选。只有一个时可以直接选定。多个候选时，determineAutowireCandidate 先找 Primary。如果没有明确结果，就尝试用注入点名称匹配 Bean 名称。候选解析器还可以提供建议名称。然后才比较 Priority，数值越小优先级越高。最后还可能选唯一默认候选。如果必需注入点仍无法确定唯一对象，容器会抛出非唯一定义异常，不会随机挑一个。",
+      "index": 5,
+      "start": 189.524,
+      "end": 231.596,
+      "duration": 42.072
+    },
+    {
+      "kicker": "循环是怎样出现的",
+      "heading": "A 填充属性时请求 B，B 又请求尚未完成的 A",
+      "summary": "如果只查完整单例缓存，第二次请求 A 一定无法继续",
+      "visual": {
+        "type": "sequence",
+        "actors": [
+          "create A",
+          "inject A",
+          "create B",
+          "inject B"
+        ],
+        "messages": [
+          [
+            0,
+            1,
+            "raw A ready"
+          ],
+          [
+            1,
+            2,
+            "needs B"
+          ],
+          [
+            2,
+            3,
+            "raw B ready"
+          ],
+          [
+            3,
+            0,
+            "needs A again"
+          ]
+        ],
+        "focus": 3
+      },
+      "text": "现在看一个字段注入循环。容器先实例化 A，进入属性填充后发现它需要 B。于是 getBean B 开始创建 B。B 的原始实例也出现后，它的注入点又需要 A。此时 A 还没有完成属性填充和初始化，所以不在完整单例缓存里。如果容器只能查完成对象，这里就只能再次创建 A，然后触发正在创建异常。早期引用机制正是为这个时间窗口提供有限的回路。",
+      "index": 6,
+      "start": 231.816,
+      "end": 269.448,
+      "duration": 37.632
+    },
+    {
+      "kicker": "三个存储角色怎样协作",
+      "heading": "完整单例、早期引用和引用工厂，分别对应三种状态",
+      "summary": "singletonFactory 可以让处理器参与早期暴露，不是简单提前塞入 raw object",
+      "visual": {
+        "type": "layers",
+        "layers": [
+          [
+            "singletonObjects",
+            "complete and reusable"
+          ],
+          [
+            "early objects",
+            "created early reference"
+          ],
+          [
+            "singleton factories",
+            "produce early reference"
+          ],
+          [
+            "raw object",
+            "not fully initialized"
+          ]
+        ],
+        "active": 2
+      },
+      "text": "DefaultSingletonBeanRegistry 有三个关键存储角色。singletonObjects 保存已完成单例。earlySingletonObjects 保存已经生成的早期引用。singletonFactories 保存可以生成早期引用的 ObjectFactory。doCreateBean 在原始单例出现后、属性填充前登记这个工厂。B 回头请求 A 时，容器允许工厂调用 getEarlyBeanReference。Smart 实例化感知处理器因此能参与早期暴露。生成的引用再进入早期缓存，后续请求可以复用同一引用。",
+      "index": 7,
+      "start": 269.668,
+      "end": 311.932,
+      "duration": 42.264
+    },
+    {
+      "kicker": "这不是通用解法",
+      "heading": "构造器循环、prototype、代理不一致和 Boot 默认策略都会限制结果",
+      "summary": "Framework 保留早期引用能力，Boot 默认关闭应用级循环引用开关",
+      "visual": {
+        "type": "evidence",
+        "items": [
+          [
+            "constructor cycle",
+            "no raw object yet"
+          ],
+          [
+            "prototype cycle",
+            "no singleton cache"
+          ],
+          [
+            "proxy mismatch",
+            "early and final differ"
+          ],
+          [
+            "Boot default",
+            "circular refs off"
+          ]
+        ]
+      },
+      "text": "早期引用并不能解决所有循环。构造器 A 和 B 互相依赖时，A 在原始实例出现之前就需要 B，根本没有可暴露的 A。prototype 不使用这套单例早期缓存。如果依赖方拿到 raw object，但最终 Bean 又被包装成另一个代理，Framework 默认也不接受这种不一致。Framework 底层允许循环引用的开关默认为 true。这个开关叫 allowCircularReferences。Spring Boot 的应用级开关则默认为 false。因此现代 Boot 应用默认会更早拒绝循环，促使代码重构。",
+      "index": 8,
+      "start": 312.152,
+      "end": 357.44,
+      "duration": 45.288
+    },
+    {
+      "kicker": "把注入与循环放回主线",
+      "heading": "依赖注入的本质是描述需求、选定候选，并递归获取 Bean",
+      "summary": "下一集继续追踪 BeanPostProcessor，看它怎样在创建各阶段介入",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "point",
+            "what is needed"
+          ],
+          [
+            "candidates",
+            "what can provide"
+          ],
+          [
+            "decision",
+            "which one wins"
+          ],
+          [
+            "getBean",
+            "create or reuse"
+          ],
+          [
+            "inject",
+            "record relation"
+          ]
+        ],
+        "active": 4
+      },
+      "text": "现在把主线收回来。AutowiredAnnotationBeanPostProcessor 发现构造器、字段和方法注入点。DependencyDescriptor 把每个需求变成 BeanFactory 可理解的描述。resolveDependency 处理特殊类型，并搜集候选。多候选再按 Primary、名称和 Priority 等规则裁决。选定后，getBean 把依赖创建链串起来。早期单例引用只能在特定时序和开关下帮助部分字段或方法循环。下一集继续看 BeanPostProcessor，理解这些处理器怎样在 Bean 创建前后按类型和顺序介入。",
+      "index": 9,
+      "start": 357.66,
+      "end": 402.828,
+      "duration": 45.168
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 7.238,
+      "text": "UserController 只声明了一个 UserService 字段，启动后却能直接调用它。",
+      "lines": [
+        "UserController 只声明了一个 UserService",
+        "字段，启动后却能直接调用它。"
+      ]
+    },
+    {
+      "start": 7.238,
+      "end": 11.976,
+      "text": "这个值不是反射看到类型后随便塞进来的。",
+      "lines": [
+        "这个值不是反射看到类型后随便塞进来的。"
+      ]
+    },
+    {
+      "start": 11.976,
+      "end": 18.808,
+      "text": "Spring 要先把字段、方法参数或构造参数描述成注入点。",
+      "lines": [
+        "Spring 要先把字段、方法参数或构造参数描述成注入点。"
+      ]
+    },
+    {
+      "start": 18.808,
+      "end": 27.078,
+      "text": "它再搜集类型兼容且具备候选资格的 Bean，并结合 Primary、名称与 Priority 做决定。",
+      "lines": [
+        "它再搜集类型兼容且具备候选资格的 Bean，并结合 Primary、",
+        "名称与 Priority 做决定。"
+      ]
+    },
+    {
+      "start": 27.078,
+      "end": 33.982,
+      "text": "只有得到明确结果，容器才会调用 getBean 取出或创建对象。",
+      "lines": [
+        "只有得到明确结果，容器才会调用 getBean 取出或创建对象。"
+      ]
+    },
+    {
+      "start": 34.302,
+      "end": 36.548,
+      "text": "先看完整流程。",
+      "lines": [
+        "先看完整流程。"
+      ]
+    },
+    {
+      "start": 36.548,
+      "end": 41.94,
+      "text": "注入处理器发现构造器、字段和方法上的注解。",
+      "lines": [
+        "注入处理器发现构造器、字段和方法上的注解。"
+      ]
+    },
+    {
+      "start": 41.94,
+      "end": 46.097,
+      "text": "每个位置都会变成 DependencyDescriptor。",
+      "lines": [
+        "每个位置都会变成 DependencyDescriptor。"
+      ]
+    },
+    {
+      "start": 46.097,
+      "end": 54.455,
+      "text": "BeanFactory 先处理 Optional、ObjectProvider 和懒代理等特殊需求，再按类型找候选。",
+      "lines": [
+        "BeanFactory 先处理 Optional、",
+        "ObjectProvider 和懒代理等特殊需求，再按类型找候选。"
+      ]
+    },
+    {
+      "start": 54.455,
+      "end": 58.408,
+      "text": "如果多个 Bean 都符合，就继续裁决。",
+      "lines": [
+        "如果多个 Bean 都符合，就继续裁决。"
+      ]
+    },
+    {
+      "start": 58.408,
+      "end": 65.458,
+      "text": "选定后通过 getBean 获取实例，写入目标，并记录 Bean 之间的依赖关系。",
+      "lines": [
+        "选定后通过 getBean 获取实例，写入目标，并记录",
+        "Bean之间的依赖关系。"
+      ]
+    },
+    {
+      "start": 65.458,
+      "end": 72.028,
+      "text": "循环依赖正是这个 getBean 再次进入创建链时出现的时序问题。",
+      "lines": [
+        "循环依赖正是这个 getBean 再次进入创建链时出现的时序问题。"
+      ]
+    },
+    {
+      "start": 72.37,
+      "end": 76.244,
+      "text": "三种常见注入方式的执行时机不同。",
+      "lines": [
+        "三种常见注入方式的执行时机不同。"
+      ]
+    },
+    {
+      "start": 76.244,
+      "end": 83.119,
+      "text": "AutowiredAnnotationBeanPostProcessor 会在 createBeanInstance 调用前提供候选构造器。",
+      "lines": [
+        "AutowiredAnnotationBeanPostProcessor",
+        "会在 createBeanInstance 调用前提供候选构造器。"
+      ]
+    },
+    {
+      "start": 83.119,
+      "end": 89.296,
+      "text": "ConstructorResolver 必须先解决构造参数，才能创建原始对象。",
+      "lines": [
+        "ConstructorResolver 必须先解决构造参数，",
+        "才能创建原始对象。"
+      ]
+    },
+    {
+      "start": 89.296,
+      "end": 93.875,
+      "text": "字段和方法注入则在 populateBean 阶段工作。",
+      "lines": [
+        "字段和方法注入则在 populateBean 阶段工作。"
+      ]
+    },
+    {
+      "start": 93.875,
+      "end": 102.334,
+      "text": "此时原始对象已经出现，处理器可以把解析后的依赖写入字段，或作为参数调用方法。",
+      "lines": [
+        "此时原始对象已经出现，处理器可以把解析后的依赖写入字段，",
+        "或作为参数调用方法。"
+      ]
+    },
+    {
+      "start": 102.334,
+      "end": 107.363,
+      "text": "这个时间差，也是后面循环依赖边界的根源。",
+      "lines": [
+        "这个时间差，也是后面循环依赖边界的根源。"
+      ]
+    },
+    {
+      "start": 107.702,
+      "end": 112.186,
+      "text": "注解处理器不会每次都重新扫描整个类。",
+      "lines": [
+        "注解处理器不会每次都重新扫描整个类。"
+      ]
+    },
+    {
+      "start": 112.186,
+      "end": 118.669,
+      "text": "处理合并 BeanDefinition 时，它就查找类和父类中的注入成员。",
+      "lines": [
+        "处理合并 BeanDefinition 时，",
+        "它就查找类和父类中的注入成员。"
+      ]
+    },
+    {
+      "start": 118.669,
+      "end": 123.16,
+      "text": "静态字段和静态方法不支持这种注入。",
+      "lines": [
+        "静态字段和静态方法不支持这种注入。"
+      ]
+    },
+    {
+      "start": 123.16,
+      "end": 126.489,
+      "text": "结果被整理为 InjectionMetadata。",
+      "lines": [
+        "结果被整理为 InjectionMetadata。"
+      ]
+    },
+    {
+      "start": 126.489,
+      "end": 131.867,
+      "text": "到 postProcessProperties 阶段，metadata.inject 遍历这些元素。",
+      "lines": [
+        "到 postProcessProperties 阶段，",
+        "metadata.inject 遍历这些元素。"
+      ]
+    },
+    {
+      "start": 131.867,
+      "end": 137.026,
+      "text": "每个字段或方法参数都生成 DependencyDescriptor。",
+      "lines": [
+        "每个字段或方法参数都生成 DependencyDescriptor。"
+      ]
+    },
+    {
+      "start": 137.027,
+      "end": 143.538,
+      "text": "它保存需要的类型、注入点名称、是否必需和泛型信息。",
+      "lines": [
+        "它保存需要的类型、注入点名称、是否必需和泛型信息。"
+      ]
+    },
+    {
+      "start": 143.538,
+      "end": 150.413,
+      "text": "元数据可以缓存，但候选 Bean 仍要对当前注册表实时解析。",
+      "lines": [
+        "元数据可以缓存，但候选 Bean 仍要对当前注册表实时解析。"
+      ]
+    },
+    {
+      "start": 150.738,
+      "end": 156.051,
+      "text": "DefaultListableBeanFactory 的 resolveDependency 会先识别特殊需求。",
+      "lines": [
+        "DefaultListableBeanFactory 的",
+        "resolveDependency 会先识别特殊需求。"
+      ]
+    },
+    {
+      "start": 156.051,
+      "end": 159.699,
+      "text": "Optional 需要封装可有可无的结果。",
+      "lines": [
+        "Optional 需要封装可有可无的结果。"
+      ]
+    },
+    {
+      "start": 159.699,
+      "end": 166.865,
+      "text": "ObjectFactory、ObjectProvider 和常见 Provider 返回一个可以稍后查找的入口。",
+      "lines": [
+        "ObjectFactory、ObjectProvider 和常见",
+        "Provider 返回一个可以稍后查找的入口。"
+      ]
+    },
+    {
+      "start": 166.865,
+      "end": 171.036,
+      "text": "支持懒解析的注入点，可以先拿到代理。",
+      "lines": [
+        "支持懒解析的注入点，可以先拿到代理。"
+      ]
+    },
+    {
+      "start": 171.036,
+      "end": 175.048,
+      "text": "其他需求才立即进入 doResolveDependency。",
+      "lines": [
+        "其他需求才立即进入 doResolveDependency。"
+      ]
+    },
+    {
+      "start": 175.048,
+      "end": 180.586,
+      "text": "数组、Collection、Map 和 Stream 还会收集多个候选。",
+      "lines": [
+        "数组、Collection、Map 和 Stream 还会收集多个候选。"
+      ]
+    },
+    {
+      "start": 180.586,
+      "end": 189.234,
+      "text": "这些分支改变获取时机或结果形式，但底层仍然要按候选资格和类型规则找 Bean。",
+      "lines": [
+        "这些分支改变获取时机或结果形式，但底层仍然要按候选资格和类",
+        "型规则找Bean。"
+      ]
+    },
+    {
+      "start": 189.574,
+      "end": 195.948,
+      "text": "doResolveDependency 会先按目标类型和 autowire candidate 资格收集候选。",
+      "lines": [
+        "doResolveDependency 会先按目标类型和",
+        "autowire candidate 资格收集候选。"
+      ]
+    },
+    {
+      "start": 195.948,
+      "end": 199.087,
+      "text": "只有一个时可以直接选定。",
+      "lines": [
+        "只有一个时可以直接选定。"
+      ]
+    },
+    {
+      "start": 199.087,
+      "end": 204.146,
+      "text": "多个候选时，determineAutowireCandidate 先找 Primary。",
+      "lines": [
+        "多个候选时，determineAutowireCandidate 先",
+        "找Primary。"
+      ]
+    },
+    {
+      "start": 204.146,
+      "end": 210.178,
+      "text": "如果没有明确结果，就尝试用注入点名称匹配 Bean 名称。",
+      "lines": [
+        "如果没有明确结果，就尝试用注入点名称匹配 Bean 名称。"
+      ]
+    },
+    {
+      "start": 210.178,
+      "end": 213.971,
+      "text": "候选解析器还可以提供建议名称。",
+      "lines": [
+        "候选解析器还可以提供建议名称。"
+      ]
+    },
+    {
+      "start": 213.971,
+      "end": 219.102,
+      "text": "然后才比较 Priority，数值越小优先级越高。",
+      "lines": [
+        "然后才比较 Priority，数值越小优先级越高。"
+      ]
+    },
+    {
+      "start": 219.102,
+      "end": 222.518,
+      "text": "最后还可能选唯一默认候选。",
+      "lines": [
+        "最后还可能选唯一默认候选。"
+      ]
+    },
+    {
+      "start": 222.518,
+      "end": 231.544,
+      "text": "如果必需注入点仍无法确定唯一对象，容器会抛出非唯一定义异常，不会随机挑一个。",
+      "lines": [
+        "如果必需注入点仍无法确定唯一对象，容器会抛出非唯一定义异",
+        "常，不会随机挑一个。"
+      ]
+    },
+    {
+      "start": 231.866,
+      "end": 235.159,
+      "text": "现在看一个字段注入循环。",
+      "lines": [
+        "现在看一个字段注入循环。"
+      ]
+    },
+    {
+      "start": 235.159,
+      "end": 240.217,
+      "text": "容器先实例化 A，进入属性填充后发现它需要 B。",
+      "lines": [
+        "容器先实例化 A，进入属性填充后发现它需要 B。"
+      ]
+    },
+    {
+      "start": 240.217,
+      "end": 243.356,
+      "text": "于是 getBean B 开始创建 B。",
+      "lines": [
+        "于是 getBean B 开始创建 B。"
+      ]
+    },
+    {
+      "start": 243.356,
+      "end": 248.153,
+      "text": "B 的原始实例也出现后，它的注入点又需要 A。",
+      "lines": [
+        "B 的原始实例也出现后，它的注入点又需要 A。"
+      ]
+    },
+    {
+      "start": 248.153,
+      "end": 254.984,
+      "text": "此时 A 还没有完成属性填充和初始化，所以不在完整单例缓存里。",
+      "lines": [
+        "此时 A 还没有完成属性填充和初始化，所以不在完整单例缓存里。"
+      ]
+    },
+    {
+      "start": 254.984,
+      "end": 263.124,
+      "text": "如果容器只能查完成对象，这里就只能再次创建 A，然后触发正在创建异常。",
+      "lines": [
+        "如果容器只能查完成对象，这里就只能再次创建 A，然后触发正在创建异常。"
+      ]
+    },
+    {
+      "start": 263.124,
+      "end": 269.388,
+      "text": "早期引用机制正是为这个时间窗口提供有限的回路。",
+      "lines": [
+        "早期引用机制正是为这个时间窗口提供有限的回路。"
+      ]
+    },
+    {
+      "start": 269.718,
+      "end": 274.449,
+      "text": "DefaultSingletonBeanRegistry 有三个关键存储角色。",
+      "lines": [
+        "DefaultSingletonBeanRegistry",
+        "有三个关键存储角色。"
+      ]
+    },
+    {
+      "start": 274.449,
+      "end": 277.763,
+      "text": "singletonObjects 保存已完成单例。",
+      "lines": [
+        "singletonObjects 保存已完成单例。"
+      ]
+    },
+    {
+      "start": 277.763,
+      "end": 282.109,
+      "text": "earlySingletonObjects 保存已经生成的早期引用。",
+      "lines": [
+        "earlySingletonObjects 保存已经生成的早期引用。"
+      ]
+    },
+    {
+      "start": 282.109,
+      "end": 287.313,
+      "text": "singletonFactories 保存可以生成早期引用的 ObjectFactory。",
+      "lines": [
+        "singletonFactories 保存可以生成早期引用的",
+        "ObjectFactory。"
+      ]
+    },
+    {
+      "start": 287.313,
+      "end": 293.577,
+      "text": "doCreateBean 在原始单例出现后、属性填充前登记这个工厂。",
+      "lines": [
+        "doCreateBean 在原始单例出现后、属性填充前登记这个工厂。"
+      ]
+    },
+    {
+      "start": 293.577,
+      "end": 299.435,
+      "text": "B 回头请求 A 时，容器允许工厂调用 getEarlyBeanReference。",
+      "lines": [
+        "B 回头请求 A 时，容器允许工厂调用",
+        "getEarlyBeanReference。"
+      ]
+    },
+    {
+      "start": 299.435,
+      "end": 304.595,
+      "text": "Smart 实例化感知处理器因此能参与早期暴露。",
+      "lines": [
+        "Smart 实例化感知处理器因此能参与早期暴露。"
+      ]
+    },
+    {
+      "start": 304.595,
+      "end": 311.862,
+      "text": "生成的引用再进入早期缓存，后续请求可以复用同一引用。",
+      "lines": [
+        "生成的引用再进入早期缓存，后续请求可以复用同一引用。"
+      ]
+    },
+    {
+      "start": 312.202,
+      "end": 316.003,
+      "text": "早期引用并不能解决所有循环。",
+      "lines": [
+        "早期引用并不能解决所有循环。"
+      ]
+    },
+    {
+      "start": 316.003,
+      "end": 324.201,
+      "text": "构造器 A 和 B 互相依赖时，A 在原始实例出现之前就需要 B，根本没有可暴露的 A。",
+      "lines": [
+        "构造器 A 和 B 互相依赖时，A 在原始实例出现之前就需要 B，",
+        "根本没有可暴露的 A。"
+      ]
+    },
+    {
+      "start": 324.201,
+      "end": 328.038,
+      "text": "prototype 不使用这套单例早期缓存。",
+      "lines": [
+        "prototype 不使用这套单例早期缓存。"
+      ]
+    },
+    {
+      "start": 328.038,
+      "end": 337.617,
+      "text": "如果依赖方拿到 raw object，但最终 Bean 又被包装成另一个代理，Framework 默认也不接受这种不一致。",
+      "lines": [
+        "如果依赖方拿到 raw object，但最终 Bean",
+        "又被包装成另一个代理，Framework 默认也不接受这种不一致。"
+      ]
+    },
+    {
+      "start": 337.617,
+      "end": 342.515,
+      "text": "Framework 底层允许循环引用的开关默认为 true。",
+      "lines": [
+        "Framework 底层允许循环引用的开关默认为 true。"
+      ]
+    },
+    {
+      "start": 342.515,
+      "end": 345.96,
+      "text": "这个开关叫 allowCircularReferences。",
+      "lines": [
+        "这个开关叫 allowCircularReferences。"
+      ]
+    },
+    {
+      "start": 345.96,
+      "end": 350.189,
+      "text": "Spring Boot 的应用级开关则默认为 false。",
+      "lines": [
+        "Spring Boot 的应用级开关则默认为 false。"
+      ]
+    },
+    {
+      "start": 350.189,
+      "end": 357.37,
+      "text": "因此现代 Boot 应用默认会更早拒绝循环，促使代码重构。",
+      "lines": [
+        "因此现代 Boot 应用默认会更早拒绝循环，促使代码重构。"
+      ]
+    },
+    {
+      "start": 357.71,
+      "end": 360.101,
+      "text": "现在把主线收回来。",
+      "lines": [
+        "现在把主线收回来。"
+      ]
+    },
+    {
+      "start": 360.101,
+      "end": 366.133,
+      "text": "AutowiredAnnotationBeanPostProcessor 发现构造器、字段和方法注入点。",
+      "lines": [
+        "AutowiredAnnotationBeanPostProcessor",
+        "发现构造器、字段和方法注入点。"
+      ]
+    },
+    {
+      "start": 366.133,
+      "end": 371.628,
+      "text": "DependencyDescriptor 把每个需求变成 BeanFactory 可理解的描述。",
+      "lines": [
+        "DependencyDescriptor 把每个需求变成",
+        "BeanFactory 可理解的描述。"
+      ]
+    },
+    {
+      "start": 371.628,
+      "end": 376.468,
+      "text": "resolveDependency 处理特殊类型，并搜集候选。",
+      "lines": [
+        "resolveDependency 处理特殊类型，并搜集候选。"
+      ]
+    },
+    {
+      "start": 376.468,
+      "end": 381.904,
+      "text": "多候选再按 Primary、名称和 Priority 等规则裁决。",
+      "lines": [
+        "多候选再按 Primary、名称和 Priority 等规则裁决。"
+      ]
+    },
+    {
+      "start": 381.904,
+      "end": 386.293,
+      "text": "选定后，getBean 把依赖创建链串起来。",
+      "lines": [
+        "选定后，getBean 把依赖创建链串起来。"
+      ]
+    },
+    {
+      "start": 386.293,
+      "end": 393.444,
+      "text": "早期单例引用只能在特定时序和开关下帮助部分字段或方法循环。",
+      "lines": [
+        "早期单例引用只能在特定时序和开关下帮助部分字段或方法循环。"
+      ]
+    },
+    {
+      "start": 393.444,
+      "end": 402.776,
+      "text": "下一集继续看 BeanPostProcessor，理解这些处理器怎样在 Bean 创建前后按类型和顺序介入。",
+      "lines": [
+        "下一集继续看 BeanPostProcessor，理解这些处理器怎样在",
+        "Bean 创建前后按类型和顺序介入。"
+      ]
+    }
+  ],
+  "duration": 404.728,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

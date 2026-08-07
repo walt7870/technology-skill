@@ -1,0 +1,1 @@
+DeferredImportSelector 的关键不是异步，而是延后到首批配置候选解析完之后。parse 先把这些 Selector 包装成 holder 存入队列。普通候选处理完后，延迟导入处理器开始工作。它先按顺序整理 Selector，再按 getImportGroup 返回的 Group 类型分组。每组先收集候选，再统一 selectImports。最终的 Group Entry 被送回 processImports，重新进入配置类链。Spring Boot 的自动配置导入正是借助这条桥进入 Parser，候选从哪里来、如何过滤，下一集再展开。

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-composition-variables='[{"id":"sceneIndex","type":"number","label":"Scene","default":9},{"id":"sceneDuration","type":"number","label":"Duration","default":180},{"id":"cuesJson","type":"string","label":"Cues","default":"[]"}]'>
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="compositions/shared.css">
+  <style>
+    .selection-question{position:absolute;left:0;top:112px;width:100%;font-size:44px;font-weight:820;line-height:1.25}
+    .lanes{position:absolute;left:0;right:0;top:245px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.lane{height:370px;padding:30px;border:3px solid var(--ink);position:relative}.lane h2{margin:12px 0 24px;font-size:42px}.lane p{font-size:23px;line-height:1.55;color:var(--ink-secondary)}.lane .fit{position:absolute;left:28px;right:28px;bottom:26px;padding-top:16px;border-top:3px solid var(--structure);font-size:20px;font-weight:700}.lane.rag{border-color:var(--evidence-text)}
+    .criteria{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:space-between;align-items:center;border-top:3px solid var(--ink);padding-top:22px}.criterion{font:650 18px "SF Mono","Menlo",monospace;color:var(--ink-secondary)}.final{font-size:28px;font-weight:850;color:var(--evidence-text)}
+  </style>
+</head>
+<body>
+  <div data-hf-id="hf-lcm0" id="scene-09" data-composition-id="scene-09" data-start="0" data-duration="180" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-cn5c" class="scene-content">
+      <div data-hf-id="hf-46f0" class="trace-rail"><div data-hf-id="hf-fs61" class="trace-id">Q-001 / SYSTEM CHOICE</div><div data-hf-id="hf-2y41" class="scene-index">09 / BOUNDARIES</div></div>
+      <div data-hf-id="hf-31a5" class="camera-frame">
+        <div data-hf-id="hf-ukff" class="ghost-label finite-ambient" data-layout-allow-overlap="" data-layout-allow-occlusion="" style="position:absolute;right:0;top:14px">CHOOSE THE MECHANISM</div>
+        <div data-hf-id="hf-z7o5" class="selection-question" data-animate="" data-cue-action="reject-universal-default-and-open-selection">要改变的是外部证据、一次输入容量，还是模型行为？</div>
+        <div data-hf-id="hf-gdyh" class="lanes">
+          <section data-hf-id="hf-r0ge" class="lane rag" data-animate="" data-cue-action="score-rag-fit show-update-and-trace-benefits connect-case-to-rag-fit"><div data-hf-id="hf-65eb" class="eyebrow">EXTERNAL EVIDENCE</div><h2 data-hf-id="hf-e9r3">RAG</h2><p data-hf-id="hf-ibo2">知识更新频繁、语料较大、需要权限控制与来源回放。</p><div data-hf-id="hf-nz59" class="fit">Q-001：版本与生效日期很重要</div></section>
+          <section data-hf-id="hf-eg1b" class="lane" data-animate="" data-cue-action="define-long-context-fit compare-long-context-cost-and-use compare-research-conditions"><div data-hf-id="hf-4dtr" class="eyebrow">ONE INPUT</div><h2 data-hf-id="hf-65y0">长上下文</h2><p data-hf-id="hf-gn5f">材料规模可控，需要一次性理解整份长文；输入成本与位置利用要验证。</p><div data-hf-id="hf-7gf9" class="fit">质量与成本没有普遍赢家</div></section>
+          <section data-hf-id="hf-uqof" class="lane" data-animate="" data-cue-action="balance-rag-long-context-and-open-finetuning define-finetuning-fit"><div data-hf-id="hf-a8fw" class="eyebrow">MODEL BEHAVIOR</div><h2 data-hf-id="hf-fxwg">微调</h2><p data-hf-id="hf-tqal">长期改变格式、语气或任务行为；不是自动更新、随时引用的知识库。</p><div data-hf-id="hf-l9ej" class="fit">行为 ≠ 可追溯事实</div></section>
+        </div>
+        <div data-hf-id="hf-uzi6" class="criteria" data-animate="" data-cue-action="resolve-selection-criteria resolve-evidence-reliability"><span data-hf-id="hf-jayv" class="criterion">UPDATE</span><span data-hf-id="hf-0juk" class="criterion">SCALE</span><span data-hf-id="hf-xyfz" class="criterion">COST</span><span data-hf-id="hf-tmag" class="criterion">ACCESS</span><span data-hf-id="hf-ac4j" class="criterion">TRACE</span><span data-hf-id="hf-tc2d" class="final">证据来自哪里？为什么适用？答案是否忠实？</span></div>
+      </div>
+    </div>
+  </div>
+  <script src="compositions/scene-runtime.js"></script>
+</body>
+</html>

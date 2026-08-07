@@ -1,0 +1,1 @@
+RocketMQ 的存储核心是 CommitLog、ConsumeQueue 和 IndexFile。CommitLog 是消息主体的顺序追加文件，所有 Topic 的消息都会写入这里。ConsumeQueue 是面向 Topic 和队列的逻辑消费索引，里面记录消息在 CommitLog 中的位置、大小和 Tag Hash，Consumer 通过它快速按队列读取。IndexFile 则支持按 Key 查询消息。这个设计和 Kafka 有明显差异：Kafka 通常按 Partition 组织日志文件；RocketMQ 用统一 CommitLog 承载主体，再用 ConsumeQueue 建立各队列的消费视图。它们都在追求顺序写和高吞吐，但组织方式不同。

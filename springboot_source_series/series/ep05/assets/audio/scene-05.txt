@@ -1,0 +1,1 @@
+默认文件名是 application。spring.config.name 可以把它改成其他名字。spring.config.location 更激进，它会替换整套默认搜索位置。如果只想保留默认位置并补充一个运维目录，应使用 spring.config.additional-location。位置前加 optional 冒号，表示缺失时继续启动。还要注意，这三个参数非常早就参与定位，应该通过环境变量、系统属性或命令行提供。把 spring.config.location 写进它本来要寻找的 application.yml，逻辑上已经太晚。

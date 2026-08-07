@@ -1,0 +1,1 @@
+Advisor 代理创建器先调用 findCandidateAdvisors。候选通常来自 BeanFactory 中的 Advisor Bean。AopUtils 随后逐个判断是否适用。Pointcut 的 ClassFilter 不匹配，可以立即排除。类通过后，再检查用户类以及它实现的接口中，是否至少有一个方法满足 MethodMatcher。留下的 Advisor 会扩展并排序。只有结果非空，这个 Bean 才需要进入代理创建。

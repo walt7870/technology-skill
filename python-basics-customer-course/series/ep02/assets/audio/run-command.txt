@@ -1,0 +1,3 @@
+运行脚本时，命令通常由两部分组成。
+前半部分是启动 Python，比如 python3。后半部分是脚本文件名，比如 hello_customer.py。
+连起来就是 python3 hello_customer.py。意思是请用 Python 执行这个文件里的步骤。

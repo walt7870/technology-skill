@@ -1,0 +1,2 @@
+duration=563.456000
+video=/Users/niu/project/AI/技术科普/kubernetes-advanced-series/series/ep17/output/kubernetes-advanced-ep17.mp4

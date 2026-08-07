@@ -1,0 +1,370 @@
+== kafka-ep05-cluster-controller ==
+◆  Linting kafka-ep05-cluster-controller/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating kafka-ep05-cluster-controller in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep05-cluster-controller (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== kafka-ep06-producer-write-path ==
+◆  Linting kafka-ep06-producer-write-path/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating kafka-ep06-producer-write-path in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep06-producer-write-path (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== kafka-ep07-replica-isr ==
+◆  Linting kafka-ep07-replica-isr/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating kafka-ep07-replica-isr in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep07-replica-isr (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== kafka-ep08-consumer-group ==
+◆  Linting kafka-ep08-consumer-group/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating kafka-ep08-consumer-group in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep08-consumer-group (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== kafka-ep09-delivery-semantics ==
+◆  Linting kafka-ep09-delivery-semantics/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating kafka-ep09-delivery-semantics in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep09-delivery-semantics (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== kafka-ep10-transactions ==
+◆  Linting kafka-ep10-transactions/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating kafka-ep10-transactions in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep10-transactions (10 timeline samples)
+
+  ✗ t=15-21s (2 samples) text_box_overflow div.card > strong:nth-of-type(1) inside div.card overflowed right 12.74px "sendOffsetsToTransaction" — Text extends outside its nearest visual/container box.
+        Fix: Text is 376px x 33px inside 389px x 148px and overflows by up to 13px; widen the container to at least ~402px, or allow wrapping with max-width/fitTextFontSize.
+
+◇  1 error(s), 0 warning(s), 0 info(s)
+== kafka-ep11-storage-log ==
+◆  Linting kafka-ep11-storage-log/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating kafka-ep11-storage-log in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep11-storage-log (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== kafka-ep12-performance ==
+◆  Linting kafka-ep12-performance/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating kafka-ep12-performance in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep12-performance (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== kafka-ep13-topic-planning ==
+◆  Linting kafka-ep13-topic-planning/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating kafka-ep13-topic-planning in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep13-topic-planning (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== kafka-ep14-security-ops ==
+◆  Linting kafka-ep14-security-ops/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating kafka-ep14-security-ops in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep14-security-ops (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== kafka-ep15-stream-ecosystem ==
+◆  Linting kafka-ep15-stream-ecosystem/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating kafka-ep15-stream-ecosystem in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep15-stream-ecosystem (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== kafka-ep16-scenarios ==
+◆  Linting kafka-ep16-scenarios/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating kafka-ep16-scenarios in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep16-scenarios (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== rocketmq-ep01-overview ==
+◆  Linting rocketmq-ep01-overview/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating rocketmq-ep01-overview in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep01-overview (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== rocketmq-ep02-architecture ==
+◆  Linting rocketmq-ep02-architecture/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating rocketmq-ep02-architecture in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep02-architecture (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== rocketmq-ep03-topic-queue ==
+◆  Linting rocketmq-ep03-topic-queue/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating rocketmq-ep03-topic-queue in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep03-topic-queue (10 timeline samples)
+
+  ✗ t=27-33s (2 samples) text_box_overflow div.node.blue > span:nth-of-type(1) inside div.node.blue overflowed left 7.38px, right 7.37px "MessageQueue" — Text extends outside its nearest visual/container box.
+        Fix: Text is 169px x 26px inside 154px x 86px and overflows by up to 7px; widen the container to at least ~169px or shrink font-size from 23px to ~21px, or allow wrapping with max-width/fitTextFontSize.
+
+◇  1 error(s), 0 warning(s), 0 info(s)
+== rocketmq-ep04-producer-send ==
+◆  Linting rocketmq-ep04-producer-send/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating rocketmq-ep04-producer-send in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep04-producer-send (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== rocketmq-ep05-consumer-model ==
+◆  Linting rocketmq-ep05-consumer-model/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating rocketmq-ep05-consumer-model in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep05-consumer-model (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== rocketmq-ep06-order-message ==
+◆  Linting rocketmq-ep06-order-message/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating rocketmq-ep06-order-message in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep06-order-message (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== rocketmq-ep07-transaction ==
+◆  Linting rocketmq-ep07-transaction/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating rocketmq-ep07-transaction in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep07-transaction (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== rocketmq-ep08-delay-timer ==
+◆  Linting rocketmq-ep08-delay-timer/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating rocketmq-ep08-delay-timer in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep08-delay-timer (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== rocketmq-ep09-retry-dlq ==
+◆  Linting rocketmq-ep09-retry-dlq/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating rocketmq-ep09-retry-dlq in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep09-retry-dlq (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== rocketmq-ep10-storage ==
+◆  Linting rocketmq-ep10-storage/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating rocketmq-ep10-storage in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep10-storage (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== rocketmq-ep11-ha ==
+◆  Linting rocketmq-ep11-ha/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating rocketmq-ep11-ha in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep11-ha (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== rocketmq-ep12-message-types ==
+◆  Linting rocketmq-ep12-message-types/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating rocketmq-ep12-message-types in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep12-message-types (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== rocketmq-ep13-ops ==
+◆  Linting rocketmq-ep13-ops/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating rocketmq-ep13-ops in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep13-ops (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)
+== rocketmq-ep14-kafka-comparison ==
+◆  Linting rocketmq-ep14-kafka-comparison/index.html
+
+  ⚠ overlapping_gsap_tweens: GSAP tweens overlap on "__unresolved__" for opacity, filter between 0.00s and 0.50s.
+    Fix: Shorten the earlier tween, move the later tween, or add `overwrite: "auto"`.
+  ⚠ gsap_studio_edit_blocked: GSAP tweens target ".grid-bg", ".g1", ".g2" in a registered timeline. Studio cannot save drag/resize edits to these elements — the runtime skips write-back for any element that appears in a registered window.__timelines timeline.
+    Fix: The hyperframes runtime registers timelines automatically. Do not add a manual window.__timelines script unless GSAP intentionally controls element positions. For initial visibility states, use CSS (e.g. opacity:0) instead of gsap.set(). If GSAP must own these elements' positions, avoid drag-editing them in Studio.
+
+◇  0 error(s), 2 warning(s)
+◆  Validating rocketmq-ep14-kafka-comparison in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep14-kafka-comparison (10 timeline samples)
+
+◇  0 layout issues across 10 sample(s)

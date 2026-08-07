@@ -1,0 +1,1 @@
+如果中间任一步抛出 RuntimeException 或 Error，refresh 不会把半成品 Context 留在活动状态。它先尝试停止已经启动的 LifecycleProcessor，避免后台组件继续运行。然后 destroyBeans 销毁已经创建的单例。cancelRefresh 再把 active 重置为假，最后重新抛出原异常。外层 finally 结束启动观测步骤，清除刷新线程并释放锁。异常继续回到 SpringApplication，进入失败事件和故障分析链。这个回滚边界解释了为什么某个 Bean 创建失败时，前面已经创建的单例也会收到销毁回调。

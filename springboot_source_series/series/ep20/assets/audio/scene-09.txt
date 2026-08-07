@@ -1,0 +1,1 @@
+现在把二十集连起来。main 调用 SpringApplication.run。启动流程准备监听器、环境和 ApplicationContext。refresh 解析配置类与自动配置，并注册 BeanDefinition。随后创建 Bean，让后处理器完成注入和代理。Web 上下文创建内嵌服务器，finishRefresh 启动端口。请求先经过 Connector、FilterChain 和 DispatcherServlet。映射、拦截器、适配器与解析器继续接力，最终调用 Controller 并写回响应。这就是一个 Spring Boot 应用从磁盘工程变成运行服务的完整主线。

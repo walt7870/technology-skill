@@ -1,0 +1,10 @@
+{
+  "name": "ai-coding-productivity-evidence",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build-video.mjs",
+    "check": "npx --yes hyperframes@0.7.54 check --json",
+    "inspect": "npx --yes hyperframes@0.7.54 inspect --json --samples 22",
+    "render": "npx --yes hyperframes@0.7.54 render --output output/ai-coding-productivity-evidence.mp4 --fps 30 --quality high --crf 18 --workers 2 --strict"
+  }
+}

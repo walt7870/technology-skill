@@ -1,0 +1,1 @@
+第十三个动作是 finishRefresh。它会清理公共与资源缓存，并初始化 LifecycleProcessor。随后调用它的 onRefresh，让生命周期组件进入运行状态。接着发布 ContextRefreshedEvent，表示 Spring Context 的刷新流程完成。这里要区分三条时间线。WebServer Context 可能在前面的 onRefresh 钩子中创建服务器。非懒加载业务 Bean 在第十二个动作集中创建。Spring Boot 的 Runner 和 started 回调还在后面。ApplicationReadyEvent 也要等 refreshContext 返回以后。ContextRefreshed 不等于整个 Boot 应用已经 Ready。

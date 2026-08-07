@@ -1,0 +1,24 @@
+{
+  "video": "/Users/niu/project/AI/技术科普/ai-coding-tutorial/video/ep02/output/coding-agent-internals.mp4",
+  "cover": "/Users/niu/project/AI/技术科普/ai-coding-tutorial/video/ep02/output/covers/cover-01.png",
+  "title": "Coding Agent 到底怎样工作：模型、工具与验证闭环",
+  "description": "本视频含 AI 辅助生成内容，旁白为合成语音。\n\n把 Coding Agent 拆成模型、Harness、上下文、工具、权限、反馈和停止门禁，解释一次自动编程内部到底发生了什么。\n\n你会看到：\n• 模型为什么不等于 Agent\n• 工具调用循环怎样工作\n• 上下文为什么会退化\n• 如何从第一次偏离的位置诊断失败\n\nAI 编程深度系列持续更新：不追逐神奇 Prompt，重点讨论任务契约、上下文、工具、权限、验证和工程责任。",
+  "dynamic": "Coding Agent 到底怎样工作：模型、工具与验证闭环\n用工程证据讨论 AI 编程，不把生成代码等同于完成。",
+  "tags": [
+    "AI编程",
+    "人工智能",
+    "软件工程",
+    "程序员",
+    "CodingAgent",
+    "大语言模型",
+    "开发工具",
+    "自动化",
+    "代码生成"
+  ],
+  "tid": 231,
+  "copyright": "original",
+  "source": "",
+  "no_reprint": 1,
+  "scheduled_at": "2026-07-22 13:42:00",
+  "dtime": 1784698920
+}

@@ -1,0 +1,1 @@
+数据库返回的是 ResultSet。ResultSetHandler 按 ResultMap 读取行和列。TypeHandler 负责 JDBC 类型与 Java 类型转换。嵌套结果可减少查询，嵌套查询更容易出现 N 加一。自动映射方便，但复杂关联仍要明确设计。

@@ -1,0 +1,244 @@
+{
+  "title": "Agent Loop：AI Agent 为什么必须循环",
+  "outputFile": "output/agent-loop-runtime.mp4",
+  "compositionId": "agent-loop-runtime",
+  "brand": "AI 编程 / Agent Loop",
+  "subbrand": "OBSERVE · ACT · VERIFY · RECOVER",
+  "registerLeft": "FROM ONE CALL TO CONTROLLED ACTION",
+  "registerRight": "REACT · RUNNER · VERIFIED 2026-07-21",
+  "chapters": ["从调用到循环", "Loop 运行机制", "停止与恢复", "长任务与交付"],
+  "scenes": [
+    {
+      "chapter": 0,
+      "kicker": "全章地图",
+      "title": "Agent Loop 把一次模型调用连接成可观察、可停止的行动系统",
+      "type": "prompt",
+      "promptLabel": "COMMON ASSUMPTION",
+      "prompt": "模型会调用工具，就已经是 Agent 了吗？",
+      "promptNote": "工具能力不自动产生状态、验证、恢复和停止",
+      "responseLabel": "CONTROL LOOP",
+      "response": "4 Layers",
+      "questions": ["概念怎样演进", "一轮怎样运行", "何时停止恢复"],
+      "responseNote": "最终落到长任务、Coding Agent 与生产边界",
+      "stamp": "工具调用 ≠ 完整循环",
+      "points": ["先看控制权从人和代码怎样转移到模型", "再拆状态、反馈、停止、恢复和嵌套循环"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "概念演进",
+      "title": "从一次预测到持续执行，变化的是下一步由谁决定",
+      "type": "figure",
+      "asset": "ep15/fig-01.png",
+      "points": ["Chat 由人推动，Workflow 由代码推动，Agent Loop 由模型结合反馈推动", "自治增加同时放大延迟、成本和副作用"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "旧概念边界",
+      "title": "Prompt、RAG、Memory 和 Tool Calling 都是能力部件，不是完整 Agent Loop",
+      "type": "terminal",
+      "label": "OLDER AI CONCEPTS / WHAT EACH ADDS",
+      "lines": [
+        "prompt .............. instruction for one model call",
+        "RAG ................. external knowledge before or during calls",
+        "memory .............. conversation continuity or stored facts",
+        "tool calling ........ structured request for an external action",
+        "workflow ............ code chooses a predefined path",
+        "agent loop .......... model chooses the next path from feedback",
+        "none alone proves task completion",
+        "control + evidence define the production boundary"
+      ],
+      "points": ["相邻概念可以组合，但职责不能互相替代", "Loop 的新增能力是根据中间事实动态选择下一动作"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "ReAct 起源",
+      "title": "Thought、Action 与 Observation 交替，让推理能被环境事实修正",
+      "type": "figure",
+      "asset": "ep15/fig-02.png",
+      "points": ["ReAct 连接推理与行动，避免纯推理与环境脱节", "生产 Loop 还需要状态、权限、预算、恢复和 Trace"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "架构选择",
+      "title": "步骤能预定义时优先 Workflow，路径未知时才使用 Agent Loop",
+      "type": "figure",
+      "asset": "ep15/fig-08.png",
+      "points": ["灵活性会交换可预测性、成本和调试复杂度", "复杂任务不一定需要 Agent，关键看路径是否依赖中间结果"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "状态机",
+      "title": "生产级 Loop 从接收目标开始，经观察、行动、验证后继续或停止",
+      "type": "figure",
+      "asset": "ep15/fig-03.png",
+      "points": ["每一轮必须把环境事实送回下一次决策", "最终输出只是停止候选，不是完成证明"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "Turn 时序",
+      "title": "一次 Turn 包含模型输出、工具执行和结果反馈",
+      "type": "figure",
+      "asset": "ep15/fig-04.png",
+      "points": ["Turn 是观察成本、错误和进展的最小运行单位", "工具请求在执行前仍需 Harness 校验和授权"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "代码骨架",
+      "title": "最小实现也必须把预算、完成验证和无进展检测写进循环",
+      "type": "code",
+      "label": "MINIMUM CONTROLLED LOOP / PSEUDOCODE",
+      "code": [
+        "state = RunState.start(task, limits)",
+        "while state.within_budget():",
+        "    input = build_context(state)",
+        "    decision = model.decide(input)",
+        "    if decision.is_final:",
+        "        if verify(state, decision).passed: return COMPLETED",
+        "        state.observe(verification_failure)",
+        "    else: state.observe(execute_with_policy(decision))",
+        "    if state.no_progress(): return STOPPED"
+      ],
+      "focus": [2, 5, 6, 8, 9],
+      "points": ["模型选择动作，系统决定动作能否执行和是否完成", "外部状态让恢复和审计不依赖聊天历史"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "显式状态",
+      "title": "Task、Conversation、Environment、Control 与 Evidence 必须分开管理",
+      "type": "figure",
+      "asset": "ep15/fig-05.png",
+      "points": ["不同状态具有不同生命周期和可信度", "Git、测试和预算不能只存在于自然语言消息中"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "上下文退化",
+      "title": "轮数增加会累积日志、错误假设和压缩损失",
+      "type": "figure",
+      "asset": "ep15/fig-06.png",
+      "points": ["更多历史不等于更多有效事实", "轨迹污染时应从检查点重建，而不是无限追加 Prompt"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "Observation 质量",
+      "title": "工具结果必须给下一次决策提供可行动事实",
+      "type": "terminal",
+      "label": "BAD VS ACTIONABLE TOOL FEEDBACK",
+      "lines": [
+        "bad: command failed",
+        "bad: something went wrong",
+        "good: cwd=/repo/order-service",
+        "good: exit_code=1",
+        "good: first_error=OrderService.cancel not found",
+        "good: changed_files=[]",
+        "good: retryable=false / contract missing",
+        "next safe action: inspect service and repository ports"
+      ],
+      "points": ["错误信息是下一轮输入接口的一部分", "退出码、来源和副作用摘要比长堆栈更有价值"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "停止条件",
+      "title": "模型结束、任务完成、资源上限和人工接管必须区分",
+      "type": "figure",
+      "asset": "ep15/fig-07.png",
+      "points": ["所有结束都包装成 Success 会破坏交付语义", "生产停止条件必须同时包含硬上限和完成门禁"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "资源预算",
+      "title": "Turn、Token、时间和费用控制最多运行多久，无进展控制是否值得继续",
+      "type": "metric",
+      "label": "LOOP BUDGET / FOUR LIMITS",
+      "metrics": [["T", "TURNS"], ["K", "TOKENS"], ["S", "SECONDS"], ["¥", "COST"]],
+      "lines": ["hard limits stop resource growth", "no-progress stops repeated behavior", "verification decides completion"],
+      "points": ["资源上限不是完成条件，只是安全阀", "无进展检测应观察动作重复和证据是否变化"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "错误恢复",
+      "title": "恢复是按错误、副作用和幂等性选择的新分支",
+      "type": "figure",
+      "asset": "ep15/fig-09.png",
+      "points": ["网络超时、参数错误、权限拒绝和业务冲突不能统一重试", "结果未知的写操作需要查询状态或人工对账"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "错误分类",
+      "title": "把失败分类后，Loop 才知道重试、换策略、请求审批还是停止",
+      "type": "terminal",
+      "label": "RECOVERY DECISION TABLE",
+      "lines": [
+        "rate_limit ........ retry with bounded backoff",
+        "bad_parameter ..... repair arguments, do not blind retry",
+        "permission_denied . request approval or choose read-only path",
+        "business_conflict . treat as fact, usually no retry",
+        "timeout_after_write query status before another write",
+        "unknown_tool ...... return available tool set",
+        "repeated_failure .. trigger no-progress stop",
+        "unsafe_action ..... stop and preserve evidence"
+      ],
+      "points": ["模型可以修正策略，但重试边界由系统控制", "恢复失败时要留下可接手状态而不是丢弃轨迹"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "无进展检测",
+      "title": "动作很多但证据不变，就是循环失速",
+      "type": "code",
+      "label": "NO-PROGRESS DETECTOR",
+      "code": [
+        "fingerprint = hash(tool, normalized_args)",
+        "same_action += fingerprint == previous",
+        "same_error += error.kind == previous_error.kind",
+        "evidence_delta = compare(evidence_before, evidence_after)",
+        "if same_action >= 2 and evidence_delta == 0:",
+        "    stop_reason = 'no_progress'",
+        "    checkpoint(run_state, environment, evidence)",
+        "    handoff_to_human(stop_reason)"
+      ],
+      "focus": [1, 3, 4, 5, 6, 7],
+      "points": ["Turn 数不是进展指标，证据变化才是", "停止前保存检查点，让后续能够诊断或换上下文"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "嵌套循环",
+      "title": "长任务由任务、计划、工具、验证和审查多个循环共同完成",
+      "type": "figure",
+      "asset": "ep15/fig-10.png",
+      "points": ["每层循环应有清晰输入输出和停止条件", "共享证据与状态工件，不共享全部上下文噪声"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "Coding Agent",
+      "title": "取消订单案例用测试和 Review 让环境事实持续改变下一动作",
+      "type": "figure",
+      "asset": "ep15/fig-11.png",
+      "points": ["失败测试、编译错误和 Review 反例都是控制信号", "最终完成来自测试、HTTP 和 Diff 证据，不来自 Agent 自述"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "生产边界",
+      "title": "循环越长、工具越强，越需要更窄权限和更强外部验证",
+      "type": "terminal",
+      "label": "PRODUCTION LOOP / NON-NEGOTIABLES",
+      "lines": [
+        "task contract before autonomy",
+        "minimum sufficient tool set",
+        "sandbox + identity + approval",
+        "explicit run state and checkpoint",
+        "bounded turns, time, tokens, cost",
+        "idempotency before retry",
+        "deterministic evidence before completion",
+        "owner remains responsible for delivery"
+      ],
+      "points": ["Agent Loop 提供适应未知路径的能力，不提供正确性保证", "高风险任务应缩短循环或退回建议者角色"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "本章总结",
+      "title": "Agent Loop 的价值是让环境反馈改变行动，并在证据足够时停止",
+      "type": "figure",
+      "asset": "ep15/fig-03.png",
+      "points": ["ReAct 是重要决策模式，Loop 是完整运行状态机", "下一层 Harness 负责上下文、工具、权限、状态、恢复和观测"]
+    }
+  ]
+}

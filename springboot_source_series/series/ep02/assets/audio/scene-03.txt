@@ -1,0 +1,1 @@
+prepareEnvironment 先获取或创建 ConfigurableEnvironment。随后加入命令行参数，并附加配置属性视图。environmentPrepared 事件会触发 EnvironmentPostProcessor。ConfigDataEnvironmentPostProcessor 负责 application 配置和 Profile。配置源是有顺序的，同名属性由优先级更高的来源覆盖。这个阶段发生在上下文创建之前。

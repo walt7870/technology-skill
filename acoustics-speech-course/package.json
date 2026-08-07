@@ -1,0 +1,16 @@
+{
+  "name": "acoustics-speech-course",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.7.54 preview",
+    "check": "npx --yes hyperframes@0.7.54 check",
+    "render": "npx --yes hyperframes@0.7.54 render",
+    "publish": "npx --yes hyperframes@0.7.54 publish",
+    "build:episode": "node build-series.mjs ep01",
+    "build:ep02": "node build-series.mjs ep02",
+    "build:ep03": "node build-series.mjs ep03",
+    "build:ep04": "node build-series.mjs ep04",
+    "build:all": "node build-series.mjs"
+  }
+}

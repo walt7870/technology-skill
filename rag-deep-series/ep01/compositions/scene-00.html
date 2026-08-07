@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-composition-variables='[{"id":"sceneIndex","type":"number","label":"Scene","default":0},{"id":"sceneDuration","type":"number","label":"Duration","default":180},{"id":"cuesJson","type":"string","label":"Cues","default":"[]"}]'>
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="compositions/shared.css">
+  <style>
+    .question-strip{position:absolute;left:0;top:98px;width:860px;padding:20px 28px;border:3px solid var(--ink);font-size:29px;font-weight:700;background:var(--canvas)}
+    .answer-sheet{position:absolute;left:0;top:244px;width:710px;height:340px;padding:36px;border:3px solid var(--ink);background:var(--canvas)}
+    .answer-sheet .amount{position:absolute;left:36px;top:100px;font-size:112px;font-weight:850;line-height:1;color:var(--ink)}
+    .answer-sheet .certainty{position:absolute;left:36px;top:238px;font-size:24px;color:var(--ink-secondary)}
+    .old-chip{position:absolute;left:36px;bottom:8px}
+    .new-doc{position:absolute;right:0;top:190px;width:730px;height:390px;padding:38px 44px}
+    .new-doc h2{margin:0 0 28px;font-size:36px}.new-doc .amount{font-size:112px;font-weight:850;color:var(--evidence-text)}
+    .new-doc .date{margin-top:28px;font-size:23px;color:var(--ink-secondary)}
+    .conflict-mark{position:absolute;left:720px;top:318px;width:180px;text-align:center;font-size:58px;font-weight:850;color:var(--evidence-text)}
+    .case-note{position:absolute;right:0;top:612px;width:730px;padding:18px 24px;border-left:6px solid var(--evidence);font-size:22px;line-height:1.45;color:var(--ink-secondary)}
+  </style>
+</head>
+<body>
+  <div data-hf-id="hf-reww" id="scene-00" data-composition-id="scene-00" data-start="0" data-duration="180" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-cn5c" class="scene-content">
+      <div data-hf-id="hf-46f0" class="trace-rail"><div data-hf-id="hf-dy4r" class="trace-id">CASE / FICTIONAL POLICY</div><div data-hf-id="hf-jpi8" class="scene-index">00 / CONFLICT</div></div>
+      <div data-hf-id="hf-31a5" class="camera-frame">
+        <div data-hf-id="hf-8ww4" class="ghost-label finite-ambient" data-layout-allow-overlap="" data-layout-allow-occlusion="" style="position:absolute;right:0;top:18px">ANSWER / SOURCE</div>
+        <div data-hf-id="hf-2kkw" class="question-strip" data-animate="" data-cue-action="lock-question">Q-001　2026 年华东区员工去深圳出差，酒店每晚最多报销多少？</div>
+        <div data-hf-id="hf-igf5" class="answer-sheet" data-animate="" data-cue-action="reveal-old-answer-and-open-current-policy">
+          <div data-hf-id="hf-j7vg" class="eyebrow">MODEL ANSWER</div><div data-hf-id="hf-dvn7" class="amount">600 元</div><div data-hf-id="hf-nzqv" class="certainty">置信语气：确定</div>
+          <div data-hf-id="hf-7234" class="evidence-chip rejected old-chip">DOC-2024-TRAVEL §3.2</div>
+        </div>
+        <div data-hf-id="hf-g1ki" class="new-doc document-sheet" data-animate="" data-cue-action="contrast-current-and-old-policy connect-old-source">
+          <div data-hf-id="hf-i5ck" class="eyebrow">CURRENT POLICY</div><h2 data-hf-id="hf-95d7">华东区差旅住宿标准</h2><div data-hf-id="hf-5x31" class="amount">800 元</div><div data-hf-id="hf-skr7" class="date mono">EFFECTIVE / 2026-01-01</div>
+        </div>
+        <div data-hf-id="hf-5fqa" class="conflict-mark" data-animate="" data-cue-action="expose-missing-current-evidence">600 ≠ 800</div>
+        <div data-hf-id="hf-7qh7" class="case-note" data-animate="" data-cue-action="mark-fictional-case-and-deny-real-authority define-repair-goal">虚构教学案例，不对应法律或任何真实公司制度。修复目标：让正确证据一路抵达答案。</div>
+      </div>
+    </div>
+  </div>
+  <script src="compositions/scene-runtime.js"></script>
+</body>
+</html>

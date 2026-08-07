@@ -1,0 +1,133 @@
+{
+  "dir": "springboot-deep-ep06-springmvc-request-chain",
+  "label": "Spring Boot 深入原理 / 第06集",
+  "title": "Spring MVC 请求处理链路",
+  "theme": "HTTP 进入 Java 方法的路径",
+  "duration": 299,
+  "script": "这一集把一个 HTTP 请求从进来到返回完整走一遍。Spring MVC 的核心不是 Controller 注解本身，而是 DispatcherServlet 作为前端控制器，把请求映射、参数绑定、方法调用、返回值处理和异常处理串成一条标准链路。\n\n最外层先是 Servlet 容器。Tomcat 接到连接，解析 HTTP 请求，把它交给 Filter 链。Filter 属于 Servlet 规范，位置比 Spring MVC 更靠外，常用于编码处理、认证入口、链路追踪、跨域或请求包装。请求走完 Filter 后，才会到 DispatcherServlet。\n\nDispatcherServlet 是 MVC 的总调度入口。它不会自己写死每种 Controller 调用方式，而是通过 HandlerMapping 找处理器，通过 HandlerAdapter 调用处理器。HandlerMapping 负责把 URL、HTTP 方法、请求条件映射到某个 HandlerMethod。HandlerAdapter 负责把这个 HandlerMethod 真正调用起来，包括解析参数、执行方法、处理返回值。\n\n参数绑定由一组解析器完成。PathVariable、RequestParam、RequestBody、RequestHeader、ModelAttribute，本质上对应不同的 HandlerMethodArgumentResolver。遇到 JSON 请求体时，会使用 HttpMessageConverter，把请求体反序列化成 Java 对象。返回 JSON 时，同样由 MessageConverter 把 Java 对象序列化为响应体。\n\nInterceptor 位于 Spring MVC 内部，作用范围通常是 Handler 调用前后。它比 Filter 更了解 Handler 信息，可以根据具体 Controller 或路径做前置检查、统计耗时或补充上下文。ControllerAdvice 则主要处理全局异常、数据绑定和响应体增强。三者层级不同：Filter 在 MVC 外，Interceptor 在 Handler 周围，ControllerAdvice 在 MVC 处理结果和异常时介入。\n\n异常链路也很重要。业务异常如果一路抛出，DispatcherServlet 会交给 HandlerExceptionResolver 体系处理。ControllerAdvice 里的 ExceptionHandler 就属于这套体系。好的接口设计不会把堆栈和内部异常直接暴露给前端，而是把异常转成稳定的错误码、错误信息和追踪标识。\n\n请求链路还涉及线程模型。传统 Spring MVC 一般是一个请求占用一个容器工作线程，直到响应完成。线程池大小、连接池大小、接口耗时、下游服务延迟会共同决定吞吐。Tomcat 线程调得再大，如果数据库连接池很小，瓶颈仍然在数据库连接；反过来线程过大还会增加上下文切换和内存压力。\n\n理解 MVC 要抓住三层：Servlet 容器负责网络和规范入口，DispatcherServlet 负责 MVC 总调度，组件链负责映射、绑定、调用、转换和异常处理。定位接口问题时，就可以判断是进不了容器，还是映射不到方法，还是参数绑定失败，还是返回值转换出错，或者异常被统一处理掉了。\n\n更贴近生产看，MVC 链路里每个组件都有容量含义。Filter 过重会拖慢所有请求，因为它位于最外层。参数绑定过复杂会增加 CPU 和内存分配。MessageConverter 处理大 JSON 时会带来明显序列化成本。统一异常处理如果记录超大堆栈，也会在高错误率时放大日志 IO。接口性能不是只看业务 SQL，入口链路本身也会消耗资源。\n\n另外，超时要贯穿全链路。客户端超时、网关超时、Tomcat 连接超时、业务下游超时、数据库查询超时，如果彼此不匹配，就会出现上游已经放弃、下游还在执行的浪费。一个稳定的 MVC 应用，会让入口线程尽快释放，让慢依赖有明确失败边界，让错误响应保持统一和可追踪。",
+  "scenes": [
+    [
+      "入口",
+      "HTTP 先到 Servlet 容器",
+      "Tomcat 解析请求后，先经过 Filter 链，再进入 MVC。",
+      "flow",
+      [
+        "Socket",
+        "Tomcat",
+        "Filter 链",
+        "DispatcherServlet"
+      ]
+    ],
+    [
+      "总控",
+      "DispatcherServlet 负责调度",
+      "它把请求交给映射、适配、转换和异常处理组件。",
+      "layers",
+      [
+        "HandlerMapping::寻找处理器",
+        "HandlerAdapter::调用处理器",
+        "MessageConverter::转换请求响应",
+        "ExceptionResolver::处理异常"
+      ]
+    ],
+    [
+      "映射",
+      "HandlerMapping 找方法",
+      "URL、HTTP 方法、请求头和参数条件都会参与匹配。",
+      "grid",
+      [
+        "Path::请求路径",
+        "Method::GET/POST",
+        "Consumes::请求类型",
+        "Produces::响应类型"
+      ]
+    ],
+    [
+      "调用",
+      "HandlerAdapter 执行方法",
+      "参数解析、数据绑定、方法调用和返回值处理都在适配层完成。",
+      "flow",
+      [
+        "解析参数",
+        "类型转换",
+        "调用方法",
+        "处理返回值"
+      ]
+    ],
+    [
+      "参数",
+      "参数解析器各司其职",
+      "不同注解背后是不同 ArgumentResolver。",
+      "code",
+      [
+        "PathVariable::路径变量",
+        "RequestParam::查询参数",
+        "RequestBody::请求体",
+        "RequestHeader::请求头"
+      ]
+    ],
+    [
+      "转换",
+      "JSON 由 MessageConverter 处理",
+      "Jackson 通常负责对象和 JSON 之间的序列化转换。",
+      "compare",
+      [
+        "请求体 JSON::Java 对象",
+        "Java 返回值::响应 JSON",
+        "Content-Type::选择转换器",
+        "Accept::影响响应格式"
+      ],
+      "方向",
+      "结果"
+    ],
+    [
+      "层级",
+      "Filter、Interceptor、Advice 不同层",
+      "它们介入位置不同，适合解决的问题也不同。",
+      "layers",
+      [
+        "Filter::MVC 外层",
+        "Interceptor::Handler 前后",
+        "ControllerAdvice::异常与响应",
+        "Controller::业务入口"
+      ]
+    ],
+    [
+      "异常",
+      "异常要被稳定翻译",
+      "内部异常不应直接泄漏给接口调用方。",
+      "flow",
+      [
+        "抛出异常",
+        "ExceptionResolver",
+        "ControllerAdvice",
+        "错误响应"
+      ]
+    ],
+    [
+      "性能",
+      "线程、连接和下游共同决定吞吐",
+      "MVC 常见模型是请求占用工作线程直到响应完成。",
+      "grid",
+      [
+        "Tomcat 线程::并发入口",
+        "数据库连接::数据瓶颈",
+        "下游延迟::占用线程",
+        "超时设置::保护系统"
+      ]
+    ],
+    [
+      "总结",
+      "按链路拆接口问题",
+      "进容器、找方法、绑参数、转响应、处理异常，逐段定位。",
+      "flow",
+      [
+        "容器",
+        "映射",
+        "调用",
+        "转换",
+        "异常"
+      ]
+    ]
+  ]
+}

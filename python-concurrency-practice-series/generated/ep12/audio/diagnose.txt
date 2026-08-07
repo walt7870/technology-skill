@@ -1,0 +1,3 @@
+排查批处理时，先看 files per second 是否下降，再看 failed_rate 是否集中在某类扩展名。
+同时观察 RSS、队列长度和 last_checkpoint 时间。
+如果进度不动但 CPU 很低，可能卡在 I/O 或外部服务；如果 RSS 持续上涨，说明任务表或结果缓存没有边界。

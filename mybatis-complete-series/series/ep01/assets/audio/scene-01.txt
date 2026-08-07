@@ -1,0 +1,1 @@
+在常见 Java 应用中，Controller 接收请求。Service 编排业务，Mapper 负责数据访问。MyBatis 位于 Mapper 与 JDBC 之间。向上，它接收 Java 方法和参数。向下，它使用 JDBC 连接数据库。数据库仍负责解析 SQL、选择计划、读取索引和执行事务。

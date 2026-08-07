@@ -1,0 +1,3 @@
+仓库不大，但我们仍然不把整个源码一股脑塞进上下文。先看构建文件和目录，再沿 Order、OrderStatus、OrderRepository、OrderService、路由和测试搜索。结果得到一张六层地图：Web 层接收协议，Application 编排用例，Domain 保存订单与状态，Port 定义存储契约，Infrastructure 提供内存实现，测试分别覆盖单元和 MockMvc。
+
+这里最重要的不是目录名字，而是实际调用和测试证明的职责。Agent 需要回答：入口在哪里，业务在哪里，状态由谁拥有，Repository 缺什么能力，异常怎样变成 HTTP，测试替身怎样构造。答案显示，现有 Repository 只有 save，没有 findById；Order 是不可变 record，状态枚举只有 CREATED；已有异常由统一 Advice 映射。探索到这里已经足以支持取消任务。理解 Brownfield 不等于读完整个仓库，而是找到能改变当前计划的最小相关子图。

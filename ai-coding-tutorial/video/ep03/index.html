@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920,height=1080">
+  <title>Context Engineering 实战：让 Agent 读到正确的信息</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    @font-face{font-family:PF;src:url("assets/fonts/HiraginoSansGB.ttc") format("truetype")}@font-face{font-family:Mono;src:url("assets/fonts/SFNSMono.ttf") format("truetype")}
+    *{box-sizing:border-box;letter-spacing:0}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#172126;font-family:PF,sans-serif;color:#172126}
+    #ai-coding-video{position:relative;width:1920px;height:1080px;overflow:hidden;background:#F2F0EA}
+    .scene{position:absolute;inset:0;display:grid;grid-template-columns:300px 1fr;overflow:hidden;background-color:#F2F0EA;opacity:0}
+    #scene-0{opacity:1}.grid-field{position:absolute;inset:-90px;background-image:linear-gradient(rgba(40,126,121,.12) 2px,rgba(242,240,234,0) 2px),linear-gradient(90deg,rgba(40,126,121,.12) 2px,rgba(242,240,234,0) 2px);background-size:58px 58px;opacity:.55}
+    .watermark{position:absolute;z-index:0;right:30px;top:112px;width:1540px;color:#287E79;font:900 132px/1 Mono,monospace;text-align:right;opacity:.10;white-space:nowrap}
+    .register{position:absolute;z-index:4;top:26px;color:#1D625E;font:800 18px/1 Mono,monospace}.register-left{left:340px}.register-right{right:70px}
+    .rail{position:relative;z-index:6;padding:54px 32px;background:#172126;color:#F2F0EA;border-right:2px solid #365056}.brand{display:flex;gap:14px;align-items:center;margin-bottom:66px}.brand i{width:18px;height:18px;background:#B84A3A;transform:rotate(45deg)}
+    .brand b{font-size:22px}.brand small{display:block;margin-top:8px;color:#9EC8C4;font:15px/1.2 Mono,monospace}.rail ol{list-style:none;margin:0;padding:0;display:grid;gap:18px}.rail li{display:flex;align-items:center;gap:14px;min-height:64px;padding:0 14px;border-left:4px solid rgba(0,0,0,0);color:#B7C3C4;font-size:22px}.rail li span{color:#7FA2A2;font:17px Mono,monospace}.rail li.active{background:#263B3E;border-left-color:#E7B64D;color:#F2F0EA}.rail li.active span{color:#E7B64D}
+    .scene-count{position:absolute;left:42px;bottom:54px;color:#E7B64D;font:900 50px Mono,monospace;font-variant-numeric:tabular-nums}.scene-count span{font-size:18px;color:#AAB8B9}
+    .stage{position:relative;z-index:3;padding:62px 70px 150px;overflow:hidden}.scene-header{height:152px}.kicker{color:#287E79;font-size:22px;font-weight:800}.scene-header h2{max-width:1440px;margin:13px 0 0;font-size:50px;line-height:1.18;font-weight:900}
+    .visual-shell{position:relative;height:610px;border:2px solid #8EA19D;border-radius:7px;background:#F8F7F2;overflow:hidden;box-shadow:0 16px 0 rgba(23,33,38,.08)}
+    .figure-wrap{position:absolute;inset:24px;overflow:hidden;border:2px solid #49645F;background:#FFF;box-shadow:0 18px 34px rgba(23,33,38,.18);transform-origin:center}.figure-image{width:100%;height:100%;object-fit:contain;display:block;background:#F2F0EA}
+    .conclusions{position:absolute;left:70px;right:70px;bottom:145px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.conclusions div{min-height:64px;padding:16px 20px 16px 48px;background:#1D3033;border-left:5px solid #E7B64D;color:#F2F0EA;font-size:21px;line-height:1.4}.conclusions div:before{content:"";position:absolute;margin-left:-27px;margin-top:10px;width:9px;height:9px;background:#E7B64D}
+    .window-bar{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#263B3E;color:#FFF;border-bottom:2px solid #49645F}.window-bar b,.window-bar span{font:800 17px Mono,monospace}.window-bar span{color:#9EC8C4}
+    .terminal-window,.code-window,.http-world{position:absolute;inset:32px 42px;background:#172126;border:2px solid #49645F;box-shadow:12px 14px 0 rgba(40,126,121,.18)}.danger-window{border-color:#B84A3A;box-shadow:12px 14px 0 rgba(184,74,58,.18)}
+    .terminal-body,.code-body{padding:24px 28px}.terminal-line,.code-line{display:grid;grid-template-columns:54px 1fr;min-height:52px;align-items:center;border-bottom:1px solid #355154;color:#D9E5E1}.terminal-line span,.code-line span{color:#ACC5C2;font:16px Mono,monospace}.terminal-line code,.code-line code{font:20px/1.5 Mono,monospace;white-space:pre-wrap}.terminal-line.danger{color:#FF9A8D;background:#3B2626}.terminal-line.success{color:#8FE0C5;background:#1E3833}
+    .code-line{min-height:46px;padding:0 14px}.code-line.focus{background:#3C3924;border-left:4px solid #E7B64D}.code-line code{font-size:19px}
+    .prompt-world{position:absolute;inset:46px;display:grid;grid-template-columns:1.3fr .9fr;gap:42px;align-items:center}.bad-prompt{position:relative;padding:44px;border:4px solid #B84A3A;background:#FFF0EA;box-shadow:14px 16px 0 #B84A3A}.bad-prompt span,.false-done span{font:800 17px Mono,monospace}.bad-prompt span{color:#B84A3A}.false-done span{color:#E7B64D}.bad-prompt b{display:block;margin:34px 0;font-size:39px;line-height:1.35}.bad-prompt i{font-size:22px;color:#6D4A43}.false-done{padding:38px;background:#172126;color:#FFF;border:3px solid #4D72A8}.false-done strong{display:block;margin:22px 0;color:#8FE0C5;font:900 62px Mono,monospace}.false-done div{padding:12px 0;border-bottom:1px solid #476267;font:19px Mono,monospace}.false-done em{display:block;margin-top:26px;color:#FF9A8D;font-size:22px}.warning-stamp{position:absolute;right:50%;bottom:26px;padding:16px 28px;border:5px double #B84A3A;background:#F2F0EA;color:#B84A3A;font-size:28px;font-weight:900;transform:rotate(-3deg)}
+    .metric-world{position:absolute;inset:42px}.metric-label{font:800 18px Mono,monospace;color:#1D625E}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:30px}.metric{min-height:280px;display:grid;place-items:center;align-content:center;border:3px solid #287E79;background:#E8F0ED}.metric:nth-child(2),.metric:nth-child(3),.metric:nth-child(4){border-color:#4D72A8;background:#EAF0F8}.metric b{font:900 92px Mono,monospace;color:#172126}.metric span{margin-top:26px;font:800 18px Mono,monospace;color:#45625D}.metric-proof{display:flex;justify-content:space-between;margin-top:28px;padding:20px 26px;background:#172126;color:#FFF}.metric-proof span{color:#C8D8D5;font:800 18px Mono,monospace}.metric-proof span:first-child{color:#8FE0C5}
+    .http-world{background:#F8F7F2}.http-row{display:grid;grid-template-columns:1.45fr 150px 1fr;align-items:center;margin:18px 28px 0;border:2px solid #78908C;background:#FFF}.http-row code,.http-row b,.http-row span{padding:19px 22px}.http-row code{font:19px Mono,monospace}.http-row b{color:#FFF;text-align:center;font:900 25px Mono,monospace;background:#287E79}.http-row .status-404{background:#B84A3A}.http-row span{font-size:21px;font-weight:800}.http-footer{margin:20px 28px 0;padding:17px;background:#263B3E;color:#D9E5E1;text-align:center;font:17px Mono,monospace}
+    .caption-band{position:absolute;z-index:30;left:300px;right:0;bottom:0;height:124px;background:#172126;border-top:3px solid #385653}.caption-stage{position:absolute;z-index:31;left:360px;right:60px;bottom:15px;height:94px;display:grid;place-items:center}.caption{position:absolute;width:100%;max-width:1420px;padding:14px 28px;border:2px solid #52706E;border-radius:6px;background:#223338;color:#F7F4ED;text-align:center;font-size:34px;line-height:1.35;font-weight:650;opacity:0;visibility:hidden;white-space:normal;overflow:visible}
+    .progress{position:absolute;z-index:40;left:300px;right:0;top:0;height:8px;background:#C7CCC8}.progress i{display:block;width:100%;height:100%;background:#287E79;transform-origin:left;transform:scaleX(0)}
+  </style>
+</head>
+<body>
+  <div id="ai-coding-video" data-composition-id="ai-coding-context-engineering" data-width="1920" data-height="1080" data-start="0" data-duration="1092.128">
+    <section class="scene" id="scene-0">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>错误直觉</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 01</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim active"><span>01</span>上下文工作集</li><li class="anim "><span>02</span>检索与压缩</li><li class="anim "><span>03</span>规则与流程</li><li class="anim "><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">01<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">错误直觉</div><h2>把所有资料塞给 Agent，不会自动得到完整理解</h2></header>
+      <div class="visual-shell prompt"><div class="prompt-world">
+    <div class="bad-prompt anim"><span>CONTEXT INPUT</span><b>架构文档 + 全仓源码 + 全量日志 + 所有工具</b><i>信息数量持续增加</i></div>
+    <div class="false-done anim"><span>DECISION SIGNAL</span><strong>Low</strong><div>旧文档与代码冲突</div><div>关键约束被日志淹没</div><div>相似工具增加误选</div><em>更多上下文也可能更差</em></div>
+    <div class="warning-stamp anim">更多 ≠ 更相关</div>
+  </div></div>
+      <div class="conclusions"><div class="anim">目标是最小充分，不是最大装载</div><div class="anim">上下文质量决定 Agent 依据什么事实行动</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-1">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>五层结构</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 02</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim active"><span>01</span>上下文工作集</li><li class="anim "><span>02</span>检索与压缩</li><li class="anim "><span>03</span>规则与流程</li><li class="anim "><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">02<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">五层结构</div><h2>任务、仓库、代码、工具和反馈共同组成决策环境</h2></header>
+      <div class="visual-shell figure"><div class="figure-wrap anim"><img class="figure-image" data-layout-allow-overflow src="assets/figures/scene-02.png" alt="任务、仓库、代码、工具和反馈共同组成决策环境"></div></div>
+      <div class="conclusions"><div class="anim">五层信息拥有不同生命周期</div><div class="anim">不能把所有内容当成永久 Prompt</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-2">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>PROMPT 边界</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 03</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim active"><span>01</span>上下文工作集</li><li class="anim "><span>02</span>检索与压缩</li><li class="anim "><span>03</span>规则与流程</li><li class="anim "><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">03<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">Prompt 边界</div><h2>Prompt 只定义当前表达，上下文决定可用事实与动作</h2></header>
+      <div class="visual-shell figure"><div class="figure-wrap anim"><img class="figure-image" data-layout-allow-overflow src="assets/figures/scene-03.png" alt="Prompt 只定义当前表达，上下文决定可用事实与动作"></div></div>
+      <div class="conclusions"><div class="anim">规则、检索和工具结果都会改变决策</div><div class="anim">先校准事实来源，再优化措辞</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-3">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>预算消耗</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 04</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim active"><span>01</span>上下文工作集</li><li class="anim "><span>02</span>检索与压缩</li><li class="anim "><span>03</span>规则与流程</li><li class="anim "><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">04<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">预算消耗</div><h2>固定指令、规则、代码、日志和历史共同竞争窗口</h2></header>
+      <div class="visual-shell figure"><div class="figure-wrap anim"><img class="figure-image" data-layout-allow-overflow src="assets/figures/scene-04.png" alt="固定指令、规则、代码、日志和历史共同竞争窗口"></div></div>
+      <div class="conclusions"><div class="anim">Token 数量不等于有效信号</div><div class="anim">成功日志和重复代码应及时退出</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-4">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>检索管线</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 05</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim "><span>01</span>上下文工作集</li><li class="anim active"><span>02</span>检索与压缩</li><li class="anim "><span>03</span>规则与流程</li><li class="anim "><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">05<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">检索管线</div><h2>从任务实体出发，沿定义、引用和测试逐步缩小</h2></header>
+      <div class="visual-shell figure"><div class="figure-wrap anim"><img class="figure-image" data-layout-allow-overflow src="assets/figures/scene-05.png" alt="从任务实体出发，沿定义、引用和测试逐步缩小"></div></div>
+      <div class="conclusions"><div class="anim">搜索命中是线索，不是事实终点</div><div class="anim">代码、测试和版本状态要交叉确认</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-5">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>渐进披露</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 06</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim "><span>01</span>上下文工作集</li><li class="anim active"><span>02</span>检索与压缩</li><li class="anim "><span>03</span>规则与流程</li><li class="anim "><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">06<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">渐进披露</div><h2>稳定规则常驻，局部知识和低频流程按需加载</h2></header>
+      <div class="visual-shell figure"><div class="figure-wrap anim"><img class="figure-image" data-layout-allow-overflow src="assets/figures/scene-06.png" alt="稳定规则常驻，局部知识和低频流程按需加载"></div></div>
+      <div class="conclusions"><div class="anim">信息越接近使用时机，越少干扰</div><div class="anim">Skill 暴露入口，细节触发后再读取</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-6">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>最小工作集</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 07</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim "><span>01</span>上下文工作集</li><li class="anim active"><span>02</span>检索与压缩</li><li class="anim "><span>03</span>规则与流程</li><li class="anim "><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">07<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">最小工作集</div><h2>一次订单取消任务，只需要与当前决策相关的证据</h2></header>
+      <div class="visual-shell terminal"><div class="terminal-window ">
+    <div class="window-bar anim"><b>WORKING SET / ORDER CANCELLATION</b><span>LOCAL EVIDENCE</span></div>
+    <div class="terminal-body"><div class="terminal-line anim  "><span>01</span><code>task: docs/task-contract.md</code></div><div class="terminal-line anim  "><span>02</span><code>entry: OrderController.cancel(UUID)</code></div><div class="terminal-line anim  "><span>03</span><code>use-case: OrderService.cancel(UUID)</code></div><div class="terminal-line anim  "><span>04</span><code>domain: Order.cancel(), OrderStatus</code></div><div class="terminal-line anim  "><span>05</span><code>port: OrderRepository.findById(UUID)</code></div><div class="terminal-line anim  "><span>06</span><code>tests: OrderTest, OrderServiceTest, MockMvc</code></div><div class="terminal-line anim  "><span>07</span><code>excluded: payment config, deployment, database migration</code></div></div>
+  </div></div>
+      <div class="conclusions"><div class="anim">工作集随决策变化，不随仓库大小线性增长</div><div class="anim">明确排除项也能节省搜索与误判</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-7">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>上下文污染</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 08</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim "><span>01</span>上下文工作集</li><li class="anim active"><span>02</span>检索与压缩</li><li class="anim "><span>03</span>规则与流程</li><li class="anim "><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">08<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">上下文污染</div><h2>错误假设进入计划后，会形成一条自洽但错误的轨迹</h2></header>
+      <div class="visual-shell figure"><div class="figure-wrap anim"><img class="figure-image" data-layout-allow-overflow src="assets/figures/scene-08.png" alt="错误假设进入计划后，会形成一条自洽但错误的轨迹"></div></div>
+      <div class="conclusions"><div class="anim">发现污染应定位首次错误输入</div><div class="anim">删除、回退和补权威证据优于继续追加</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-8">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>压缩风险</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 09</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim "><span>01</span>上下文工作集</li><li class="anim active"><span>02</span>检索与压缩</li><li class="anim "><span>03</span>规则与流程</li><li class="anim "><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">09<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">压缩风险</div><h2>摘要最容易丢失否定条件、例外和证据边界</h2></header>
+      <div class="visual-shell figure"><div class="figure-wrap anim"><img class="figure-image" data-layout-allow-overflow src="assets/figures/scene-09.png" alt="摘要最容易丢失否定条件、例外和证据边界"></div></div>
+      <div class="conclusions"><div class="anim">目标容易保留，非目标容易消失</div><div class="anim">关键约束要写入可重新读取的载体</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-9">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>会话交接</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 10</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim "><span>01</span>上下文工作集</li><li class="anim active"><span>02</span>检索与压缩</li><li class="anim "><span>03</span>规则与流程</li><li class="anim "><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">10<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">会话交接</div><h2>Handoff 是新会话的启动索引，不是聊天记录摘要</h2></header>
+      <div class="visual-shell code"><div class="code-window"><div class="window-bar anim"><b>HANDOFF.MD</b><span>JAVA / REAL DIFF</span></div><div class="code-body"><div class="code-line anim focus"><span>01</span><code>goal / non-goals</code></div><div class="code-line anim "><span>02</span><code>authoritative files already checked</code></div><div class="code-line anim focus"><span>03</span><code>confirmed decisions and reasons</code></div><div class="code-line anim focus"><span>04</span><code>changed files and current git status</code></div><div class="code-line anim focus"><span>05</span><code>commands passed / failed with exit codes</code></div><div class="code-line anim focus"><span>06</span><code>unresolved risks and false leads</code></div><div class="code-line anim focus"><span>07</span><code>next single recommended action</code></div><div class="code-line anim focus"><span>08</span><code>verification to repeat before trusting this handoff</code></div></div></div></div>
+      <div class="conclusions"><div class="anim">保留决策与证据，不复制全部聊天</div><div class="anim">接手者先验证环境，再信任交接结论</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-10">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>四类配置</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 11</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim "><span>01</span>上下文工作集</li><li class="anim "><span>02</span>检索与压缩</li><li class="anim active"><span>03</span>规则与流程</li><li class="anim "><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">11<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">四类配置</div><h2>Instructions、Rules、Skills 与 Hooks 解决不同问题</h2></header>
+      <div class="visual-shell figure"><div class="figure-wrap anim"><img class="figure-image" data-layout-allow-overflow src="assets/figures/scene-11.png" alt="Instructions、Rules、Skills 与 Hooks 解决不同问题"></div></div>
+      <div class="conclusions"><div class="anim">语义知识、路径作用域、流程和门禁不能混为一谈</div><div class="anim">载体选错会制造噪声或安全空洞</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-11">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>优先级</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 12</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim "><span>01</span>上下文工作集</li><li class="anim "><span>02</span>检索与压缩</li><li class="anim active"><span>03</span>规则与流程</li><li class="anim "><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">12<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">优先级</div><h2>组织、团队、仓库、路径和任务要有明确覆盖关系</h2></header>
+      <div class="visual-shell figure"><div class="figure-wrap anim"><img class="figure-image" data-layout-allow-overflow src="assets/figures/scene-12.png" alt="组织、团队、仓库、路径和任务要有明确覆盖关系"></div></div>
+      <div class="conclusions"><div class="anim">上层安全策略不能被仓库文件覆盖</div><div class="anim">冲突应由责任人消解，不让模型临场调解</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-12">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>AGENTS.MD</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 13</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim "><span>01</span>上下文工作集</li><li class="anim "><span>02</span>检索与压缩</li><li class="anim active"><span>03</span>规则与流程</li><li class="anim "><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">13<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">AGENTS.md</div><h2>根规则只记录长期、高频、难以从代码推断的信息</h2></header>
+      <div class="visual-shell figure"><div class="figure-wrap anim"><img class="figure-image" data-layout-allow-overflow src="assets/figures/scene-13.png" alt="根规则只记录长期、高频、难以从代码推断的信息"></div></div>
+      <div class="conclusions"><div class="anim">目录职责、关键命令与已知陷阱值得常驻</div><div class="anim">格式偏好优先交给代码和工具表达</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-13">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>路径规则</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 14</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim "><span>01</span>上下文工作集</li><li class="anim "><span>02</span>检索与压缩</li><li class="anim active"><span>03</span>规则与流程</li><li class="anim "><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">14<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">路径规则</div><h2>让后端、前端和迁移规则只在相关路径进入上下文</h2></header>
+      <div class="visual-shell figure"><div class="figure-wrap anim"><img class="figure-image" data-layout-allow-overflow src="assets/figures/scene-14.png" alt="让后端、前端和迁移规则只在相关路径进入上下文"></div></div>
+      <div class="conclusions"><div class="anim">作用域能显著降低无关规则成本</div><div class="anim">跨模块原则仍应留在根层</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-14">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>SKILLS</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 15</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim "><span>01</span>上下文工作集</li><li class="anim "><span>02</span>检索与压缩</li><li class="anim active"><span>03</span>规则与流程</li><li class="anim "><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">15<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">Skills</div><h2>低频、高步骤、可复用流程适合按需封装为 Skill</h2></header>
+      <div class="visual-shell figure"><div class="figure-wrap anim"><img class="figure-image" data-layout-allow-overflow src="assets/figures/scene-15.png" alt="低频、高步骤、可复用流程适合按需封装为 Skill"></div></div>
+      <div class="conclusions"><div class="anim">先暴露何时使用，触发后再加载完整步骤</div><div class="anim">Skill 不会自动扩大用户授权</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-15">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>HOOKS</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 16</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim "><span>01</span>上下文工作集</li><li class="anim "><span>02</span>检索与压缩</li><li class="anim active"><span>03</span>规则与流程</li><li class="anim "><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">16<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">Hooks</div><h2>机器能够确定判断的要求，应交给程序门禁执行</h2></header>
+      <div class="visual-shell figure"><div class="figure-wrap anim"><img class="figure-image" data-layout-allow-overflow src="assets/figures/scene-16.png" alt="机器能够确定判断的要求，应交给程序门禁执行"></div></div>
+      <div class="conclusions"><div class="anim">格式、测试、安全和审计适合确定性检查</div><div class="anim">Hook 自身也需要测试、超时和清晰错误</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-16">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>规则冲突</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 17</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim "><span>01</span>上下文工作集</li><li class="anim "><span>02</span>检索与压缩</li><li class="anim "><span>03</span>规则与流程</li><li class="anim active"><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">17<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">规则冲突</div><h2>重复、作用域重叠和过期命令会产生不一致行为</h2></header>
+      <div class="visual-shell figure"><div class="figure-wrap anim"><img class="figure-image" data-layout-allow-overflow src="assets/figures/scene-17.png" alt="重复、作用域重叠和过期命令会产生不一致行为"></div></div>
+      <div class="conclusions"><div class="anim">规则要有所有者、来源和到期机制</div><div class="anim">不要用更强措辞掩盖真实冲突</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-17">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>知识沉淀</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 18</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim "><span>01</span>上下文工作集</li><li class="anim "><span>02</span>检索与压缩</li><li class="anim "><span>03</span>规则与流程</li><li class="anim active"><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">18<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">知识沉淀</div><h2>错误是否进入规则，要看频率、影响和可程序化程度</h2></header>
+      <div class="visual-shell figure"><div class="figure-wrap anim"><img class="figure-image" data-layout-allow-overflow src="assets/figures/scene-18.png" alt="错误是否进入规则，要看频率、影响和可程序化程度"></div></div>
+      <div class="conclusions"><div class="anim">确定性错误优先交给测试或 Linter</div><div class="anim">只有可复用语义知识才值得成为规则</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-18">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>软硬边界</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 19</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim "><span>01</span>上下文工作集</li><li class="anim "><span>02</span>检索与压缩</li><li class="anim "><span>03</span>规则与流程</li><li class="anim active"><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">19<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">软硬边界</div><h2>自然语言帮助做出好选择，系统控制限制最坏结果</h2></header>
+      <div class="visual-shell figure"><div class="figure-wrap anim"><img class="figure-image" data-layout-allow-overflow src="assets/figures/scene-19.png" alt="自然语言帮助做出好选择，系统控制限制最坏结果"></div></div>
+      <div class="conclusions"><div class="anim">业务语义适合软约束，敏感动作必须硬控制</div><div class="anim">审美偏好不应机械升级为安全门禁</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-19">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>CONTEXT DEBUGGING</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 20</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim "><span>01</span>上下文工作集</li><li class="anim "><span>02</span>检索与压缩</li><li class="anim "><span>03</span>规则与流程</li><li class="anim active"><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">20<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">Context Debugging</div><h2>从第一次偏离开始，重建 Agent 当时看到的信息</h2></header>
+      <div class="visual-shell figure"><div class="figure-wrap anim"><img class="figure-image" data-layout-allow-overflow src="assets/figures/scene-20.png" alt="从第一次偏离开始，重建 Agent 当时看到的信息"></div></div>
+      <div class="conclusions"><div class="anim">调试对象是决策环境，不只是最终回答</div><div class="anim">用缩小后的任务验证修正是否有效</div></div>
+    </main>
+  </section>
+<section class="scene" id="scene-20">
+    <div class="grid-field" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark" data-layout-ignore data-layout-allow-overflow>生命周期</div>
+    <div class="register register-left anim">CONTEXT ENGINEERING 21</div>
+    <div class="register register-right anim">INFORMATION CONTROL · 2026-07-20</div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>AI 编程 / 上下文工程</b><small>CONTEXT · RULES · SKILLS · HOOKS</small></div></div>
+      <ol><li class="anim "><span>01</span>上下文工作集</li><li class="anim "><span>02</span>检索与压缩</li><li class="anim "><span>03</span>规则与流程</li><li class="anim active"><span>04</span>调试与治理</li></ol>
+      <div class="scene-count anim">21<span>/ 21</span></div>
+    </aside>
+    <main class="stage">
+      <header class="scene-header anim"><div class="kicker">生命周期</div><h2>健康上下文会创建、选择、使用、验证、沉淀并退出</h2></header>
+      <div class="visual-shell figure"><div class="figure-wrap anim"><img class="figure-image" data-layout-allow-overflow src="assets/figures/scene-21.png" alt="健康上下文会创建、选择、使用、验证、沉淀并退出"></div></div>
+      <div class="conclusions"><div class="anim">稳定知识回写仓库，临时噪声及时清理</div><div class="anim">让正确的信息在正确时机参与正确决策</div></div>
+    </main>
+  </section>
+    <div class="progress"><i></i></div>
+    <div class="caption-band"></div>
+    <div class="caption-stage"><div class="caption" id="caption-0">很多团队第一次配置 Coding Agent，</div>
+<div class="caption" id="caption-1">会把架构文档、全仓源码、编码规范、数据库 Schema、</div>
+<div class="caption" id="caption-2">历史事故和所有工具一次性塞进去，</div>
+<div class="caption" id="caption-3">希望模型“完全了解项目”。</div>
+<div class="caption" id="caption-4">结果却可能更不稳定：旧文档与当前代码冲突，</div>
+<div class="caption" id="caption-5">成功日志淹没真正根因，前端规则干扰后端任务，</div>
+<div class="caption" id="caption-6">相似工具增加误选，</div>
+<div class="caption" id="caption-7">最关键的一句“不要改数据库”反而不够突出。</div>
+<div class="caption" id="caption-8">另一种极端是只给一句任务，让 Agent 自己猜。</div>
+<div class="caption" id="caption-9">它可能搜到同名旧模块，把相似实现当成当前事实。</div>
+<div class="caption" id="caption-10">Context Engineering 解决的不是怎样写</div>
+<div class="caption" id="caption-11">一段更华丽的 Prompt，</div>
+<div class="caption" id="caption-12">而是整个执行系统在每个决策点能看到什么、信任什么、能调用</div>
+<div class="caption" id="caption-13">什么，以及信息何时应该退出。</div>
+<div class="caption" id="caption-14">目标不是最大上下文，而是最小充分的有效工作集。</div>
+<div class="caption" id="caption-15">第一层是任务上下文：目标、范围、非目标和验收。</div>
+<div class="caption" id="caption-16">第二层是仓库上下文：目录职责、构建命令、长期架构规则。</div>
+<div class="caption" id="caption-17">第三层是代码上下文：当前实现、调用链、测试和 Diff。</div>
+<div class="caption" id="caption-18">第四层是工具上下文：可以访问哪些系统，每个工具怎样调用，</div>
+<div class="caption" id="caption-19">权限是什么。</div>
+<div class="caption" id="caption-20">第五层是反馈上下文：</div>
+<div class="caption" id="caption-21">编译、测试、日志、截图和 Review 结果。</div>
+<div class="caption" id="caption-22">五层生命周期不同。</div>
+<div class="caption" id="caption-23">仓库命令可能稳定数月，任务只持续一个分支，</div>
+<div class="caption" id="caption-24">代码读取只服务几轮判断，失败日志下一轮就该被摘要，</div>
+<div class="caption" id="caption-25">临时凭据在任务结束后必须撤销。</div>
+<div class="caption" id="caption-26">如果把它们全部拼成一份永久超级 Prompt，</div>
+<div class="caption" id="caption-27">信息会不断过期和冲突。</div>
+<div class="caption" id="caption-28">上下文工程首先要承认：不同类型的事实，</div>
+<div class="caption" id="caption-29">需要不同载体、作用域和退出机制。</div>
+<div class="caption" id="caption-30">用户输入“实现订单取消”时，</div>
+<div class="caption" id="caption-31">Agent 的下一步不只受这句话影响。</div>
+<div class="caption" id="caption-32">系统安全指令限制访问范围，</div>
+<div class="caption" id="caption-33">AGENTS 点 md 提供仓库命令，</div>
+<div class="caption" id="caption-34">路径 Rule 说明领域状态放在哪里，</div>
+<div class="caption" id="caption-35">当前 Git Diff 告诉它哪些文件已经变化，</div>
+<div class="caption" id="caption-36">搜索结果与终端输出提供环境事实，</div>
+<div class="caption" id="caption-37">工具 Schema 又决定它能采取哪些动作。</div>
+<div class="caption" id="caption-38">Prompt 再精致，也无法修复错误工作目录和过期索引。</div>
+<div class="caption" id="caption-39">所以优化顺序应当反过来：先确认权威事实从哪里来，</div>
+<div class="caption" id="caption-40">环境与工具是否可用，当前任务有哪些决策空白；</div>
+<div class="caption" id="caption-41">再设计怎样检索和验证；最后才优化表达方式。</div>
+<div class="caption" id="caption-42">很多所谓 Prompt 技巧，只是改变同一份信息的排版。</div>
+<div class="caption" id="caption-43">真正让 Agent 稳定的，是让正确证据在正确时机进入，</div>
+<div class="caption" id="caption-44">并且能被后续反馈推翻或更新。</div>
+<div class="caption" id="caption-45">上下文不是一块全部留给源码的空白窗口。</div>
+<div class="caption" id="caption-46">系统指令和工具描述是固定成本，常驻仓库规则每轮加载，</div>
+<div class="caption" id="caption-47">打开的代码和文档逐步增加，终端一次可能返回几千行，</div>
+<div class="caption" id="caption-48">对话历史还会持续累积。</div>
+<div class="caption" id="caption-49">达到限制前，</div>
+<div class="caption" id="caption-50">Harness 也可能为了延迟和成本主动压缩。</div>
+<div class="caption" id="caption-51">预算消耗并不只发生在你看到的聊天文本里。</div>
+<div class="caption" id="caption-52">Token 数量也不是质量指标。</div>
+<div class="caption" id="caption-53">两千字结构清晰、来源权威、直接改变当前决策的信息，</div>
+<div class="caption" id="caption-54">通常比一万字重复日志更有价值。</div>
+<div class="caption" id="caption-55">反复贴同一文件、完整保留成功构建输出、加载当前任务用不到</div>
+<div class="caption" id="caption-56">的几十个工具，都会降低信号密度。</div>
+<div class="caption" id="caption-57">把上下文想象成 CPU Cache 更合适：</div>
+<div class="caption" id="caption-58">它保存当前工作集，权威知识仍在仓库或外部系统，</div>
+<div class="caption" id="caption-59">需要时重新检索。</div>
+<div class="caption" id="caption-60">以取消订单为例，</div>
+<div class="caption" id="caption-61">任务天然包含 Order、状态、Repository、H</div>
+<div class="caption" id="caption-62">TTP 和测试等实体。</div>
+<div class="caption" id="caption-63">一个有效检索管线先看构建文件和目录，</div>
+<div class="caption" id="caption-64">再搜索领域符号与路由，沿定义和引用追踪调用者，</div>
+<div class="caption" id="caption-65">读取相邻测试和相似实现，</div>
+<div class="caption" id="caption-66">最后把少量真正相关文件加入工作集。</div>
+<div class="caption" id="caption-67">直接读取整个 src，</div>
+<div class="caption" id="caption-68">只会把支付配置、部署脚本和无关示例一起带进来。</div>
+<div class="caption" id="caption-69">搜索命中也不是事实终点。</div>
+<div class="caption" id="caption-70">同名文件可能已经废弃，注释可能过时，</div>
+<div class="caption" id="caption-71">语义检索可能找到另一个业务域。</div>
+<div class="caption" id="caption-72">Agent 要用当前源码、调用者、测试、构建入口和 Gi</div>
+<div class="caption" id="caption-73">t 状态交叉确认。</div>
+<div class="caption" id="caption-74">对于公共接口，搜索消费者比只看定义更重要；对于错误行为，</div>
+<div class="caption" id="caption-75">真实失败测试和 Trace 比注释更可靠。</div>
+<div class="caption" id="caption-76">检索负责提出候选，证据负责决定信任。</div>
+<div class="caption" id="caption-77">不是所有信息都要常驻。</div>
+<div class="caption" id="caption-78">全仓共同的模块地图、关键命令和不可跨越边界可以放在根 A</div>
+<div class="caption" id="caption-79">GENTS 点 md；</div>
+<div class="caption" id="caption-80">后端、前端、迁移各自的差异用路径规则，</div>
+<div class="caption" id="caption-81">只在相关文件被修改时加载；</div>
+<div class="caption" id="caption-82">发布、数据库迁移、事故复盘这类低频复杂流程封装成 Ski</div>
+<div class="caption" id="caption-83">ll，开始时只暴露名称和触发条件，</div>
+<div class="caption" id="caption-84">真正使用时再读完整步骤。</div>
+<div class="caption" id="caption-85">当前任务的代码通过搜索按需进入，</div>
+<div class="caption" id="caption-86">遇到失败以后只加入相关日志和诊断。</div>
+<div class="caption" id="caption-87">这样既能发现能力，又不会让每个简单改动携带整本手册。</div>
+<div class="caption" id="caption-88">渐进披露不是单纯省 Token，</div>
+<div class="caption" id="caption-89">它还能降低过期信息在错误时机影响决策的概率。</div>
+<div class="caption" id="caption-90">越接近使用时才加载的内容，越容易验证它仍然适用。</div>
+<div class="caption" id="caption-91">这个示例的当前工作集并不大。</div>
+<div class="caption" id="caption-92">任务契约给出行为与非目标；</div>
+<div class="caption" id="caption-93">Controller 是 HTTP 入口，</div>
+<div class="caption" id="caption-94">Service 编排取消用例，</div>
+<div class="caption" id="caption-95">Order 与 OrderStatus 拥有领域状态，</div>
+<div class="caption" id="caption-96">Repository 暴露按标识查询，</div>
+<div class="caption" id="caption-97">Domain、Service 和 MockMvc 测试覆</div>
+<div class="caption" id="caption-98">盖三层结果。</div>
+<div class="caption" id="caption-99">支付配置、部署、认证和数据库迁移明确排除，</div>
+<div class="caption" id="caption-100">因为它们不会改变当前实现判断。</div>
+<div class="caption" id="caption-101">最小充分不等于一次固定文件清单。</div>
+<div class="caption" id="caption-102">实现到异常映射时，Advice 会进入工作集；</div>
+<div class="caption" id="caption-103">测试失败指出 Spring 对象图问题时，</div>
+<div class="caption" id="caption-104">配置类才需要加入；</div>
+<div class="caption" id="caption-105">如果 Review 发现公共接口影响其他实现者，</div>
+<div class="caption" id="caption-106">再搜索消费者。</div>
+<div class="caption" id="caption-107">工作集随着决策而变化，而不是随着仓库大小线性增长。</div>
+<div class="caption" id="caption-108">明确“现在不用看什么”，与知道“应该看什么”同样重要。</div>
+<div class="caption" id="caption-109">污染可能来自错误用户描述、旧架构文档、无关日志、Prom</div>
+<div class="caption" id="caption-110">pt Injection，</div>
+<div class="caption" id="caption-111">也可能来自 Agent 自己第一轮没有证据的推断。</div>
+<div class="caption" id="caption-112">一旦“订单状态由 Service 管理”进入计划，</div>
+<div class="caption" id="caption-113">后续代码和测试会围绕它形成自洽结构。</div>
+<div class="caption" id="caption-114">会话越长，模型越倾向维护已建立的解释，于是每轮都合理，</div>
+<div class="caption" id="caption-115">最终方向仍然错误。</div>
+<div class="caption" id="caption-116">发现污染后，不要只是追加一句“请再仔细检查”。</div>
+<div class="caption" id="caption-117">应该定位错误假设第一次出现的位置，</div>
+<div class="caption" id="caption-118">删除或明确否定相关信息，补充权威代码和测试，</div>
+<div class="caption" id="caption-119">必要时回退到干净 Git 节点或新会话。</div>
+<div class="caption" id="caption-120">让模型在充满错误历史的上下文中自我纠正，</div>
+<div class="caption" id="caption-121">往往比重建一个小而干净的工作集更昂贵。</div>
+<div class="caption" id="caption-122">上下文工程也包括主动遗忘。</div>
+<div class="caption" id="caption-123">长会话压缩通常能保留“我们要增加取消订单”和“当前测试通</div>
+<div class="caption" id="caption-124">过十三个”，</div>
+<div class="caption" id="caption-125">却可能丢掉“不要修改数据库”“PAID 不允许取消”“重</div>
+<div class="caption" id="caption-126">复取消不能再次保存”以及“某个警告是预期行为”。</div>
+<div class="caption" id="caption-127">否定条件和例外字数短，看起来不像主要摘要内容，</div>
+<div class="caption" id="caption-128">但恰恰决定生产风险。</div>
+<div class="caption" id="caption-129">关键约束因此要进入可重新读取的载体。</div>
+<div class="caption" id="caption-130">业务行为写进测试和任务规格，架构取舍写进设计记录，</div>
+<div class="caption" id="caption-131">构建命令写进仓库说明，</div>
+<div class="caption" id="caption-132">当前执行节点写进计划或 handoff。</div>
+<div class="caption" id="caption-133">摘要可以帮助续接，但不能成为唯一事实数据库。</div>
+<div class="caption" id="caption-134">每次压缩后，</div>
+<div class="caption" id="caption-135">Agent 都应该能够从仓库重建目标、边界、当前状态和验</div>
+<div class="caption" id="caption-136">证命令，而不是依赖某段不可见的自动记忆。</div>
+<div class="caption" id="caption-137">会话切换时，不要复制整段聊天，</div>
+<div class="caption" id="caption-138">也不要只写“继续修复测试”。</div>
+<div class="caption" id="caption-139">Handoff 应保存目标和非目标，已经核对的权威文件，</div>
+<div class="caption" id="caption-140">确认决策及理由，修改过的文件与当前 Git 状态，</div>
+<div class="caption" id="caption-141">通过和失败的命令及退出码，已经排除的错误线索，</div>
+<div class="caption" id="caption-142">未解决风险，以及下一步唯一推荐动作。</div>
+<div class="caption" id="caption-143">接手会话还要先复查环境。</div>
+<div class="caption" id="caption-144">Git 状态可能被其他人改变，依赖可能更新，</div>
+<div class="caption" id="caption-145">后台进程可能已经停止。</div>
+<div class="caption" id="caption-146">Handoff 是启动索引，不是免检凭证。</div>
+<div class="caption" id="caption-147">它的价值在于让新会话快速找到事实入口和决策边界，</div>
+<div class="caption" id="caption-148">同时避免把大量已经失效的探索过程重新装入上下文。</div>
+<div class="caption" id="caption-149">保存可验证状态，比保存完整叙述更可靠。</div>
+<div class="caption" id="caption-150">Instructions 记录长期可见的行为边界和项目事</div>
+<div class="caption" id="caption-151">实，例如依赖方向、关键命令、禁止跨层访问。</div>
+<div class="caption" id="caption-152">Rules 也是自然语言知识，但更强调路径或条件作用域。</div>
+<div class="caption" id="caption-153">Skills 封装低频、高步骤、可复用流程，</div>
+<div class="caption" id="caption-154">可以带脚本、模板和检查表。</div>
+<div class="caption" id="caption-155">Hooks 则由事件触发确定性程序，</div>
+<div class="caption" id="caption-156">例如编辑后格式化、工具调用前拒绝敏感路径、停止前运行测试</div>
+<div class="caption" id="caption-157">。</div>
+<div class="caption" id="caption-158">一个简单判断是：需要模型理解语义，而且长期高频，</div>
+<div class="caption" id="caption-159">放 Instruction 或 Rule；</div>
+<div class="caption" id="caption-160">只在专项任务触发，放 Skill；</div>
+<div class="caption" id="caption-161">必须每次执行且结果可以程序判断，</div>
+<div class="caption" id="caption-162">交给 Hook、CI 或 Policy。</div>
+<div class="caption" id="caption-163">把四者都写成一份巨型规则，会让低频手册常驻，</div>
+<div class="caption" id="caption-164">让安全依赖概率模型，也让路径差异互相干扰。</div>
+<div class="caption" id="caption-165">载体选择，本身就是上下文工程。</div>
+<div class="caption" id="caption-166">一个会话可能同时拥有组织安全政策、团队规范、仓库根说明、</div>
+<div class="caption" id="caption-167">子目录规则、个人偏好和本轮任务。</div>
+<div class="caption" id="caption-168">上层策略定义不可突破的边界，仓库规则记录项目事实，</div>
+<div class="caption" id="caption-169">路径规则只约束局部实现，</div>
+<div class="caption" id="caption-170">任务 Prompt 在允许范围内指定目标。</div>
+<div class="caption" id="caption-171">它们不是字数越多优先级越高，</div>
+<div class="caption" id="caption-172">也不应让模型根据语气现场投票。</div>
+<div class="caption" id="caption-173">显式冲突必须由责任人消解。</div>
+<div class="caption" id="caption-174">例如组织禁止访问生产，</div>
+<div class="caption" id="caption-175">仓库文件不能因为写着“需要时直接连接”就覆盖；</div>
+<div class="caption" id="caption-176">根规则要求全量测试，子目录又说不要运行耗时测试，</div>
+<div class="caption" id="caption-177">就应明确什么阶段跑哪一组。</div>
+<div class="caption" id="caption-178">若冲突只靠模型临场调和，</div>
+<div class="caption" id="caption-179">同一任务在不同会话里可能产生不同结果。</div>
+<div class="caption" id="caption-180">规则系统需要所有权，而不是更强硬的措辞。</div>
+<div class="caption" id="caption-181">根 AGENTS 点 md 适合记录系统是什么、模块怎样</div>
+<div class="caption" id="caption-182">分工、关键构建与测试命令、必须遵守的架构方向、数据与安全</div>
+<div class="caption" id="caption-183">边界，以及真实已知陷阱。</div>
+<div class="caption" id="caption-184">这些信息长期、高频，又不容易只从单个文件推断，</div>
+<div class="caption" id="caption-185">常驻成本有回报。</div>
+<div class="caption" id="caption-186">每条命令都应该在当前环境真实运行，</div>
+<div class="caption" id="caption-187">而不是从旧 Wiki 复制。</div>
+<div class="caption" id="caption-188">不适合常驻的包括完整风格指南、能由 Formatter </div>
+<div class="caption" id="caption-189">和 Linter决定的格式、所有历史事故、第三方工具教程</div>
+<div class="caption" id="caption-190">和偶尔一次的任务细节。</div>
+<div class="caption" id="caption-191">附近代码已经清楚表达的命名风格，也不必再写几百行。</div>
+<div class="caption" id="caption-192">好规则增加决策信息，差规则只是口号，</div>
+<div class="caption" id="caption-193">例如“编写高质量代码”“充分测试”。</div>
+<div class="caption" id="caption-194">把它们改成具体命令、边界和可观察条件，</div>
+<div class="caption" id="caption-195">Agent 才知道怎样行动。</div>
+<div class="caption" id="caption-196">Monorepo 里，</div>
+<div class="caption" id="caption-197">后端可能要求 Java 版本、事务边界与 MockMvc</div>
+<div class="caption" id="caption-198">，前端要求组件模式和浏览器 QA，</div>
+<div class="caption" id="caption-199">迁移目录又要求可回滚脚本。</div>
+<div class="caption" id="caption-200">如果三套规则全部常驻，每次改一个按钮也会携带数据库规范。</div>
+<div class="caption" id="caption-201">路径规则让 backend 星号星号只加载后端约束，</div>
+<div class="caption" id="caption-202">frontend 星号星号只加载 UI 约束，</div>
+<div class="caption" id="caption-203">migrations 星号星号加载最严格的数据门禁。</div>
+<div class="caption" id="caption-204">作用域也不能切得过碎。</div>
+<div class="caption" id="caption-205">一个任务横跨 Controller、Domain 和部署</div>
+<div class="caption" id="caption-206">配置时，Agent 需要看到跨模块依赖方向；</div>
+<div class="caption" id="caption-207">公共契约影响多个消费者时，</div>
+<div class="caption" id="caption-208">只加载当前文件附近规则会漏掉整体约束。</div>
+<div class="caption" id="caption-209">根层保留真正全局原则，局部层记录实现差异，</div>
+<div class="caption" id="caption-210">任务探索再把相关子树连接起来。</div>
+<div class="caption" id="caption-211">规则分层应反映架构边界，而不是随意按文件夹堆叠。</div>
+<div class="caption" id="caption-212">发布、数据库迁移、事故复盘、跨平台 UI QA 不是每次</div>
+<div class="caption" id="caption-213">编码都需要，却包含多步骤、脚本和门禁。</div>
+<div class="caption" id="caption-214">Skill 先通过名称与简短描述暴露“什么时候使用”，</div>
+<div class="caption" id="caption-215">触发以后再完整读取说明、参考资料、模板与工具。</div>
+<div class="caption" id="caption-216">这样 Agent 可以发现能力，</div>
+<div class="caption" id="caption-217">而低频细节不会污染普通任务。</div>
+<div class="caption" id="caption-218">一个可维护 Skill 要说明适用与不适用条件、前置环境</div>
+<div class="caption" id="caption-219">、顺序步骤、需要授权的动作、验证证据，</div>
+<div class="caption" id="caption-220">以及失败时怎样停止。</div>
+<div class="caption" id="caption-221">它可以复用脚本，却不能隐藏不可逆行为。</div>
+<div class="caption" id="caption-222">发布、发消息、删除资源和生产写入仍然需要当前用户明确授权</div>
+<div class="caption" id="caption-223">。</div>
+<div class="caption" id="caption-224">Skill 的作用是复用流程知识，</div>
+<div class="caption" id="caption-225">不是扩大 Agent 权限，</div>
+<div class="caption" id="caption-226">更不是通过一份角色设定保证安全。</div>
+<div class="caption" id="caption-227">格式化、禁止危险路径、检查测试退出码、记录审计这些事情，</div>
+<div class="caption" id="caption-228">机器能够稳定判断，就不应只靠自然语言提醒。</div>
+<div class="caption" id="caption-229">Hook 可以在工具调用前拒绝生产域名，</div>
+<div class="caption" id="caption-230">在文件编辑后运行 Formatter，</div>
+<div class="caption" id="caption-231">在 Agent 停止前检查聚焦测试，</div>
+<div class="caption" id="caption-232">或者把命令、目录和退出码写进证据记录。</div>
+<div class="caption" id="caption-233">相同输入应得到相同处理。</div>
+<div class="caption" id="caption-234">Hook 自己也属于生产代码。</div>
+<div class="caption" id="caption-235">路径匹配可能遗漏，Shell 参数可能被注入，</div>
+<div class="caption" id="caption-236">昂贵检查会拖慢每次反馈，自动格式化还可能修改范围外文件。</div>
+<div class="caption" id="caption-237">因此它需要版本控制、测试、超时、清晰错误和合理逃生机制。</div>
+<div class="caption" id="caption-238">高风险组织政策更适合客户端沙箱、身份系统、CI 和分支保</div>
+<div class="caption" id="caption-239">护；仓库内 Hook 可以辅助，但不能成为唯一边界。</div>
+<div class="caption" id="caption-240">规则冲突有三类。</div>
+<div class="caption" id="caption-241">显式冲突，例如一处要求全测，另一处禁止耗时测试；</div>
+<div class="caption" id="caption-242">作用域冲突，例如根规则允许网络，高风险目录要求离线；</div>
+<div class="caption" id="caption-243">时间冲突，例如文档仍引用已经删除的构建脚本。</div>
+<div class="caption" id="caption-244">模型可能每次用不同方式调和，</div>
+<div class="caption" id="caption-245">于是团队看到的是“Agent 行为不稳定”。</div>
+<div class="caption" id="caption-246">治理方法是把规则当代码。</div>
+<div class="caption" id="caption-247">关键规则有责任团队和来源事故，命令在 CI 中定期执行，</div>
+<div class="caption" id="caption-248">路径移动时检查引用，产品语法升级时迁移，</div>
+<div class="caption" id="caption-249">长期未触发的例外重新评估。</div>
+<div class="caption" id="caption-250">规则变更应说明它想阻止什么、怎样验证有效、是否带来无关拒</div>
+<div class="caption" id="caption-251">绝。</div>
+<div class="caption" id="caption-252">只增不减会让规则库越来越权威地过期，</div>
+<div class="caption" id="caption-253">最终比没有说明更危险。</div>
+<div class="caption" id="caption-254">不是每次 Agent 失误都要新增规则。</div>
+<div class="caption" id="caption-255">先看错误是否重复，影响是否显著，是否能够由程序判断。</div>
+<div class="caption" id="caption-256">导入顺序错误交给 Formatter 或 Linter；</div>
+<div class="caption" id="caption-257">缺少测试步骤可以进入 Stop Hook 或 CI；</div>
+<div class="caption" id="caption-258">发布漏步骤适合更新发布 Skill；</div>
+<div class="caption" id="caption-259">危险命令进入权限策略；重复把领域逻辑放错层，</div>
+<div class="caption" id="caption-260">才适合在规则里补边界和正反示例。</div>
+<div class="caption" id="caption-261">一次罕见的需求误解，通常修正任务契约就够了。</div>
+<div class="caption" id="caption-262">规则越多，上下文成本和冲突概率越高。</div>
+<div class="caption" id="caption-263">新增以后还要观察相关错误率是否下降，</div>
+<div class="caption" id="caption-264">是否让大量正常任务被阻断。</div>
+<div class="caption" id="caption-265">真正成熟的知识闭环不是“出事就加一句”，</div>
+<div class="caption" id="caption-266">而是把稳定知识放进正确载体，把确定性问题交给确定性工具。</div>
+<div class="caption" id="caption-267">自然语言擅长表达需要判断的语义，</div>
+<div class="caption" id="caption-268">例如“优先复用现有领域模式”“修改公共接口前搜索消费者”</div>
+<div class="caption" id="caption-269">。</div>
+<div class="caption" id="caption-270">它能帮助 Agent 做出更好的首次选择，</div>
+<div class="caption" id="caption-271">却可能被上下文冲突、压缩或模型误解影响。</div>
+<div class="caption" id="caption-272">敏感文件、生产网络、凭据、分支合并和部署则不应依赖理解，</div>
+<div class="caption" id="caption-273">必须由文件系统、身份、沙箱、CI 和审批硬控制。</div>
+<div class="caption" id="caption-274">也不要把所有偏好升级成门禁。</div>
+<div class="caption" id="caption-275">命名、审美和局部设计存在合理例外，</div>
+<div class="caption" id="caption-276">僵硬脚本会阻断正常工作。</div>
+<div class="caption" id="caption-277">判断标准是失败是否可逆、破坏半径多大、能否程序判定、谁有</div>
+<div class="caption" id="caption-278">权批准例外。</div>
+<div class="caption" id="caption-279">软约束提高平均选择质量，硬控制限制最坏结果。</div>
+<div class="caption" id="caption-280">二者形成纵深，而不是互相替代。</div>
+<div class="caption" id="caption-281">当 Agent 结果异常，先找它在哪一步首次偏离。</div>
+<div class="caption" id="caption-282">那一轮读取了哪些文件，工具返回了什么，是否命中旧模块，</div>
+<div class="caption" id="caption-283">规则有没有冲突，非目标是否在压缩后消失，</div>
+<div class="caption" id="caption-284">命令在哪个目录运行，测试反馈是否过弱。</div>
+<div class="caption" id="caption-285">调试对象是当时的决策环境，不只是最后那段错误代码。</div>
+<div class="caption" id="caption-286">修复时缩小上下文，删除噪声，加入权威证据，</div>
+<div class="caption" id="caption-287">再设计一个小任务验证。</div>
+<div class="caption" id="caption-288">例如只要求追踪创建订单调用链，不允许编辑；</div>
+<div class="caption" id="caption-289">如果仍然读错模块，问题在仓库地图、路径作用域或搜索，</div>
+<div class="caption" id="caption-290">而不是实现 Prompt。</div>
+<div class="caption" id="caption-291">若小任务正确，再逐步开放代码和工具。</div>
+<div class="caption" id="caption-292">上下文问题只有通过可重复实验，</div>
+<div class="caption" id="caption-293">才会从“感觉模型不稳定”变成可以定位的工程缺陷。</div>
+<div class="caption" id="caption-294">健康的信息从任务、仓库和工具中创建，</div>
+<div class="caption" id="caption-295">经过检索与规则选择进入当前工作集，支持一次决策；</div>
+<div class="caption" id="caption-296">环境反馈验证或推翻结论；</div>
+<div class="caption" id="caption-297">稳定知识回写到测试、设计记录、AGENTS 点 md、R</div>
+<div class="caption" id="caption-298">ule 或 Skill；</div>
+<div class="caption" id="caption-299">临时日志、错误候选和过期权限随后退出。</div>
+<div class="caption" id="caption-300">系统持续清理和沉淀，而不是让会话无限增长。</div>
+<div class="caption" id="caption-301">这就是 Context Engineering 的核心：</div>
+<div class="caption" id="caption-302">不是让 Agent 知道一切，</div>
+<div class="caption" id="caption-303">而是让它在每一个决策点拥有足够、相关、可验证的信息。</div>
+<div class="caption" id="caption-304">任务决定目标，仓库保存长期事实，检索构建当前子图，</div>
+<div class="caption" id="caption-305">工具反馈校正轨迹，规则与 Skill 控制加载，</div>
+<div class="caption" id="caption-306">Hook 与权限守住边界。</div>
+<div class="caption" id="caption-307">做到这些，AI 编程就不再只是提示词试错，</div>
+<div class="caption" id="caption-308">而是一套能够观察、调试和持续改进的信息控制系统。</div></div>
+    <audio class="clip" id="narration" data-start="0" data-duration="1092.128" data-track-index="4" src="assets/audio/narration.wav"></audio>
+  </div>
+  <script>
+    const data={"title":"Context Engineering 实战：让 Agent 读到正确的信息","scenes":[{"index":0,"heading":"更多上下文为什么反而更差","narration":"很多团队第一次配置 Coding Agent，会把架构文档、全仓源码、编码规范、数据库 Schema、历史事故和所有工具一次性塞进去，希望模型“完全了解项目”。结果却可能更不稳定：旧文档与当前代码冲突，成功日志淹没真正根因，前端规则干扰后端任务，相似工具增加误选，最关键的一句“不要改数据库”反而不够突出。\n\n另一种极端是只给一句任务，让 Agent 自己猜。它可能搜到同名旧模块，把相似实现当成当前事实。Context Engineering 解决的不是怎样写一段更华丽的 Prompt，而是整个执行系统在每个决策点能看到什么、信任什么、能调用什么，以及信息何时应该退出。目标不是最大上下文，而是最小充分的有效工作集。","chapter":0,"kicker":"错误直觉","title":"把所有资料塞给 Agent，不会自动得到完整理解","type":"prompt","promptLabel":"CONTEXT INPUT","prompt":"架构文档 + 全仓源码 + 全量日志 + 所有工具","promptNote":"信息数量持续增加","responseLabel":"DECISION SIGNAL","response":"Low","questions":["旧文档与代码冲突","关键约束被日志淹没","相似工具增加误选"],"responseNote":"更多上下文也可能更差","stamp":"更多 ≠ 更相关","points":["目标是最小充分，不是最大装载","上下文质量决定 Agent 依据什么事实行动"],"start":0,"end":52.488,"duration":52.488},{"index":1,"heading":"上下文由五层信息组成","narration":"第一层是任务上下文：目标、范围、非目标和验收。第二层是仓库上下文：目录职责、构建命令、长期架构规则。第三层是代码上下文：当前实现、调用链、测试和 Diff。第四层是工具上下文：可以访问哪些系统，每个工具怎样调用，权限是什么。第五层是反馈上下文：编译、测试、日志、截图和 Review 结果。\n\n五层生命周期不同。仓库命令可能稳定数月，任务只持续一个分支，代码读取只服务几轮判断，失败日志下一轮就该被摘要，临时凭据在任务结束后必须撤销。如果把它们全部拼成一份永久超级 Prompt，信息会不断过期和冲突。上下文工程首先要承认：不同类型的事实，需要不同载体、作用域和退出机制。","chapter":0,"kicker":"五层结构","title":"任务、仓库、代码、工具和反馈共同组成决策环境","type":"figure","asset":"ep06/fig-01.png","points":["五层信息拥有不同生命周期","不能把所有内容当成永久 Prompt"],"assetFile":"assets/figures/scene-02.png","start":53.008,"end":106.936,"duration":53.928},{"index":2,"heading":"Prompt 只是上下文的一小部分","narration":"用户输入“实现订单取消”时，Agent 的下一步不只受这句话影响。系统安全指令限制访问范围，AGENTS 点 md 提供仓库命令，路径 Rule 说明领域状态放在哪里，当前 Git Diff 告诉它哪些文件已经变化，搜索结果与终端输出提供环境事实，工具 Schema 又决定它能采取哪些动作。Prompt 再精致，也无法修复错误工作目录和过期索引。\n\n所以优化顺序应当反过来：先确认权威事实从哪里来，环境与工具是否可用，当前任务有哪些决策空白；再设计怎样检索和验证；最后才优化表达方式。很多所谓 Prompt 技巧，只是改变同一份信息的排版。真正让 Agent 稳定的，是让正确证据在正确时机进入，并且能被后续反馈推翻或更新。","chapter":0,"kicker":"Prompt 边界","title":"Prompt 只定义当前表达，上下文决定可用事实与动作","type":"figure","asset":"ep06/fig-02.png","points":["规则、检索和工具结果都会改变决策","先校准事实来源，再优化措辞"],"assetFile":"assets/figures/scene-03.png","start":107.456,"end":159.536,"duration":52.08},{"index":3,"heading":"上下文预算怎样被消耗","narration":"上下文不是一块全部留给源码的空白窗口。系统指令和工具描述是固定成本，常驻仓库规则每轮加载，打开的代码和文档逐步增加，终端一次可能返回几千行，对话历史还会持续累积。达到限制前，Harness 也可能为了延迟和成本主动压缩。预算消耗并不只发生在你看到的聊天文本里。\n\nToken 数量也不是质量指标。两千字结构清晰、来源权威、直接改变当前决策的信息，通常比一万字重复日志更有价值。反复贴同一文件、完整保留成功构建输出、加载当前任务用不到的几十个工具，都会降低信号密度。把上下文想象成 CPU Cache 更合适：它保存当前工作集，权威知识仍在仓库或外部系统，需要时重新检索。","chapter":0,"kicker":"预算消耗","title":"固定指令、规则、代码、日志和历史共同竞争窗口","type":"figure","asset":"ep06/fig-03.png","points":["Token 数量不等于有效信号","成功日志和重复代码应及时退出"],"assetFile":"assets/figures/scene-04.png","start":160.056,"end":213.312,"duration":53.256},{"index":4,"heading":"从任务实体开始检索代码","narration":"以取消订单为例，任务天然包含 Order、状态、Repository、HTTP 和测试等实体。一个有效检索管线先看构建文件和目录，再搜索领域符号与路由，沿定义和引用追踪调用者，读取相邻测试和相似实现，最后把少量真正相关文件加入工作集。直接读取整个 src，只会把支付配置、部署脚本和无关示例一起带进来。\n\n搜索命中也不是事实终点。同名文件可能已经废弃，注释可能过时，语义检索可能找到另一个业务域。Agent 要用当前源码、调用者、测试、构建入口和 Git 状态交叉确认。对于公共接口，搜索消费者比只看定义更重要；对于错误行为，真实失败测试和 Trace 比注释更可靠。检索负责提出候选，证据负责决定信任。","chapter":1,"kicker":"检索管线","title":"从任务实体出发，沿定义、引用和测试逐步缩小","type":"figure","asset":"ep06/fig-04.png","points":["搜索命中是线索，不是事实终点","代码、测试和版本状态要交叉确认"],"assetFile":"assets/figures/scene-05.png","start":213.832,"end":270.136,"duration":56.304},{"index":5,"heading":"渐进披露怎样减少噪声","narration":"不是所有信息都要常驻。全仓共同的模块地图、关键命令和不可跨越边界可以放在根 AGENTS 点 md；后端、前端、迁移各自的差异用路径规则，只在相关文件被修改时加载；发布、数据库迁移、事故复盘这类低频复杂流程封装成 Skill，开始时只暴露名称和触发条件，真正使用时再读完整步骤。\n\n当前任务的代码通过搜索按需进入，遇到失败以后只加入相关日志和诊断。这样既能发现能力，又不会让每个简单改动携带整本手册。渐进披露不是单纯省 Token，它还能降低过期信息在错误时机影响决策的概率。越接近使用时才加载的内容，越容易验证它仍然适用。","chapter":1,"kicker":"渐进披露","title":"稳定规则常驻，局部知识和低频流程按需加载","type":"figure","asset":"ep06/fig-05.png","points":["信息越接近使用时机，越少干扰","Skill 暴露入口，细节触发后再读取"],"assetFile":"assets/figures/scene-06.png","start":270.656,"end":319.472,"duration":48.816},{"index":6,"heading":"订单取消需要怎样的最小工作集","narration":"这个示例的当前工作集并不大。任务契约给出行为与非目标；Controller 是 HTTP 入口，Service 编排取消用例，Order 与 OrderStatus 拥有领域状态，Repository 暴露按标识查询，Domain、Service 和 MockMvc 测试覆盖三层结果。支付配置、部署、认证和数据库迁移明确排除，因为它们不会改变当前实现判断。\n\n最小充分不等于一次固定文件清单。实现到异常映射时，Advice 会进入工作集；测试失败指出 Spring 对象图问题时，配置类才需要加入；如果 Review 发现公共接口影响其他实现者，再搜索消费者。工作集随着决策而变化，而不是随着仓库大小线性增长。明确“现在不用看什么”，与知道“应该看什么”同样重要。","chapter":1,"kicker":"最小工作集","title":"一次订单取消任务，只需要与当前决策相关的证据","type":"terminal","label":"WORKING SET / ORDER CANCELLATION","lines":["task: docs/task-contract.md","entry: OrderController.cancel(UUID)","use-case: OrderService.cancel(UUID)","domain: Order.cancel(), OrderStatus","port: OrderRepository.findById(UUID)","tests: OrderTest, OrderServiceTest, MockMvc","excluded: payment config, deployment, database migration"],"points":["工作集随决策变化，不随仓库大小线性增长","明确排除项也能节省搜索与误判"],"start":319.992,"end":372.336,"duration":52.344},{"index":7,"heading":"上下文污染怎样形成错误轨迹","narration":"污染可能来自错误用户描述、旧架构文档、无关日志、Prompt Injection，也可能来自 Agent 自己第一轮没有证据的推断。一旦“订单状态由 Service 管理”进入计划，后续代码和测试会围绕它形成自洽结构。会话越长，模型越倾向维护已建立的解释，于是每轮都合理，最终方向仍然错误。\n\n发现污染后，不要只是追加一句“请再仔细检查”。应该定位错误假设第一次出现的位置，删除或明确否定相关信息，补充权威代码和测试，必要时回退到干净 Git 节点或新会话。让模型在充满错误历史的上下文中自我纠正，往往比重建一个小而干净的工作集更昂贵。上下文工程也包括主动遗忘。","chapter":1,"kicker":"上下文污染","title":"错误假设进入计划后，会形成一条自洽但错误的轨迹","type":"figure","asset":"ep06/fig-06.png","points":["发现污染应定位首次错误输入","删除、回退和补权威证据优于继续追加"],"assetFile":"assets/figures/scene-08.png","start":372.856,"end":422.368,"duration":49.512},{"index":8,"heading":"压缩最容易丢失什么","narration":"长会话压缩通常能保留“我们要增加取消订单”和“当前测试通过十三个”，却可能丢掉“不要修改数据库”“PAID 不允许取消”“重复取消不能再次保存”以及“某个警告是预期行为”。否定条件和例外字数短，看起来不像主要摘要内容，但恰恰决定生产风险。\n\n关键约束因此要进入可重新读取的载体。业务行为写进测试和任务规格，架构取舍写进设计记录，构建命令写进仓库说明，当前执行节点写进计划或 handoff。摘要可以帮助续接，但不能成为唯一事实数据库。每次压缩后，Agent 都应该能够从仓库重建目标、边界、当前状态和验证命令，而不是依赖某段不可见的自动记忆。","chapter":1,"kicker":"压缩风险","title":"摘要最容易丢失否定条件、例外和证据边界","type":"figure","asset":"ep06/fig-07.png","points":["目标容易保留，非目标容易消失","关键约束要写入可重新读取的载体"],"assetFile":"assets/figures/scene-09.png","start":422.888,"end":471.392,"duration":48.504},{"index":9,"heading":"一个可靠 Handoff 应该保存什么","narration":"会话切换时，不要复制整段聊天，也不要只写“继续修复测试”。Handoff 应保存目标和非目标，已经核对的权威文件，确认决策及理由，修改过的文件与当前 Git 状态，通过和失败的命令及退出码，已经排除的错误线索，未解决风险，以及下一步唯一推荐动作。\n\n接手会话还要先复查环境。Git 状态可能被其他人改变，依赖可能更新，后台进程可能已经停止。Handoff 是启动索引，不是免检凭证。它的价值在于让新会话快速找到事实入口和决策边界，同时避免把大量已经失效的探索过程重新装入上下文。保存可验证状态，比保存完整叙述更可靠。","chapter":1,"kicker":"会话交接","title":"Handoff 是新会话的启动索引，不是聊天记录摘要","type":"code","label":"HANDOFF.MD","code":["goal / non-goals","authoritative files already checked","confirmed decisions and reasons","changed files and current git status","commands passed / failed with exit codes","unresolved risks and false leads","next single recommended action","verification to repeat before trusting this handoff"],"focus":[1,3,4,5,6,7,8],"points":["保留决策与证据，不复制全部聊天","接手者先验证环境，再信任交接结论"],"start":471.912,"end":519.072,"duration":47.16},{"index":10,"heading":"四类配置分别解决什么问题","narration":"Instructions 记录长期可见的行为边界和项目事实，例如依赖方向、关键命令、禁止跨层访问。Rules 也是自然语言知识，但更强调路径或条件作用域。Skills 封装低频、高步骤、可复用流程，可以带脚本、模板和检查表。Hooks 则由事件触发确定性程序，例如编辑后格式化、工具调用前拒绝敏感路径、停止前运行测试。\n\n一个简单判断是：需要模型理解语义，而且长期高频，放 Instruction 或 Rule；只在专项任务触发，放 Skill；必须每次执行且结果可以程序判断，交给 Hook、CI 或 Policy。把四者都写成一份巨型规则，会让低频手册常驻，让安全依赖概率模型，也让路径差异互相干扰。载体选择，本身就是上下文工程。","chapter":2,"kicker":"四类配置","title":"Instructions、Rules、Skills 与 Hooks 解决不同问题","type":"figure","asset":"ep07/fig-01.png","points":["语义知识、路径作用域、流程和门禁不能混为一谈","载体选错会制造噪声或安全空洞"],"assetFile":"assets/figures/scene-11.png","start":519.592,"end":573.64,"duration":54.048},{"index":11,"heading":"指令优先级必须明确","narration":"一个会话可能同时拥有组织安全政策、团队规范、仓库根说明、子目录规则、个人偏好和本轮任务。上层策略定义不可突破的边界，仓库规则记录项目事实，路径规则只约束局部实现，任务 Prompt 在允许范围内指定目标。它们不是字数越多优先级越高，也不应让模型根据语气现场投票。\n\n显式冲突必须由责任人消解。例如组织禁止访问生产，仓库文件不能因为写着“需要时直接连接”就覆盖；根规则要求全量测试，子目录又说不要运行耗时测试，就应明确什么阶段跑哪一组。若冲突只靠模型临场调和，同一任务在不同会话里可能产生不同结果。规则系统需要所有权，而不是更强硬的措辞。","chapter":2,"kicker":"优先级","title":"组织、团队、仓库、路径和任务要有明确覆盖关系","type":"figure","asset":"ep07/fig-02.png","points":["上层安全策略不能被仓库文件覆盖","冲突应由责任人消解，不让模型临场调解"],"assetFile":"assets/figures/scene-12.png","start":574.16,"end":625.712,"duration":51.552},{"index":12,"heading":"AGENTS.md 里应该写什么","narration":"根 AGENTS 点 md 适合记录系统是什么、模块怎样分工、关键构建与测试命令、必须遵守的架构方向、数据与安全边界，以及真实已知陷阱。这些信息长期、高频，又不容易只从单个文件推断，常驻成本有回报。每条命令都应该在当前环境真实运行，而不是从旧 Wiki 复制。\n\n不适合常驻的包括完整风格指南、能由 Formatter 和 Linter决定的格式、所有历史事故、第三方工具教程和偶尔一次的任务细节。附近代码已经清楚表达的命名风格，也不必再写几百行。好规则增加决策信息，差规则只是口号，例如“编写高质量代码”“充分测试”。把它们改成具体命令、边界和可观察条件，Agent 才知道怎样行动。","chapter":2,"kicker":"AGENTS.md","title":"根规则只记录长期、高频、难以从代码推断的信息","type":"figure","asset":"ep07/fig-03.png","points":["目录职责、关键命令与已知陷阱值得常驻","格式偏好优先交给代码和工具表达"],"assetFile":"assets/figures/scene-13.png","start":626.232,"end":678.216,"duration":51.984},{"index":13,"heading":"路径规则怎样减少无关上下文","narration":"Monorepo 里，后端可能要求 Java 版本、事务边界与 MockMvc，前端要求组件模式和浏览器 QA，迁移目录又要求可回滚脚本。如果三套规则全部常驻，每次改一个按钮也会携带数据库规范。路径规则让 backend 星号星号只加载后端约束，frontend 星号星号只加载 UI 约束，migrations 星号星号加载最严格的数据门禁。\n\n作用域也不能切得过碎。一个任务横跨 Controller、Domain 和部署配置时，Agent 需要看到跨模块依赖方向；公共契约影响多个消费者时，只加载当前文件附近规则会漏掉整体约束。根层保留真正全局原则，局部层记录实现差异，任务探索再把相关子树连接起来。规则分层应反映架构边界，而不是随意按文件夹堆叠。","chapter":2,"kicker":"路径规则","title":"让后端、前端和迁移规则只在相关路径进入上下文","type":"figure","asset":"ep07/fig-04.png","points":["作用域能显著降低无关规则成本","跨模块原则仍应留在根层"],"assetFile":"assets/figures/scene-14.png","start":678.736,"end":734.368,"duration":55.632},{"index":14,"heading":"Skill 为什么不是更长的 Prompt","narration":"发布、数据库迁移、事故复盘、跨平台 UI QA 不是每次编码都需要，却包含多步骤、脚本和门禁。Skill 先通过名称与简短描述暴露“什么时候使用”，触发以后再完整读取说明、参考资料、模板与工具。这样 Agent 可以发现能力，而低频细节不会污染普通任务。\n\n一个可维护 Skill 要说明适用与不适用条件、前置环境、顺序步骤、需要授权的动作、验证证据，以及失败时怎样停止。它可以复用脚本，却不能隐藏不可逆行为。发布、发消息、删除资源和生产写入仍然需要当前用户明确授权。Skill 的作用是复用流程知识，不是扩大 Agent 权限，更不是通过一份角色设定保证安全。","chapter":2,"kicker":"Skills","title":"低频、高步骤、可复用流程适合按需封装为 Skill","type":"figure","asset":"ep07/fig-05.png","points":["先暴露何时使用，触发后再加载完整步骤","Skill 不会自动扩大用户授权"],"assetFile":"assets/figures/scene-15.png","start":734.888,"end":784.424,"duration":49.536},{"index":15,"heading":"Hook 负责确定性门禁","narration":"格式化、禁止危险路径、检查测试退出码、记录审计这些事情，机器能够稳定判断，就不应只靠自然语言提醒。Hook 可以在工具调用前拒绝生产域名，在文件编辑后运行 Formatter，在 Agent 停止前检查聚焦测试，或者把命令、目录和退出码写进证据记录。相同输入应得到相同处理。\n\nHook 自己也属于生产代码。路径匹配可能遗漏，Shell 参数可能被注入，昂贵检查会拖慢每次反馈，自动格式化还可能修改范围外文件。因此它需要版本控制、测试、超时、清晰错误和合理逃生机制。高风险组织政策更适合客户端沙箱、身份系统、CI 和分支保护；仓库内 Hook 可以辅助，但不能成为唯一边界。","chapter":2,"kicker":"Hooks","title":"机器能够确定判断的要求，应交给程序门禁执行","type":"figure","asset":"ep07/fig-06.png","points":["格式、测试、安全和审计适合确定性检查","Hook 自身也需要测试、超时和清晰错误"],"assetFile":"assets/figures/scene-16.png","start":784.944,"end":837.768,"duration":52.824},{"index":16,"heading":"规则冲突和过期怎样治理","narration":"规则冲突有三类。显式冲突，例如一处要求全测，另一处禁止耗时测试；作用域冲突，例如根规则允许网络，高风险目录要求离线；时间冲突，例如文档仍引用已经删除的构建脚本。模型可能每次用不同方式调和，于是团队看到的是“Agent 行为不稳定”。\n\n治理方法是把规则当代码。关键规则有责任团队和来源事故，命令在 CI 中定期执行，路径移动时检查引用，产品语法升级时迁移，长期未触发的例外重新评估。规则变更应说明它想阻止什么、怎样验证有效、是否带来无关拒绝。只增不减会让规则库越来越权威地过期，最终比没有说明更危险。","chapter":3,"kicker":"规则冲突","title":"重复、作用域重叠和过期命令会产生不一致行为","type":"figure","asset":"ep07/fig-07.png","points":["规则要有所有者、来源和到期机制","不要用更强措辞掩盖真实冲突"],"assetFile":"assets/figures/scene-17.png","start":838.288,"end":887.944,"duration":49.656},{"index":17,"heading":"一次错误应该沉淀到哪里","narration":"不是每次 Agent 失误都要新增规则。先看错误是否重复，影响是否显著，是否能够由程序判断。导入顺序错误交给 Formatter 或 Linter；缺少测试步骤可以进入 Stop Hook 或 CI；发布漏步骤适合更新发布 Skill；危险命令进入权限策略；重复把领域逻辑放错层，才适合在规则里补边界和正反示例。\n\n一次罕见的需求误解，通常修正任务契约就够了。规则越多，上下文成本和冲突概率越高。新增以后还要观察相关错误率是否下降，是否让大量正常任务被阻断。真正成熟的知识闭环不是“出事就加一句”，而是把稳定知识放进正确载体，把确定性问题交给确定性工具。","chapter":3,"kicker":"知识沉淀","title":"错误是否进入规则，要看频率、影响和可程序化程度","type":"figure","asset":"ep07/fig-08.png","points":["确定性错误优先交给测试或 Linter","只有可复用语义知识才值得成为规则"],"assetFile":"assets/figures/scene-18.png","start":888.464,"end":937.256,"duration":48.792},{"index":18,"heading":"软约束与硬控制的边界","narration":"自然语言擅长表达需要判断的语义，例如“优先复用现有领域模式”“修改公共接口前搜索消费者”。它能帮助 Agent 做出更好的首次选择，却可能被上下文冲突、压缩或模型误解影响。敏感文件、生产网络、凭据、分支合并和部署则不应依赖理解，必须由文件系统、身份、沙箱、CI 和审批硬控制。\n\n也不要把所有偏好升级成门禁。命名、审美和局部设计存在合理例外，僵硬脚本会阻断正常工作。判断标准是失败是否可逆、破坏半径多大、能否程序判定、谁有权批准例外。软约束提高平均选择质量，硬控制限制最坏结果。二者形成纵深，而不是互相替代。","chapter":3,"kicker":"软硬边界","title":"自然语言帮助做出好选择，系统控制限制最坏结果","type":"figure","asset":"ep07/fig-09.png","points":["业务语义适合软约束，敏感动作必须硬控制","审美偏好不应机械升级为安全门禁"],"assetFile":"assets/figures/scene-19.png","start":937.776,"end":987.672,"duration":49.896},{"index":19,"heading":"Context Debugging 怎样做","narration":"当 Agent 结果异常，先找它在哪一步首次偏离。那一轮读取了哪些文件，工具返回了什么，是否命中旧模块，规则有没有冲突，非目标是否在压缩后消失，命令在哪个目录运行，测试反馈是否过弱。调试对象是当时的决策环境，不只是最后那段错误代码。\n\n修复时缩小上下文，删除噪声，加入权威证据，再设计一个小任务验证。例如只要求追踪创建订单调用链，不允许编辑；如果仍然读错模块，问题在仓库地图、路径作用域或搜索，而不是实现 Prompt。若小任务正确，再逐步开放代码和工具。上下文问题只有通过可重复实验，才会从“感觉模型不稳定”变成可以定位的工程缺陷。","chapter":3,"kicker":"Context Debugging","title":"从第一次偏离开始，重建 Agent 当时看到的信息","type":"figure","asset":"ep06/fig-08.png","points":["调试对象是决策环境，不只是最终回答","用缩小后的任务验证修正是否有效"],"assetFile":"assets/figures/scene-20.png","start":988.192,"end":1037.248,"duration":49.056},{"index":20,"heading":"上下文也有完整生命周期","narration":"健康的信息从任务、仓库和工具中创建，经过检索与规则选择进入当前工作集，支持一次决策；环境反馈验证或推翻结论；稳定知识回写到测试、设计记录、AGENTS 点 md、Rule 或 Skill；临时日志、错误候选和过期权限随后退出。系统持续清理和沉淀，而不是让会话无限增长。\n\n这就是 Context Engineering 的核心：不是让 Agent 知道一切，而是让它在每一个决策点拥有足够、相关、可验证的信息。任务决定目标，仓库保存长期事实，检索构建当前子图，工具反馈校正轨迹，规则与 Skill 控制加载，Hook 与权限守住边界。做到这些，AI 编程就不再只是提示词试错，而是一套能够观察、调试和持续改进的信息控制系统。","chapter":3,"kicker":"生命周期","title":"健康上下文会创建、选择、使用、验证、沉淀并退出","type":"figure","asset":"ep06/fig-09.png","points":["稳定知识回写仓库，临时噪声及时清理","让正确的信息在正确时机参与正确决策"],"assetFile":"assets/figures/scene-21.png","start":1037.768,"end":1092.128,"duration":54.36}],"captions":[{"start":0.05,"end":3.735,"text":"很多团队第一次配置 Coding Agent，"},{"start":3.735,"end":8.221,"text":"会把架构文档、全仓源码、编码规范、数据库 Schema、"},{"start":8.221,"end":10.784,"text":"历史事故和所有工具一次性塞进去，"},{"start":10.784,"end":12.867,"text":"希望模型“完全了解项目”。"},{"start":12.867,"end":16.692,"text":"结果却可能更不稳定：旧文档与当前代码冲突，"},{"start":16.692,"end":20.699,"text":"成功日志淹没真正根因，前端规则干扰后端任务，"},{"start":20.699,"end":22.339,"text":"相似工具增加误选，"},{"start":22.339,"end":26.164,"text":"最关键的一句“不要改数据库”反而不够突出。"},{"start":26.164,"end":30.355,"text":"另一种极端是只给一句任务，让 Agent 自己猜。"},{"start":30.355,"end":35.184,"text":"它可能搜到同名旧模块，把相似实现当成当前事实。"},{"start":35.184,"end":39.408,"text":"Context Engineering 解决的不是怎样写"},{"start":39.408,"end":41.519,"text":"一段更华丽的 Prompt，"},{"start":41.519,"end":45.743,"text":"而是整个执行系统在每个决策点能看到什么、信任什么、能调用"},{"start":45.743,"end":47.855,"text":"什么，以及信息何时应该退出。"},{"start":47.855,"end":52.438,"text":"目标不是最大上下文，而是最小充分的有效工作集。"},{"start":53.058,"end":57.615,"text":"第一层是任务上下文：目标、范围、非目标和验收。"},{"start":57.615,"end":63.106,"text":"第二层是仓库上下文：目录职责、构建命令、长期架构规则。"},{"start":63.106,"end":68.363,"text":"第三层是代码上下文：当前实现、调用链、测试和 Diff。"},{"start":68.363,"end":73.581,"text":"第四层是工具上下文：可以访问哪些系统，每个工具怎样调用，"},{"start":73.581,"end":74.699,"text":"权限是什么。"},{"start":74.699,"end":76.474,"text":"第五层是反馈上下文："},{"start":76.474,"end":80.557,"text":"编译、测试、日志、截图和 Review 结果。"},{"start":80.557,"end":82.603,"text":"五层生命周期不同。"},{"start":82.603,"end":86.527,"text":"仓库命令可能稳定数月，任务只持续一个分支，"},{"start":86.527,"end":91.197,"text":"代码读取只服务几轮判断，失败日志下一轮就该被摘要，"},{"start":91.197,"end":94,"text":"临时凭据在任务结束后必须撤销。"},{"start":94,"end":98.103,"text":"如果把它们全部拼成一份永久超级 Prompt，"},{"start":98.103,"end":100.066,"text":"信息会不断过期和冲突。"},{"start":100.066,"end":103.772,"text":"上下文工程首先要承认：不同类型的事实，"},{"start":103.772,"end":106.892,"text":"需要不同载体、作用域和退出机制。"},{"start":107.506,"end":109.72,"text":"用户输入“实现订单取消”时，"},{"start":109.72,"end":112.725,"text":"Agent 的下一步不只受这句话影响。"},{"start":112.725,"end":114.724,"text":"系统安全指令限制访问范围，"},{"start":114.724,"end":117.647,"text":"AGENTS 点 md 提供仓库命令，"},{"start":117.647,"end":120.569,"text":"路径 Rule 说明领域状态放在哪里，"},{"start":120.569,"end":124.26,"text":"当前 Git Diff 告诉它哪些文件已经变化，"},{"start":124.26,"end":126.721,"text":"搜索结果与终端输出提供环境事实，"},{"start":126.721,"end":130.105,"text":"工具 Schema 又决定它能采取哪些动作。"},{"start":130.105,"end":134.749,"text":"Prompt 再精致，也无法修复错误工作目录和过期索引。"},{"start":134.749,"end":139.468,"text":"所以优化顺序应当反过来：先确认权威事实从哪里来，"},{"start":139.468,"end":143.794,"text":"环境与工具是否可用，当前任务有哪些决策空白；"},{"start":143.794,"end":147.923,"text":"再设计怎样检索和验证；最后才优化表达方式。"},{"start":147.923,"end":152.151,"text":"很多所谓 Prompt 技巧，只是改变同一份信息的排版。"},{"start":152.151,"end":157.053,"text":"真正让 Agent 稳定的，是让正确证据在正确时机进入，"},{"start":157.053,"end":159.504,"text":"并且能被后续反馈推翻或更新。"},{"start":160.106,"end":163.769,"text":"上下文不是一块全部留给源码的空白窗口。"},{"start":163.769,"end":168.939,"text":"系统指令和工具描述是固定成本，常驻仓库规则每轮加载，"},{"start":168.939,"end":173.91,"text":"打开的代码和文档逐步增加，终端一次可能返回几千行，"},{"start":173.91,"end":176.097,"text":"对话历史还会持续累积。"},{"start":176.097,"end":177.104,"text":"达到限制前，"},{"start":177.104,"end":180.962,"text":"Harness 也可能为了延迟和成本主动压缩。"},{"start":180.962,"end":184.725,"text":"预算消耗并不只发生在你看到的聊天文本里。"},{"start":184.725,"end":187.408,"text":"Token 数量也不是质量指标。"},{"start":187.408,"end":192.486,"text":"两千字结构清晰、来源权威、直接改变当前决策的信息，"},{"start":192.486,"end":195.533,"text":"通常比一万字重复日志更有价值。"},{"start":195.533,"end":200.798,"text":"反复贴同一文件、完整保留成功构建输出、加载当前任务用不到"},{"start":200.798,"end":203.806,"text":"的几十个工具，都会降低信号密度。"},{"start":203.806,"end":207.733,"text":"把上下文想象成 CPU Cache 更合适："},{"start":207.733,"end":211.838,"text":"它保存当前工作集，权威知识仍在仓库或外部系统，"},{"start":211.838,"end":213.266,"text":"需要时重新检索。"},{"start":213.882,"end":215.171,"text":"以取消订单为例，"},{"start":215.171,"end":219.682,"text":"任务天然包含 Order、状态、Repository、H"},{"start":219.682,"end":221.454,"text":"TTP 和测试等实体。"},{"start":221.454,"end":225.179,"text":"一个有效检索管线先看构建文件和目录，"},{"start":225.179,"end":229.938,"text":"再搜索领域符号与路由，沿定义和引用追踪调用者，"},{"start":229.938,"end":232.421,"text":"读取相邻测试和相似实现，"},{"start":232.421,"end":235.939,"text":"最后把少量真正相关文件加入工作集。"},{"start":235.939,"end":238.088,"text":"直接读取整个 src，"},{"start":238.088,"end":242.582,"text":"只会把支付配置、部署脚本和无关示例一起带进来。"},{"start":242.582,"end":245.278,"text":"搜索命中也不是事实终点。"},{"start":245.278,"end":248.6,"text":"同名文件可能已经废弃，注释可能过时，"},{"start":248.6,"end":251.369,"text":"语义检索可能找到另一个业务域。"},{"start":251.369,"end":256.089,"text":"Agent 要用当前源码、调用者、测试、构建入口和 Gi"},{"start":256.089,"end":257.606,"text":"t 状态交叉确认。"},{"start":257.606,"end":262.634,"text":"对于公共接口，搜索消费者比只看定义更重要；对于错误行为，"},{"start":262.634,"end":266.405,"text":"真实失败测试和 Trace 比注释更可靠。"},{"start":266.405,"end":270.082,"text":"检索负责提出候选，证据负责决定信任。"},{"start":270.706,"end":272.972,"text":"不是所有信息都要常驻。"},{"start":272.972,"end":278.157,"text":"全仓共同的模块地图、关键命令和不可跨越边界可以放在根 A"},{"start":278.157,"end":280.194,"text":"GENTS 点 md；"},{"start":280.194,"end":283.712,"text":"后端、前端、迁移各自的差异用路径规则，"},{"start":283.712,"end":286.12,"text":"只在相关文件被修改时加载；"},{"start":286.12,"end":291.305,"text":"发布、数据库迁移、事故复盘这类低频复杂流程封装成 Ski"},{"start":291.305,"end":294.453,"text":"ll，开始时只暴露名称和触发条件，"},{"start":294.453,"end":296.675,"text":"真正使用时再读完整步骤。"},{"start":296.675,"end":299.658,"text":"当前任务的代码通过搜索按需进入，"},{"start":299.658,"end":302.827,"text":"遇到失败以后只加入相关日志和诊断。"},{"start":302.827,"end":307.998,"text":"这样既能发现能力，又不会让每个简单改动携带整本手册。"},{"start":307.998,"end":310.826,"text":"渐进披露不是单纯省 Token，"},{"start":310.826,"end":314.714,"text":"它还能降低过期信息在错误时机影响决策的概率。"},{"start":314.714,"end":319.432,"text":"越接近使用时才加载的内容，越容易验证它仍然适用。"},{"start":320.042,"end":322.786,"text":"这个示例的当前工作集并不大。"},{"start":322.786,"end":324.421,"text":"任务契约给出行为与非目标；"},{"start":324.421,"end":327.063,"text":"Controller 是 HTTP 入口，"},{"start":327.063,"end":328.95,"text":"Service 编排取消用例，"},{"start":328.95,"end":332.346,"text":"Order 与 OrderStatus 拥有领域状态，"},{"start":332.346,"end":334.736,"text":"Repository 暴露按标识查询，"},{"start":334.736,"end":338.258,"text":"Domain、Service 和 MockMvc 测试覆"},{"start":338.258,"end":339.013,"text":"盖三层结果。"},{"start":339.013,"end":343.223,"text":"支付配置、部署、认证和数据库迁移明确排除，"},{"start":343.223,"end":346.231,"text":"因为它们不会改变当前实现判断。"},{"start":346.231,"end":349.638,"text":"最小充分不等于一次固定文件清单。"},{"start":349.638,"end":353.339,"text":"实现到异常映射时，Advice 会进入工作集；"},{"start":353.339,"end":356.718,"text":"测试失败指出 Spring 对象图问题时，"},{"start":356.718,"end":358.167,"text":"配置类才需要加入；"},{"start":358.167,"end":362.029,"text":"如果 Review 发现公共接口影响其他实现者，"},{"start":362.029,"end":363.155,"text":"再搜索消费者。"},{"start":363.155,"end":368.131,"text":"工作集随着决策而变化，而不是随着仓库大小线性增长。"},{"start":368.131,"end":372.285,"text":"明确“现在不用看什么”，与知道“应该看什么”同样重要。"},{"start":372.906,"end":376.883,"text":"污染可能来自错误用户描述、旧架构文档、无关日志、Prom"},{"start":376.883,"end":378.729,"text":"pt Injection，"},{"start":378.729,"end":382.28,"text":"也可能来自 Agent 自己第一轮没有证据的推断。"},{"start":382.28,"end":386.377,"text":"一旦“订单状态由 Service 管理”进入计划，"},{"start":386.377,"end":389.326,"text":"后续代码和测试会围绕它形成自洽结构。"},{"start":389.326,"end":394.648,"text":"会话越长，模型越倾向维护已建立的解释，于是每轮都合理，"},{"start":394.648,"end":396.422,"text":"最终方向仍然错误。"},{"start":396.422,"end":400.417,"text":"发现污染后，不要只是追加一句“请再仔细检查”。"},{"start":400.417,"end":403.62,"text":"应该定位错误假设第一次出现的位置，"},{"start":403.62,"end":407.764,"text":"删除或明确否定相关信息，补充权威代码和测试，"},{"start":407.764,"end":411.532,"text":"必要时回退到干净 Git 节点或新会话。"},{"start":411.532,"end":415.535,"text":"让模型在充满错误历史的上下文中自我纠正，"},{"start":415.535,"end":419.338,"text":"往往比重建一个小而干净的工作集更昂贵。"},{"start":419.338,"end":422.329,"text":"上下文工程也包括主动遗忘。"},{"start":422.938,"end":427.339,"text":"长会话压缩通常能保留“我们要增加取消订单”和“当前测试通"},{"start":427.339,"end":428.282,"text":"过十三个”，"},{"start":428.282,"end":432.682,"text":"却可能丢掉“不要修改数据库”“PAID 不允许取消”“重"},{"start":432.682,"end":436.454,"text":"复取消不能再次保存”以及“某个警告是预期行为”。"},{"start":436.454,"end":441.015,"text":"否定条件和例外字数短，看起来不像主要摘要内容，"},{"start":441.015,"end":442.998,"text":"但恰恰决定生产风险。"},{"start":442.998,"end":446.76,"text":"关键约束因此要进入可重新读取的载体。"},{"start":446.76,"end":451.367,"text":"业务行为写进测试和任务规格，架构取舍写进设计记录，"},{"start":451.367,"end":453.394,"text":"构建命令写进仓库说明，"},{"start":453.394,"end":457.079,"text":"当前执行节点写进计划或 handoff。"},{"start":457.079,"end":461.319,"text":"摘要可以帮助续接，但不能成为唯一事实数据库。"},{"start":461.319,"end":462.434,"text":"每次压缩后，"},{"start":462.434,"end":467.639,"text":"Agent 都应该能够从仓库重建目标、边界、当前状态和验"},{"start":467.639,"end":471.356,"text":"证命令，而不是依赖某段不可见的自动记忆。"},{"start":471.962,"end":474.687,"text":"会话切换时，不要复制整段聊天，"},{"start":474.687,"end":477.23,"text":"也不要只写“继续修复测试”。"},{"start":477.23,"end":481.929,"text":"Handoff 应保存目标和非目标，已经核对的权威文件，"},{"start":481.929,"end":486.124,"text":"确认决策及理由，修改过的文件与当前 Git 状态，"},{"start":486.124,"end":489.983,"text":"通过和失败的命令及退出码，已经排除的错误线索，"},{"start":489.983,"end":493.004,"text":"未解决风险，以及下一步唯一推荐动作。"},{"start":493.004,"end":495.799,"text":"接手会话还要先复查环境。"},{"start":495.799,"end":499.663,"text":"Git 状态可能被其他人改变，依赖可能更新，"},{"start":499.663,"end":501.595,"text":"后台进程可能已经停止。"},{"start":501.595,"end":504.806,"text":"Handoff 是启动索引，不是免检凭证。"},{"start":504.806,"end":509.946,"text":"它的价值在于让新会话快速找到事实入口和决策边界，"},{"start":509.946,"end":515.087,"text":"同时避免把大量已经失效的探索过程重新装入上下文。"},{"start":515.087,"end":519.021,"text":"保存可验证状态，比保存完整叙述更可靠。"},{"start":519.642,"end":524.193,"text":"Instructions 记录长期可见的行为边界和项目事"},{"start":524.193,"end":527.606,"text":"实，例如依赖方向、关键命令、禁止跨层访问。"},{"start":527.606,"end":532.618,"text":"Rules 也是自然语言知识，但更强调路径或条件作用域。"},{"start":532.618,"end":536.577,"text":"Skills 封装低频、高步骤、可复用流程，"},{"start":536.577,"end":538.917,"text":"可以带脚本、模板和检查表。"},{"start":538.917,"end":542.329,"text":"Hooks 则由事件触发确定性程序，"},{"start":542.329,"end":547.637,"text":"例如编辑后格式化、工具调用前拒绝敏感路径、停止前运行测试"},{"start":547.637,"end":547.827,"text":"。"},{"start":547.827,"end":551.347,"text":"一个简单判断是：需要模型理解语义，而且长期高频，"},{"start":551.347,"end":554.428,"text":"放 Instruction 或 Rule；"},{"start":554.428,"end":556.921,"text":"只在专项任务触发，放 Skill；"},{"start":556.921,"end":559.268,"text":"必须每次执行且结果可以程序判断，"},{"start":559.268,"end":562.202,"text":"交给 Hook、CI 或 Policy。"},{"start":562.202,"end":566.409,"text":"把四者都写成一份巨型规则，会让低频手册常驻，"},{"start":566.409,"end":570.425,"text":"让安全依赖概率模型，也让路径差异互相干扰。"},{"start":570.425,"end":573.611,"text":"载体选择，本身就是上下文工程。"},{"start":574.21,"end":579.871,"text":"一个会话可能同时拥有组织安全政策、团队规范、仓库根说明、"},{"start":579.871,"end":583.106,"text":"子目录规则、个人偏好和本轮任务。"},{"start":583.106,"end":587.559,"text":"上层策略定义不可突破的边界，仓库规则记录项目事实，"},{"start":587.559,"end":589.696,"text":"路径规则只约束局部实现，"},{"start":589.696,"end":593.436,"text":"任务 Prompt 在允许范围内指定目标。"},{"start":593.436,"end":596.276,"text":"它们不是字数越多优先级越高，"},{"start":596.276,"end":599.319,"text":"也不应让模型根据语气现场投票。"},{"start":599.319,"end":602.015,"text":"显式冲突必须由责任人消解。"},{"start":602.015,"end":604.121,"text":"例如组织禁止访问生产，"},{"start":604.121,"end":608.523,"text":"仓库文件不能因为写着“需要时直接连接”就覆盖；"},{"start":608.523,"end":613.118,"text":"根规则要求全量测试，子目录又说不要运行耗时测试，"},{"start":613.118,"end":615.606,"text":"就应明确什么阶段跑哪一组。"},{"start":615.606,"end":618.011,"text":"若冲突只靠模型临场调和，"},{"start":618.011,"end":621.819,"text":"同一任务在不同会话里可能产生不同结果。"},{"start":621.819,"end":625.667,"text":"规则系统需要所有权，而不是更强硬的措辞。"},{"start":626.282,"end":631.257,"text":"根 AGENTS 点 md 适合记录系统是什么、模块怎样"},{"start":631.257,"end":636.232,"text":"分工、关键构建与测试命令、必须遵守的架构方向、数据与安全"},{"start":636.232,"end":638.364,"text":"边界，以及真实已知陷阱。"},{"start":638.364,"end":643.083,"text":"这些信息长期、高频，又不容易只从单个文件推断，"},{"start":643.083,"end":644.724,"text":"常驻成本有回报。"},{"start":644.724,"end":647.762,"text":"每条命令都应该在当前环境真实运行，"},{"start":647.762,"end":650.263,"text":"而不是从旧 Wiki 复制。"},{"start":650.263,"end":654.632,"text":"不适合常驻的包括完整风格指南、能由 Formatter "},{"start":654.632,"end":659.001,"text":"和 Linter决定的格式、所有历史事故、第三方工具教程"},{"start":659.001,"end":660.717,"text":"和偶尔一次的任务细节。"},{"start":660.717,"end":665.619,"text":"附近代码已经清楚表达的命名风格，也不必再写几百行。"},{"start":665.619,"end":668.842,"text":"好规则增加决策信息，差规则只是口号，"},{"start":668.842,"end":672.065,"text":"例如“编写高质量代码”“充分测试”。"},{"start":672.065,"end":675.579,"text":"把它们改成具体命令、边界和可观察条件，"},{"start":675.579,"end":678.168,"text":"Agent 才知道怎样行动。"},{"start":678.786,"end":680.581,"text":"Monorepo 里，"},{"start":680.581,"end":685.151,"text":"后端可能要求 Java 版本、事务边界与 MockMvc"},{"start":685.151,"end":687.925,"text":"，前端要求组件模式和浏览器 QA，"},{"start":687.925,"end":690.047,"text":"迁移目录又要求可回滚脚本。"},{"start":690.047,"end":695.463,"text":"如果三套规则全部常驻，每次改一个按钮也会携带数据库规范。"},{"start":695.463,"end":699.198,"text":"路径规则让 backend 星号星号只加载后端约束，"},{"start":699.198,"end":702.501,"text":"frontend 星号星号只加载 UI 约束，"},{"start":702.501,"end":706.236,"text":"migrations 星号星号加载最严格的数据门禁。"},{"start":706.236,"end":708.736,"text":"作用域也不能切得过碎。"},{"start":708.736,"end":713.31,"text":"一个任务横跨 Controller、Domain 和部署"},{"start":713.31,"end":716.903,"text":"配置时，Agent 需要看到跨模块依赖方向；"},{"start":716.903,"end":719.027,"text":"公共契约影响多个消费者时，"},{"start":719.027,"end":722.13,"text":"只加载当前文件附近规则会漏掉整体约束。"},{"start":722.13,"end":726.219,"text":"根层保留真正全局原则，局部层记录实现差异，"},{"start":726.219,"end":729.14,"text":"任务探索再把相关子树连接起来。"},{"start":729.14,"end":734.336,"text":"规则分层应反映架构边界，而不是随意按文件夹堆叠。"},{"start":734.938,"end":740.245,"text":"发布、数据库迁移、事故复盘、跨平台 UI QA 不是每次"},{"start":740.245,"end":743.846,"text":"编码都需要，却包含多步骤、脚本和门禁。"},{"start":743.846,"end":748.412,"text":"Skill 先通过名称与简短描述暴露“什么时候使用”，"},{"start":748.412,"end":752.302,"text":"触发以后再完整读取说明、参考资料、模板与工具。"},{"start":752.302,"end":754.883,"text":"这样 Agent 可以发现能力，"},{"start":754.883,"end":757.142,"text":"而低频细节不会污染普通任务。"},{"start":757.142,"end":762.072,"text":"一个可维护 Skill 要说明适用与不适用条件、前置环境"},{"start":762.072,"end":765.418,"text":"、顺序步骤、需要授权的动作、验证证据，"},{"start":765.418,"end":767.179,"text":"以及失败时怎样停止。"},{"start":767.179,"end":770.929,"text":"它可以复用脚本，却不能隐藏不可逆行为。"},{"start":770.929,"end":776.975,"text":"发布、发消息、删除资源和生产写入仍然需要当前用户明确授权"},{"start":776.975,"end":777.191,"text":"。"},{"start":777.191,"end":779.789,"text":"Skill 的作用是复用流程知识，"},{"start":779.789,"end":781.928,"text":"不是扩大 Agent 权限，"},{"start":781.928,"end":784.373,"text":"更不是通过一份角色设定保证安全。"},{"start":784.994,"end":790.491,"text":"格式化、禁止危险路径、检查测试退出码、记录审计这些事情，"},{"start":790.491,"end":794.613,"text":"机器能够稳定判断，就不应只靠自然语言提醒。"},{"start":794.613,"end":798.009,"text":"Hook 可以在工具调用前拒绝生产域名，"},{"start":798.009,"end":801.235,"text":"在文件编辑后运行 Formatter，"},{"start":801.235,"end":804.291,"text":"在 Agent 停止前检查聚焦测试，"},{"start":804.291,"end":807.517,"text":"或者把命令、目录和退出码写进证据记录。"},{"start":807.517,"end":810.225,"text":"相同输入应得到相同处理。"},{"start":810.225,"end":812.921,"text":"Hook 自己也属于生产代码。"},{"start":812.921,"end":816.84,"text":"路径匹配可能遗漏，Shell 参数可能被注入，"},{"start":816.84,"end":821.61,"text":"昂贵检查会拖慢每次反馈，自动格式化还可能修改范围外文件。"},{"start":821.61,"end":827.848,"text":"因此它需要版本控制、测试、超时、清晰错误和合理逃生机制。"},{"start":827.848,"end":832.969,"text":"高风险组织政策更适合客户端沙箱、身份系统、CI 和分支保"},{"start":832.969,"end":837.725,"text":"护；仓库内 Hook 可以辅助，但不能成为唯一边界。"},{"start":838.338,"end":840.212,"text":"规则冲突有三类。"},{"start":840.212,"end":845.146,"text":"显式冲突，例如一处要求全测，另一处禁止耗时测试；"},{"start":845.146,"end":850.492,"text":"作用域冲突，例如根规则允许网络，高风险目录要求离线；"},{"start":850.492,"end":855.015,"text":"时间冲突，例如文档仍引用已经删除的构建脚本。"},{"start":855.015,"end":857.322,"text":"模型可能每次用不同方式调和，"},{"start":857.322,"end":860.947,"text":"于是团队看到的是“Agent 行为不稳定”。"},{"start":860.947,"end":863.814,"text":"治理方法是把规则当代码。"},{"start":863.814,"end":869.428,"text":"关键规则有责任团队和来源事故，命令在 CI 中定期执行，"},{"start":869.428,"end":873.438,"text":"路径移动时检查引用，产品语法升级时迁移，"},{"start":873.438,"end":876.045,"text":"长期未触发的例外重新评估。"},{"start":876.045,"end":881.581,"text":"规则变更应说明它想阻止什么、怎样验证有效、是否带来无关拒"},{"start":881.581,"end":881.976,"text":"绝。"},{"start":881.976,"end":885.642,"text":"只增不减会让规则库越来越权威地过期，"},{"start":885.642,"end":887.883,"text":"最终比没有说明更危险。"},{"start":888.514,"end":891.65,"text":"不是每次 Agent 失误都要新增规则。"},{"start":891.65,"end":896.834,"text":"先看错误是否重复，影响是否显著，是否能够由程序判断。"},{"start":896.834,"end":901.248,"text":"导入顺序错误交给 Formatter 或 Linter；"},{"start":901.248,"end":905.347,"text":"缺少测试步骤可以进入 Stop Hook 或 CI；"},{"start":905.347,"end":908.185,"text":"发布漏步骤适合更新发布 Skill；"},{"start":908.185,"end":911.654,"text":"危险命令进入权限策略；重复把领域逻辑放错层，"},{"start":911.654,"end":914.176,"text":"才适合在规则里补边界和正反示例。"},{"start":914.176,"end":918.392,"text":"一次罕见的需求误解，通常修正任务契约就够了。"},{"start":918.392,"end":922.093,"text":"规则越多，上下文成本和冲突概率越高。"},{"start":922.093,"end":925.473,"text":"新增以后还要观察相关错误率是否下降，"},{"start":925.473,"end":927.914,"text":"是否让大量正常任务被阻断。"},{"start":927.914,"end":931.789,"text":"真正成熟的知识闭环不是“出事就加一句”，"},{"start":931.789,"end":937.215,"text":"而是把稳定知识放进正确载体，把确定性问题交给确定性工具。"},{"start":937.826,"end":940.619,"text":"自然语言擅长表达需要判断的语义，"},{"start":940.619,"end":945.505,"text":"例如“优先复用现有领域模式”“修改公共接口前搜索消费者”"},{"start":945.505,"end":945.68,"text":"。"},{"start":945.68,"end":949.503,"text":"它能帮助 Agent 做出更好的首次选择，"},{"start":949.503,"end":953.143,"text":"却可能被上下文冲突、压缩或模型误解影响。"},{"start":953.143,"end":958.91,"text":"敏感文件、生产网络、凭据、分支合并和部署则不应依赖理解，"},{"start":958.91,"end":963.854,"text":"必须由文件系统、身份、沙箱、CI 和审批硬控制。"},{"start":963.854,"end":966.893,"text":"也不要把所有偏好升级成门禁。"},{"start":966.893,"end":970.528,"text":"命名、审美和局部设计存在合理例外，"},{"start":970.528,"end":973.094,"text":"僵硬脚本会阻断正常工作。"},{"start":973.094,"end":978.766,"text":"判断标准是失败是否可逆、破坏半径多大、能否程序判定、谁有"},{"start":978.766,"end":979.981,"text":"权批准例外。"},{"start":979.981,"end":984.467,"text":"软约束提高平均选择质量，硬控制限制最坏结果。"},{"start":984.467,"end":987.628,"text":"二者形成纵深，而不是互相替代。"},{"start":988.242,"end":992.309,"text":"当 Agent 结果异常，先找它在哪一步首次偏离。"},{"start":992.309,"end":997.187,"text":"那一轮读取了哪些文件，工具返回了什么，是否命中旧模块，"},{"start":997.187,"end":1000.8,"text":"规则有没有冲突，非目标是否在压缩后消失，"},{"start":1000.8,"end":1004.233,"text":"命令在哪个目录运行，测试反馈是否过弱。"},{"start":1004.233,"end":1009.196,"text":"调试对象是当时的决策环境，不只是最后那段错误代码。"},{"start":1009.196,"end":1013.282,"text":"修复时缩小上下文，删除噪声，加入权威证据，"},{"start":1013.282,"end":1015.422,"text":"再设计一个小任务验证。"},{"start":1015.422,"end":1019.299,"text":"例如只要求追踪创建订单调用链，不允许编辑；"},{"start":1019.299,"end":1024.1,"text":"如果仍然读错模块，问题在仓库地图、路径作用域或搜索，"},{"start":1024.1,"end":1026.5,"text":"而不是实现 Prompt。"},{"start":1026.5,"end":1030.312,"text":"若小任务正确，再逐步开放代码和工具。"},{"start":1030.312,"end":1032.965,"text":"上下文问题只有通过可重复实验，"},{"start":1032.965,"end":1037.211,"text":"才会从“感觉模型不稳定”变成可以定位的工程缺陷。"},{"start":1037.818,"end":1041.111,"text":"健康的信息从任务、仓库和工具中创建，"},{"start":1041.111,"end":1045.503,"text":"经过检索与规则选择进入当前工作集，支持一次决策；"},{"start":1045.503,"end":1047.698,"text":"环境反馈验证或推翻结论；"},{"start":1047.698,"end":1052.821,"text":"稳定知识回写到测试、设计记录、AGENTS 点 md、R"},{"start":1052.821,"end":1055.017,"text":"ule 或 Skill；"},{"start":1055.017,"end":1058.493,"text":"临时日志、错误候选和过期权限随后退出。"},{"start":1058.493,"end":1063.211,"text":"系统持续清理和沉淀，而不是让会话无限增长。"},{"start":1063.211,"end":1066.976,"text":"这就是 Context Engineering 的核心："},{"start":1066.976,"end":1068.992,"text":"不是让 Agent 知道一切，"},{"start":1068.992,"end":1072.488,"text":"而是让它在每一个决策点拥有足够、相关、可验证的信息。"},{"start":1072.488,"end":1076.915,"text":"任务决定目标，仓库保存长期事实，检索构建当前子图，"},{"start":1076.915,"end":1081.166,"text":"工具反馈校正轨迹，规则与 Skill 控制加载，"},{"start":1081.166,"end":1083.468,"text":"Hook 与权限守住边界。"},{"start":1083.468,"end":1087.488,"text":"做到这些，AI 编程就不再只是提示词试错，"},{"start":1087.488,"end":1092.083,"text":"而是一套能够观察、调试和持续改进的信息控制系统。"}],"duration":1092.128,"audio":"assets/audio/narration.wav"};
+    const tl=gsap.timeline({paused:true});
+    const entrancePatterns=[
+      {x:-32,y:0,scale:1,opacity:0,ease:"power3.out",duration:.62},
+      {x:28,y:0,scale:1,opacity:0,ease:"expo.out",duration:.48},
+      {x:0,y:24,scale:.985,opacity:0,ease:"back.out(1.18)",duration:.68},
+      {x:0,y:-18,scale:1,opacity:0,ease:"sine.out",duration:.54},
+      {x:0,y:0,scale:.94,opacity:0,ease:"power4.out",duration:.42}
+    ];
+    const hardIncoming=new Set([1,7]);
+    data.scenes.forEach((scene,index)=>{
+      const sceneEl=document.querySelector("#scene-"+index);
+      const entranceStart=scene.start+.12;
+      const anims=[...sceneEl.querySelectorAll(".anim")];
+      anims.forEach((el,itemIndex)=>{
+        const pattern=entrancePatterns[itemIndex%entrancePatterns.length];
+        tl.fromTo(el,{x:pattern.x,y:pattern.y,scale:pattern.scale,opacity:0},{x:0,y:0,scale:1,opacity:1,duration:pattern.duration,ease:pattern.ease,immediateRender:false},entranceStart+Math.min(itemIndex*.028,.44));
+      });
+      const grid=sceneEl.querySelector(".grid-field");
+      const visibleDuration=(data.scenes[index+1]?.start??data.duration)-scene.start;
+      tl.fromTo(grid,{x:0,y:0},{x:24,y:14,duration:visibleDuration,ease:"none",immediateRender:false},scene.start);
+      const image=sceneEl.querySelector(".figure-image");
+      if(image){
+        tl.fromTo(image,{scale:1},{scale:1.035,duration:visibleDuration,ease:"none",immediateRender:false},scene.start);
+      }
+      if(index>=data.scenes.length-1) return;
+      const next=data.scenes[index+1];
+      const nextEl=document.querySelector("#scene-"+(index+1));
+      if(hardIncoming.has(index+1)){
+        tl.set(sceneEl,{opacity:0,visibility:"hidden"},next.start);
+        tl.set(nextEl,{opacity:1,visibility:"visible",x:0,y:0,filter:"blur(0px)",scale:1},next.start);
+      }else if(next.chapter!==scene.chapter){
+        const T=next.start-.52;
+        tl.to(sceneEl,{filter:"blur(14px)",scale:1.04,opacity:0,duration:.42,ease:"power2.in",overwrite:"auto"},T);
+        tl.fromTo(nextEl,{filter:"blur(14px)",scale:.96,opacity:0,visibility:"visible"},{filter:"blur(0px)",scale:1,opacity:1,duration:.42,ease:"power2.out",immediateRender:false,overwrite:"auto"},T+.10);
+        tl.set(sceneEl,{opacity:0,visibility:"hidden"},next.start);
+      }else{
+        const T=next.start-.42;
+        tl.to(sceneEl,{x:-1920,duration:.42,ease:"power3.inOut",overwrite:"auto"},T);
+        tl.fromTo(nextEl,{x:1920,opacity:1,visibility:"visible"},{x:0,opacity:1,duration:.42,ease:"power3.inOut",immediateRender:false,overwrite:"auto"},T);
+        tl.set(sceneEl,{opacity:0,visibility:"hidden"},next.start);
+      }
+    });
+    data.captions.forEach((cue,index)=>{
+      const selector="#caption-"+index;
+      tl.fromTo(selector,{autoAlpha:0,y:9},{autoAlpha:1,y:0,duration:.13,ease:"power3.out",immediateRender:false},cue.start);
+      tl.to(selector,{autoAlpha:0,y:-4,duration:.11,ease:"power2.in"},Math.max(cue.start,cue.end-.11));
+      tl.set(selector,{autoAlpha:0,visibility:"hidden"},cue.end);
+    });
+    tl.to(".progress i",{scaleX:1,duration:data.duration,ease:"none"},0);
+    const finalScene=document.querySelector("#scene-"+(data.scenes.length-1));
+    tl.to(finalScene,{opacity:0,duration:.85,ease:"power1.in",overwrite:"auto"},Math.max(0,data.duration-.85));
+    tl.set(finalScene,{opacity:0,visibility:"hidden"},data.duration);
+    window.__timelines=window.__timelines||{};
+    window.__timelines["ai-coding-context-engineering"]=tl;
+  </script>
+</body>
+</html>

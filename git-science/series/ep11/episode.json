@@ -1,0 +1,171 @@
+{
+  "number": 11,
+  "title": "对象存储、Packfile 与仓库维护",
+  "chapters": [
+    "对象结构",
+    "压缩存储",
+    "索引加速",
+    "维护边界"
+  ],
+  "scenes": [
+    {
+      "kicker": "Loose Object",
+      "title": "新对象最初可以独立文件保存",
+      "text": "Git 把对象头和内容压缩后，按哈希前两位分目录写入 objects。blob、tree、commit 和 tag 使用同一对象库。对象名由内容决定，同一对象无需重复保存。",
+      "kind": "tree",
+      "items": [
+        "objects/ab/",
+        "blob",
+        "tree",
+        "commit",
+        "tag"
+      ],
+      "points": [
+        "对象类型由内容头区分",
+        "路径只是哈希的拆分形式"
+      ]
+    },
+    {
+      "kicker": "可达关系",
+      "title": "引用决定哪些对象属于当前历史",
+      "text": "分支和标签是对象图的入口。从引用沿 commit、tree 和 blob 递归可达的对象构成有效历史。失去引用的对象可能暂时仍在库中，但经过过期和清理后可能被删除。",
+      "kind": "graph",
+      "items": [
+        "refs/heads/main",
+        "commit",
+        "tree",
+        "blob",
+        "unreachable"
+      ],
+      "points": [
+        "引用保护对象可达性",
+        "恢复后应立即创建新引用"
+      ]
+    },
+    {
+      "kicker": "Packfile",
+      "title": "大量对象被整理成 Pack",
+      "text": "随着对象增加，Git 会把多个对象压入 packfile，并用 idx 索引定位。Pack 可以存完整对象，也可以把相似对象编码成 delta，减少重复内容。网络传输也常使用 Pack 表达缺失对象集合。",
+      "kind": "flow",
+      "items": [
+        "Loose Objects",
+        "repack",
+        "pack-*.pack",
+        "pack-*.idx"
+      ],
+      "points": [
+        "压缩不改变对象标识",
+        "索引负责快速定位"
+      ]
+    },
+    {
+      "kicker": "Delta",
+      "title": "存储差异不改变快照语义",
+      "text": "Git 对外仍以完整对象和快照工作，Pack 内部可以选择一个基础对象并存储差异。Delta 只是物理压缩策略，不应把 Git 的概念模型误解成只保存逐行差异。",
+      "kind": "compare",
+      "items": [
+        "逻辑：完整对象",
+        "物理：base + delta"
+      ],
+      "points": [
+        "快照模型与压缩实现分层",
+        "对象读取会重建完整内容"
+      ]
+    },
+    {
+      "kicker": "GC",
+      "title": "垃圾回收会整理并清理过期对象",
+      "text": "git gc 可以打包对象、整理引用并删除超过保留期的不可达对象。大多数日常仓库会自动触发部分维护。不要把 gc 当成普通清理磁盘命令反复强制执行，尤其在刚发生误删且尚未恢复时。",
+      "kind": "warning",
+      "items": [
+        "repack",
+        "prune",
+        "expire reflog",
+        "风险：不可达对象"
+      ],
+      "points": [
+        "恢复操作应先于激进清理",
+        "自动维护通常已经足够"
+      ]
+    },
+    {
+      "kicker": "Commit-graph",
+      "title": "提交图可以预计算历史遍历信息",
+      "text": "大型仓库的 log、merge-base 和可达性判断需要遍历许多提交。commit-graph 文件保存提交拓扑和生成号等辅助信息，让历史查询更快，而不改变提交对象本身。",
+      "kind": "layers",
+      "items": [
+        "Commit Objects",
+        "Commit Graph",
+        "History Query"
+      ],
+      "points": [
+        "加速索引可以重新生成",
+        "不属于项目内容语义"
+      ]
+    },
+    {
+      "kicker": "Multi-pack-index",
+      "title": "多个 Pack 可以共享统一索引",
+      "text": "频繁 fetch 和增量维护可能留下多个 packfile。multi-pack-index 让 Git 在不立即合并所有 Pack 的情况下快速定位对象，并支持后续增量维护。它解决的是存储规模与维护成本平衡。",
+      "kind": "stack",
+      "items": [
+        "pack A",
+        "pack B",
+        "pack C",
+        "MIDX"
+      ],
+      "points": [
+        "减少全量重打包频率",
+        "对象标识保持不变"
+      ]
+    },
+    {
+      "kicker": "Maintenance",
+      "title": "维护任务可以按频率拆分执行",
+      "text": "git maintenance 能调度 commit-graph、prefetch、loose-objects、incremental-repack 等任务。不同仓库规模和服务端负载需要不同策略。开发机应避免维护任务在高峰期争夺 IO。",
+      "kind": "timeline",
+      "items": [
+        "hourly",
+        "daily",
+        "weekly",
+        "按任务分层"
+      ],
+      "points": [
+        "维护计划与仓库规模匹配",
+        "观察 CPU、IO 和锁竞争"
+      ]
+    },
+    {
+      "kicker": "完整性检查",
+      "title": "fsck 从引用和对象关系验证仓库",
+      "text": "git fsck 检查对象格式、引用关系和可达性，并列出悬空对象。它适合排查仓库损坏和恢复线索，但不能替代远程备份。发现错误后应先复制仓库，再分析存储和磁盘原因。",
+      "kind": "flow",
+      "items": [
+        "refs",
+        "git fsck",
+        "objects",
+        "dangling / error"
+      ],
+      "points": [
+        "先保全现场",
+        "区分悬空对象与真正损坏"
+      ]
+    },
+    {
+      "kicker": "维护闭环",
+      "title": "性能问题先测量再调整",
+      "text": "仓库变慢时应区分工作区扫描、历史遍历、对象传输和磁盘存储。用 trace2、count-objects、verify-pack 等证据定位，再选择 commit-graph、维护计划或仓库结构优化。盲目 gc 可能只带来短期 IO 峰值。",
+      "kind": "dashboard",
+      "items": [
+        "Status latency",
+        "Log latency",
+        "Fetch size",
+        "Object count"
+      ],
+      "points": [
+        "按瓶颈选择工具",
+        "保留维护前后的测量结果"
+      ]
+    }
+  ]
+}

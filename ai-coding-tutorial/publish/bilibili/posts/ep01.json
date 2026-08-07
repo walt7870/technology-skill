@@ -1,0 +1,24 @@
+{
+  "video": "/Users/niu/project/AI/技术科普/ai-coding-tutorial/video/ep01/output/ai-coding-codex-verifiable-delivery.mp4",
+  "cover": "/Users/niu/project/AI/技术科普/ai-coding-tutorial/video/ep01/output/covers/cover-01.png",
+  "title": "AI 编程实战：让 Codex 从需求走到可验证交付",
+  "description": "本视频含 AI 辅助生成内容，旁白为合成语音。\n\n用一个真实 Spring Boot 订单服务，完整保留基线、失败测试、初次实现、Review 修正和最终交付五个 Git 节点。\n\n你会看到：\n• 怎样把模糊需求写成任务契约\n• 为什么要先红再绿\n• 如何审查 Diff、测试语义与风险\n• 怎样区分本地完成、PR、CI 与生产事实\n\nAI 编程深度系列持续更新：不追逐神奇 Prompt，重点讨论任务契约、上下文、工具、权限、验证和工程责任。",
+  "dynamic": "AI 编程实战：让 Codex 从需求走到可验证交付\n用工程证据讨论 AI 编程，不把生成代码等同于完成。",
+  "tags": [
+    "AI编程",
+    "人工智能",
+    "软件工程",
+    "程序员",
+    "Codex",
+    "SpringBoot",
+    "测试驱动",
+    "Git",
+    "CodingAgent"
+  ],
+  "tid": 231,
+  "copyright": "original",
+  "source": "",
+  "no_reprint": 1,
+  "scheduled_at": "2026-07-21 14:17:00",
+  "dtime": 1784614620
+}

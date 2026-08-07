@@ -1,0 +1,1 @@
+Environment 加工完成后，Boot 还会调用 bindToSpringApplication。Binder 会从当前 Environment 读取 spring.main 配置。然后，它把这些值绑定到 ApplicationProperties。这些值会影响后续启动行为，例如是否允许 BeanDefinition 覆盖、是否懒加载，以及 Web 应用类型等。这说明配置不只在 Bean 创建之后被业务代码读取。它会在 ApplicationContext 创建之前，反过来决定 SpringApplication 将怎样继续启动。

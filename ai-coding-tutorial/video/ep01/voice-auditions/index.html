@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 编程技术科普 · 发音人试听</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172622;
+      --muted: #62716c;
+      --line: #d9e1de;
+      --canvas: #f4f7f6;
+      --paper: #ffffff;
+      --forest: #163f37;
+      --teal: #0a8576;
+      --blue: #2876c7;
+      --yellow: #f5c84b;
+      --coral: #e76f51;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0;
+    }
+
+    header {
+      background: var(--forest);
+      color: white;
+      border-bottom: 5px solid var(--teal);
+    }
+
+    .header-inner,
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .header-inner {
+      min-height: 148px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 28px 0 24px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #9ad7cb;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 42px);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .summary {
+      max-width: 520px;
+      margin: 10px 0 0;
+      color: #d7e6e2;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .play-all {
+      flex: 0 0 auto;
+      min-height: 44px;
+      border: 1px solid #a9ddd3;
+      border-radius: 6px;
+      padding: 0 18px;
+      background: #ffffff;
+      color: var(--forest);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .play-all:hover { background: #e8f6f2; }
+
+    main { padding: 30px 0 48px; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .legend strong { color: var(--ink); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .voice-card {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--teal);
+      border-radius: 6px;
+      background: var(--paper);
+      padding: 20px;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .voice-card[data-rank="1"] { border-left-color: var(--yellow); }
+    .voice-card[data-selected="true"] { border-left-color: var(--blue); }
+    .voice-card[data-baseline="true"] { border-left-color: var(--coral); }
+    .voice-card.is-playing {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgb(40 118 199 / 12%);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    .profile {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .rank {
+      flex: 0 0 auto;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .fit {
+      min-height: 44px;
+      margin: 18px 0 14px;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    audio { width: 100%; height: 40px; }
+
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin-top: 12px;
+      border-top: 1px solid #edf1ef;
+      padding-top: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .script {
+      margin-top: 22px;
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+    }
+
+    .script h2 { font-size: 15px; }
+
+    blockquote {
+      margin: 10px 0 0;
+      border-left: 3px solid var(--blue);
+      padding: 4px 0 4px 16px;
+      color: #3f514b;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 760px) {
+      .header-inner { align-items: flex-start; flex-direction: column; }
+      .grid { grid-template-columns: 1fr; }
+      .play-all { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow">AI 编程实战视频 · VOICE AUDITION</p>
+        <h1>技术科普发音人试听</h1>
+        <p class="summary">同一文案、统一响度，比较讯飞超拟人与 Edge 音色。云扬已标记为当前正式成片音色。</p>
+      </div>
+      <button class="play-all" type="button" aria-label="连续播放全部候选">▶ 连续试听</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="legend">
+      <span><strong>响度</strong> <span id="loudness">-16 LUFS</span></span>
+      <span><strong>文案</strong> 117 字技术科普片段</span>
+      <span><strong>排序</strong> 内容适配优先，不代表音质绝对排名</span>
+    </div>
+    <section class="grid" id="voice-grid" aria-label="发音人候选"></section>
+    <section class="script">
+      <h2>统一试听文案</h2>
+      <blockquote>一个可靠的 AI 编程任务，不是让 Agent 生成一段看起来正确的代码。它要先理解仓库，再用失败测试固定行为，然后通过编译、Review 和真实请求，建立一条可以复现的证据链。代码能运行，只是开始；证据满足、风险可控，才是真正完成。</blockquote>
+    </section>
+  </main>
+
+  <script>
+    const grid = document.querySelector("#voice-grid");
+    const playAll = document.querySelector(".play-all");
+    let candidates = [];
+    let sequenceIndex = -1;
+
+    function stopOthers(active) {
+      document.querySelectorAll("audio").forEach((audio) => {
+        if (audio !== active) audio.pause();
+      });
+      document.querySelectorAll(".voice-card").forEach((card) => card.classList.remove("is-playing"));
+      active?.closest(".voice-card")?.classList.add("is-playing");
+    }
+
+    function cardTemplate(candidate) {
+      const baseline = candidate.id.includes("baseline");
+      const selected = candidate.selected === true;
+      const rankLabel = selected ? "当前选用" : baseline ? "上一版" : `推荐 ${candidate.rank}`;
+      return `
+        <article class="voice-card" data-rank="${candidate.rank}" data-selected="${selected}" data-baseline="${baseline}">
+          <div class="card-head">
+            <div>
+              <h2>${candidate.name} · ${candidate.gender}</h2>
+              <p class="profile">${candidate.profile}</p>
+            </div>
+            <span class="rank">${rankLabel}</span>
+          </div>
+          <p class="fit">${candidate.fit}</p>
+          <audio controls preload="metadata" src="${candidate.file}"></audio>
+          <div class="meta"><span>${candidate.provider} · ${candidate.voice}</span><span>${candidate.rate} / ${candidate.pitch} · ${candidate.duration.toFixed(1)}s</span></div>
+        </article>`;
+    }
+
+    fetch("manifest.json")
+      .then((response) => response.json())
+      .then((manifest) => {
+        candidates = [...manifest.voices].sort((left, right) => {
+          if (left.selected === true) return -1;
+          if (right.selected === true) return 1;
+          return left.rank - right.rank;
+        });
+        document.querySelector("#loudness").textContent = manifest.loudness;
+        grid.innerHTML = candidates.map(cardTemplate).join("");
+        document.querySelectorAll("audio").forEach((audio) => {
+          audio.addEventListener("play", () => stopOthers(audio));
+          audio.addEventListener("pause", () => audio.closest(".voice-card")?.classList.remove("is-playing"));
+          audio.addEventListener("ended", () => {
+            if (sequenceIndex < 0) return;
+            sequenceIndex += 1;
+            const next = document.querySelectorAll("audio")[sequenceIndex];
+            if (next) next.play();
+            else {
+              sequenceIndex = -1;
+              playAll.textContent = "▶ 连续试听";
+            }
+          });
+        });
+      });
+
+    playAll.addEventListener("click", () => {
+      const audios = [...document.querySelectorAll("audio")];
+      if (!audios.length) return;
+      sequenceIndex = 0;
+      audios[0].currentTime = 0;
+      audios[0].play();
+      playAll.textContent = "■ 正在连续试听";
+    });
+  </script>
+</body>
+</html>

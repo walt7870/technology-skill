@@ -1,0 +1,1 @@
+有了整体模型，源码入口就不再是一串孤立类名。SpringApplication.run 解释四个启动阶段怎样被组织。AbstractApplicationContext.refresh 解释容器怎样真正开始工作。doCreateBean 解释一个 Bean 怎样从说明书变成对象。DispatcherServlet.doDispatch 解释 GET /users/1 怎样找到处理方法。每条主线都在回答一个明确问题，也都能放回刚才那张从启动到请求的地图。

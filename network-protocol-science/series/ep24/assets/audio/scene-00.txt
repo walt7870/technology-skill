@@ -1,0 +1,1 @@
+HTTP/2 没有改变 GET、POST、状态码和缓存等应用语义。它把 Header 和 Body 拆成不同类型的二进制 Frame，每个 Frame 标记所属 Stream。同一 TCP 连接可以交错传输多个 Stream，减少连接数量并提升并发利用率。

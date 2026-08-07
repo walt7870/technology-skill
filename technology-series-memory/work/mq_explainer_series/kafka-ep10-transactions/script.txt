@@ -1,0 +1,1 @@
+Kafka 事务主要解决流式处理里的读、处理、写一致性。一个应用从输入 Topic 读消息，处理后写到输出 Topic，同时还要提交输入 Offset。如果写出成功但 Offset 没提交，会重复处理；如果 Offset 提交了但写出失败，又会丢结果。事务把输出消息和 Offset 提交放到同一个原子边界里。Producer 需要配置 transactional.id，事务协调器会管理事务状态。Consumer 使用 read_committed 时，只读取已提交事务的数据。这个机制适合 Kafka 到 Kafka 的流处理链路，但并不自动包住所有外部数据库操作。

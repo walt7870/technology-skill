@@ -1,0 +1,808 @@
+{
+  "episode": {
+    "id": "ep01",
+    "title": "Kubernetes 为什么是一个分布式控制系统",
+    "shortTitle": "分布式控制系统",
+    "chapter": "运行机制 · 01",
+    "accent": "#326CE5"
+  },
+  "scenes": [
+    {
+      "key": "hook",
+      "label": "真实问题",
+      "title": "删掉一个 Pod，谁把它救回来？",
+      "summary": "恢复服务的不是一条预先排好的命令，而是一组持续比较状态的控制器。",
+      "narration": "先看一个最常见、也最容易被低估的现象。一个 Deployment 有三个副本，我们手工删掉其中一个 Pod。几秒后，一个名字不同的新 Pod 出现，副本数重新回到三。这里并不存在某个中心程序提前记住了“删掉以后再创建”这条命令。真正发生的是：系统保存着三副本这个期望，多个组件分别观察自己负责的对象，并持续修正偏差。理解这个恢复过程，就是理解 Kubernetes 进阶机制的起点。",
+      "visual": {
+        "type": "counter",
+        "desired": 3,
+        "actual": 2,
+        "recovered": 3,
+        "labels": [
+          "期望副本",
+          "删除后",
+          "重新收敛"
+        ]
+      },
+      "evidence": "实验：kubectl delete pod <name>；同时 watch Deployment、ReplicaSet、Pod 与 Events。",
+      "index": 0,
+      "start": 0,
+      "end": 39.336,
+      "duration": 39.336
+    },
+    {
+      "key": "api-object",
+      "label": "声明式 API",
+      "title": "对象是状态记录，不是执行脚本",
+      "summary": "API 对象表达“想要什么”，控制器决定“怎样逐步接近”。",
+      "narration": "Kubernetes API 中的 Deployment 不是一段按顺序执行的部署脚本。提交对象时，API Server 先完成认证、授权、准入和持久化；对象被保存，只能证明系统接受了这个意图，不能证明容器已经启动。资源对象更像一份带版本的共享状态记录。控制器通过 API 读取它，计算差异，再创建或更新其他对象。这样，客户端、控制器、调度器和节点组件可以在不同时间失败和恢复，而不必共享同一个进程或同一条事务链。",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "kubectl\n提交意图",
+          "API Server\n保存对象",
+          "控制器\n计算差异",
+          "工作节点\n执行副作用"
+        ],
+        "highlights": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "evidence": "边界：HTTP 2xx 表示对象请求成功，不表示工作负载 Ready。",
+      "index": 1,
+      "start": 40.036,
+      "end": 83.884,
+      "duration": 43.848
+    },
+    {
+      "key": "spec-status",
+      "label": "状态模型",
+      "title": "Spec、Status 与观测代际",
+      "summary": "Spec 是用户意图，Status 是系统观察；generation 把两者是否同步变成证据。",
+      "narration": "这种模型首先体现在 Spec 和 Status 的分离。Spec 由用户或上层控制器写入，描述副本、镜像和发布策略。Status 由控制器更新，描述已经观察到什么。每次修改 Spec，metadata.generation 通常递增；控制器处理完这个版本后，应把 observedGeneration 写进状态。只有 observedGeneration 追上 generation，当前 Conditions 才能解释最新意图。否则，一个看似 Ready 的旧状态可能只是上一次配置留下的结果，这也是平台 API 设计必须保留代际信息的原因。",
+      "visual": {
+        "type": "object",
+        "left": [
+          "spec.replicas: 3",
+          "spec.image: v2",
+          "generation: 7"
+        ],
+        "right": [
+          "readyReplicas: 2",
+          "observedGeneration: 6",
+          "Progressing: True"
+        ],
+        "arrows": [
+          "用户写入",
+          "控制器观察"
+        ]
+      },
+      "evidence": "判断：observedGeneration < generation 时，Status 还不能证明最新 Spec 已生效。",
+      "index": 2,
+      "start": 84.584,
+      "end": 129.128,
+      "duration": 44.544
+    },
+    {
+      "key": "cascade",
+      "label": "多级控制",
+      "title": "Deployment 不会直接创建 Pod",
+      "summary": "每一级只维护自己的局部不变量，组合后形成完整行为。",
+      "narration": "Deployment 到 Pod 不是一个控制器包办到底。Deployment 控制器维护发布策略和目标 ReplicaSet；ReplicaSet 控制器维护匹配标签的 Pod 数量；调度器为未绑定 Pod 选择节点；节点上的 kubelet 再通过容器运行时创建 Sandbox 和容器。OwnerReference 和标签选择器把这些对象关系串起来。每一级只负责一个相对简单的不变量，因此它能独立失败、重试和扩展。排障时也必须沿对象链检查，而不是看到 Deployment 可用就直接跳到容器日志。",
+      "visual": {
+        "type": "cascade",
+        "levels": [
+          "Deployment\n版本与发布策略",
+          "ReplicaSet\n副本数量",
+          "Pod\n可调度工作单元",
+          "kubelet / Runtime\n节点执行"
+        ]
+      },
+      "evidence": "控制链：Deployment → ReplicaSet → Pod → Node；不要跨级猜原因。",
+      "index": 3,
+      "start": 129.828,
+      "end": 173.028,
+      "duration": 43.2
+    },
+    {
+      "key": "indirect",
+      "label": "组件边界",
+      "title": "控制器只通过 API 协作",
+      "summary": "共享事实在 API 中；控制器通常不直接调用另一个控制器。",
+      "narration": "控制器的关键边界是 API。Deployment 控制器不会远程调用 ReplicaSet 控制器，更不会直接连接某台节点启动容器。它创建 ReplicaSet 对象，新的状态经 API 被其他组件观察。调度器写入 Pod 的 nodeName，kubelet只关注绑定到本节点的 Pod。这样降低了组件之间的时序耦合，但代价是系统只能最终一致：缓存传播、队列等待、调度和节点执行都需要时间。Webhook 或 API Server 一旦变慢，也会同时拖慢许多看似无关的控制循环。",
+      "visual": {
+        "type": "hub",
+        "center": "Kubernetes API",
+        "satellites": [
+          "Deployment\nController",
+          "ReplicaSet\nController",
+          "Scheduler",
+          "kubelet"
+        ],
+        "blocked": "组件间无直接调用"
+      },
+      "evidence": "生产含义：API 延迟是全局控制回路的共同上游信号。",
+      "index": 4,
+      "start": 173.728,
+      "end": 218.368,
+      "duration": 44.64
+    },
+    {
+      "key": "level-based",
+      "label": "调谐模型",
+      "title": "事件只是提醒，状态才是事实",
+      "summary": "Reconcile 根据当前层级状态决策，不依赖“恰好收到一次”事件。",
+      "narration": "可靠控制器不能把事件当作只能消费一次的业务消息。Watch 可能断开，事件可能重复，队列会合并同一个对象键，本地缓存也可能暂时陈旧。因此 Kubernetes 采用 level-based，也就是层级驱动的调谐：事件只负责提醒某个对象可能需要检查；真正执行时，控制器重新读取当前期望和当前实际状态，再决定现在还缺什么。只要调谐逻辑幂等，重复执行不会重复制造副作用，漏掉一次瞬时边沿也能在后续重同步中恢复。",
+      "visual": {
+        "type": "compare",
+        "left": {
+          "title": "脆弱的边沿事件",
+          "rows": [
+            "收到一次才执行",
+            "重复会重复副作用",
+            "漏事件后永久偏离"
+          ]
+        },
+        "right": {
+          "title": "层级调谐",
+          "rows": [
+            "事件只入队对象键",
+            "重读当前状态",
+            "重复执行仍然收敛"
+          ]
+        }
+      },
+      "evidence": "心智模型：Queue 中通常是 namespace/name，不是完整操作命令。",
+      "index": 5,
+      "start": 219.068,
+      "end": 261.956,
+      "duration": 42.888
+    },
+    {
+      "key": "eventual",
+      "label": "最终一致",
+      "title": "收敛有时间窗口，也有失败预算",
+      "summary": "最终一致不等于最终一定成功；它要求可重试、可观察且依赖仍可用。",
+      "narration": "最终一致常被误解成“等一会儿总会好”。更准确的说法是：在 API 可用、依赖满足、控制器持续运行的前提下，系统会通过重复调谐把偏差压到零。这个过程有传播和重试窗口。镜像拉取失败、配额不足、节点无容量、卷无法挂载，都可能让实际状态长期不能追上期望。成熟的系统需要把重试次数、队列延迟、Conditions、Events 和组件错误暴露出来。没有这些证据，最终一致就会退化成无法解释的等待。",
+      "visual": {
+        "type": "convergence",
+        "points": [
+          [
+            0,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "annotations": [
+          "失败重试",
+          "依赖恢复",
+          "偏差归零"
+        ]
+      },
+      "evidence": "边界：控制器负责持续尝试，不负责凭空创造节点容量或外部依赖。",
+      "index": 6,
+      "start": 262.656,
+      "end": 307.728,
+      "duration": 45.072
+    },
+    {
+      "key": "concurrency",
+      "label": "并发协作",
+      "title": "多个写入者靠版本与字段边界协作",
+      "summary": "分布式控制的难点不只是断线，还包括多个参与者同时修改同一对象。",
+      "narration": "同一个对象往往不只有一个写入者。用户修改 Deployment 的镜像，HPA 修改 scale 子资源的副本数，Deployment 控制器更新 Status，准入插件还可能补默认字段。Kubernetes 用 resourceVersion 提供乐观并发：客户端基于旧版本执行 Update，会收到四零九冲突，必须重新读取再计算；Server-Side Apply 再用 managedFields 记录字段所有权，避免不同管理者无声覆盖。好的控制器只写自己负责的字段，并在冲突后重算，而不是粗暴覆盖整份对象。",
+      "visual": {
+        "type": "compare",
+        "left": {
+          "title": "整对象覆盖",
+          "rows": [
+            "多个写入者互相踩字段",
+            "旧 resourceVersion 返回冲突",
+            "重试仍可能重复覆盖"
+          ]
+        },
+        "right": {
+          "title": "边界化协作",
+          "rows": [
+            "Spec / Status / Scale 分离",
+            "Patch 缩小修改范围",
+            "冲突后重读再计算"
+          ]
+        }
+      },
+      "evidence": "排障证据：metadata.resourceVersion、managedFields、409 Conflict 与审计日志。",
+      "index": 7,
+      "start": 308.428,
+      "end": 351.22,
+      "duration": 42.792
+    },
+    {
+      "key": "failure-chain",
+      "label": "故障放大",
+      "title": "控制平面慢，会让所有收敛同时变慢",
+      "summary": "共享 API 是解耦中心，也是必须保护的关键路径。",
+      "narration": "再看一个生产故障。某个 Validating Webhook 的后端只部署一个副本，节点重启后请求不断超时。所有匹配它的写请求都卡在准入阶段，控制器更新对象失败，队列积压；Pod 看起来还在运行，但扩容、发布和故障恢复都开始延迟。如果 failurePolicy 是 Fail，故障会阻止请求；如果是 Ignore，系统继续运行，却可能绕过策略。排查不能只看应用流量，还要观察 API 请求延迟、Webhook 拒绝与超时、控制器队列深度和调谐时延。",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "Webhook\n单点超时",
+          "API 写请求\n等待准入",
+          "控制器队列\n持续积压",
+          "集群收敛\n整体变慢"
+        ],
+        "highlights": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "evidence": "选型边界：同步准入逻辑必须短、可用、可超时，并明确 fail-open / fail-close。",
+      "index": 8,
+      "start": 351.92,
+      "end": 395.696,
+      "duration": 43.776
+    },
+    {
+      "key": "experiment",
+      "label": "实验闭环",
+      "title": "用四组证据观察一次收敛",
+      "summary": "对象、状态、事件、日志分别回答不同问题。",
+      "narration": "样片实验可以在 Kind 中完成。先创建三副本 Deployment，记录三个对象层级；然后删除一个 Pod，并同时运行四个观察窗口：kubectl get deployment、replicaset、pod 加 watch，kubectl get events 按时间排序，以及控制器或 kubelet 的相关日志。你会看到 ReplicaSet 的期望副本没有变化，Pod 实际数量短暂下降，ReplicaSet 控制器创建替代对象，调度器绑定节点，最后 Ready 副本恢复。实验重点不是记命令，而是把每条证据放回控制链。",
+      "visual": {
+        "type": "terminal",
+        "commands": [
+          "kubectl get deploy,rs,pod -w",
+          "kubectl get events --sort-by=.lastTimestamp",
+          "kubectl describe rs <name>",
+          "kubectl rollout status deploy/demo"
+        ]
+      },
+      "evidence": "成功标准：能解释每次对象变化由哪一级控制器负责。",
+      "index": 9,
+      "start": 396.396,
+      "end": 439.932,
+      "duration": 43.536
+    },
+    {
+      "key": "diagnosis",
+      "label": "生产判断",
+      "title": "先定位不一致发生在哪一层",
+      "summary": "不要问“Kubernetes 为什么没恢复”，要问“哪一级还没有观测或无法执行”。",
+      "narration": "最后形成一条稳定排障路径。先看 Deployment 的 generation、observedGeneration 和 Conditions，判断发布控制器是否处理最新意图；再看 ReplicaSet 的期望与实际副本；随后看 Pod 是否创建、是否调度、是否通过探针；最后检查节点、运行时、网络和存储事件。当前系列到这里为止，只给源码阅读入口：kube-controller-manager 的控制器注册、Deployment 与 ReplicaSet 模块，以及 client-go 的队列和 Informer。函数级调用链留给后续源码系列。",
+      "visual": {
+        "type": "ladder",
+        "steps": [
+          "Deployment\n意图是否被观察",
+          "ReplicaSet\n副本是否被创建",
+          "Pod\n是否调度与就绪",
+          "Node\n运行时/网络/存储"
+        ]
+      },
+      "evidence": "源码提示：controller-manager → Deployment/ReplicaSet controllers → client-go cache/workqueue。",
+      "index": 10,
+      "start": 440.632,
+      "end": 483.376,
+      "duration": 42.744
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 4.781,
+      "text": "先看一个最常见、也最容易被低估的现象。",
+      "lines": [
+        "先看一个最常见、也最容易被低估的现象。"
+      ]
+    },
+    {
+      "start": 4.781,
+      "end": 9.898,
+      "text": "一个 Deployment 有三个副本，我们手工删掉其中一个 Pod。",
+      "lines": [
+        "一个 Deployment 有三个副本，我们手工删掉其中一个",
+        "Pod。"
+      ]
+    },
+    {
+      "start": 9.898,
+      "end": 16.191,
+      "text": "几秒后，一个名字不同的新 Pod 出现，副本数重新回到三。",
+      "lines": [
+        "几秒后，一个名字不同的新 Pod 出现，副本数重新回到三。"
+      ]
+    },
+    {
+      "start": 16.191,
+      "end": 22.936,
+      "text": "这里并不存在某个中心程序提前记住了“删掉以后再创建”这条命令。",
+      "lines": [
+        "这里并不存在某个中心程序提前记住了“删掉以后再创建”这条命令。"
+      ]
+    },
+    {
+      "start": 22.936,
+      "end": 33.081,
+      "text": "真正发生的是：系统保存着三副本这个期望，多个组件分别观察自己负责的对象，并持续修正偏差。",
+      "lines": [
+        "真正发生的是：系统保存着三副本这个期望，",
+        "多个组件分别观察自己负责的对象，并持续修正偏差。"
+      ]
+    },
+    {
+      "start": 33.081,
+      "end": 39.273,
+      "text": "理解这个恢复过程，就是理解 Kubernetes 进阶机制的起点。",
+      "lines": [
+        "理解这个恢复过程，就是理解 Kubernetes 进阶机制的起点。"
+      ]
+    },
+    {
+      "start": 40.086,
+      "end": 45.515,
+      "text": "Kubernetes API 中的 Deployment 不是一段按顺序执行的部署脚本。",
+      "lines": [
+        "Kubernetes API 中的 Deployment",
+        "不是一段按顺序执行的部署脚本。"
+      ]
+    },
+    {
+      "start": 45.515,
+      "end": 59.687,
+      "text": "提交对象时，API Server 先完成认证、授权、准入和持久化；对象被保存，只能证明系统接受了这个意图，不能证明容器已经启动。",
+      "lines": [
+        "提交对象时，API Server 先完成认证、授权、准入和持久化；",
+        "对象被保存，只能证明系统接受了这个意图，不能证明容器已经启动。"
+      ]
+    },
+    {
+      "start": 59.687,
+      "end": 64.57,
+      "text": "资源对象更像一份带版本的共享状态记录。",
+      "lines": [
+        "资源对象更像一份带版本的共享状态记录。"
+      ]
+    },
+    {
+      "start": 64.57,
+      "end": 71.431,
+      "text": "控制器通过 API 读取它，计算差异，再创建或更新其他对象。",
+      "lines": [
+        "控制器通过 API 读取它，计算差异，再创建或更新其他对象。"
+      ]
+    },
+    {
+      "start": 71.431,
+      "end": 83.815,
+      "text": "这样，客户端、控制器、调度器和节点组件可以在不同时间失败和恢复，而不必共享同一个进程或同一条事务链。",
+      "lines": [
+        "这样，客户端、控制器、调度器和节点组件可以在不同时间失败和恢复，",
+        "而不必共享同一个进程或同一条事务链。"
+      ]
+    },
+    {
+      "start": 84.634,
+      "end": 89.54,
+      "text": "这种模型首先体现在 Spec 和 Status 的分离。",
+      "lines": [
+        "这种模型首先体现在 Spec 和 Status 的分离。"
+      ]
+    },
+    {
+      "start": 89.54,
+      "end": 96.4,
+      "text": "Spec 由用户或上层控制器写入，描述副本、镜像和发布策略。",
+      "lines": [
+        "Spec 由用户或上层控制器写入，描述副本、镜像和发布策略。"
+      ]
+    },
+    {
+      "start": 96.4,
+      "end": 101.444,
+      "text": "Status 由控制器更新，描述已经观察到什么。",
+      "lines": [
+        "Status 由控制器更新，描述已经观察到什么。"
+      ]
+    },
+    {
+      "start": 101.444,
+      "end": 111.284,
+      "text": "每次修改 Spec，metadata.generation 通常递增；控制器处理完这个版本后，应把 observedGeneration 写进状态。",
+      "lines": [
+        "每次修改 Spec，metadata.generation",
+        "通常递增；控制器处理完这个版本后，应把",
+        "observedGeneration 写进状态。"
+      ]
+    },
+    {
+      "start": 111.284,
+      "end": 118.174,
+      "text": "只有 observedGeneration 追上 generation，当前 Conditions 才能解释最新意图。",
+      "lines": [
+        "只有 observedGeneration 追上",
+        "generation，当前 Conditions 才能解释最新意图。"
+      ]
+    },
+    {
+      "start": 118.174,
+      "end": 129.06,
+      "text": "否则，一个看似 Ready 的旧状态可能只是上一次配置留下的结果，这也是平台 API 设计必须保留代际信息的原因。",
+      "lines": [
+        "否则，一个看似 Ready 的旧状态可能只是上一次配置留下的结果，",
+        "这也是平台 API 设计必须保留代际信息的原因。"
+      ]
+    },
+    {
+      "start": 129.878,
+      "end": 133.955,
+      "text": "Deployment 到 Pod 不是一个控制器包办到底。",
+      "lines": [
+        "Deployment 到 Pod 不是一个控制器包办到底。"
+      ]
+    },
+    {
+      "start": 133.955,
+      "end": 151.078,
+      "text": "Deployment 控制器维护发布策略和目标 ReplicaSet；ReplicaSet 控制器维护匹配标签的 Pod 数量；调度器为未绑定 Pod 选择节点；节点上的 kubelet 再通过容器运行时创建 Sandbox 和容器。",
+      "lines": [
+        "Deployment 控制器维护发布策略和目标",
+        "ReplicaSet；ReplicaSet 控制器维护匹配标签的",
+        "Pod 数量；调度器为未绑定 Pod 选择节点；节点上的",
+        "kubelet 再通过容器运行时创建 Sandbox 和容器。"
+      ]
+    },
+    {
+      "start": 151.078,
+      "end": 156.412,
+      "text": "OwnerReference 和标签选择器把这些对象关系串起来。",
+      "lines": [
+        "OwnerReference 和标签选择器把这些对象关系串起来。"
+      ]
+    },
+    {
+      "start": 156.412,
+      "end": 164.261,
+      "text": "每一级只负责一个相对简单的不变量，因此它能独立失败、重试和扩展。",
+      "lines": [
+        "每一级只负责一个相对简单的不变量，因此它能独立失败、重试和扩展。"
+      ]
+    },
+    {
+      "start": 164.261,
+      "end": 172.967,
+      "text": "排障时也必须沿对象链检查，而不是看到 Deployment 可用就直接跳到容器日志。",
+      "lines": [
+        "排障时也必须沿对象链检查，而不是看到 Deployment",
+        "可用就直接跳到容器日志。"
+      ]
+    },
+    {
+      "start": 173.778,
+      "end": 177.056,
+      "text": "控制器的关键边界是 API。",
+      "lines": [
+        "控制器的关键边界是 API。"
+      ]
+    },
+    {
+      "start": 177.056,
+      "end": 185.326,
+      "text": "Deployment 控制器不会远程调用 ReplicaSet 控制器，更不会直接连接某台节点启动容器。",
+      "lines": [
+        "Deployment 控制器不会远程调用 ReplicaSet",
+        "控制器，更不会直接连接某台节点启动容器。"
+      ]
+    },
+    {
+      "start": 185.326,
+      "end": 191.693,
+      "text": "它创建 ReplicaSet 对象，新的状态经 API 被其他组件观察。",
+      "lines": [
+        "它创建 ReplicaSet 对象，新的状态经 API",
+        "被其他组件观察。"
+      ]
+    },
+    {
+      "start": 191.693,
+      "end": 197.783,
+      "text": "调度器写入 Pod 的 nodeName，kubelet只关注绑定到本节点的 Pod。",
+      "lines": [
+        "调度器写入 Pod 的 nodeName，",
+        "kubelet只关注绑定到本节点的 Pod。"
+      ]
+    },
+    {
+      "start": 197.783,
+      "end": 210.428,
+      "text": "这样降低了组件之间的时序耦合，但代价是系统只能最终一致：缓存传播、队列等待、调度和节点执行都需要时间。",
+      "lines": [
+        "这样降低了组件之间的时序耦合，但代价是系统只能最终一致：缓存传播、",
+        "队列等待、调度和节点执行都需要时间。"
+      ]
+    },
+    {
+      "start": 210.428,
+      "end": 218.306,
+      "text": "Webhook 或 API Server 一旦变慢，也会同时拖慢许多看似无关的控制循环。",
+      "lines": [
+        "Webhook 或 API Server 一旦变慢，",
+        "也会同时拖慢许多看似无关的控制循环。"
+      ]
+    },
+    {
+      "start": 219.118,
+      "end": 225.041,
+      "text": "可靠控制器不能把事件当作只能消费一次的业务消息。",
+      "lines": [
+        "可靠控制器不能把事件当作只能消费一次的业务消息。"
+      ]
+    },
+    {
+      "start": 225.041,
+      "end": 233.995,
+      "text": "Watch 可能断开，事件可能重复，队列会合并同一个对象键，本地缓存也可能暂时陈旧。",
+      "lines": [
+        "Watch 可能断开，事件可能重复，队列会合并同一个对象键，",
+        "本地缓存也可能暂时陈旧。"
+      ]
+    },
+    {
+      "start": 233.995,
+      "end": 251.364,
+      "text": "因此 Kubernetes 采用 level-based，也就是层级驱动的调谐：事件只负责提醒某个对象可能需要检查；真正执行时，控制器重新读取当前期望和当前实际状态，再决定现在还缺什么。",
+      "lines": [
+        "因此 Kubernetes 采用 level-based，",
+        "也就是层级驱动的调谐：事件只负责提醒某个对象可能需要检查；",
+        "真正执行时，控制器重新读取当前期望和当前实际状态，",
+        "再决定现在还缺什么。"
+      ]
+    },
+    {
+      "start": 251.364,
+      "end": 261.887,
+      "text": "只要调谐逻辑幂等，重复执行不会重复制造副作用，漏掉一次瞬时边沿也能在后续重同步中恢复。",
+      "lines": [
+        "只要调谐逻辑幂等，重复执行不会重复制造副作用，",
+        "漏掉一次瞬时边沿也能在后续重同步中恢复。"
+      ]
+    },
+    {
+      "start": 262.706,
+      "end": 266.885,
+      "text": "最终一致常被误解成“等一会儿总会好”。",
+      "lines": [
+        "最终一致常被误解成“等一会儿总会好”。"
+      ]
+    },
+    {
+      "start": 266.885,
+      "end": 278.702,
+      "text": "更准确的说法是：在 API 可用、依赖满足、控制器持续运行的前提下，系统会通过重复调谐把偏差压到零。",
+      "lines": [
+        "更准确的说法是：在 API 可用、依赖满足、控制器持续运行的前提下，",
+        "系统会通过重复调谐把偏差压到零。"
+      ]
+    },
+    {
+      "start": 278.702,
+      "end": 282.118,
+      "text": "这个过程有传播和重试窗口。",
+      "lines": [
+        "这个过程有传播和重试窗口。"
+      ]
+    },
+    {
+      "start": 282.118,
+      "end": 292.379,
+      "text": "镜像拉取失败、配额不足、节点无容量、卷无法挂载，都可能让实际状态长期不能追上期望。",
+      "lines": [
+        "镜像拉取失败、配额不足、节点无容量、卷无法挂载，",
+        "都可能让实际状态长期不能追上期望。"
+      ]
+    },
+    {
+      "start": 292.379,
+      "end": 301.202,
+      "text": "成熟的系统需要把重试次数、队列延迟、Conditions、Events 和组件错误暴露出来。",
+      "lines": [
+        "成熟的系统需要把重试次数、队列延迟、Conditions、",
+        "Events 和组件错误暴露出来。"
+      ]
+    },
+    {
+      "start": 301.202,
+      "end": 307.67,
+      "text": "没有这些证据，最终一致就会退化成无法解释的等待。",
+      "lines": [
+        "没有这些证据，最终一致就会退化成无法解释的等待。"
+      ]
+    },
+    {
+      "start": 308.478,
+      "end": 312.178,
+      "text": "同一个对象往往不只有一个写入者。",
+      "lines": [
+        "同一个对象往往不只有一个写入者。"
+      ]
+    },
+    {
+      "start": 312.178,
+      "end": 323.791,
+      "text": "用户修改 Deployment 的镜像，HPA 修改 scale 子资源的副本数，Deployment 控制器更新 Status，准入插件还可能补默认字段。",
+      "lines": [
+        "用户修改 Deployment 的镜像，HPA 修改 scale",
+        "子资源的副本数，Deployment 控制器更新 Status，",
+        "准入插件还可能补默认字段。"
+      ]
+    },
+    {
+      "start": 323.791,
+      "end": 341.972,
+      "text": "Kubernetes 用 resourceVersion 提供乐观并发：客户端基于旧版本执行 Update，会收到四零九冲突，必须重新读取再计算；Server-Side Apply 再用 managedFields 记录字段所有权，避免不同管理者无声覆盖。",
+      "lines": [
+        "Kubernetes 用 resourceVersion",
+        "提供乐观并发：客户端基于旧版本执行 Update，会收到四零九冲突，",
+        "必须重新读取再计算；Server-Side Apply 再用",
+        "managedFields 记录字段所有权，避免不同管理者无声覆盖。"
+      ]
+    },
+    {
+      "start": 341.972,
+      "end": 351.144,
+      "text": "好的控制器只写自己负责的字段，并在冲突后重算，而不是粗暴覆盖整份对象。",
+      "lines": [
+        "好的控制器只写自己负责的字段，并在冲突后重算，",
+        "而不是粗暴覆盖整份对象。"
+      ]
+    },
+    {
+      "start": 351.97,
+      "end": 354.521,
+      "text": "再看一个生产故障。",
+      "lines": [
+        "再看一个生产故障。"
+      ]
+    },
+    {
+      "start": 354.521,
+      "end": 361.934,
+      "text": "某个 Validating Webhook 的后端只部署一个副本，节点重启后请求不断超时。",
+      "lines": [
+        "某个 Validating Webhook 的后端只部署一个副本，",
+        "节点重启后请求不断超时。"
+      ]
+    },
+    {
+      "start": 361.934,
+      "end": 375.379,
+      "text": "所有匹配它的写请求都卡在准入阶段，控制器更新对象失败，队列积压；Pod 看起来还在运行，但扩容、发布和故障恢复都开始延迟。",
+      "lines": [
+        "所有匹配它的写请求都卡在准入阶段，控制器更新对象失败，队列积压；",
+        "Pod 看起来还在运行，但扩容、发布和故障恢复都开始延迟。"
+      ]
+    },
+    {
+      "start": 375.379,
+      "end": 384.332,
+      "text": "如果 failurePolicy 是 Fail，故障会阻止请求；如果是 Ignore，系统继续运行，却可能绕过策略。",
+      "lines": [
+        "如果 failurePolicy 是 Fail，故障会阻止请求；",
+        "如果是 Ignore，系统继续运行，却可能绕过策略。"
+      ]
+    },
+    {
+      "start": 384.332,
+      "end": 395.64,
+      "text": "排查不能只看应用流量，还要观察 API 请求延迟、Webhook 拒绝与超时、控制器队列深度和调谐时延。",
+      "lines": [
+        "排查不能只看应用流量，还要观察 API 请求延迟、Webhook",
+        "拒绝与超时、控制器队列深度和调谐时延。"
+      ]
+    },
+    {
+      "start": 396.446,
+      "end": 399.753,
+      "text": "样片实验可以在 Kind 中完成。",
+      "lines": [
+        "样片实验可以在 Kind 中完成。"
+      ]
+    },
+    {
+      "start": 399.753,
+      "end": 419.708,
+      "text": "先创建三副本 Deployment，记录三个对象层级；然后删除一个 Pod，并同时运行四个观察窗口：kubectl get deployment、replicaset、pod 加 watch，kubectl get events 按时间排序，以及控制器或 kubelet 的相关日志。",
+      "lines": [
+        "先创建三副本 Deployment，记录三个对象层级；然后删除一个",
+        "Pod，并同时运行四个观察窗口：kubectl get",
+        "deployment、replicaset、pod 加 watch，",
+        "kubectl get events 按时间排序，以及控制器或",
+        "kubelet 的相关日志。"
+      ]
+    },
+    {
+      "start": 419.708,
+      "end": 433.24,
+      "text": "你会看到 ReplicaSet 的期望副本没有变化，Pod 实际数量短暂下降，ReplicaSet 控制器创建替代对象，调度器绑定节点，最后 Ready 副本恢复。",
+      "lines": [
+        "你会看到 ReplicaSet 的期望副本没有变化，Pod",
+        "实际数量短暂下降，ReplicaSet 控制器创建替代对象，",
+        "调度器绑定节点，最后 Ready 副本恢复。"
+      ]
+    },
+    {
+      "start": 433.24,
+      "end": 439.868,
+      "text": "实验重点不是记命令，而是把每条证据放回控制链。",
+      "lines": [
+        "实验重点不是记命令，而是把每条证据放回控制链。"
+      ]
+    },
+    {
+      "start": 440.682,
+      "end": 443.975,
+      "text": "最后形成一条稳定排障路径。",
+      "lines": [
+        "最后形成一条稳定排障路径。"
+      ]
+    },
+    {
+      "start": 443.975,
+      "end": 465.993,
+      "text": "先看 Deployment 的 generation、observedGeneration 和 Conditions，判断发布控制器是否处理最新意图；再看 ReplicaSet 的期望与实际副本；随后看 Pod 是否创建、是否调度、是否通过探针；最后检查节点、运行时、网络和存储事件。",
+      "lines": [
+        "先看 Deployment 的 generation、",
+        "observedGeneration 和 Conditions，",
+        "判断发布控制器是否处理最新意图；再看 ReplicaSet",
+        "的期望与实际副本；随后看 Pod 是否创建、是否调度、是否通过探针；",
+        "最后检查节点、运行时、网络和存储事件。"
+      ]
+    },
+    {
+      "start": 465.993,
+      "end": 478.915,
+      "text": "当前系列到这里为止，只给源码阅读入口：kube-controller-manager 的控制器注册、Deployment 与 ReplicaSet 模块，以及 client-go 的队列和 Informer。",
+      "lines": [
+        "当前系列到这里为止，只给源码阅读入口：",
+        "kube-controller-manager 的控制器注册、",
+        "Deployment 与 ReplicaSet 模块，以及",
+        "client-go 的队列和 Informer。"
+      ]
+    },
+    {
+      "start": 478.915,
+      "end": 483.304,
+      "text": "函数级调用链留给后续源码系列。",
+      "lines": [
+        "函数级调用链留给后续源码系列。"
+      ]
+    }
+  ],
+  "duration": 483.376,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

@@ -1,0 +1,1 @@
+这里先区分三个名字相近的接口。BeanFactoryPostProcessor 面向 BeanFactory。它可以读取或修改已经存在的 BeanDefinition。注册表后处理器是它的子接口。它多了注册表回调。于是能继续登记或删除定义。它自己的注册表回调先执行，之后仍会收到 postProcessBeanFactory 回调。BeanPostProcessor 则属于下一阶段，参与每个 Bean 的创建与初始化。当前处理的是图纸和工厂规则，不是普通业务对象。

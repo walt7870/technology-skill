@@ -1,0 +1,1 @@
+把常用运行来源简化成一个从高到低的栈，最上面是命令行参数。其下是 SPRING_APPLICATION_JSON、JVM 系统属性和操作系统环境变量。再向下是 application 配置等 Config Data。最底部是 SpringApplication 的 defaultProperties。官方完整顺序还包括 Servlet 参数、JNDI、测试属性和 Devtools 设置。它们不是这个普通启动例子的重点。另外，配置类上的 PropertySource 要到 refresh 时才会加入，对日志和 spring.main 这些早期配置来说已经太晚。

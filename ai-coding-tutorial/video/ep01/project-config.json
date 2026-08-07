@@ -1,0 +1,225 @@
+{
+  "title": "AI 编程实战：让 Codex 从需求走到可验证交付",
+  "compositionId": "ai-coding-video",
+  "outputFile": "output/ai-coding-codex-verifiable-delivery.mp4",
+  "chapters": ["委托与理解", "先红再绿", "Review 与验证", "交付边界"],
+  "scenes": [
+    {
+      "chapter": 0,
+      "kicker": "错误起点",
+      "title": "一句模糊 Prompt，可以生成代码，却不能定义完成",
+      "type": "prompt",
+      "points": ["能运行不是可交付", "完成必须绑定证据"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "工程闭环",
+      "title": "生成代码只是任务契约到交付之间的一个环节",
+      "type": "figure",
+      "asset": "ep01/fig-05.png",
+      "points": ["先定义，再探索和实施", "验证与审查决定能否交付"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "任务契约",
+      "title": "把愿望拆成范围、非目标、验收和验证",
+      "type": "figure",
+      "asset": "ep05/fig-01.png",
+      "points": ["目标不是字数多，而是决策完整", "非目标控制 Agent 的破坏半径"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "真实基线",
+      "title": "先证明当前仓库可信，再让 Agent 修改",
+      "type": "terminal",
+      "label": "ORDER-SERVICE / BASELINE",
+      "lines": [
+        "$ git status --short",
+        "",
+        "$ git log -1 --oneline --decorate",
+        "e081137 (tag: baseline) chore: establish order service baseline",
+        "$ mvn test",
+        "Tests run: 8, Failures: 0, Errors: 0, Skipped: 0",
+        "BUILD SUCCESS"
+      ],
+      "points": ["工作树干净，起点可复现", "8 个原有测试成为回归边界"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "只读探索",
+      "title": "先找到入口、用例、领域、存储和测试的职责",
+      "type": "figure",
+      "asset": "ep09/fig-01.png",
+      "points": ["目录名只是线索，调用关系才是事实", "理解任务相关子图，不读取整个仓库"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "现有调用链",
+      "title": "取消订单必须沿用已有创建流程的分层方向",
+      "type": "figure",
+      "asset": "ep09/fig-02.png",
+      "points": ["Web 适配协议，Service 编排用例", "状态不变量属于 Domain"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "实施计划",
+      "title": "计划把每项行为放进正确的文件责任",
+      "type": "figure",
+      "asset": "ep09/fig-08.png",
+      "points": ["文件清单必须对应架构职责", "测试先行，Review 预留修正空间"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "真实红灯",
+      "title": "失败测试先证明新行为在生产代码中确实缺失",
+      "type": "terminal",
+      "label": "4328c1f / FAILING-TESTS",
+      "tone": "danger",
+      "lines": [
+        "$ mvn test",
+        "[ERROR] COMPILATION ERROR",
+        "cannot find symbol: method cancel(java.util.UUID)",
+        "cannot find symbol: variable CANCELLED",
+        "cannot find symbol: variable PAID",
+        "method does not override or implement a method from a supertype",
+        "10 errors",
+        "BUILD FAILURE"
+      ],
+      "points": ["红灯原因与任务契约逐项对应", "测试和实现必须保留独立时间点"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "状态模型",
+      "title": "取消订单不是字段赋值，而是四种业务结果",
+      "type": "figure",
+      "asset": "ep10/fig-01.png",
+      "points": ["CREATED 转为 CANCELLED", "重复幂等、PAID 冲突、未知 404"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "控制循环",
+      "title": "红灯、最小实现、验证与重构逐轮收敛",
+      "type": "figure",
+      "asset": "ep10/fig-02.png",
+      "points": ["每个动作由上一轮反馈驱动", "绿色只证明当前测试覆盖的行为"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "用例编排",
+      "title": "查询当前聚合，执行状态转换，再决定是否保存",
+      "type": "figure",
+      "asset": "ep10/fig-04.png",
+      "points": ["Optional 明确表达不存在", "状态转换与持久化编排分开"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "第一版实现",
+      "title": "13 个测试通过，但状态规则仍然放错了层",
+      "type": "code",
+      "label": "9e4a379 / INITIAL-IMPLEMENTATION",
+      "code": [
+        "public Order cancel(UUID id) {",
+        "  Order order = repository.findById(id)",
+        "      .orElseThrow(() -> new OrderNotFoundException(id));",
+        "  if (order.status() == OrderStatus.CANCELLED) return order;",
+        "  if (order.status() != OrderStatus.CREATED) {",
+        "    throw new OrderCannotBeCancelledException(order.status());",
+        "  }",
+        "  return repository.save(copyAsCancelled(order));",
+        "}"
+      ],
+      "focus": [4, 5, 6, 8],
+      "points": ["行为通过不代表职责合理", "其他用例仍可能绕过状态不变量"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "Review 修正",
+      "title": "把取消不变量从 Service 移回 Order",
+      "type": "figure",
+      "asset": "ep10/fig-05.png",
+      "points": ["Review 尝试反驳，而不是复述实现", "领域规则由所有调用者共享"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "最终领域代码",
+      "title": "Order.cancel() 集中表达成功、幂等与冲突",
+      "type": "code",
+      "label": "0d3a019 / REVIEW-CORRECTION",
+      "code": [
+        "public Order cancel() {",
+        "  if (status == OrderStatus.CANCELLED) {",
+        "    return this;",
+        "  }",
+        "  if (status != OrderStatus.CREATED) {",
+        "    throw new OrderCannotBeCancelledException(status);",
+        "  }",
+        "  return new Order(id, customerId, totalAmount, currency,",
+        "      OrderStatus.CANCELLED, createdAt);",
+        "}"
+      ],
+      "focus": [2, 3, 5, 6, 8, 9],
+      "points": ["Domain 不依赖 HTTP 与 Repository", "Service 只保留查询、调用和保存"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "全量验证",
+      "title": "最终测试同时覆盖新行为与原有回归",
+      "type": "metric",
+      "label": "mvn test / 2026-07-20",
+      "metrics": [
+        ["16", "TESTS"],
+        ["0", "FAILURES"],
+        ["0", "ERRORS"],
+        ["0", "SKIPPED"]
+      ],
+      "lines": ["BUILD SUCCESS", "Total time: local verification", "Tag: review-correction / final"],
+      "points": ["聚焦测试用于循环，全量测试用于交付", "通过范围仍然限于本地测试环境"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "真实 HTTP",
+      "title": "启动进程后，用实际请求验证用户路径",
+      "type": "http",
+      "label": "localhost:18081 / OBSERVED",
+      "requests": [
+        ["POST /api/orders", "201", "CREATED"],
+        ["POST /{id}/cancel", "200", "CANCELLED"],
+        ["POST /{id}/cancel", "200", "CANCELLED"],
+        ["POST /{missing}/cancel", "404", "ORDER_NOT_FOUND"]
+      ],
+      "points": ["MockMvc 之外再验证真实进程和网络栈", "没有支付入口，所以 PAID HTTP 未端到端观察"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "风险优先 Review",
+      "title": "先审任务、范围与业务分支，最后才是风格",
+      "type": "figure",
+      "asset": "ep11/fig-02.png",
+      "points": ["Diff 统计只提示异常，不代替语义判断", "测试要有能力推翻错误实现"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "可追溯证据",
+      "title": "五个 Git 节点记录了为什么可以相信这次交付",
+      "type": "figure",
+      "asset": "ep11/fig-05.png",
+      "points": ["红到绿比单次绿色更有说服力", "Review 修正与真实路径都可复现"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "声明边界",
+      "title": "本地验证成立，不等于远程 PR、部署或生产可用",
+      "type": "figure",
+      "asset": "ep11/fig-09.png",
+      "points": ["只声称实际观察到的最高证据等级", "外部副作用需要独立授权"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "完成定义",
+      "title": "Agent 停止生成，不等于工程任务完成",
+      "type": "figure",
+      "asset": "ep11/fig-11.png",
+      "points": ["行为、范围、测试、安全、文档与状态", "证据决定完成，责任人决定交付"]
+    }
+  ]
+}

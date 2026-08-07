@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-composition-variables="[{&quot;id&quot;:&quot;sceneIndex&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Scene&quot;,&quot;default&quot;:2},{&quot;id&quot;:&quot;sceneDuration&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Duration&quot;,&quot;default&quot;:180},{&quot;id&quot;:&quot;cuesJson&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Cues&quot;,&quot;default&quot;:&quot;[]&quot;}]">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="compositions/shared.css">
+  <style>
+    .map-title{position:absolute;left:0;top:22px}.rail-label{position:absolute;left:0;font:650 20px "SF Mono","Menlo",monospace;color:var(--ink-secondary)}
+    .offline-label{top:112px}.online-label{top:410px}.offline-rail{left:80px;top:186px;width:1420px}.online-rail{left:120px;top:496px;width:1340px}
+    .station{position:absolute;top:144px;width:168px;height:90px;padding:14px 10px}.station small{display:block;margin-top:9px;font:500 16px "SF Mono","Menlo",monospace}
+    .doc{left:0}.parse{left:280px}.chunk{left:570px}.embed{left:860px}.index{left:1160px}.evidence{left:1420px;width:190px}
+    .online-node{top:454px;opacity:.42}.query{left:40px}.retrieve{left:370px}.context{left:710px}.generate{left:1050px}.cite{left:1380px}
+    .chunk-row{position:absolute;left:570px;top:254px;display:flex;gap:12px}.chunk-row span{padding:10px 12px;border:2px solid var(--structure);font-size:17px}.chunk-row .active{border-color:var(--evidence);color:var(--evidence)}
+    .meta-row{position:absolute;left:1110px;top:270px;display:flex;gap:12px;font:500 16px "SF Mono","Menlo",monospace;color:var(--ink-secondary)}
+  </style>
+</head>
+<body>
+  <div data-hf-id="hf-vhjc" id="scene-02" data-composition-id="scene-02" data-start="0" data-duration="180" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-cn5c" class="scene-content">
+      <div data-hf-id="hf-46f0" class="trace-rail"><div data-hf-id="hf-0yew" class="trace-id">DOC-2026-TRAVEL / INGESTION</div><div data-hf-id="hf-30uf" class="scene-index">02 / DOCUMENT → INDEX</div></div>
+      <div data-hf-id="hf-31a5" class="camera-frame">
+        <div data-hf-id="hf-g91b" class="ghost-label finite-ambient map-title" data-layout-allow-overlap="">INDEX</div>
+        <div data-hf-id="hf-5aal" class="rail-label offline-label">OFFLINE / BUILD KNOWLEDGE</div><div data-hf-id="hf-4yua" class="system-rail offline-rail"></div>
+        <div data-hf-id="hf-zrvs" class="system-node station doc" data-animate="" data-cue-action="start-ingestion-rail">DOCUMENT<small data-hf-id="hf-ngg3">DOC-2026</small></div>
+        <div data-hf-id="hf-26jf" class="system-node station parse" data-animate="" data-cue-action="parse-document-and-flag-dependency">PARSE<small data-hf-id="hf-inop">structure</small></div>
+        <div data-hf-id="hf-d3bx" class="system-node station chunk" data-animate="" data-cue-action="split-document-into-chunks compare-chunk-boundaries">CHUNK<small data-hf-id="hf-72e7">semantic units</small></div>
+        <div data-hf-id="hf-v7kz" class="system-node station embed" data-animate="" data-cue-action="encode-embedding-vector">EMBED<small data-hf-id="hf-snuz">vectorize</small></div>
+        <div data-hf-id="hf-jj8g" class="system-node station index" data-animate="" data-cue-action="write-vector-and-introduce-metadata">INDEX<small data-hf-id="hf-ah0p">vector + text</small></div>
+        <div data-hf-id="hf-n2yw" class="evidence-chip station evidence" data-animate="" data-cue-action="attach-metadata-and-preserve-identity preserve-identity-and-summarize-index">DOC-2026 §3.2</div>
+        <div data-hf-id="hf-e5ml" class="chunk-row" data-animate=""><span data-hf-id="hf-bxky">§3.1</span><span data-hf-id="hf-x3q5" class="active">§3.2 / 800 元</span><span data-hf-id="hf-cq70">§3.3</span></div>
+        <div data-hf-id="hf-75id" class="meta-row" data-animate=""><span data-hf-id="hf-pawe">region=华东</span><span data-hf-id="hf-2uvj">effective=2026-01-01</span></div>
+        <div data-hf-id="hf-5h07" class="rail-label online-label">ONLINE / ANSWER QUESTION</div><div data-hf-id="hf-fu52" class="system-rail online-rail"></div>
+        <div data-hf-id="hf-38ra" class="system-node online-node query">QUERY</div><div data-hf-id="hf-s3ye" class="system-node online-node retrieve">RETRIEVE</div><div data-hf-id="hf-t7wm" class="system-node online-node context">CONTEXT</div><div data-hf-id="hf-yl80" class="system-node online-node generate">GENERATE</div><div data-hf-id="hf-ir9k" class="system-node online-node cite">CITE</div>
+      </div>
+    </div>
+  </div>
+  <script src="compositions/scene-runtime.js"></script>
+</body>
+</html>

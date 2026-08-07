@@ -1,0 +1,1 @@
+所以 prepareBeanFactory 返回时，工厂发生了四类变化。它能解析类、表达式和资源，拥有 Aware 与监听器检测处理器，也能解析 Context 特殊依赖。单例池里还出现 Environment 等少量默认对象。但主配置类尚未展开，业务 Bean 也没有批量创建。断点验证时，先查看 BeanDefinitionNames 和 BeanPostProcessor 列表。再查看 resolvableDependencies 与 singletonNames。四张表不能混成一个容器状态。下一步进入 invokeBeanFactoryPostProcessors。ConfigurationClassPostProcessor 会在这里真正改写定义图。

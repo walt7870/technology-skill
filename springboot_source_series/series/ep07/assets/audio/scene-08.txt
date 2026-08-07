@@ -1,0 +1,1 @@
+所以 load 刚结束时，注册表里通常已经能看到 userApplication。配置类处理器、自动注入处理器等基础设施定义也已经出现。但主类上的组件扫描还没有展开，UserService 和 Controller 也不能因此被说成已经创建。Spring Boot 还会在 prepareContext 较早位置登记 springApplicationArguments。Banner 也可能作为早期单例加入。这和主配置类的 BeanDefinition 加载是两条不同动作。判断进度时，要分别观察定义名称和单例名称，不能只看一个 containsBean。

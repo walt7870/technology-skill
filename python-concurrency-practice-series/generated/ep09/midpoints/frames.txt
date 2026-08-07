@@ -1,0 +1,8 @@
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep09/midpoints/01-intro.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep09/midpoints/02-thread-boundary.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep09/midpoints/03-process-code.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep09/midpoints/04-costs.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep09/midpoints/05-granularity.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep09/midpoints/06-audio-case.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep09/midpoints/07-diagnose.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep09/midpoints/08-close.jpg'

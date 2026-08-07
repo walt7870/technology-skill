@@ -1,0 +1,1 @@
+refreshContext 随后调用上下文的 refresh。这里从 Boot 编排切入 Spring Framework 核心。refresh 会准备 BeanFactory，并执行 BeanFactoryPostProcessor。随后注册 BeanPostProcessor，初始化事件广播器，再调用子类 onRefresh。最后实例化剩余非懒加载单例并完成刷新。Servlet WebServer 也会在 Web 上下文的刷新过程中启动。

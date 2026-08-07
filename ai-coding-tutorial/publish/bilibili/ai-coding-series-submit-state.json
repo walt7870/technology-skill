@@ -1,0 +1,70 @@
+{
+  "submitted": [
+    {
+      "episode": "ep01",
+      "planned_at": "2026-07-21 14:17:00",
+      "submitted_at": "2026-07-20T10:42:48.793Z",
+      "output": ""
+    },
+    {
+      "episode": "ep02",
+      "planned_at": "2026-07-22 13:42:00",
+      "submitted_at": "2026-07-20T10:53:02.182Z",
+      "output": ""
+    },
+    {
+      "episode": "ep03",
+      "planned_at": "2026-07-23 14:53:00",
+      "submitted_at": "2026-07-20T11:01:18.600Z",
+      "output": ""
+    },
+    {
+      "episode": "ep04",
+      "planned_at": "2026-07-24 13:18:00",
+      "submitted_at": "2026-07-20T11:03:42.103Z",
+      "output": ""
+    },
+    {
+      "episode": "ep05",
+      "planned_at": "2026-07-25 14:36:00",
+      "submitted_at": "2026-07-20T11:05:55.258Z",
+      "output": ""
+    },
+    {
+      "episode": "ep06",
+      "planned_at": "2026-07-26 13:57:00",
+      "submitted_at": "2026-07-20T11:08:11.123Z",
+      "output": ""
+    },
+    {
+      "episode": "ep07",
+      "planned_at": "2026-07-27 14:09:00",
+      "submitted_at": "2026-07-20T11:10:24.912Z",
+      "output": ""
+    },
+    {
+      "episode": "ep08",
+      "planned_at": "2026-07-28 13:31:00",
+      "submitted_at": "2026-07-20T11:12:36.511Z",
+      "output": ""
+    },
+    {
+      "episode": "ep09",
+      "planned_at": "2026-07-29 14:48:00",
+      "submitted_at": "2026-07-20T11:14:50.248Z",
+      "output": ""
+    },
+    {
+      "episode": "ep10",
+      "planned_at": "2026-07-30 13:12:00",
+      "submitted_at": "2026-07-20T11:17:37.786Z",
+      "output": ""
+    },
+    {
+      "episode": "ep11",
+      "planned_at": "2026-07-31 14:24:00",
+      "submitted_at": "2026-07-20T11:19:53.104Z",
+      "output": ""
+    }
+  ]
+}

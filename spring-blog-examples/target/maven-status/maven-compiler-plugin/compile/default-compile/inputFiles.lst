@@ -1,0 +1,16 @@
+/Users/niu/project/AI/技术科普/spring-blog-examples/src/main/java/com/niuwancheng/springexamples/OrderExampleApplication.java
+/Users/niu/project/AI/技术科普/spring-blog-examples/src/main/java/com/niuwancheng/springexamples/order/application/CreateOrderCommand.java
+/Users/niu/project/AI/技术科普/spring-blog-examples/src/main/java/com/niuwancheng/springexamples/order/application/OrderAmountExceededException.java
+/Users/niu/project/AI/技术科普/spring-blog-examples/src/main/java/com/niuwancheng/springexamples/order/application/OrderService.java
+/Users/niu/project/AI/技术科普/spring-blog-examples/src/main/java/com/niuwancheng/springexamples/order/config/OrderProperties.java
+/Users/niu/project/AI/技术科普/spring-blog-examples/src/main/java/com/niuwancheng/springexamples/order/config/PaymentConfiguration.java
+/Users/niu/project/AI/技术科普/spring-blog-examples/src/main/java/com/niuwancheng/springexamples/order/config/PaymentProperties.java
+/Users/niu/project/AI/技术科普/spring-blog-examples/src/main/java/com/niuwancheng/springexamples/order/domain/Order.java
+/Users/niu/project/AI/技术科普/spring-blog-examples/src/main/java/com/niuwancheng/springexamples/order/domain/OrderStatus.java
+/Users/niu/project/AI/技术科普/spring-blog-examples/src/main/java/com/niuwancheng/springexamples/order/infrastructure/InMemoryOrderRepository.java
+/Users/niu/project/AI/技术科普/spring-blog-examples/src/main/java/com/niuwancheng/springexamples/order/infrastructure/PaymentClient.java
+/Users/niu/project/AI/技术科普/spring-blog-examples/src/main/java/com/niuwancheng/springexamples/order/port/OrderRepository.java
+/Users/niu/project/AI/技术科普/spring-blog-examples/src/main/java/com/niuwancheng/springexamples/order/web/CreateOrderRequest.java
+/Users/niu/project/AI/技术科普/spring-blog-examples/src/main/java/com/niuwancheng/springexamples/order/web/OrderController.java
+/Users/niu/project/AI/技术科普/spring-blog-examples/src/main/java/com/niuwancheng/springexamples/order/web/OrderExceptionHandler.java
+/Users/niu/project/AI/技术科普/spring-blog-examples/src/main/java/com/niuwancheng/springexamples/order/web/OrderResponse.java

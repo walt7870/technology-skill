@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-composition-variables="[{&quot;id&quot;:&quot;sceneIndex&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Scene&quot;,&quot;default&quot;:7},{&quot;id&quot;:&quot;sceneDuration&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Duration&quot;,&quot;default&quot;:180},{&quot;id&quot;:&quot;cuesJson&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Cues&quot;,&quot;default&quot;:&quot;[]&quot;}]">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="compositions/shared.css">
+  <style>
+    .rail-label{position:absolute;left:0;font:650 20px "SF Mono","Menlo",monospace;color:var(--ink-secondary)}.offline-label{top:112px}.online-label{top:410px}.offline-rail{left:80px;top:186px;width:1420px}.online-rail{left:120px;top:496px;width:1340px}
+    .station{position:absolute;top:144px;width:168px;height:90px;padding:24px 10px}.doc{left:0}.parse{left:280px}.chunk{left:570px}.embed{left:860px}.index{left:1160px}.evidence{left:1420px;width:190px}
+    .online-node{top:454px}.query{left:40px}.retrieve{left:370px}.context{left:710px}.generate{left:1050px}.cite{left:1380px}
+    .artifact{position:absolute;top:578px;width:166px;text-align:center;font:500 16px "SF Mono","Menlo",monospace;color:var(--ink-secondary)}.a0{left:40px}.a1{left:370px}.a2{left:710px}.a3{left:1050px}.a4{left:1380px}
+    .moving-evidence{position:absolute;left:370px;top:392px;z-index:8}.trace-ghost{position:absolute;left:0;top:20px}
+  </style>
+</head>
+<body>
+  <div data-hf-id="hf-4ts0" id="scene-07" data-composition-id="scene-07" data-start="0" data-duration="180" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-cn5c" class="scene-content">
+      <div data-hf-id="hf-46f0" class="trace-rail"><div data-hf-id="hf-nrsf" class="trace-id">TRACE-RAG-001 / REPLAY</div><div data-hf-id="hf-ppvu" class="scene-index">07 / FIVE CHECKPOINTS</div></div>
+      <div data-hf-id="hf-31a5" class="camera-frame">
+        <div data-hf-id="hf-8thj" class="ghost-label finite-ambient trace-ghost" data-layout-allow-overlap="" data-animate="" data-cue-action="type-trace-id-and-introduce-query">TRACE-RAG-001</div>
+        <div data-hf-id="hf-5aal" class="rail-label offline-label">OFFLINE / BUILD KNOWLEDGE</div><div data-hf-id="hf-4yua" class="system-rail offline-rail"></div>
+        <div data-hf-id="hf-ygfv" class="system-node station doc">DOCUMENT</div><div data-hf-id="hf-tru8" class="system-node station parse">PARSE</div><div data-hf-id="hf-7eeo" class="system-node station chunk">CHUNK</div><div data-hf-id="hf-dvh0" class="system-node station embed">EMBED</div><div data-hf-id="hf-m3f0" class="system-node station index">INDEX</div><div data-hf-id="hf-vnco" class="evidence-chip station evidence">DOC-2026 §3.2</div>
+        <div data-hf-id="hf-5h07" class="rail-label online-label">ONLINE / ANSWER QUESTION</div><div data-hf-id="hf-fu52" class="system-rail online-rail"></div>
+        <div data-hf-id="hf-d5d6" class="system-node online-node query" data-animate="" data-cue-action="activate-query-checkpoint">QUERY</div>
+        <div data-hf-id="hf-m56k" class="system-node online-node retrieve" data-animate="" data-cue-action="activate-retrieve-checkpoint">RETRIEVE</div>
+        <div data-hf-id="hf-7gbz" class="system-node online-node context" data-animate="" data-cue-action="activate-context-checkpoint">CONTEXT</div>
+        <div data-hf-id="hf-r6cf" class="system-node online-node generate" data-animate="" data-cue-action="activate-generate-checkpoint">GENERATE</div>
+        <div data-hf-id="hf-229n" class="system-node online-node cite" data-animate="" data-cue-action="activate-cite-checkpoint">CITE</div>
+        <div data-hf-id="hf-a31m" class="evidence-chip moving-evidence" data-animate="">DOC-2026 §3.2</div>
+        <div data-hf-id="hf-avtv" class="artifact a0">query</div><div data-hf-id="hf-ywzi" class="artifact a1">candidates</div><div data-hf-id="hf-h9ul" class="artifact a2">prompt</div><div data-hf-id="hf-j87k" class="artifact a3">answer</div><div data-hf-id="hf-l0kc" class="artifact a4">source</div>
+        <div data-hf-id="hf-tj7h" class="body-copy" style="position:absolute;left:0;bottom:0" data-animate="" data-cue-action="replay-full-chain hold-observable-artifacts expose-debug-artifacts">每一站都有输入、输出与可观察产物；沿 Trace 定位证据在哪里丢失、过期或被改写。</div>
+      </div>
+    </div>
+  </div>
+  <script src="compositions/scene-runtime.js"></script>
+</body>
+</html>

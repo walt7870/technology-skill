@@ -1,0 +1,1 @@
+进入 processConfigBeanDefinitions，源码先遍历当前全部 BeanDefinition 名称。ConfigurationClassUtils 逐份检查候选特征，并跳过已经处理的定义。候选再按配置类上的顺序信息排序。随后创建 ConfigurationClassParser。它读取注解元数据，并执行 parse 和 validate。这里得到的是 ConfigurationClass 模型。它记录配置类、Bean 方法、导入来源和相关资源，仍不是业务 Bean 实例。具体注解如何递归展开，下一集再进入 Parser 内部。

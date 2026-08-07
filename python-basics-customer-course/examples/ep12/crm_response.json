@@ -1,0 +1,9 @@
+{
+  "status": "ok",
+  "data": {
+    "customers": [
+      {"name": "李雷", "phone": "13800000001", "city": "上海"},
+      {"name": "韩梅梅", "phone": "", "city": "杭州"}
+    ]
+  }
+}

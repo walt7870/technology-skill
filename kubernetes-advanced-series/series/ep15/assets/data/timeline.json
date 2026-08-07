@@ -1,0 +1,798 @@
+{
+  "episode": {
+    "id": "ep15",
+    "title": "Operator 的运行模型",
+    "shortTitle": "Operator 运行模型",
+    "chapter": "CRD 与 Operator · 15",
+    "accent": "#9B7AE8"
+  },
+  "scenes": [
+    {
+      "key": "hook",
+      "label": "真实问题",
+      "title": "Operator 不是事件触发脚本",
+      "summary": "生产控制器必须在重复、丢失、重启和并发下，仍把系统推向期望状态。",
+      "narration": "很多人第一次写 Operator，会把它理解成：监听到 CR 创建事件，然后按顺序创建 Deployment 和 Service。这个版本通常能演示，却扛不住生产。事件会重复，Watch 会断线，进程会在执行一半时重启，用户会手工修改子资源，外部 API 也可能超时。成熟 Operator 保存的是声明式意图，并通过持续 Reconcile 修正偏差。今天我们拆开 controller-runtime 的 Manager、Cache、Watch、WorkQueue、Reconcile 和 Client，看一条对象变化怎样变成一次可靠调谐。",
+      "visual": {
+        "type": "compare",
+        "left": {
+          "title": "一次性脚本",
+          "rows": [
+            "事件 = 命令",
+            "执行到一半难恢复",
+            "重复容易产生副作用"
+          ]
+        },
+        "right": {
+          "title": "Operator",
+          "rows": [
+            "CR = 期望状态",
+            "每次重读当前事实",
+            "幂等地持续收敛"
+          ]
+        }
+      },
+      "evidence": "验收条件：进程在任意一步被杀掉，重启后仍能继续收敛。",
+      "index": 0,
+      "start": 0,
+      "end": 45.24,
+      "duration": 45.24
+    },
+    {
+      "key": "manager",
+      "label": "进程骨架",
+      "title": "Manager 管理共同生命周期",
+      "summary": "配置、缓存、客户端、Webhook、健康检查和选主共享统一启动与停止边界。",
+      "narration": "Manager 是控制器进程的总装配层。它读取集群配置，创建共享 Cache 和 Client，注册一个或多个 Controller、Webhook、健康检查和指标服务，并统一处理启动、Leader Election 与优雅退出。Manager 不包含具体业务调谐逻辑；它解决的是多个控制器重复需要的基础设施和生命周期。如果 Manager 的 Cache 尚未同步，就不应该让依赖缓存的 Worker 开始处理，否则第一次 Reconcile 可能建立在不完整视图上。",
+      "visual": {
+        "type": "stack",
+        "layers": [
+          "Manager 生命周期",
+          "Cache · Client · Scheme",
+          "Controller A · Controller B",
+          "Metrics · Health · Webhook"
+        ],
+        "accentIndex": 0
+      },
+      "evidence": "项目入口：main.go 负责组装；业务逻辑放在 controllers 或 internal/controller。",
+      "index": 1,
+      "start": 45.94,
+      "end": 85.636,
+      "duration": 39.696
+    },
+    {
+      "key": "scheme",
+      "label": "类型系统",
+      "title": "Scheme 让 Go 对象对应 API 资源",
+      "summary": "Group、Version、Kind 与 Go 类型之间的映射，是序列化和客户端工作的基础。",
+      "narration": "Scheme 经常被忽略，但它决定进程能否理解对象类型。Kubernetes API 在线上传输的是带 apiVersion 和 kind 的 JSON；控制器代码处理的是 Go 结构体。Scheme 注册两者的映射，也让 Client 知道请求哪个资源路径、怎样编码和解码。内置资源和自定义 AppRelease 都要加入同一个 Scheme。漏注册时，控制器甚至还没进入业务逻辑，就会因为无法识别类型而失败。版本转换同样依赖清晰的类型边界。",
+      "visual": {
+        "type": "mapping",
+        "left": [
+          "apps/v1",
+          "platform.example.io/v1beta1"
+        ],
+        "center": "Scheme",
+        "right": [
+          "Deployment{}",
+          "AppRelease{}"
+        ]
+      },
+      "evidence": "常见错误：no kind is registered for the type —— 先查 AddToScheme。",
+      "index": 2,
+      "start": 86.336,
+      "end": 127.064,
+      "duration": 40.728
+    },
+    {
+      "key": "cache",
+      "label": "本地视图",
+      "title": "Cache 用 List/Watch 建立可查询镜像",
+      "summary": "大多数 Get/List 读取本地缓存，换取吞吐与解耦，也接受短暂陈旧。",
+      "narration": "控制器不应为每次调谐都把所有读取压到 API Server。Cache 启动时先 List 建立对象快照，再用 Watch 接收变化，并通过索引器支持按命名空间、名称或字段查询。多个控制器可以共享这份缓存。代价是它不是实时数据库：写入 API 成功后，新的对象可能还没回流到 Cache。生产逻辑必须允许短暂陈旧，不能假设刚创建的子资源下一次缓存读取一定已经可见；少数强一致场景才直接使用 API Reader。",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "API Server",
+          "List + Watch",
+          "Shared Cache",
+          "Indexer",
+          "Controllers"
+        ],
+        "highlights": [
+          1,
+          2,
+          3
+        ]
+      },
+      "evidence": "边界：缓存提升规模能力，但 Read-after-Write 需要显式设计。",
+      "index": 3,
+      "start": 127.764,
+      "end": 170.196,
+      "duration": 42.432
+    },
+    {
+      "key": "watch",
+      "label": "触发关系",
+      "title": "Watch 把对象变化映射成调谐键",
+      "summary": "控制器关注的不只是主资源，还包括它拥有或依赖的对象。",
+      "narration": "Watch 的职责不是执行操作，而是把变化映射成调谐请求。主资源 AppRelease 变化，通常直接入队它的 namespace 和 name。Deployment、Service 这类子资源变化，可以通过 OwnerReference 找回拥有它的 AppRelease，再把主资源键入队。外部配置或跨命名空间依赖，则需要显式 MapFunc 或索引关系。Predicate 可以过滤无意义更新，但过滤过度会让真实偏差失去触发。即便没有事件，周期性 Requeue 或重新同步也能提供恢复机会。",
+      "visual": {
+        "type": "fanIn",
+        "sources": [
+          "AppRelease",
+          "Deployment",
+          "Service",
+          "外部配置"
+        ],
+        "target": "default/demo",
+        "note": "统一映射为 reconcile.Request"
+      },
+      "evidence": "关键判断：发生变化的对象，最终应该让哪个主资源重新计算？",
+      "index": 4,
+      "start": 170.896,
+      "end": 212.2,
+      "duration": 41.304
+    },
+    {
+      "key": "queue",
+      "label": "可靠调度",
+      "title": "WorkQueue 合并、限速并重试对象键",
+      "summary": "队列传递“需要检查谁”，不传递“必须执行什么”。",
+      "narration": "WorkQueue 位于事件和 Worker 之间。短时间内同一个对象产生多次变化时，队列可以去重和合并，避免每个边沿事件都触发完整工作。Worker 取出 reconcile.Request，执行结束后根据结果决定 Forget、立即 Requeue，或带延迟重试。错误通常进入指数退避，防止外部依赖故障时形成热循环。队列深度、处理时延和重试次数是 Operator 的核心运行指标。永远返回错误却没有上限或告警，会把失败隐藏成无休止重试。",
+      "visual": {
+        "type": "queue",
+        "items": [
+          "demo",
+          "demo",
+          "pay",
+          "demo"
+        ],
+        "merged": [
+          "demo",
+          "pay"
+        ],
+        "outcomes": [
+          "成功 Forget",
+          "错误 RateLimit",
+          "等待 RequeueAfter"
+        ]
+      },
+      "evidence": "生产故障：外部 API 持续 500；没有退避的控制器会同时压垮自己与依赖。",
+      "index": 5,
+      "start": 212.9,
+      "end": 257.108,
+      "duration": 44.208
+    },
+    {
+      "key": "reconcile",
+      "label": "核心合同",
+      "title": "Reconcile 每次都从当前状态开始",
+      "summary": "读取主资源、处理删除、构造期望、比较差异、幂等写入，再更新状态。",
+      "narration": "Reconcile 是业务核心，但它的输入通常只有 namespace 和 name。第一步重新 Get 主资源；NotFound 往往表示对象已删除，可以结束。随后检查 deletionTimestamp 和 Finalizer，计算当前阶段；再构造 Deployment、Service 等期望对象，比较实际并使用 Create、Patch 或 Update 修正差异。所有步骤都应可重入：已经存在就更新，已经删除就不重复删除，外部资源要使用稳定幂等键。最后更新 Status 和 Conditions，让用户知道本次处理的是哪个 generation、失败在哪里。",
+      "visual": {
+        "type": "cycle",
+        "steps": [
+          "Get 主资源",
+          "处理删除",
+          "构造期望",
+          "比较并写入",
+          "更新 Status",
+          "返回结果"
+        ]
+      },
+      "evidence": "伪代码原则：Observe → Diff → Act → Report；任何一步重跑都安全。",
+      "index": 6,
+      "start": 257.808,
+      "end": 303.288,
+      "duration": 45.48
+    },
+    {
+      "key": "client",
+      "label": "读写边界",
+      "title": "Client 写 API，状态与对象分开更新",
+      "summary": "缓存读、直连写是常见默认；冲突与状态子资源必须显式处理。",
+      "narration": "controller-runtime 的默认 Client 通常从 Cache 读取、直接向 API Server 写入。创建子资源后要设置 OwnerReference，既表达归属，也让垃圾回收和 Watch 映射生效。修改共享对象时应优先 Patch，缩小字段冲突；Update 遇到 resourceVersion 已变化会返回 409，需要重新读取再计算。Status 使用独立子资源更新，避免业务状态写入覆盖用户 Spec。不要在一次 Reconcile 中假设所有写入都组成事务，任何一条成功、下一条失败，下一轮都必须能从中间状态恢复。",
+      "visual": {
+        "type": "split",
+        "left": {
+          "title": "读取路径",
+          "rows": [
+            "Client.Get",
+            "Shared Cache",
+            "可能短暂陈旧"
+          ]
+        },
+        "right": {
+          "title": "写入路径",
+          "rows": [
+            "Patch / Create",
+            "API Server",
+            "冲突需重读"
+          ]
+        }
+      },
+      "evidence": "故障注入：在写 Status 前杀掉进程；重启后不应重复创建外部资源。",
+      "index": 7,
+      "start": 303.988,
+      "end": 349.9,
+      "duration": 45.912
+    },
+    {
+      "key": "ownership",
+      "label": "资源关系",
+      "title": "OwnerReference 能做什么，不能做什么",
+      "summary": "所有权适合表达 Kubernetes 对象生命周期，不适合替代跨系统事务。",
+      "narration": "OwnerReference 让子资源指向控制器拥有的主资源，垃圾回收器可以在主资源删除后级联清理，Controller Watch 也能把子资源变化映射回主资源。但它有明确边界：命名空间对象不能拥有集群级对象，也不能跨命名空间建立非法所有权；外部 DNS、数据库账号和云资源更不在 Kubernetes 垃圾回收范围内。它们必须由 Finalizer 驱动显式清理，并记录外部资源标识。删除流程要允许重试，也要防止永久 Finalizer 把对象卡死。",
+      "visual": {
+        "type": "compare",
+        "left": {
+          "title": "OwnerReference",
+          "rows": [
+            "集群内父子关系",
+            "垃圾回收级联删除",
+            "子资源事件映射"
+          ]
+        },
+        "right": {
+          "title": "Finalizer",
+          "rows": [
+            "外部资源显式清理",
+            "失败可重试",
+            "完成后移除终结器"
+          ]
+        }
+      },
+      "evidence": "删除故障：对象长期 Terminating，先查 deletionTimestamp、finalizers 与控制器错误。",
+      "index": 8,
+      "start": 350.6,
+      "end": 392.648,
+      "duration": 42.048
+    },
+    {
+      "key": "operability",
+      "label": "可运营性",
+      "title": "Operator 自己也必须可观测、可升级",
+      "summary": "业务资源 Ready 不够，还要证明控制循环健康。",
+      "narration": "一个能创建资源的控制器，还不等于可运营的 Operator。至少要暴露 Reconcile 次数、错误率、队列深度、处理时延、外部 API 延迟和 Leader 状态；日志使用稳定对象键与调谐标识，Events 只记录用户需要看到的离散变化，Conditions 表达持久状态。升级控制器时还要验证旧 CR、旧 Status 和进行中的 Finalizer。若新版本无法理解旧状态，滚动升级期间两个版本交替接管，可能产生行为震荡，这就是 API 兼容与控制器升级必须一起设计的原因。",
+      "visual": {
+        "type": "stack",
+        "layers": [
+          "Conditions · 用户可解释状态",
+          "Metrics · 队列与调谐健康",
+          "Logs / Events · 单次证据",
+          "Leader / Version · 进程与升级"
+        ],
+        "accentIndex": 1
+      },
+      "evidence": "上线门槛：故障可注入、状态可解释、重试可度量、升级可回退。",
+      "index": 9,
+      "start": 393.348,
+      "end": 438.708,
+      "duration": 45.36
+    },
+    {
+      "key": "leader",
+      "label": "完整闭环",
+      "title": "多副本靠选主提升可用性，不提升单键并发",
+      "summary": "一条变化从 API 到缓存、队列、调谐，再回到 API，构成闭环。",
+      "narration": "部署多个 Operator 副本时，Leader Election 通常保证同一组控制器只有一个活跃实例，其余实例等待租约，在进程或节点故障后接管。它提高进程可用性，却不会让同一个对象被更多 Worker 安全地并发处理；水平扩展收益取决于对象数量、队列分片和外部依赖。完整流程是：API 对象变化进入 Cache，Watch 映射对象键，WorkQueue 去重限速，Worker 调用 Reconcile，Client 写回子资源和 Status，新的变化再次触发观察。源码系列后续再展开 Builder、Controller 与队列的函数调用链。",
+      "visual": {
+        "type": "operatorFlow",
+        "nodes": [
+          "API Server",
+          "Cache",
+          "Watch",
+          "WorkQueue",
+          "Reconcile",
+          "Client"
+        ],
+        "leader": [
+          "Pod A · Leader",
+          "Pod B · Standby"
+        ]
+      },
+      "evidence": "源码提示：main.go → ctrl.NewManager → SetupWithManager → Reconcile。",
+      "index": 10,
+      "start": 439.408,
+      "end": 486.736,
+      "duration": 47.328
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 10.29,
+      "text": "很多人第一次写 Operator，会把它理解成：监听到 CR 创建事件，然后按顺序创建 Deployment 和 Service。",
+      "lines": [
+        "很多人第一次写 Operator，会把它理解成：监听到 CR",
+        "创建事件，然后按顺序创建 Deployment 和 Service。"
+      ]
+    },
+    {
+      "start": 10.29,
+      "end": 14.694,
+      "text": "这个版本通常能演示，却扛不住生产。",
+      "lines": [
+        "这个版本通常能演示，却扛不住生产。"
+      ]
+    },
+    {
+      "start": 14.694,
+      "end": 25.508,
+      "text": "事件会重复，Watch 会断线，进程会在执行一半时重启，用户会手工修改子资源，外部 API 也可能超时。",
+      "lines": [
+        "事件会重复，Watch 会断线，进程会在执行一半时重启，",
+        "用户会手工修改子资源，外部 API 也可能超时。"
+      ]
+    },
+    {
+      "start": 25.508,
+      "end": 32.979,
+      "text": "成熟 Operator 保存的是声明式意图，并通过持续 Reconcile 修正偏差。",
+      "lines": [
+        "成熟 Operator 保存的是声明式意图，并通过持续",
+        "Reconcile 修正偏差。"
+      ]
+    },
+    {
+      "start": 32.979,
+      "end": 45.174,
+      "text": "今天我们拆开 controller-runtime 的 Manager、Cache、Watch、WorkQueue、Reconcile 和 Client，看一条对象变化怎样变成一次可靠调谐。",
+      "lines": [
+        "今天我们拆开 controller-runtime 的",
+        "Manager、Cache、Watch、WorkQueue、",
+        "Reconcile 和 Client，",
+        "看一条对象变化怎样变成一次可靠调谐。"
+      ]
+    },
+    {
+      "start": 45.99,
+      "end": 49.908,
+      "text": "Manager 是控制器进程的总装配层。",
+      "lines": [
+        "Manager 是控制器进程的总装配层。"
+      ]
+    },
+    {
+      "start": 49.908,
+      "end": 64.762,
+      "text": "它读取集群配置，创建共享 Cache 和 Client，注册一个或多个 Controller、Webhook、健康检查和指标服务，并统一处理启动、Leader Election 与优雅退出。",
+      "lines": [
+        "它读取集群配置，创建共享 Cache 和 Client，",
+        "注册一个或多个 Controller、Webhook、",
+        "健康检查和指标服务，并统一处理启动、Leader Election",
+        "与优雅退出。"
+      ]
+    },
+    {
+      "start": 64.762,
+      "end": 74.384,
+      "text": "Manager 不包含具体业务调谐逻辑；它解决的是多个控制器重复需要的基础设施和生命周期。",
+      "lines": [
+        "Manager 不包含具体业务调谐逻辑；",
+        "它解决的是多个控制器重复需要的基础设施和生命周期。"
+      ]
+    },
+    {
+      "start": 74.384,
+      "end": 85.576,
+      "text": "如果 Manager 的 Cache 尚未同步，就不应该让依赖缓存的 Worker 开始处理，否则第一次 Reconcile 可能建立在不完整视图上。",
+      "lines": [
+        "如果 Manager 的 Cache 尚未同步，",
+        "就不应该让依赖缓存的 Worker 开始处理，否则第一次",
+        "Reconcile 可能建立在不完整视图上。"
+      ]
+    },
+    {
+      "start": 86.386,
+      "end": 92.6,
+      "text": "Scheme 经常被忽略，但它决定进程能否理解对象类型。",
+      "lines": [
+        "Scheme 经常被忽略，但它决定进程能否理解对象类型。"
+      ]
+    },
+    {
+      "start": 92.6,
+      "end": 101.902,
+      "text": "Kubernetes API 在线上传输的是带 apiVersion 和 kind 的 JSON；控制器代码处理的是 Go 结构体。",
+      "lines": [
+        "Kubernetes API 在线上传输的是带",
+        "apiVersion 和 kind 的 JSON；",
+        "控制器代码处理的是 Go 结构体。"
+      ]
+    },
+    {
+      "start": 101.902,
+      "end": 109.984,
+      "text": "Scheme 注册两者的映射，也让 Client 知道请求哪个资源路径、怎样编码和解码。",
+      "lines": [
+        "Scheme 注册两者的映射，也让 Client",
+        "知道请求哪个资源路径、怎样编码和解码。"
+      ]
+    },
+    {
+      "start": 109.984,
+      "end": 114.751,
+      "text": "内置资源和自定义 AppRelease 都要加入同一个 Scheme。",
+      "lines": [
+        "内置资源和自定义 AppRelease 都要加入同一个",
+        "Scheme。"
+      ]
+    },
+    {
+      "start": 114.751,
+      "end": 122.251,
+      "text": "漏注册时，控制器甚至还没进入业务逻辑，就会因为无法识别类型而失败。",
+      "lines": [
+        "漏注册时，控制器甚至还没进入业务逻辑，就会因为无法识别类型而失败。"
+      ]
+    },
+    {
+      "start": 122.251,
+      "end": 127.004,
+      "text": "版本转换同样依赖清晰的类型边界。",
+      "lines": [
+        "版本转换同样依赖清晰的类型边界。"
+      ]
+    },
+    {
+      "start": 127.814,
+      "end": 133.461,
+      "text": "控制器不应为每次调谐都把所有读取压到 API Server。",
+      "lines": [
+        "控制器不应为每次调谐都把所有读取压到 API Server。"
+      ]
+    },
+    {
+      "start": 133.461,
+      "end": 144.682,
+      "text": "Cache 启动时先 List 建立对象快照，再用 Watch 接收变化，并通过索引器支持按命名空间、名称或字段查询。",
+      "lines": [
+        "Cache 启动时先 List 建立对象快照，再用 Watch",
+        "接收变化，并通过索引器支持按命名空间、名称或字段查询。"
+      ]
+    },
+    {
+      "start": 144.682,
+      "end": 148.607,
+      "text": "多个控制器可以共享这份缓存。",
+      "lines": [
+        "多个控制器可以共享这份缓存。"
+      ]
+    },
+    {
+      "start": 148.607,
+      "end": 156.702,
+      "text": "代价是它不是实时数据库：写入 API 成功后，新的对象可能还没回流到 Cache。",
+      "lines": [
+        "代价是它不是实时数据库：写入 API 成功后，",
+        "新的对象可能还没回流到 Cache。"
+      ]
+    },
+    {
+      "start": 156.702,
+      "end": 170.133,
+      "text": "生产逻辑必须允许短暂陈旧，不能假设刚创建的子资源下一次缓存读取一定已经可见；少数强一致场景才直接使用 API Reader。",
+      "lines": [
+        "生产逻辑必须允许短暂陈旧，不能假设刚创建的子资源下一次缓存读取一定已",
+        "经可见；少数强一致场景才直接使用 API Reader。"
+      ]
+    },
+    {
+      "start": 170.946,
+      "end": 177.102,
+      "text": "Watch 的职责不是执行操作，而是把变化映射成调谐请求。",
+      "lines": [
+        "Watch 的职责不是执行操作，而是把变化映射成调谐请求。"
+      ]
+    },
+    {
+      "start": 177.102,
+      "end": 182.654,
+      "text": "主资源 AppRelease 变化，通常直接入队它的 namespace 和 name。",
+      "lines": [
+        "主资源 AppRelease 变化，通常直接入队它的",
+        "namespace 和 name。"
+      ]
+    },
+    {
+      "start": 182.654,
+      "end": 191.651,
+      "text": "Deployment、Service 这类子资源变化，可以通过 OwnerReference 找回拥有它的 AppRelease，再把主资源键入队。",
+      "lines": [
+        "Deployment、Service 这类子资源变化，可以通过",
+        "OwnerReference 找回拥有它的 AppRelease，",
+        "再把主资源键入队。"
+      ]
+    },
+    {
+      "start": 191.651,
+      "end": 198.279,
+      "text": "外部配置或跨命名空间依赖，则需要显式 MapFunc 或索引关系。",
+      "lines": [
+        "外部配置或跨命名空间依赖，则需要显式 MapFunc 或索引关系。"
+      ]
+    },
+    {
+      "start": 198.279,
+      "end": 205.212,
+      "text": "Predicate 可以过滤无意义更新，但过滤过度会让真实偏差失去触发。",
+      "lines": [
+        "Predicate 可以过滤无意义更新，",
+        "但过滤过度会让真实偏差失去触发。"
+      ]
+    },
+    {
+      "start": 205.212,
+      "end": 212.145,
+      "text": "即便没有事件，周期性 Requeue 或重新同步也能提供恢复机会。",
+      "lines": [
+        "即便没有事件，周期性 Requeue 或重新同步也能提供恢复机会。"
+      ]
+    },
+    {
+      "start": 212.95,
+      "end": 216.388,
+      "text": "WorkQueue 位于事件和 Worker 之间。",
+      "lines": [
+        "WorkQueue 位于事件和 Worker 之间。"
+      ]
+    },
+    {
+      "start": 216.388,
+      "end": 226.809,
+      "text": "短时间内同一个对象产生多次变化时，队列可以去重和合并，避免每个边沿事件都触发完整工作。",
+      "lines": [
+        "短时间内同一个对象产生多次变化时，队列可以去重和合并，",
+        "避免每个边沿事件都触发完整工作。"
+      ]
+    },
+    {
+      "start": 226.809,
+      "end": 235.952,
+      "text": "Worker 取出 reconcile.Request，执行结束后根据结果决定 Forget、立即 Requeue，或带延迟重试。",
+      "lines": [
+        "Worker 取出 reconcile.Request，",
+        "执行结束后根据结果决定 Forget、立即 Requeue，",
+        "或带延迟重试。"
+      ]
+    },
+    {
+      "start": 235.952,
+      "end": 242.899,
+      "text": "错误通常进入指数退避，防止外部依赖故障时形成热循环。",
+      "lines": [
+        "错误通常进入指数退避，防止外部依赖故障时形成热循环。"
+      ]
+    },
+    {
+      "start": 242.9,
+      "end": 249.542,
+      "text": "队列深度、处理时延和重试次数是 Operator 的核心运行指标。",
+      "lines": [
+        "队列深度、处理时延和重试次数是 Operator 的核心运行指标。"
+      ]
+    },
+    {
+      "start": 249.542,
+      "end": 257.056,
+      "text": "永远返回错误却没有上限或告警，会把失败隐藏成无休止重试。",
+      "lines": [
+        "永远返回错误却没有上限或告警，会把失败隐藏成无休止重试。"
+      ]
+    },
+    {
+      "start": 257.858,
+      "end": 264.028,
+      "text": "Reconcile 是业务核心，但它的输入通常只有 namespace 和 name。",
+      "lines": [
+        "Reconcile 是业务核心，但它的输入通常只有",
+        "namespace 和 name。"
+      ]
+    },
+    {
+      "start": 264.028,
+      "end": 271.049,
+      "text": "第一步重新 Get 主资源；NotFound 往往表示对象已删除，可以结束。",
+      "lines": [
+        "第一步重新 Get 主资源；NotFound 往往表示对象已删除，",
+        "可以结束。"
+      ]
+    },
+    {
+      "start": 271.049,
+      "end": 284.406,
+      "text": "随后检查 deletionTimestamp 和 Finalizer，计算当前阶段；再构造 Deployment、Service 等期望对象，比较实际并使用 Create、Patch 或 Update 修正差异。",
+      "lines": [
+        "随后检查 deletionTimestamp 和",
+        "Finalizer，计算当前阶段；再构造 Deployment、",
+        "Service 等期望对象，比较实际并使用 Create、",
+        "Patch 或 Update 修正差异。"
+      ]
+    },
+    {
+      "start": 284.406,
+      "end": 294.682,
+      "text": "所有步骤都应可重入：已经存在就更新，已经删除就不重复删除，外部资源要使用稳定幂等键。",
+      "lines": [
+        "所有步骤都应可重入：已经存在就更新，已经删除就不重复删除，",
+        "外部资源要使用稳定幂等键。"
+      ]
+    },
+    {
+      "start": 294.682,
+      "end": 303.229,
+      "text": "最后更新 Status 和 Conditions，让用户知道本次处理的是哪个 generation、失败在哪里。",
+      "lines": [
+        "最后更新 Status 和 Conditions，",
+        "让用户知道本次处理的是哪个 generation、失败在哪里。"
+      ]
+    },
+    {
+      "start": 304.038,
+      "end": 311.429,
+      "text": "controller-runtime 的默认 Client 通常从 Cache 读取、直接向 API Server 写入。",
+      "lines": [
+        "controller-runtime 的默认 Client 通常从",
+        "Cache 读取、直接向 API Server 写入。"
+      ]
+    },
+    {
+      "start": 311.429,
+      "end": 319.453,
+      "text": "创建子资源后要设置 OwnerReference，既表达归属，也让垃圾回收和 Watch 映射生效。",
+      "lines": [
+        "创建子资源后要设置 OwnerReference，既表达归属，",
+        "也让垃圾回收和 Watch 映射生效。"
+      ]
+    },
+    {
+      "start": 319.453,
+      "end": 330.979,
+      "text": "修改共享对象时应优先 Patch，缩小字段冲突；Update 遇到 resourceVersion 已变化会返回 409，需要重新读取再计算。",
+      "lines": [
+        "修改共享对象时应优先 Patch，缩小字段冲突；Update 遇到",
+        "resourceVersion 已变化会返回 409，",
+        "需要重新读取再计算。"
+      ]
+    },
+    {
+      "start": 330.979,
+      "end": 337.767,
+      "text": "Status 使用独立子资源更新，避免业务状态写入覆盖用户 Spec。",
+      "lines": [
+        "Status 使用独立子资源更新，避免业务状态写入覆盖用户",
+        "Spec。"
+      ]
+    },
+    {
+      "start": 337.767,
+      "end": 349.845,
+      "text": "不要在一次 Reconcile 中假设所有写入都组成事务，任何一条成功、下一条失败，下一轮都必须能从中间状态恢复。",
+      "lines": [
+        "不要在一次 Reconcile 中假设所有写入都组成事务，",
+        "任何一条成功、下一条失败，下一轮都必须能从中间状态恢复。"
+      ]
+    },
+    {
+      "start": 350.65,
+      "end": 363.579,
+      "text": "OwnerReference 让子资源指向控制器拥有的主资源，垃圾回收器可以在主资源删除后级联清理，Controller Watch 也能把子资源变化映射回主资源。",
+      "lines": [
+        "OwnerReference 让子资源指向控制器拥有的主资源，",
+        "垃圾回收器可以在主资源删除后级联清理，Controller",
+        "Watch 也能把子资源变化映射回主资源。"
+      ]
+    },
+    {
+      "start": 363.579,
+      "end": 379.379,
+      "text": "但它有明确边界：命名空间对象不能拥有集群级对象，也不能跨命名空间建立非法所有权；外部 DNS、数据库账号和云资源更不在 Kubernetes 垃圾回收范围内。",
+      "lines": [
+        "但它有明确边界：命名空间对象不能拥有集群级对象，",
+        "也不能跨命名空间建立非法所有权；外部 DNS、",
+        "数据库账号和云资源更不在 Kubernetes 垃圾回收范围内。"
+      ]
+    },
+    {
+      "start": 379.379,
+      "end": 385.338,
+      "text": "它们必须由 Finalizer 驱动显式清理，并记录外部资源标识。",
+      "lines": [
+        "它们必须由 Finalizer 驱动显式清理，并记录外部资源标识。"
+      ]
+    },
+    {
+      "start": 385.338,
+      "end": 392.576,
+      "text": "删除流程要允许重试，也要防止永久 Finalizer 把对象卡死。",
+      "lines": [
+        "删除流程要允许重试，也要防止永久 Finalizer 把对象卡死。"
+      ]
+    },
+    {
+      "start": 393.398,
+      "end": 398.973,
+      "text": "一个能创建资源的控制器，还不等于可运营的 Operator。",
+      "lines": [
+        "一个能创建资源的控制器，还不等于可运营的 Operator。"
+      ]
+    },
+    {
+      "start": 398.973,
+      "end": 417.808,
+      "text": "至少要暴露 Reconcile 次数、错误率、队列深度、处理时延、外部 API 延迟和 Leader 状态；日志使用稳定对象键与调谐标识，Events 只记录用户需要看到的离散变化，Conditions 表达持久状态。",
+      "lines": [
+        "至少要暴露 Reconcile 次数、错误率、队列深度、处理时延、",
+        "外部 API 延迟和 Leader 状态；",
+        "日志使用稳定对象键与调谐标识，Events",
+        "只记录用户需要看到的离散变化，Conditions 表达持久状态。"
+      ]
+    },
+    {
+      "start": 417.808,
+      "end": 424.857,
+      "text": "升级控制器时还要验证旧 CR、旧 Status 和进行中的 Finalizer。",
+      "lines": [
+        "升级控制器时还要验证旧 CR、旧 Status 和进行中的",
+        "Finalizer。"
+      ]
+    },
+    {
+      "start": 424.857,
+      "end": 438.636,
+      "text": "若新版本无法理解旧状态，滚动升级期间两个版本交替接管，可能产生行为震荡，这就是 API 兼容与控制器升级必须一起设计的原因。",
+      "lines": [
+        "若新版本无法理解旧状态，滚动升级期间两个版本交替接管，",
+        "可能产生行为震荡，这就是 API 兼容与控制器升级必须一起设计的原因",
+        "。"
+      ]
+    },
+    {
+      "start": 439.458,
+      "end": 452.242,
+      "text": "部署多个 Operator 副本时，Leader Election 通常保证同一组控制器只有一个活跃实例，其余实例等待租约，在进程或节点故障后接管。",
+      "lines": [
+        "部署多个 Operator 副本时，Leader Election",
+        "通常保证同一组控制器只有一个活跃实例，其余实例等待租约，",
+        "在进程或节点故障后接管。"
+      ]
+    },
+    {
+      "start": 452.242,
+      "end": 465.294,
+      "text": "它提高进程可用性，却不会让同一个对象被更多 Worker 安全地并发处理；水平扩展收益取决于对象数量、队列分片和外部依赖。",
+      "lines": [
+        "它提高进程可用性，却不会让同一个对象被更多 Worker",
+        "安全地并发处理；水平扩展收益取决于对象数量、队列分片和外部依赖。"
+      ]
+    },
+    {
+      "start": 465.294,
+      "end": 480.251,
+      "text": "完整流程是：API 对象变化进入 Cache，Watch 映射对象键，WorkQueue 去重限速，Worker 调用 Reconcile，Client 写回子资源和 Status，新的变化再次触发观察。",
+      "lines": [
+        "完整流程是：API 对象变化进入 Cache，Watch",
+        "映射对象键，WorkQueue 去重限速，Worker 调用",
+        "Reconcile，Client 写回子资源和 Status，",
+        "新的变化再次触发观察。"
+      ]
+    },
+    {
+      "start": 480.251,
+      "end": 486.675,
+      "text": "源码系列后续再展开 Builder、Controller 与队列的函数调用链。",
+      "lines": [
+        "源码系列后续再展开 Builder、Controller",
+        "与队列的函数调用链。"
+      ]
+    }
+  ],
+  "duration": 486.736,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

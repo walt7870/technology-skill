@@ -1,0 +1,1 @@
+第四个动作 prepareBeanFactory，为工厂设置 ClassLoader、表达式解析器和资源编辑器。它直接加入 ApplicationContextAwareProcessor。它还登记 Environment、ApplicationContext 等可解析依赖与默认单例。第五个动作 postProcessBeanFactory，是留给具体 Context 子类的扩展钩子。第六个动作是 invokeBeanFactoryPostProcessors。它会实例化并调用 BeanFactoryPostProcessor。它们处理的是定义，其中最重要的一条路径就是配置类解析。第七个动作是 registerBeanPostProcessors。它把拦截 Bean 创建的处理器按顺序登记进工厂。

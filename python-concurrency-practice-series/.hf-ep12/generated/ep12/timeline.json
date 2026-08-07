@@ -1,0 +1,505 @@
+{
+  "duration": 169.006,
+  "scenes": [
+    {
+      "id": "intro",
+      "sceneIndex": 0,
+      "start": 0,
+      "end": 20.05,
+      "duration": 20.05,
+      "audioDuration": 19.8
+    },
+    {
+      "id": "wrong",
+      "sceneIndex": 1,
+      "start": 20.05,
+      "end": 40.58,
+      "duration": 20.53,
+      "audioDuration": 20.28
+    },
+    {
+      "id": "batching",
+      "sceneIndex": 2,
+      "start": 40.58,
+      "end": 54.966,
+      "duration": 14.386,
+      "audioDuration": 14.136
+    },
+    {
+      "id": "checkpoint",
+      "sceneIndex": 3,
+      "start": 54.966,
+      "end": 73.24,
+      "duration": 18.274,
+      "audioDuration": 18.024
+    },
+    {
+      "id": "executor",
+      "sceneIndex": 4,
+      "start": 73.24,
+      "end": 90.218,
+      "duration": 16.978,
+      "audioDuration": 16.728
+    },
+    {
+      "id": "bad-files",
+      "sceneIndex": 5,
+      "start": 90.218,
+      "end": 109.956,
+      "duration": 19.738,
+      "audioDuration": 19.488
+    },
+    {
+      "id": "diagnose",
+      "sceneIndex": 6,
+      "start": 109.956,
+      "end": 135.574,
+      "duration": 25.618,
+      "audioDuration": 25.368
+    },
+    {
+      "id": "close",
+      "sceneIndex": 7,
+      "start": 135.574,
+      "end": 169.006,
+      "duration": 33.432,
+      "audioDuration": 33.432
+    }
+  ],
+  "captions": [
+    {
+      "id": "intro_0_0",
+      "sceneIndex": 0,
+      "start": 0.05,
+      "end": 2.744,
+      "text": "这一集讲批量文件处理。"
+    },
+    {
+      "id": "intro_1_0",
+      "sceneIndex": 0,
+      "start": 2.744,
+      "end": 5.644,
+      "text": "它解决的不是怎么遍历目录，"
+    },
+    {
+      "id": "intro_1_1",
+      "sceneIndex": 0,
+      "start": 5.644,
+      "end": 9.214,
+      "text": "而是几十万份文件跑几个小时以后，"
+    },
+    {
+      "id": "intro_1_2",
+      "sceneIndex": 0,
+      "start": 9.214,
+      "end": 13.899,
+      "text": "程序还能恢复、能跳过已完成、能定位坏文件。"
+    },
+    {
+      "id": "intro_2_0",
+      "sceneIndex": 0,
+      "start": 13.899,
+      "end": 18.412,
+      "text": "核心工具是分批扫描、checkpoint、状态文"
+    },
+    {
+      "id": "intro_2_1",
+      "sceneIndex": 0,
+      "start": 18.412,
+      "end": 19.728,
+      "text": "件和有界并发。"
+    },
+    {
+      "id": "wrong_0_0",
+      "sceneIndex": 1,
+      "start": 20.1,
+      "end": 21.745,
+      "text": "最常见的写法，"
+    },
+    {
+      "id": "wrong_0_1",
+      "sceneIndex": 1,
+      "start": 21.745,
+      "end": 25.271,
+      "text": "是先把所有路径读进一个大列表，"
+    },
+    {
+      "id": "wrong_0_2",
+      "sceneIndex": 1,
+      "start": 25.271,
+      "end": 27.386,
+      "text": "然后开线程池处理。"
+    },
+    {
+      "id": "wrong_1_0",
+      "sceneIndex": 1,
+      "start": 27.386,
+      "end": 29.101,
+      "text": "小目录没问题，"
+    },
+    {
+      "id": "wrong_1_1",
+      "sceneIndex": 1,
+      "start": 29.101,
+      "end": 34.737,
+      "text": "大目录会让内存、进度记录和失败恢复都变得困难。"
+    },
+    {
+      "id": "wrong_2_0",
+      "sceneIndex": 1,
+      "start": 34.737,
+      "end": 36.068,
+      "text": "一旦中途退出，"
+    },
+    {
+      "id": "wrong_2_1",
+      "sceneIndex": 1,
+      "start": 36.068,
+      "end": 38.731,
+      "text": "没有 checkpoint，"
+    },
+    {
+      "id": "wrong_2_2",
+      "sceneIndex": 1,
+      "start": 38.731,
+      "end": 40.253,
+      "text": "就只能从头开始。"
+    },
+    {
+      "id": "batching_0_0",
+      "sceneIndex": 2,
+      "start": 40.63,
+      "end": 42.916,
+      "text": "第一步是分批扫描。"
+    },
+    {
+      "id": "batching_1_0",
+      "sceneIndex": 2,
+      "start": 42.916,
+      "end": 46.051,
+      "text": "扫描器每次只吐出一小批路径，"
+    },
+    {
+      "id": "batching_1_1",
+      "sceneIndex": 2,
+      "start": 46.051,
+      "end": 48.963,
+      "text": "处理完一批就提交一次状态。"
+    },
+    {
+      "id": "batching_2_0",
+      "sceneIndex": 2,
+      "start": 48.963,
+      "end": 51.448,
+      "text": "这样内存不会随文件总量增长，"
+    },
+    {
+      "id": "batching_2_1",
+      "sceneIndex": 2,
+      "start": 51.448,
+      "end": 54.642,
+      "text": "checkpoint 也有自然边界。"
+    },
+    {
+      "id": "checkpoint_0_0",
+      "sceneIndex": 3,
+      "start": 55.016,
+      "end": 57.112,
+      "text": "第二步是 checkpoint。"
+    },
+    {
+      "id": "checkpoint_1_0",
+      "sceneIndex": 3,
+      "start": 57.112,
+      "end": 62.454,
+      "text": "状态文件至少要记录 item_id、路径、状态、"
+    },
+    {
+      "id": "checkpoint_1_1",
+      "sceneIndex": 3,
+      "start": 62.454,
+      "end": 64.68,
+      "text": "错误原因和更新时间。"
+    },
+    {
+      "id": "checkpoint_2_0",
+      "sceneIndex": 3,
+      "start": 64.68,
+      "end": 66.551,
+      "text": "程序重启时先读状态，"
+    },
+    {
+      "id": "checkpoint_2_1",
+      "sceneIndex": 3,
+      "start": 66.551,
+      "end": 68.236,
+      "text": "done 的跳过，"
+    },
+    {
+      "id": "checkpoint_2_2",
+      "sceneIndex": 3,
+      "start": 68.236,
+      "end": 70.855,
+      "text": "failed 的按策略重试，"
+    },
+    {
+      "id": "checkpoint_2_3",
+      "sceneIndex": 3,
+      "start": 70.855,
+      "end": 72.914,
+      "text": "新的任务继续进入队列。"
+    },
+    {
+      "id": "executor_0_0",
+      "sceneIndex": 4,
+      "start": 73.29,
+      "end": 74.173,
+      "text": "处理阶段可以用"
+    },
+    {
+      "id": "executor_0_1",
+      "sceneIndex": 4,
+      "start": 74.173,
+      "end": 76.568,
+      "text": "ThreadPoolExecutor。"
+    },
+    {
+      "id": "executor_1_0",
+      "sceneIndex": 4,
+      "start": 76.568,
+      "end": 79.855,
+      "text": "注意不要一次提交几十万个 Future，"
+    },
+    {
+      "id": "executor_1_1",
+      "sceneIndex": 4,
+      "start": 79.855,
+      "end": 81.17,
+      "text": "而是按批次提交，"
+    },
+    {
+      "id": "executor_1_2",
+      "sceneIndex": 4,
+      "start": 81.17,
+      "end": 84.951,
+      "text": "配合 as_completed 逐个收敛结果。"
+    },
+    {
+      "id": "executor_2_0",
+      "sceneIndex": 4,
+      "start": 84.951,
+      "end": 87.814,
+      "text": "每个结果都写进状态表，"
+    },
+    {
+      "id": "executor_2_1",
+      "sceneIndex": 4,
+      "start": 87.814,
+      "end": 89.897,
+      "text": "批次完成后落盘。"
+    },
+    {
+      "id": "bad-files_0_0",
+      "sceneIndex": 5,
+      "start": 90.268,
+      "end": 93.573,
+      "text": "批量文件里一定会有坏文件。"
+    },
+    {
+      "id": "bad-files_1_0",
+      "sceneIndex": 5,
+      "start": 93.573,
+      "end": 96.653,
+      "text": "正确做法不是让它终止全局，"
+    },
+    {
+      "id": "bad-files_1_1",
+      "sceneIndex": 5,
+      "start": 96.653,
+      "end": 99.496,
+      "text": "而是把错误写成任务状态，"
+    },
+    {
+      "id": "bad-files_1_2",
+      "sceneIndex": 5,
+      "start": 99.496,
+      "end": 102.813,
+      "text": "并把必要样本复制到隔离目录。"
+    },
+    {
+      "id": "bad-files_2_0",
+      "sceneIndex": 5,
+      "start": 102.813,
+      "end": 105.249,
+      "text": "后续排查看错误分类，"
+    },
+    {
+      "id": "bad-files_2_1",
+      "sceneIndex": 5,
+      "start": 105.249,
+      "end": 109.633,
+      "text": "不要在主流程里反复卡住同一个坏文件。"
+    },
+    {
+      "id": "diagnose_0_0",
+      "sceneIndex": 6,
+      "start": 110.006,
+      "end": 111.02,
+      "text": "排查批处理时，"
+    },
+    {
+      "id": "diagnose_0_1",
+      "sceneIndex": 6,
+      "start": 111.02,
+      "end": 114.496,
+      "text": "先看 files per second 是否下降"
+    },
+    {
+      "id": "diagnose_0_2",
+      "sceneIndex": 6,
+      "start": 114.496,
+      "end": 114.641,
+      "text": "，"
+    },
+    {
+      "id": "diagnose_0_3",
+      "sceneIndex": 6,
+      "start": 114.641,
+      "end": 118.117,
+      "text": "再看 failed_rate 是否集中在某类扩展"
+    },
+    {
+      "id": "diagnose_0_4",
+      "sceneIndex": 6,
+      "start": 118.117,
+      "end": 118.407,
+      "text": "名。"
+    },
+    {
+      "id": "diagnose_1_0",
+      "sceneIndex": 6,
+      "start": 118.407,
+      "end": 120.81,
+      "text": "同时观察 RSS、队列长度和"
+    },
+    {
+      "id": "diagnose_1_1",
+      "sceneIndex": 6,
+      "start": 120.81,
+      "end": 124.072,
+      "text": "last_checkpoint 时间。"
+    },
+    {
+      "id": "diagnose_2_0",
+      "sceneIndex": 6,
+      "start": 124.072,
+      "end": 127.018,
+      "text": "如果进度不动但 CPU 很低，"
+    },
+    {
+      "id": "diagnose_2_1",
+      "sceneIndex": 6,
+      "start": 127.018,
+      "end": 129.965,
+      "text": "可能卡在 I/O 或外部服务；"
+    },
+    {
+      "id": "diagnose_2_2",
+      "sceneIndex": 6,
+      "start": 129.965,
+      "end": 132.322,
+      "text": "如果 RSS 持续上涨，"
+    },
+    {
+      "id": "diagnose_2_3",
+      "sceneIndex": 6,
+      "start": 132.322,
+      "end": 135.268,
+      "text": "说明任务表或结果缓存没有边界。"
+    },
+    {
+      "id": "close_0_0",
+      "sceneIndex": 7,
+      "start": 135.624,
+      "end": 137.924,
+      "text": "最后把这一集收回来。"
+    },
+    {
+      "id": "close_1_0",
+      "sceneIndex": 7,
+      "start": 137.924,
+      "end": 141.706,
+      "text": "批量文件处理真正要解决的是长时间运行："
+    },
+    {
+      "id": "close_1_1",
+      "sceneIndex": 7,
+      "start": 141.706,
+      "end": 143.895,
+      "text": "不要一次持有全量任务，"
+    },
+    {
+      "id": "close_1_2",
+      "sceneIndex": 7,
+      "start": 143.895,
+      "end": 145.885,
+      "text": "用分批扫描控制内存；"
+    },
+    {
+      "id": "close_1_3",
+      "sceneIndex": 7,
+      "start": 145.885,
+      "end": 147.279,
+      "text": "不要只写日志，"
+    },
+    {
+      "id": "close_1_4",
+      "sceneIndex": 7,
+      "start": 147.279,
+      "end": 150.861,
+      "text": "用 checkpoint 支持恢复；"
+    },
+    {
+      "id": "close_1_5",
+      "sceneIndex": 7,
+      "start": 150.861,
+      "end": 153.051,
+      "text": "不要让坏文件中断全局，"
+    },
+    {
+      "id": "close_1_6",
+      "sceneIndex": 7,
+      "start": 153.051,
+      "end": 155.837,
+      "text": "用状态表和隔离目录收敛失败。"
+    },
+    {
+      "id": "close_2_0",
+      "sceneIndex": 7,
+      "start": 155.837,
+      "end": 159.439,
+      "text": "排查时看 files per second、"
+    },
+    {
+      "id": "close_2_1",
+      "sceneIndex": 7,
+      "start": 159.439,
+      "end": 162.877,
+      "text": "failed_rate、RSS、队列长度和"
+    },
+    {
+      "id": "close_2_2",
+      "sceneIndex": 7,
+      "start": 162.877,
+      "end": 165.496,
+      "text": "last_checkpoint，"
+    },
+    {
+      "id": "close_2_3",
+      "sceneIndex": 7,
+      "start": 165.496,
+      "end": 168.934,
+      "text": "才能知道该调扫描、处理、写入还是状态落盘。"
+    }
+  ]
+}

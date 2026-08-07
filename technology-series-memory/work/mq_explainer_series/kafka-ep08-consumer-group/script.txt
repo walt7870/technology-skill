@@ -1,0 +1,1 @@
+Kafka 的消费并行主要靠 Consumer Group。一个 Group 里可以有多个 Consumer，同一个 Partition 在同一时刻只能分配给组内一个 Consumer。这样既能并行消费，又能避免同一组内重复处理。Consumer 加入、退出、超时，或者 Topic 分区变化时，都会触发 Rebalance。Rebalance 会重新分配 Partition，期间可能短暂停顿。要减少抖动，需要合理设置 session.timeout、heartbeat.interval 和 max.poll.interval，也要避免消费者处理太慢。理解 Group，才能理解 Kafka 的扩容方式：加 Consumer 只能提升到 Partition 数量上限。

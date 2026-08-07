@@ -1,0 +1,483 @@
+{
+  "episode": {
+    "id": "ep30",
+    "number": 30,
+    "title": "MQTT、CoAP 与物联网通信",
+    "subtitle": "从受限设备、发布订阅到 QoS、会话与低功耗网络"
+  },
+  "scenes": [
+    {
+      "kicker": "设备约束",
+      "heading": "物联网协议首先面对低带宽、低功耗和间歇连接",
+      "summary": "协议选择取决于设备能力、网络形态与消息交付目标",
+      "visual": {
+        "type": "cards",
+        "items": [
+          [
+            "资源",
+            "内存、CPU 与电池受限"
+          ],
+          [
+            "链路",
+            "高延迟、窄带或频繁断开"
+          ],
+          [
+            "消息",
+            "遥测、命令与设备影子"
+          ],
+          [
+            "安全",
+            "身份、密钥轮换与固件生命周期"
+          ]
+        ],
+        "active": 0,
+        "note": ""
+      },
+      "text": "传感器可能只有很少内存，通过蜂窝窄带或低功耗无线周期上线。传统长报文和频繁握手会直接消耗电量。物联网通信必须同时考虑消息大小、在线时长、网关拓扑、离线补偿和设备长期安全更新。",
+      "index": 0,
+      "start": 0,
+      "end": 22.176,
+      "duration": 22.176
+    },
+    {
+      "kicker": "MQTT 模型",
+      "heading": "MQTT 通过 Broker 在 Publisher 与 Subscriber 之间路由 Topic",
+      "summary": "发布者无需知道订阅者地址，连接与权限集中在 Broker",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "设备 Publisher",
+          "MQTT Broker",
+          "规则引擎",
+          "业务 Subscriber"
+        ],
+        "active": 1,
+        "note": ""
+      },
+      "text": "设备建立到 Broker 的长连接，把消息发布到层次化 Topic。Broker 按订阅规则向多个消费者分发。生产者与消费者在时间和地址上解耦，适合遥测和控制。Broker 也成为容量、安全和可用性的核心，需要集群、持久化和权限治理。",
+      "index": 1,
+      "start": 22.356,
+      "end": 47.652,
+      "duration": 25.296
+    },
+    {
+      "kicker": "QoS 语义",
+      "heading": "MQTT QoS 描述协议传输尝试，不直接等于业务只处理一次",
+      "summary": "级别越高，状态、报文和延迟成本越大",
+      "visual": {
+        "type": "cards",
+        "items": [
+          [
+            "QoS 0",
+            "至多一次，不重试"
+          ],
+          [
+            "QoS 1",
+            "至少一次，可能重复"
+          ],
+          [
+            "QoS 2",
+            "协议级恰好一次交付流程"
+          ],
+          [
+            "Business",
+            "消费副作用仍需幂等"
+          ]
+        ],
+        "active": 0,
+        "note": ""
+      },
+      "text": "QoS 零适合高频可丢遥测。QoS 一通过确认和重发提高到达概率，因此消费者可能收到 DUP 消息。QoS 二增加四步状态交换，避免一次 MQTT 会话中的重复交付，但数据库写入和下游调用仍需业务幂等，不能据此宣称端到端绝对一次。",
+      "index": 2,
+      "start": 47.832,
+      "end": 73.8,
+      "duration": 25.968
+    },
+    {
+      "kicker": "会话能力",
+      "heading": "Keep Alive、Clean Start 与 Session Expiry 决定断线后的状态",
+      "summary": "Retained Message 与 Will Message 解决最新状态和异常离线通知",
+      "visual": {
+        "type": "packet",
+        "title": "MQTT Session",
+        "fields": [
+          [
+            "Keep Alive",
+            "detect inactive peer"
+          ],
+          [
+            "Session Expiry",
+            "retain subscriptions and queue"
+          ],
+          [
+            "Retain",
+            "store last value per topic"
+          ],
+          [
+            "Will",
+            "publish on abnormal disconnect"
+          ]
+        ],
+        "state": ""
+      },
+      "text": "短暂断网后是否保留订阅和未确认消息，由会话参数决定。Retained Message 让新订阅者立即得到某 Topic 的最新值，不是历史消息队列。Will Message 在设备异常离线时由 Broker 发布，常用于在线状态，但网络抖动与会话接管仍需业务解释。",
+      "index": 3,
+      "start": 73.98,
+      "end": 99.06,
+      "duration": 25.08
+    },
+    {
+      "kicker": "CoAP 模型",
+      "heading": "CoAP 把轻量 REST 语义放在 UDP 上",
+      "summary": "资源用 URI 表达，并提供可确认消息、观察与块传输",
+      "visual": {
+        "type": "compare",
+        "left": [
+          "HTTP：TCP 或 QUIC 上的 Web 语义",
+          "环境：服务器、浏览器与通用网络",
+          "开销：Header 与连接能力丰富"
+        ],
+        "right": [
+          "CoAP：UDP 上的紧凑资源协议",
+          "环境：受限节点与低功耗网络",
+          "能力：CON、Observe 与 Block-Wise"
+        ]
+      },
+      "text": "CoAP 支持 GET、PUT、POST、DELETE 和响应码，便于把设备能力表达为资源。Confirmable 消息要求 ACK，Non-confirmable 消息减少交互。Observe 允许订阅资源变化，Block-Wise 将较大内容分块。它不是把完整 HTTP 文本直接塞进 UDP。",
+      "index": 4,
+      "start": 99.24,
+      "end": 123.48,
+      "duration": 24.24
+    },
+    {
+      "kicker": "网关转换",
+      "heading": "设备网与互联网常通过边缘网关连接",
+      "summary": "网关完成协议转换、批量聚合、缓存和本地自治",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "传感器 CoAP",
+          "边缘网关",
+          "MQTT / HTTPS",
+          "云平台"
+        ],
+        "active": 1,
+        "note": ""
+      },
+      "text": "受限设备未必直接访问公网 Broker。边缘网关可以收集局域网 CoAP 或专用协议，聚合后通过 MQTT 或 HTTPS 上云。断网时网关缓存数据并执行本地规则。协议转换必须保留时间戳、设备身份和去重键，避免恢复后产生错误顺序。",
+      "index": 5,
+      "start": 123.66,
+      "end": 150.012,
+      "duration": 26.352
+    },
+    {
+      "kicker": "安全生命周期",
+      "heading": "设备安全始于唯一身份、最小权限和可轮换密钥",
+      "summary": "出厂共享密码与永久证书会把单点泄漏放大到整批设备",
+      "visual": {
+        "type": "cards",
+        "items": [
+          [
+            "Identity",
+            "每台设备唯一证书或密钥"
+          ],
+          [
+            "Authorization",
+            "限定 Topic 与资源范围"
+          ],
+          [
+            "Rotation",
+            "过期、吊销和重新注册"
+          ],
+          [
+            "Update",
+            "签名固件与安全启动"
+          ]
+        ],
+        "active": 0,
+        "note": ""
+      },
+      "text": "MQTT 常运行在 TLS 上，CoAP 可结合 DTLS 或对象安全机制。Broker ACL 应限制设备只能发布和订阅自己的命名空间。凭证需要安全写入、轮换和吊销。设备无法安全更新固件时，再强的传输加密也无法修复长期漏洞。",
+      "index": 6,
+      "start": 150.192,
+      "end": 174.696,
+      "duration": 24.504
+    },
+    {
+      "kicker": "容量验证",
+      "heading": "按在线设备、上报频率、Payload 与 QoS 计算 Broker 和链路负载",
+      "summary": "上线风暴、离线队列和保留消息往往比平均吞吐更危险",
+      "visual": {
+        "type": "formula",
+        "label": "Ingress",
+        "expression": "online devices × reports per second × bytes",
+        "factors": [
+          [
+            "Reconnect storm",
+            "simultaneous TLS and auth"
+          ],
+          [
+            "Fan-out",
+            "one publish to many subscribers"
+          ],
+          [
+            "Persistence",
+            "disk write and replay"
+          ],
+          [
+            "QoS",
+            "ACK and retransmission overhead"
+          ]
+        ]
+      },
+      "text": "一百万设备每十分钟上报一次，平均速率约每秒一千六百六十七条，但断网恢复时可能在一分钟内集中重连。压测应模拟随机上线、TLS、QoS、慢消费者和磁盘持久化。监控连接数、重传、队列、存储延迟和消息端到端时延。",
+      "code": "mosquitto_pub -h broker -t factory/a/temp -q 1 -m '23.4'\nmosquitto_sub -h broker -t 'factory/+/temp' -v\ncoap-client -m get coap://device.local/sensors/temp",
+      "index": 7,
+      "start": 174.876,
+      "end": 200.508,
+      "duration": 25.632
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 7.093,
+      "text": "传感器可能只有很少内存，通过蜂窝窄带或低功耗无线周期上线。",
+      "lines": [
+        "传感器可能只有很少内存，通过蜂窝窄带或低功耗无线周期上线。"
+      ]
+    },
+    {
+      "start": 7.093,
+      "end": 11.904,
+      "text": "传统长报文和频繁握手会直接消耗电量。",
+      "lines": [
+        "传统长报文和频繁握手会直接消耗电量。"
+      ]
+    },
+    {
+      "start": 11.904,
+      "end": 22.122,
+      "text": "物联网通信必须同时考虑消息大小、在线时长、网关拓扑、离线补偿和设备长期安全更新。",
+      "lines": [
+        "物联网通信必须同时考虑消息大小、在线时长、网关拓扑、",
+        "离线补偿和设备长期安全更新。"
+      ]
+    },
+    {
+      "start": 22.406,
+      "end": 28.228,
+      "text": "设备建立到 Broker 的长连接，把消息发布到层次化 Topic。",
+      "lines": [
+        "设备建立到 Broker 的长连接，把消息发布到层次化 Topic。"
+      ]
+    },
+    {
+      "start": 28.228,
+      "end": 32.356,
+      "text": "Broker 按订阅规则向多个消费者分发。",
+      "lines": [
+        "Broker 按订阅规则向多个消费者分发。"
+      ]
+    },
+    {
+      "start": 32.356,
+      "end": 38.853,
+      "text": "生产者与消费者在时间和地址上解耦，适合遥测和控制。",
+      "lines": [
+        "生产者与消费者在时间和地址上解耦，适合遥测和控制。"
+      ]
+    },
+    {
+      "start": 38.853,
+      "end": 47.603,
+      "text": "Broker 也成为容量、安全和可用性的核心，需要集群、持久化和权限治理。",
+      "lines": [
+        "Broker 也成为容量、安全和可用性的核心，需要集群、",
+        "持久化和权限治理。"
+      ]
+    },
+    {
+      "start": 47.882,
+      "end": 51.378,
+      "text": "QoS 零适合高频可丢遥测。",
+      "lines": [
+        "QoS 零适合高频可丢遥测。"
+      ]
+    },
+    {
+      "start": 51.378,
+      "end": 59.372,
+      "text": "QoS 一通过确认和重发提高到达概率，因此消费者可能收到 DUP 消息。",
+      "lines": [
+        "QoS 一通过确认和重发提高到达概率，因此消费者可能收到 DUP 消息。"
+      ]
+    },
+    {
+      "start": 59.372,
+      "end": 73.733,
+      "text": "QoS 二增加四步状态交换，避免一次 MQTT 会话中的重复交付，但数据库写入和下游调用仍需业务幂等，不能据此宣称端到端绝对一次。",
+      "lines": [
+        "QoS 二增加四步状态交换，避免一次 MQTT 会话中的重复交付，",
+        "但数据库写入和下游调用仍需业务幂等，不能据此宣称端到端绝对一次。"
+      ]
+    },
+    {
+      "start": 74.03,
+      "end": 81,
+      "text": "短暂断网后是否保留订阅和未确认消息，由会话参数决定。",
+      "lines": [
+        "短暂断网后是否保留订阅和未确认消息，由会话参数决定。"
+      ]
+    },
+    {
+      "start": 81,
+      "end": 88.078,
+      "text": "Retained Message 让新订阅者立即得到某 Topic 的最新值，不是历史消息队列。",
+      "lines": [
+        "Retained Message 让新订阅者立即得到某 Topic",
+        "的最新值，不是历史消息队列。"
+      ]
+    },
+    {
+      "start": 88.078,
+      "end": 98.994,
+      "text": "Will Message 在设备异常离线时由 Broker 发布，常用于在线状态，但网络抖动与会话接管仍需业务解释。",
+      "lines": [
+        "Will Message 在设备异常离线时由 Broker 发布，",
+        "常用于在线状态，但网络抖动与会话接管仍需业务解释。"
+      ]
+    },
+    {
+      "start": 99.29,
+      "end": 106.914,
+      "text": "CoAP 支持 GET、PUT、POST、DELETE 和响应码，便于把设备能力表达为资源。",
+      "lines": [
+        "CoAP 支持 GET、PUT、POST、DELETE 和响应码，",
+        "便于把设备能力表达为资源。"
+      ]
+    },
+    {
+      "start": 106.914,
+      "end": 112.19,
+      "text": "Confirmable 消息要求 ACK，Non-confirmable 消息减少交互。",
+      "lines": [
+        "Confirmable 消息要求 ACK，",
+        "Non-confirmable 消息减少交互。"
+      ]
+    },
+    {
+      "start": 112.19,
+      "end": 118.12,
+      "text": "Observe 允许订阅资源变化，Block-Wise 将较大内容分块。",
+      "lines": [
+        "Observe 允许订阅资源变化，Block-Wise 将较大内容分块。"
+      ]
+    },
+    {
+      "start": 118.12,
+      "end": 123.411,
+      "text": "它不是把完整 HTTP 文本直接塞进 UDP。",
+      "lines": [
+        "它不是把完整 HTTP 文本直接塞进 UDP。"
+      ]
+    },
+    {
+      "start": 123.71,
+      "end": 127.918,
+      "text": "受限设备未必直接访问公网 Broker。",
+      "lines": [
+        "受限设备未必直接访问公网 Broker。"
+      ]
+    },
+    {
+      "start": 127.918,
+      "end": 136.726,
+      "text": "边缘网关可以收集局域网 CoAP 或专用协议，聚合后通过 MQTT 或 HTTPS 上云。",
+      "lines": [
+        "边缘网关可以收集局域网 CoAP 或专用协议，聚合后通过 MQTT 或",
+        "HTTPS 上云。"
+      ]
+    },
+    {
+      "start": 136.726,
+      "end": 141.494,
+      "text": "断网时网关缓存数据并执行本地规则。",
+      "lines": [
+        "断网时网关缓存数据并执行本地规则。"
+      ]
+    },
+    {
+      "start": 141.494,
+      "end": 149.953,
+      "text": "协议转换必须保留时间戳、设备身份和去重键，避免恢复后产生错误顺序。",
+      "lines": [
+        "协议转换必须保留时间戳、设备身份和去重键，避免恢复后产生错误顺序。"
+      ]
+    },
+    {
+      "start": 150.242,
+      "end": 157.096,
+      "text": "MQTT 常运行在 TLS 上，CoAP 可结合 DTLS 或对象安全机制。",
+      "lines": [
+        "MQTT 常运行在 TLS 上，CoAP 可结合 DTLS",
+        "或对象安全机制。"
+      ]
+    },
+    {
+      "start": 157.096,
+      "end": 162.91,
+      "text": "Broker ACL 应限制设备只能发布和订阅自己的命名空间。",
+      "lines": [
+        "Broker ACL 应限制设备只能发布和订阅自己的命名空间。"
+      ]
+    },
+    {
+      "start": 162.91,
+      "end": 167.037,
+      "text": "凭证需要安全写入、轮换和吊销。",
+      "lines": [
+        "凭证需要安全写入、轮换和吊销。"
+      ]
+    },
+    {
+      "start": 167.037,
+      "end": 174.625,
+      "text": "设备无法安全更新固件时，再强的传输加密也无法修复长期漏洞。",
+      "lines": [
+        "设备无法安全更新固件时，再强的传输加密也无法修复长期漏洞。"
+      ]
+    },
+    {
+      "start": 174.926,
+      "end": 186.547,
+      "text": "一百万设备每十分钟上报一次，平均速率约每秒一千六百六十七条，但断网恢复时可能在一分钟内集中重连。",
+      "lines": [
+        "一百万设备每十分钟上报一次，平均速率约每秒一千六百六十七条，",
+        "但断网恢复时可能在一分钟内集中重连。"
+      ]
+    },
+    {
+      "start": 186.547,
+      "end": 193.378,
+      "text": "压测应模拟随机上线、TLS、QoS、慢消费者和磁盘持久化。",
+      "lines": [
+        "压测应模拟随机上线、TLS、QoS、慢消费者和磁盘持久化。"
+      ]
+    },
+    {
+      "start": 193.378,
+      "end": 200.457,
+      "text": "监控连接数、重传、队列、存储延迟和消息端到端时延。",
+      "lines": [
+        "监控连接数、重传、队列、存储延迟和消息端到端时延。"
+      ]
+    }
+  ],
+  "duration": 200.508,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

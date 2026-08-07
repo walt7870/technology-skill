@@ -1,0 +1,1 @@
+RocketMQ 不是每个队列都单独保存一份消息主体。消息主体集中追加到 CommitLog，然后后台派发线程解析 CommitLog，为每个 Topic 下的 MessageQueue 构建 ConsumeQueue。ConsumeQueue 不是消息全文，而是很薄的消费索引，通常只记录 CommitLog 物理位置、消息大小和 Tag Hash。消费者按队列拉取时，先扫 ConsumeQueue，再回到 CommitLog 读取消息主体。这样写入路径保持统一顺序追加，消费路径又能按队列并行前进。IndexFile 面向 Key 查询，用哈希槽加链式结构定位消息，适合排查和补偿，不适合替代正常消费。这个设计的核心，是把写入吞吐和消费视图分开。

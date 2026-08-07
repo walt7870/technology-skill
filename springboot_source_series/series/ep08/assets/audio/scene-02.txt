@@ -1,0 +1,1 @@
+第一个动作是取得 startupShutdownLock，并记录当前刷新线程。这样，同一个上下文的 refresh 和 close 不会并发破坏状态。第二个动作 prepareRefresh 会记录启动时间，把 active 设为真，初始化属性源，并校验所有必需配置是否可解析。它还保存早期监听器，并打开 earlyApplicationEvents 容器，让事件在广播器尚未就位时可以暂存。第三个动作是 obtainFreshBeanFactory。它调用子类的 refreshBeanFactory，再返回当前 BeanFactory。至此，刷新有了稳定边界和内部工厂。

@@ -1,0 +1,1 @@
+构造时，它会创建一个早期事件广播器。它的实现是 SimpleApplicationEventMulticaster。ApplicationStartingEvent 最先发出。Environment 准备好后，紧接着发出环境准备完成事件。上下文对象创建并执行初始化器后，再发出上下文初始化事件。这几个时刻都早于 refresh。正式容器自己的事件广播器，还不能承担工作。因此，早期广播器会把消息送给预先注册的监听器。

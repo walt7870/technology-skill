@@ -1,0 +1,1 @@
+上一集创建好的 ApplicationContext，此时还只是一副等待填充的容器骨架。Spring 已经知道启动入口是 UserApplication。它没有马上 new 出 UserService、Controller 和其他业务对象，而是先登记一批 BeanDefinition。可以把 BeanDefinition 理解成对象的创建档案。里面记录类型、作用域、懒加载等信息。Bean 则是以后按这份档案创建出来的运行时对象。先登记定义、再统一创建对象，让 Spring 有机会在实例化之前检查并改写整张配置图。

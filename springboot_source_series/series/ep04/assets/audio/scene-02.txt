@@ -1,0 +1,1 @@
+Spring Boot 四点一的 prepareEnvironment 有一条清楚主链。它先获取或创建 ConfigurableEnvironment。然后调用 configureEnvironment，配置转换服务、初始配置源和 Profile。紧接着附加配置绑定视图，再通知 environmentPrepared。后续处理器会在这个事件中加入 Config Data 等新来源。事件返回后，Boot 把默认属性移到最后，再绑定 spring.main 配置。如果环境类型需要转换，还会完成转换并再次附加绑定视图。

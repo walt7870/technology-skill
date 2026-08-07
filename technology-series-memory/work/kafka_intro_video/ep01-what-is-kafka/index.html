@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #101411; }
+      body { font-family: sans-serif; color: #F2EEE4; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #101411; }
+      .grid {
+        position: absolute; inset: 0; opacity: .28; data-layout-ignore: true;
+        background-image: linear-gradient(rgba(242,238,228,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(242,238,228,.09) 1px, transparent 1px);
+        background-size: 80px 80px;
+      }
+      .glow { position: absolute; width: 720px; height: 720px; border-radius: 50%; filter: blur(90px); opacity: .24; data-layout-ignore: true; }
+      .g1 { left: -220px; top: -220px; background: #F25C3B; }
+      .g2 { right: -180px; bottom: -260px; background: #79D28C; }
+      .meta { position: absolute; left: 72px; right: 72px; top: 48px; height: 52px; display: flex; justify-content: space-between; align-items: center; color: #B9B3A7; font-size: 23px; letter-spacing: 0; z-index: 40; }
+      .meta b { color: #F2EEE4; font-weight: 800; }
+      .scene { position: absolute; inset: 0; padding: 132px 82px 78px; opacity: 0; filter: blur(16px); }
+      #s1 { opacity: 1; filter: blur(0px); }
+      .scene-content { width: 100%; height: 100%; display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 58px; align-items: stretch; }
+      .copy { display: flex; flex-direction: column; justify-content: center; gap: 28px; min-width: 0; }
+      .eyebrow { color: #E7B75F; font-size: 26px; font-weight: 800; letter-spacing: .02em; }
+      h1 { margin: 0; font-size: 88px; line-height: 1.06; letter-spacing: 0; font-weight: 900; max-width: 790px; }
+      .lead { margin: 0; color: #D8D1C4; font-size: 34px; line-height: 1.46; max-width: 760px; font-weight: 360; }
+      .answer { margin-top: 10px; padding: 22px 28px; border: 2px solid rgba(231,183,95,.55); background: rgba(24,32,28,.78); font-size: 31px; line-height: 1.38; color: #F2EEE4; }
+      .stage { position: relative; border: 3px solid rgba(242,238,228,.14); background: rgba(24,32,28,.78); min-height: 760px; overflow: hidden; }
+      .stage::after { content: ""; position: absolute; inset: 20px; border: 1px solid rgba(242,238,228,.08); pointer-events: none; }
+      .ghost { position: absolute; right: 26px; bottom: 0; font-size: 142px; line-height: .8; font-weight: 900; color: rgba(242,238,228,.05); }
+      .ghost::before { content: attr(data-text); }
+      .badge { display: inline-flex; align-items: center; justify-content: center; min-width: 116px; height: 54px; padding: 0 24px; border: 2px solid rgba(242,238,228,.18); background: #202822; color: #F2EEE4; font-size: 26px; font-weight: 800; }
+      .pill { position: absolute; height: 48px; padding: 8px 18px; border-radius: 999px; color: #101411; font-size: 23px; font-weight: 900; white-space: nowrap; }
+      .pill.red { background: #F25C3B; }
+      .pill.green { background: #79D28C; }
+      .pill.amber { background: #E7B75F; }
+      .pill.blue { background: #7AA7C7; }
+      .node { position: absolute; width: 180px; min-height: 90px; padding: 18px; border: 2px solid rgba(242,238,228,.18); background: #202822; font-size: 25px; line-height: 1.25; font-weight: 800; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; text-align: center; }
+      .node .sub { color: #B9B3A7; font-size: 22px; }
+      .node.red { border-color: rgba(242,92,59,.75); }
+      .node.green { border-color: rgba(121,210,140,.72); }
+      .node.amber { border-color: rgba(231,183,95,.72); }
+      .line { position: absolute; height: 4px; background: rgba(242,238,228,.28); transform-origin: left center; }
+      .line.red { background: #F25C3B; }
+      .line.green { background: #79D28C; }
+      .line.amber { background: #E7B75F; }
+      .line.blue { background: #7AA7C7; }
+      .queue { position: absolute; left: 430px; top: 164px; width: 260px; height: 410px; border: 3px solid #F25C3B; background: rgba(242,92,59,.09); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px; font-size: 35px; font-weight: 900; }
+      .slot { width: 188px; height: 44px; background: rgba(242,238,228,.16); border: 2px solid rgba(242,238,228,.24); }
+      .stream { position: absolute; left: 300px; right: 120px; top: 370px; height: 88px; border-top: 4px solid #79D28C; border-bottom: 4px solid #79D28C; }
+      .event-dot { position: absolute; top: 393px; width: 38px; height: 38px; border-radius: 50%; background: #E7B75F; box-shadow: 0 0 24px rgba(231,183,95,.7); }
+      .consumer { position: absolute; right: 70px; width: 210px; height: 82px; border: 2px solid rgba(121,210,140,.75); background: rgba(121,210,140,.12); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; }
+      .formula { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+      .formula .box { padding: 28px; min-height: 138px; background: #202822; border: 2px solid rgba(242,238,228,.16); }
+      .formula .box strong { display: block; color: #79D28C; font-size: 34px; margin-bottom: 12px; }
+      .formula .box span { color: #D8D1C4; font-size: 25px; line-height: 1.35; }
+      audio { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="55" data-width="1920" data-height="1080">
+      <div class="grid"></div><div class="glow g1"></div><div class="glow g2"></div>
+      <div class="meta mono"><span><b>卡夫卡科普 / 第01集</b> Kafka 是什么</span><span>主题：事件流平台</span></div>
+      <audio id="narration" data-start="0" data-duration="54.072" data-track-index="0" src="assets/narration.wav" data-volume="1"></audio>
+
+      <section id="s1" class="scene">
+        <div class="scene-content">
+          <div class="copy">
+            <div class="eyebrow mono">开场</div>
+            <h1>Kafka 是事件时间线</h1>
+            <p class="lead">它不只是临时转发消息，而是把业务变化保存成一条可持久化、可回放的事件日志。</p>
+            <div class="answer">先把变化写成事件，再让不同系统按自己的节奏读取。</div>
+          </div>
+          <div class="stage">
+            <div class="ghost mono" data-text="LOG"></div>
+            <div class="badge mono" style="position:absolute;left:92px;top:90px;">MQ?</div>
+            <div class="line red" style="left:250px;top:118px;width:270px;"></div>
+            <div class="badge mono" style="position:absolute;left:540px;top:90px;border-color:#79D28C;">EVENT LOG</div>
+            <div class="queue"><span>Kafka</span><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+            <div class="pill amber" style="left:120px;top:550px;">持久化</div>
+            <div class="pill green" style="left:355px;top:620px;">可回放</div>
+            <div class="pill blue" style="left:605px;top:550px;">可扩展</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="s2" class="scene">
+        <div class="scene-content">
+          <div class="copy">
+            <div class="eyebrow mono">系统流向</div>
+            <h1>系统不用彼此硬连</h1>
+            <p class="lead">订单、支付、日志、埋点先进入 Kafka。上下游从点对点依赖，变成清晰的数据流。</p>
+          </div>
+          <div class="stage">
+            <div class="ghost mono" data-text="DECOUPLE"></div>
+            <div class="node red" style="left:70px;top:120px;">订单</div>
+            <div class="node amber" style="left:70px;top:285px;">支付</div>
+            <div class="node green" style="left:70px;top:450px;">日志</div>
+            <div class="queue" style="left:390px;top:180px;width:220px;height:360px;"><span>Kafka</span><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+            <div class="node green" style="left:720px;top:120px;">风控</div>
+            <div class="node amber" style="left:720px;top:285px;">数仓</div>
+            <div class="node" style="left:720px;top:450px;">搜索</div>
+            <div class="line red" style="left:250px;top:165px;width:140px;"></div>
+            <div class="line amber" style="left:250px;top:330px;width:140px;"></div>
+            <div class="line green" style="left:250px;top:495px;width:140px;"></div>
+            <div class="line green" style="left:610px;top:165px;width:110px;"></div>
+            <div class="line amber" style="left:610px;top:330px;width:110px;"></div>
+            <div class="line blue" style="left:610px;top:495px;width:110px;"></div>
+            <div class="pill green" style="left:365px;top:585px;">事件流中枢</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="s3" class="scene">
+        <div class="scene-content">
+          <div class="copy">
+            <div class="eyebrow mono">事件中枢</div>
+            <h1>一份事件，多路消费</h1>
+            <p class="lead">业务只管写入 Kafka；风控、数仓、搜索、监控都能按自己的节奏读取同一份数据。</p>
+          </div>
+          <div class="stage">
+            <div class="ghost mono" data-text="STREAM"></div>
+            <div class="node red" style="left:62px;top:125px;">订单</div>
+            <div class="node amber" style="left:62px;top:292px;">支付</div>
+            <div class="node green" style="left:62px;top:459px;">埋点</div>
+            <div class="stream"></div>
+            <div class="badge mono" style="position:absolute;left:430px;top:286px;border-color:#F25C3B;">KAFKA TOPIC</div>
+            <div class="consumer" style="top:120px;">风控实时</div>
+            <div class="consumer" style="top:310px;">数仓同步</div>
+            <div class="consumer" style="top:500px;">搜索索引</div>
+            <div class="event-dot d1" style="left:310px;"></div><div class="event-dot d2" style="left:425px;"></div><div class="event-dot d3" style="left:540px;background:#F25C3B;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="s4" class="scene">
+        <div class="scene-content">
+          <div class="copy">
+            <div class="eyebrow mono">可回放</div>
+            <h1>Kafka 保存的是时间线</h1>
+            <p class="lead">消费者记录自己的 Offset。新业务上线时，可以从旧位置重新读取历史事件。</p>
+          </div>
+          <div class="stage">
+            <div class="ghost mono" data-text="OFFSET"></div>
+            <div class="line green" style="left:130px;top:330px;width:650px;height:8px;"></div>
+            <div class="pill amber mono" style="left:140px;top:260px;">0</div>
+            <div class="pill amber mono" style="left:270px;top:260px;">1</div>
+            <div class="pill amber mono" style="left:400px;top:260px;">2</div>
+            <div class="pill amber mono" style="left:530px;top:260px;">3</div>
+            <div class="pill amber mono" style="left:660px;top:260px;">4</div>
+            <div class="node green" style="left:210px;top:470px;"><span>Consumer A</span><span class="sub mono">offset=2</span></div>
+            <div class="node amber" style="left:535px;top:470px;"><span>Consumer B</span><span class="sub mono">offset=4</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="s5" class="scene">
+        <div class="scene-content">
+          <div class="copy">
+            <div class="eyebrow mono">总结</div>
+            <h1>把 Kafka 抽象成一句话</h1>
+            <p class="lead">它是一套分布式事件日志系统，围绕数据组织、吞吐扩展和消费进度展开。</p>
+          </div>
+          <div class="stage" style="padding:58px;">
+            <div class="formula">
+              <div class="box"><strong>Topic</strong><span>组织事件类型</span></div>
+              <div class="box"><strong>Partition</strong><span>扩展吞吐与并发</span></div>
+              <div class="box"><strong>Offset</strong><span>记录消费进度</span></div>
+              <div class="box"><strong>Distributed Log</strong><span>可持久化、可回放</span></div>
+            </div>
+            <div class="answer" style="position:absolute;left:58px;right:58px;bottom:58px;">Kafka 的本质：分布式追加日志 + 多消费者进度管理。</div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const scenes = ["#s1", "#s2", "#s3", "#s4", "#s5"];
+      const starts = [0, 10.5, 21, 32, 43];
+      const dur = 55;
+      tl.to(".grid", { x: 80, y: 80, duration: 14, ease: "none", repeat: Math.floor(dur / 14) - 1, yoyo: true }, 0);
+      tl.to(".g1", { scale: 1.12, x: 60, y: 35, duration: 6, ease: "sine.inOut", repeat: Math.floor(dur / 6) - 1, yoyo: true }, 0);
+      tl.to(".g2", { scale: 1.08, x: -50, y: -40, duration: 7, ease: "sine.inOut", repeat: Math.floor(dur / 7) - 1, yoyo: true }, 0);
+      function safeFromTo(selector, fromVars, toVars, at) {
+        const targets = gsap.utils.toArray(selector);
+        if (targets.length) tl.fromTo(targets, fromVars, toVars, at);
+      }
+      function enter(sel, t) {
+        safeFromTo(sel + " .eyebrow", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: .45, ease: "expo.out" }, t + .18);
+        safeFromTo(sel + " h1", { y: 70, opacity: 0, scale: .97 }, { y: 0, opacity: 1, scale: 1, duration: .72, ease: "power3.out" }, t + .28);
+        safeFromTo(sel + " .lead", { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: .58, ease: "power2.out" }, t + .58);
+        safeFromTo(sel + " .stage", { x: 90, opacity: 0, scale: .985 }, { x: 0, opacity: 1, scale: 1, duration: .82, ease: "back.out(1.15)" }, t + .32);
+        safeFromTo(sel + " .node, " + sel + " .badge, " + sel + " .pill, " + sel + " .slot, " + sel + " .consumer, " + sel + " .box, " + sel + " .answer", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: .46, ease: "power4.out", stagger: .06 }, t + .85);
+        safeFromTo(sel + " .line, " + sel + " .stream", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: .64, ease: "circ.out", stagger: .05 }, t + .94);
+      }
+      starts.forEach((t, i) => enter(scenes[i], t));
+      for (let i = 0; i < scenes.length - 1; i++) {
+        const t = starts[i + 1] - .55;
+        tl.to(scenes[i], { opacity: 0, filter: "blur(16px)", duration: .55, ease: "power2.inOut" }, t);
+        tl.to(scenes[i + 1], { opacity: 1, filter: "blur(0px)", duration: .55, ease: "power2.inOut" }, t);
+      }
+      tl.to("#s3 .d1", { x: 460, duration: 3.4, ease: "none", repeat: 3 }, 21.8);
+      tl.to("#s3 .d2", { x: 370, duration: 2.8, ease: "none", repeat: 4 }, 22.4);
+      tl.to("#s3 .d3", { x: 280, duration: 2.2, ease: "none", repeat: 4 }, 23.0);
+      tl.to("#s5", { opacity: 0, filter: "blur(10px)", duration: .9, ease: "sine.inOut" }, 54.0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

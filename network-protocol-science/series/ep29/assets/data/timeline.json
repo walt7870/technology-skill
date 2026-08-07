@@ -1,0 +1,502 @@
+{
+  "episode": {
+    "id": "ep29",
+    "number": 29,
+    "title": "WebRTC：ICE、STUN、TURN 与实时媒体",
+    "subtitle": "解释浏览器如何发现路径、协商媒体并在弱网中保持通话"
+  },
+  "scenes": [
+    {
+      "kicker": "实时目标",
+      "heading": "WebRTC 为音视频与点对点数据提供低延迟通信",
+      "summary": "它不是单一协议，而是一组协商、连通、安全和媒体机制",
+      "visual": {
+        "type": "stack",
+        "layers": [
+          [
+            "Signaling",
+            "交换 SDP 与控制消息"
+          ],
+          [
+            "ICE",
+            "发现并选择可达路径"
+          ],
+          [
+            "DTLS / SRTP",
+            "认证与加密媒体"
+          ],
+          [
+            "RTP / RTCP",
+            "传输媒体与反馈"
+          ],
+          [
+            "Codec",
+            "编码、抖动缓冲与播放"
+          ]
+        ],
+        "active": 2
+      },
+      "text": "视频通话不仅要传字节，还要在延迟、丢包和画质之间实时权衡。WebRTC 组合信令、ICE、STUN、TURN、DTLS、SRTP、RTP 与编解码器。浏览器提供统一 API，但业务仍需自建信令和房间控制。",
+      "index": 0,
+      "start": 0,
+      "end": 22.608,
+      "duration": 22.608
+    },
+    {
+      "kicker": "信令入口",
+      "heading": "双方先通过业务信令交换 Offer、Answer 与 ICE Candidate",
+      "summary": "WebRTC 不规定信令传输，可使用 HTTPS 或 WebSocket",
+      "visual": {
+        "type": "sequence",
+        "actors": [
+          "呼叫方",
+          "信令服务",
+          "被叫方"
+        ],
+        "messages": [
+          [
+            0,
+            1,
+            "SDP Offer"
+          ],
+          [
+            1,
+            2,
+            "转发 Offer"
+          ],
+          [
+            2,
+            1,
+            "SDP Answer"
+          ],
+          [
+            1,
+            0,
+            "转发 Answer"
+          ]
+        ],
+        "focus": 1
+      },
+      "text": "SDP 描述可用编解码器、媒体方向和网络参数。呼叫方创建 Offer，被叫方返回 Answer。信令服务只负责把这些信息送达对方，不一定转发媒体。身份认证、房间权限、忙线与挂断都属于业务信令设计。",
+      "index": 1,
+      "start": 22.788,
+      "end": 45.42,
+      "duration": 22.632
+    },
+    {
+      "kicker": "候选地址",
+      "heading": "ICE 收集主机、服务器反射与中继三类 Candidate",
+      "summary": "候选越接近直连成本越低，但最终仍以实际连通检测为准",
+      "visual": {
+        "type": "cards",
+        "items": [
+          [
+            "Host",
+            "本机接口地址"
+          ],
+          [
+            "Server Reflexive",
+            "STUN 观察到的公网映射"
+          ],
+          [
+            "Relay",
+            "TURN 分配的中继地址"
+          ],
+          [
+            "Priority",
+            "按类型、接口与策略排序"
+          ]
+        ],
+        "active": 0,
+        "note": ""
+      },
+      "text": "Host Candidate 来自本机接口。客户端访问 STUN 后获得 NAT 外部映射，形成 Server Reflexive Candidate。若直连不可达，TURN 分配 Relay Candidate。地址看起来可用不代表路径真正可达，ICE 还要对候选对执行连通检测。",
+      "index": 2,
+      "start": 45.6,
+      "end": 67.512,
+      "duration": 21.912
+    },
+    {
+      "kicker": "STUN 与 NAT",
+      "heading": "STUN 让端点得知 NAT 映射，并用 Binding 检测候选路径",
+      "summary": "它帮助打洞，却无法保证所有 NAT 与防火墙都允许直连",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "内网端点",
+          "NAT 映射",
+          "STUN Server",
+          "获得公网候选"
+        ],
+        "active": 2,
+        "note": ""
+      },
+      "text": "客户端向 STUN 服务器发送 Binding Request，响应包含服务器看到的源地址和端口。双方交换候选后，使用 STUN 检测哪些地址对能双向通信。对称 NAT、严格防火墙或企业策略可能阻止打洞，这时必须使用 TURN。",
+      "index": 3,
+      "start": 67.692,
+      "end": 89.964,
+      "duration": 22.272
+    },
+    {
+      "kicker": "TURN 中继",
+      "heading": "TURN 在直连失败时接收并转发双方媒体",
+      "summary": "可靠性提高，但带宽成本和中继延迟也随之增加",
+      "visual": {
+        "type": "sequence",
+        "actors": [
+          "端点 A",
+          "TURN",
+          "端点 B"
+        ],
+        "messages": [
+          [
+            0,
+            1,
+            "Allocate + Permission"
+          ],
+          [
+            0,
+            1,
+            "发送加密媒体"
+          ],
+          [
+            1,
+            2,
+            "中继媒体"
+          ],
+          [
+            2,
+            1,
+            "反向媒体"
+          ]
+        ],
+        "focus": 1
+      },
+      "text": "TURN 为客户端分配服务器地址，并在授权后中继数据。媒体内容仍由端到端会话密钥保护，TURN 主要看到流量与端点信息。生产环境必须监控 Relay 占比、地区带宽、分配失败和端口范围，因为中继会承担完整上下行流量。",
+      "index": 4,
+      "start": 90.144,
+      "end": 114.048,
+      "duration": 23.904
+    },
+    {
+      "kicker": "安全媒体",
+      "heading": "ICE 选路后通过 DTLS 协商密钥，再用 SRTP 保护 RTP",
+      "summary": "浏览器 WebRTC 媒体默认加密，不能退化为裸 RTP",
+      "visual": {
+        "type": "stack",
+        "layers": [
+          [
+            "ICE selected pair",
+            "chosen network path"
+          ],
+          [
+            "DTLS handshake",
+            "certificate fingerprints"
+          ],
+          [
+            "SRTP keys",
+            "derived from DTLS"
+          ],
+          [
+            "RTP media",
+            "encrypted audio/video packets"
+          ]
+        ],
+        "active": 2
+      },
+      "text": "SDP 中的证书指纹用于校验 DTLS 对端。DTLS 握手生成 SRTP 密钥，之后音视频 RTP 包被加密并校验完整性。信令若被攻击者篡改，仍可能替换协商信息，所以信令通道与身份认证也必须安全。",
+      "index": 5,
+      "start": 114.228,
+      "end": 136.476,
+      "duration": 22.248
+    },
+    {
+      "kicker": "弱网适应",
+      "heading": "实时媒体宁可丢弃过期帧，也不能无限等待可靠重传",
+      "summary": "RTCP 反馈、抖动缓冲和拥塞控制共同调整码率",
+      "visual": {
+        "type": "cards",
+        "items": [
+          [
+            "Jitter Buffer",
+            "吸收到达时间波动"
+          ],
+          [
+            "NACK / RTX",
+            "选择性请求可恢复丢包"
+          ],
+          [
+            "PLI",
+            "请求新的关键帧"
+          ],
+          [
+            "Bandwidth Estimate",
+            "按网络反馈调整码率"
+          ]
+        ],
+        "active": 0,
+        "note": ""
+      },
+      "text": "音视频有播放截止时间，迟到的数据即使可靠到达也可能失去价值。接收端用抖动缓冲平滑波动，通过 RTCP 反馈丢包和接收质量。发送端降低码率、分辨率或帧率，必要时重发少量关键数据。卡顿不一定是带宽不足，也可能是延迟抖动或 CPU 编解码饱和。",
+      "index": 6,
+      "start": 136.656,
+      "end": 164.904,
+      "duration": 28.248
+    },
+    {
+      "kicker": "拓扑与诊断",
+      "heading": "多人会议通常通过 SFU 转发多路媒体，而不是全员网状直连",
+      "summary": "诊断要关联 Candidate Pair、RTT、丢包、码率和解码性能",
+      "visual": {
+        "type": "compare",
+        "left": [
+          "Mesh：每个端点连接所有人",
+          "优势：无需媒体服务器转发",
+          "边界：上行与连接数快速增长"
+        ],
+        "right": [
+          "SFU：端点各上传一路到服务器",
+          "优势：服务器选择性转发",
+          "边界：需要带宽与流层管理"
+        ]
+      },
+      "text": "小规模通话可以网状直连，多人会议常使用 SFU。SFU 接收各端上传流，再按订阅和带宽转发不同空间层或时间层。排查时查看浏览器统计中的 Candidate 类型、往返时延、丢包、抖动、发送码率和解码帧率，不能只看页面是否连接。",
+      "code": "chrome://webrtc-internals\nturnutils_uclient -u USER -w PASS turn.example.com\ntcpdump -nn 'udp portrange 3478-3479'",
+      "index": 7,
+      "start": 165.084,
+      "end": 190.716,
+      "duration": 25.632
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 7.354,
+      "text": "视频通话不仅要传字节，还要在延迟、丢包和画质之间实时权衡。",
+      "lines": [
+        "视频通话不仅要传字节，还要在延迟、丢包和画质之间实时权衡。"
+      ]
+    },
+    {
+      "start": 7.354,
+      "end": 15.799,
+      "text": "WebRTC 组合信令、ICE、STUN、TURN、DTLS、SRTP、RTP 与编解码器。",
+      "lines": [
+        "WebRTC 组合信令、ICE、STUN、TURN、DTLS、SRTP、",
+        "RTP 与编解码器。"
+      ]
+    },
+    {
+      "start": 15.799,
+      "end": 22.558,
+      "text": "浏览器提供统一 API，但业务仍需自建信令和房间控制。",
+      "lines": [
+        "浏览器提供统一 API，但业务仍需自建信令和房间控制。"
+      ]
+    },
+    {
+      "start": 22.838,
+      "end": 28.282,
+      "text": "SDP 描述可用编解码器、媒体方向和网络参数。",
+      "lines": [
+        "SDP 描述可用编解码器、媒体方向和网络参数。"
+      ]
+    },
+    {
+      "start": 28.282,
+      "end": 33.02,
+      "text": "呼叫方创建 Offer，被叫方返回 Answer。",
+      "lines": [
+        "呼叫方创建 Offer，被叫方返回 Answer。"
+      ]
+    },
+    {
+      "start": 33.02,
+      "end": 38.572,
+      "text": "信令服务只负责把这些信息送达对方，不一定转发媒体。",
+      "lines": [
+        "信令服务只负责把这些信息送达对方，不一定转发媒体。"
+      ]
+    },
+    {
+      "start": 38.572,
+      "end": 45.36,
+      "text": "身份认证、房间权限、忙线与挂断都属于业务信令设计。",
+      "lines": [
+        "身份认证、房间权限、忙线与挂断都属于业务信令设计。"
+      ]
+    },
+    {
+      "start": 45.65,
+      "end": 48.652,
+      "text": "Host Candidate 来自本机接口。",
+      "lines": [
+        "Host Candidate 来自本机接口。"
+      ]
+    },
+    {
+      "start": 48.652,
+      "end": 55.527,
+      "text": "客户端访问 STUN 后获得 NAT 外部映射，形成 Server Reflexive Candidate。",
+      "lines": [
+        "客户端访问 STUN 后获得 NAT 外部映射，形成 Server",
+        "Reflexive Candidate。"
+      ]
+    },
+    {
+      "start": 55.527,
+      "end": 59.669,
+      "text": "若直连不可达，TURN 分配 Relay Candidate。",
+      "lines": [
+        "若直连不可达，TURN 分配 Relay Candidate。"
+      ]
+    },
+    {
+      "start": 59.669,
+      "end": 67.46,
+      "text": "地址看起来可用不代表路径真正可达，ICE 还要对候选对执行连通检测。",
+      "lines": [
+        "地址看起来可用不代表路径真正可达，ICE 还要对候选对执行连通检测。"
+      ]
+    },
+    {
+      "start": 67.742,
+      "end": 75.686,
+      "text": "客户端向 STUN 服务器发送 Binding Request，响应包含服务器看到的源地址和端口。",
+      "lines": [
+        "客户端向 STUN 服务器发送 Binding Request，",
+        "响应包含服务器看到的源地址和端口。"
+      ]
+    },
+    {
+      "start": 75.686,
+      "end": 82.285,
+      "text": "双方交换候选后，使用 STUN 检测哪些地址对能双向通信。",
+      "lines": [
+        "双方交换候选后，使用 STUN 检测哪些地址对能双向通信。"
+      ]
+    },
+    {
+      "start": 82.285,
+      "end": 89.915,
+      "text": "对称 NAT、严格防火墙或企业策略可能阻止打洞，这时必须使用 TURN。",
+      "lines": [
+        "对称 NAT、严格防火墙或企业策略可能阻止打洞，这时必须使用 TURN。"
+      ]
+    },
+    {
+      "start": 90.194,
+      "end": 96.001,
+      "text": "TURN 为客户端分配服务器地址，并在授权后中继数据。",
+      "lines": [
+        "TURN 为客户端分配服务器地址，并在授权后中继数据。"
+      ]
+    },
+    {
+      "start": 96.001,
+      "end": 103.356,
+      "text": "媒体内容仍由端到端会话密钥保护，TURN 主要看到流量与端点信息。",
+      "lines": [
+        "媒体内容仍由端到端会话密钥保护，TURN 主要看到流量与端点信息。"
+      ]
+    },
+    {
+      "start": 103.356,
+      "end": 113.995,
+      "text": "生产环境必须监控 Relay 占比、地区带宽、分配失败和端口范围，因为中继会承担完整上下行流量。",
+      "lines": [
+        "生产环境必须监控 Relay 占比、地区带宽、分配失败和端口范围，",
+        "因为中继会承担完整上下行流量。"
+      ]
+    },
+    {
+      "start": 114.278,
+      "end": 119.097,
+      "text": "SDP 中的证书指纹用于校验 DTLS 对端。",
+      "lines": [
+        "SDP 中的证书指纹用于校验 DTLS 对端。"
+      ]
+    },
+    {
+      "start": 119.097,
+      "end": 127.018,
+      "text": "DTLS 握手生成 SRTP 密钥，之后音视频 RTP 包被加密并校验完整性。",
+      "lines": [
+        "DTLS 握手生成 SRTP 密钥，之后音视频 RTP",
+        "包被加密并校验完整性。"
+      ]
+    },
+    {
+      "start": 127.018,
+      "end": 136.422,
+      "text": "信令若被攻击者篡改，仍可能替换协商信息，所以信令通道与身份认证也必须安全。",
+      "lines": [
+        "信令若被攻击者篡改，仍可能替换协商信息，",
+        "所以信令通道与身份认证也必须安全。"
+      ]
+    },
+    {
+      "start": 136.706,
+      "end": 143.937,
+      "text": "音视频有播放截止时间，迟到的数据即使可靠到达也可能失去价值。",
+      "lines": [
+        "音视频有播放截止时间，迟到的数据即使可靠到达也可能失去价值。"
+      ]
+    },
+    {
+      "start": 143.937,
+      "end": 150.958,
+      "text": "接收端用抖动缓冲平滑波动，通过 RTCP 反馈丢包和接收质量。",
+      "lines": [
+        "接收端用抖动缓冲平滑波动，通过 RTCP 反馈丢包和接收质量。"
+      ]
+    },
+    {
+      "start": 150.958,
+      "end": 157.615,
+      "text": "发送端降低码率、分辨率或帧率，必要时重发少量关键数据。",
+      "lines": [
+        "发送端降低码率、分辨率或帧率，必要时重发少量关键数据。"
+      ]
+    },
+    {
+      "start": 157.615,
+      "end": 164.853,
+      "text": "卡顿不一定是带宽不足，也可能是延迟抖动或 CPU 编解码饱和。",
+      "lines": [
+        "卡顿不一定是带宽不足，也可能是延迟抖动或 CPU 编解码饱和。"
+      ]
+    },
+    {
+      "start": 165.134,
+      "end": 170.97,
+      "text": "小规模通话可以网状直连，多人会议常使用 SFU。",
+      "lines": [
+        "小规模通话可以网状直连，多人会议常使用 SFU。"
+      ]
+    },
+    {
+      "start": 170.97,
+      "end": 178.383,
+      "text": "SFU 接收各端上传流，再按订阅和带宽转发不同空间层或时间层。",
+      "lines": [
+        "SFU 接收各端上传流，再按订阅和带宽转发不同空间层或时间层。"
+      ]
+    },
+    {
+      "start": 178.383,
+      "end": 190.65,
+      "text": "排查时查看浏览器统计中的 Candidate 类型、往返时延、丢包、抖动、发送码率和解码帧率，不能只看页面是否连接。",
+      "lines": [
+        "排查时查看浏览器统计中的 Candidate 类型、往返时延、丢包、",
+        "抖动、发送码率和解码帧率，不能只看页面是否连接。"
+      ]
+    }
+  ],
+  "duration": 190.716,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

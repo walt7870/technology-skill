@@ -1,0 +1,803 @@
+{
+  "episode": {
+    "id": "ep03",
+    "number": 3,
+    "title": "启动监听器与事件机制",
+    "subtitle": "看懂容器创建前后的事件如何持续传递",
+    "coverTitle": "容器还没创建，事件为何已经发生",
+    "coverSubtitle": "启动监听器与事件机制"
+  },
+  "sourceBaseline": {
+    "springBoot": "4.1.0",
+    "springFramework": "7.0.8",
+    "java": "25"
+  },
+  "scenes": [
+    {
+      "kicker": "真实现象",
+      "heading": "ApplicationContext 还没创建，日志和配置扩展已经开始工作",
+      "summary": "Spring Boot 需要一条跨越容器创建前后的启动通知链",
+      "visual": {
+        "type": "sequence",
+        "actors": [
+          "SpringApplication",
+          "早期监听器",
+          "ApplicationContext"
+        ],
+        "messages": [
+          [
+            0,
+            1,
+            "starting"
+          ],
+          [
+            0,
+            1,
+            "environmentPrepared"
+          ],
+          [
+            1,
+            2,
+            "稍后接入正式容器"
+          ]
+        ],
+        "focus": 0
+      },
+      "text": "启动一个 Spring Boot 应用时，日志系统很早就已经开始工作，配置扩展也会在 Bean 创建前介入。奇怪的是，这时正式的 ApplicationContext 甚至还没有出现。普通的容器事件当然无法完成这件事。Spring Boot 需要一条独立于正式容器、又能在容器创建后继续传递通知的启动链。理解这条链，才能看清日志、配置、监控和可用性状态究竟在什么时候接入。",
+      "index": 0,
+      "start": 0,
+      "end": 36.96,
+      "duration": 36.96
+    },
+    {
+      "kicker": "两个层次",
+      "heading": "RunListener 是生命周期回调，ApplicationEvent 是对外发布的事件",
+      "summary": "一个负责接住 run 的阶段变化，一个负责把变化通知给应用监听器",
+      "visual": {
+        "type": "layers",
+        "layers": [
+          [
+            "SpringApplicationRunListener",
+            "starting · environmentPrepared · contextPrepared · contextLoaded · started · ready · failed"
+          ],
+          [
+            "SpringApplicationEvent",
+            "Starting · EnvironmentPrepared · ContextInitialized · Prepared · Started · Ready · Failed"
+          ]
+        ],
+        "active": 0
+      },
+      "text": "这里先区分两个容易混在一起的概念。SpringApplicationRunListener 是 run 方法内部使用的生命周期回调接口。它的方法名直接对应启动阶段，例如 starting、environmentPrepared 和 ready。ApplicationEvent 则是发布给 ApplicationListener 的事件对象。默认实现 EventPublishingRunListener 会把前一种回调翻译成后一种事件。可以把它理解为：run 方法先报告阶段变化，再由事件发布器把消息送给真正关心这个阶段的监听器。",
+      "index": 1,
+      "start": 37.18,
+      "end": 77.212,
+      "duration": 40.032
+    },
+    {
+      "kicker": "装载入口",
+      "heading": "SpringApplicationRunListener 在每次 run 时从 spring.factories 装载",
+      "summary": "默认注册的是 EventPublishingRunListener，并为本次启动创建新实例",
+      "visual": {
+        "type": "code",
+        "title": "META-INF/spring.factories",
+        "lines": [
+          "org.springframework.boot.SpringApplicationRunListener=",
+          "  org.springframework.boot.context.event.",
+          "  EventPublishingRunListener"
+        ],
+        "active": 2
+      },
+      "text": "SpringApplicationRunListener 不是普通 Bean，因为它必须在容器创建前就能工作。Spring Boot 通过 SpringFactoriesLoader 从 META-INF 下的 spring.factories 装载实现。四点一版本默认注册 EventPublishingRunListener。接口还规定，实现类需要接收 SpringApplication 和启动参数的构造器，并且每次 run 都会创建新的监听器实例。因此它属于本次启动过程，而不是容器里长期存在的单例 Bean。",
+      "index": 2,
+      "start": 77.432,
+      "end": 113.456,
+      "duration": 36.024
+    },
+    {
+      "kicker": "统一调度",
+      "heading": "SpringApplicationRunListeners 把多个监听器组织成一个有序集合",
+      "summary": "每个阶段都遍历监听器，同时记录对应的 ApplicationStartup 步骤",
+      "visual": {
+        "type": "code",
+        "title": "SpringApplicationRunListeners",
+        "lines": [
+          "void environmentPrepared(...) {",
+          "  doWithListeners(",
+          "    \"spring.boot.application.environment-prepared\",",
+          "    listener -> listener.environmentPrepared(...));",
+          "}"
+        ],
+        "active": 2
+      },
+      "text": "run 方法拿到的不是单个监听器，而是 SpringApplicationRunListeners 集合。每个启动阶段，最终都会进入 doWithListeners。它会按顺序调用每个启动监听器。同时，ApplicationStartup 会记录对应的启动步骤。这样，扩展通知和启动耗时观测共用同一组阶段边界。某个阶段为什么慢，也就可以落到具体的 startup step，而不只是看到总启动时间。",
+      "index": 3,
+      "start": 113.676,
+      "end": 148.524,
+      "duration": 34.848
+    },
+    {
+      "kicker": "容器之前",
+      "heading": "前三个事件由内部广播器发送，因为正式事件广播器尚不存在",
+      "summary": "Starting、EnvironmentPrepared 和 ContextInitialized 都发生在 refresh 之前",
+      "visual": {
+        "type": "timeline",
+        "events": [
+          "Starting",
+          "EnvironmentPrepared",
+          "创建 Context",
+          "ContextInitialized",
+          "加载定义",
+          "Prepared"
+        ],
+        "active": 1
+      },
+      "text": "构造时，它会创建一个早期事件广播器。它的实现是 SimpleApplicationEventMulticaster。ApplicationStartingEvent 最先发出。Environment 准备好后，紧接着发出环境准备完成事件。上下文对象创建并执行初始化器后，再发出上下文初始化事件。这几个时刻都早于 refresh。正式容器自己的事件广播器，还不能承担工作。因此，早期广播器会把消息送给预先注册的监听器。",
+      "index": 4,
+      "start": 148.744,
+      "end": 188.128,
+      "duration": 39.384
+    },
+    {
+      "kicker": "装入上下文",
+      "heading": "contextLoaded 把应用监听器接入 Context，再发布 Prepared 事件",
+      "summary": "从这一刻起，监听器已经进入正式上下文，但容器还没有 refresh",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "创建 Context",
+            "contextPrepared"
+          ],
+          [
+            "执行 Initializer",
+            "ContextInitializedEvent"
+          ],
+          [
+            "加载 BeanDefinition",
+            "contextLoaded"
+          ],
+          [
+            "准备 refresh",
+            "ApplicationPreparedEvent"
+          ]
+        ],
+        "active": 2
+      },
+      "text": "prepareContext 加载主类等 BeanDefinition 后，会调用 contextLoaded。此时，事件发布器遍历 SpringApplication 持有的监听器。然后，它把这些监听器加入正式 ApplicationContext。如果监听器实现了 ApplicationContextAware，还会先注入当前上下文。随后，早期广播器发布 ApplicationPreparedEvent。它表示 BeanDefinition 已经装入，但 refresh 还没有开始。这个边界非常重要：准备完成不等于 Bean 已经创建。",
+      "index": 5,
+      "start": 188.348,
+      "end": 228.716,
+      "duration": 40.368
+    },
+    {
+      "kicker": "广播器切换",
+      "heading": "refresh 之后，事件改由 ApplicationContext.publishEvent 发布",
+      "summary": "早期广播器解决容器之前的问题，正式容器接管后续事件",
+      "visual": {
+        "type": "layers",
+        "layers": [
+          [
+            "refresh 之前 · initialMulticaster",
+            "Starting · EnvironmentPrepared · ContextInitialized · Prepared"
+          ],
+          [
+            "refresh 之后 · context.publishEvent",
+            "Started · Liveness CORRECT · Ready · Readiness ACCEPTING_TRAFFIC"
+          ]
+        ],
+        "active": 1
+      },
+      "text": "当 refresh 完成后，正式 ApplicationContext 已经拥有自己的 ApplicationEventMulticaster。EventPublishingRunListener 不再使用早期广播器，而是调用 context.publishEvent。这里不是两套互不相关的事件系统，而是同一条启动通知链在不同阶段选择不同运输工具。早期广播器跨过容器尚未可用的空档，正式上下文接管后续事件，并沿用已经加入其中的 ApplicationListener。",
+      "index": 6,
+      "start": 228.936,
+      "end": 263.88,
+      "duration": 34.944
+    },
+    {
+      "kicker": "就绪顺序",
+      "heading": "Started、Liveness、Runner、Ready 和 Readiness 有严格顺序",
+      "summary": "上下文已刷新、进程存活和可以接收流量不是同一个时刻",
+      "visual": {
+        "type": "timeline",
+        "events": [
+          "refresh 完成",
+          "Started",
+          "Liveness CORRECT",
+          "Runner",
+          "Ready",
+          "Readiness ACCEPTING_TRAFFIC"
+        ],
+        "active": 3
+      },
+      "text": "refresh 返回后，正式上下文会发布 ApplicationStartedEvent。紧接着，Liveness 被设为 CORRECT。随后 run 方法执行 ApplicationRunner 和 CommandLineRunner。只有 Runner 全部完成，ApplicationReadyEvent 才会发布。然后，Readiness 才切换为 ACCEPTING_TRAFFIC。因此 Started 只说明上下文已经刷新，Ready 才表示启动任务已经走完。健康检查和流量门禁必须区分这两个时刻。",
+      "index": 7,
+      "start": 264.1,
+      "end": 300.916,
+      "duration": 36.816
+    },
+    {
+      "kicker": "失败保障",
+      "heading": "即使 Context 不活跃，ApplicationFailedEvent 仍要尽量送达",
+      "summary": "失败通知不能依赖一个可能尚未创建或已经损坏的正式容器",
+      "visual": {
+        "type": "failure",
+        "main": [
+          "starting",
+          "environmentPrepared",
+          "contextLoaded",
+          "ready"
+        ],
+        "branch": [
+          "Throwable",
+          "failed",
+          "ApplicationFailedEvent",
+          "LoggingErrorHandler"
+        ]
+      },
+      "text": "启动失败时，正式上下文可能还没有创建，也可能已经存在但没有激活。如果上下文仍然活跃，failed 会直接调用 context.publishEvent。否则，事件发布器会回到早期广播器。它会先补入上下文里已经登记的监听器。然后，再发送 ApplicationFailedEvent。它还设置 LoggingErrorHandler，避免某个失败监听器再次抛错时掩盖最初异常。失败通知必须尽量可靠，因为诊断信息恰恰在这时最重要。",
+      "index": 8,
+      "start": 301.136,
+      "end": 342.584,
+      "duration": 41.448
+    },
+    {
+      "kicker": "验证与扩展",
+      "heading": "事件时间线把日志、配置、Runner 和流量状态连接成可验证证据",
+      "summary": "知道监听器注册位置，才能判断它是否赶得上目标事件",
+      "visual": {
+        "type": "evidence",
+        "items": [
+          [
+            "Starting",
+            "日志系统早期初始化"
+          ],
+          [
+            "EnvironmentPrepared",
+            "配置扩展介入"
+          ],
+          [
+            "Started",
+            "上下文已刷新"
+          ],
+          [
+            "Ready",
+            "Runner 已完成并可接流量"
+          ]
+        ]
+      },
+      "text": "现在可以用事件顺序验证启动过程。需要监听 Starting 或 EnvironmentPrepared，就不能只声明一个普通 Bean，因为那些事件发生时容器还不存在。监听器应提前交给 SpringApplication，或者通过 spring.factories 注册。只关心 Started、Ready 等后期事件时，正式上下文中的监听器才来得及接收。下一集我们沿 EnvironmentPrepared 继续向下。届时会看清命令行参数、系统环境和 application 配置，如何在 Bean 创建前组成最终 Environment。",
+      "index": 9,
+      "start": 342.804,
+      "end": 386.268,
+      "duration": 43.464
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 9.433,
+      "text": "启动一个 Spring Boot 应用时，日志系统很早就已经开始工作，配置扩展也会在 Bean 创建前介入。",
+      "lines": [
+        "启动一个 Spring Boot 应用时，日志系统很早就已经开始工作，",
+        "配置扩展也会在 Bean 创建前介入。"
+      ]
+    },
+    {
+      "start": 9.433,
+      "end": 15.261,
+      "text": "奇怪的是，这时正式的 ApplicationContext 甚至还没有出现。",
+      "lines": [
+        "奇怪的是，这时正式的",
+        "ApplicationContext甚至还没有出现。"
+      ]
+    },
+    {
+      "start": 15.261,
+      "end": 19.68,
+      "text": "普通的容器事件当然无法完成这件事。",
+      "lines": [
+        "普通的容器事件当然无法完成这件事。"
+      ]
+    },
+    {
+      "start": 19.68,
+      "end": 27.819,
+      "text": "Spring Boot 需要一条独立于正式容器、又能在容器创建后继续传递通知的启动链。",
+      "lines": [
+        "Spring Boot 需要一条独立于正式容器、",
+        "又能在容器创建后继续传递通知的启动链。"
+      ]
+    },
+    {
+      "start": 27.819,
+      "end": 36.904,
+      "text": "理解这条链，才能看清日志、配置、监控和可用性状态究竟在什么时候接入。",
+      "lines": [
+        "理解这条链，才能看清日志、配置、监控和可用性状态究竟在什么时候接入。"
+      ]
+    },
+    {
+      "start": 37.23,
+      "end": 41.336,
+      "text": "这里先区分两个容易混在一起的概念。",
+      "lines": [
+        "这里先区分两个容易混在一起的概念。"
+      ]
+    },
+    {
+      "start": 41.336,
+      "end": 47.703,
+      "text": "SpringApplicationRunListener 是 run 方法内部使用的生命周期回调接口。",
+      "lines": [
+        "SpringApplicationRunListener 是 run",
+        "方法内部使用的生命周期回调接口。"
+      ]
+    },
+    {
+      "start": 47.703,
+      "end": 54.941,
+      "text": "它的方法名直接对应启动阶段，例如 starting、environmentPrepared 和 ready。",
+      "lines": [
+        "它的方法名直接对应启动阶段，例如 starting、",
+        "environmentPrepared 和 ready。"
+      ]
+    },
+    {
+      "start": 54.941,
+      "end": 60.116,
+      "text": "ApplicationEvent 则是发布给 ApplicationListener 的事件对象。",
+      "lines": [
+        "ApplicationEvent 则是发布给",
+        "ApplicationListener 的事件对象。"
+      ]
+    },
+    {
+      "start": 60.116,
+      "end": 66.889,
+      "text": "默认实现 EventPublishingRunListener 会把前一种回调翻译成后一种事件。",
+      "lines": [
+        "默认实现 EventPublishingRunListener",
+        "会把前一种回调翻译成后一种事件。"
+      ]
+    },
+    {
+      "start": 66.889,
+      "end": 77.15,
+      "text": "可以把它理解为：run 方法先报告阶段变化，再由事件发布器把消息送给真正关心这个阶段的监听器。",
+      "lines": [
+        "可以把它理解为：run 方法先报告阶段变化，",
+        "再由事件发布器把消息送给真正关心这个阶段的监听器。"
+      ]
+    },
+    {
+      "start": 77.482,
+      "end": 84.525,
+      "text": "SpringApplicationRunListener 不是普通 Bean，因为它必须在容器创建前就能工作。",
+      "lines": [
+        "SpringApplicationRunListener 不是普通",
+        "Bean，因为它必须在容器创建前就能工作。"
+      ]
+    },
+    {
+      "start": 84.525,
+      "end": 91.094,
+      "text": "Spring Boot 通过 SpringFactoriesLoader 从 META-INF 下的 spring.factories 装载实现。",
+      "lines": [
+        "Spring Boot 通过 SpringFactoriesLoader",
+        "从 META-INF 下的 spring.factories 装载实现。"
+      ]
+    },
+    {
+      "start": 91.094,
+      "end": 95.527,
+      "text": "四点一版本默认注册 EventPublishingRunListener。",
+      "lines": [
+        "四点一版本默认注册",
+        "EventPublishingRunListener。"
+      ]
+    },
+    {
+      "start": 95.527,
+      "end": 106.472,
+      "text": "接口还规定，实现类需要接收 SpringApplication 和启动参数的构造器，并且每次 run 都会创建新的监听器实例。",
+      "lines": [
+        "接口还规定，实现类需要接收 SpringApplication",
+        "和启动参数的构造器，并且每次 run 都会创建新的监听器实例。"
+      ]
+    },
+    {
+      "start": 106.472,
+      "end": 113.405,
+      "text": "因此它属于本次启动过程，而不是容器里长期存在的单例 Bean。",
+      "lines": [
+        "因此它属于本次启动过程，而不是容器里长期存在的单例 Bean。"
+      ]
+    },
+    {
+      "start": 113.726,
+      "end": 120.231,
+      "text": "run 方法拿到的不是单个监听器，而是 SpringApplicationRunListeners 集合。",
+      "lines": [
+        "run 方法拿到的不是单个监听器，而是",
+        "SpringApplicationRunListeners 集合。"
+      ]
+    },
+    {
+      "start": 120.231,
+      "end": 124.955,
+      "text": "每个启动阶段，最终都会进入 doWithListeners。",
+      "lines": [
+        "每个启动阶段，最终都会进入 doWithListeners。"
+      ]
+    },
+    {
+      "start": 124.955,
+      "end": 128.734,
+      "text": "它会按顺序调用每个启动监听器。",
+      "lines": [
+        "它会按顺序调用每个启动监听器。"
+      ]
+    },
+    {
+      "start": 128.734,
+      "end": 133.763,
+      "text": "同时，ApplicationStartup 会记录对应的启动步骤。",
+      "lines": [
+        "同时，ApplicationStartup 会记录对应的启动步骤。"
+      ]
+    },
+    {
+      "start": 133.763,
+      "end": 140.027,
+      "text": "这样，扩展通知和启动耗时观测共用同一组阶段边界。",
+      "lines": [
+        "这样，扩展通知和启动耗时观测共用同一组阶段边界。"
+      ]
+    },
+    {
+      "start": 140.027,
+      "end": 148.457,
+      "text": "某个阶段为什么慢，也就可以落到具体的 startup step，而不只是看到总启动时间。",
+      "lines": [
+        "某个阶段为什么慢，也就可以落到具体的 startup step，",
+        "而不只是看到总启动时间。"
+      ]
+    },
+    {
+      "start": 148.794,
+      "end": 153.555,
+      "text": "构造时，它会创建一个早期事件广播器。",
+      "lines": [
+        "构造时，它会创建一个早期事件广播器。"
+      ]
+    },
+    {
+      "start": 153.555,
+      "end": 157.668,
+      "text": "它的实现是 SimpleApplicationEventMulticaster。",
+      "lines": [
+        "它的实现是",
+        "SimpleApplicationEventMulticaster。"
+      ]
+    },
+    {
+      "start": 157.668,
+      "end": 161.229,
+      "text": "ApplicationStartingEvent 最先发出。",
+      "lines": [
+        "ApplicationStartingEvent 最先发出。"
+      ]
+    },
+    {
+      "start": 161.229,
+      "end": 166.491,
+      "text": "Environment 准备好后，紧接着发出环境准备完成事件。",
+      "lines": [
+        "Environment 准备好后，紧接着发出环境准备完成事件。"
+      ]
+    },
+    {
+      "start": 166.491,
+      "end": 173.889,
+      "text": "上下文对象创建并执行初始化器后，再发出上下文初始化事件。",
+      "lines": [
+        "上下文对象创建并执行初始化器后，再发出上下文初始化事件。"
+      ]
+    },
+    {
+      "start": 173.889,
+      "end": 176.999,
+      "text": "这几个时刻都早于 refresh。",
+      "lines": [
+        "这几个时刻都早于 refresh。"
+      ]
+    },
+    {
+      "start": 176.999,
+      "end": 182.145,
+      "text": "正式容器自己的事件广播器，还不能承担工作。",
+      "lines": [
+        "正式容器自己的事件广播器，还不能承担工作。"
+      ]
+    },
+    {
+      "start": 182.145,
+      "end": 188.075,
+      "text": "因此，早期广播器会把消息送给预先注册的监听器。",
+      "lines": [
+        "因此，早期广播器会把消息送给预先注册的监听器。"
+      ]
+    },
+    {
+      "start": 188.398,
+      "end": 194.641,
+      "text": "prepareContext 加载主类等 BeanDefinition 后，会调用 contextLoaded。",
+      "lines": [
+        "prepareContext 加载主类等 BeanDefinition",
+        "后，会调用 contextLoaded。"
+      ]
+    },
+    {
+      "start": 194.641,
+      "end": 200.208,
+      "text": "此时，事件发布器遍历 SpringApplication 持有的监听器。",
+      "lines": [
+        "此时，事件发布器遍历 SpringApplication 持有的监听器。"
+      ]
+    },
+    {
+      "start": 200.208,
+      "end": 205.731,
+      "text": "然后，它把这些监听器加入正式 ApplicationContext。",
+      "lines": [
+        "然后，它把这些监听器加入正式 ApplicationContext。"
+      ]
+    },
+    {
+      "start": 205.731,
+      "end": 212.49,
+      "text": "如果监听器实现了 ApplicationContextAware，还会先注入当前上下文。",
+      "lines": [
+        "如果监听器实现了 ApplicationContextAware，",
+        "还会先注入当前上下文。"
+      ]
+    },
+    {
+      "start": 212.49,
+      "end": 217.403,
+      "text": "随后，早期广播器发布 ApplicationPreparedEvent。",
+      "lines": [
+        "随后，早期广播器发布 ApplicationPreparedEvent。"
+      ]
+    },
+    {
+      "start": 217.403,
+      "end": 222.955,
+      "text": "它表示 BeanDefinition 已经装入，但 refresh 还没有开始。",
+      "lines": [
+        "它表示 BeanDefinition 已经装入，但",
+        "refresh还没有开始。"
+      ]
+    },
+    {
+      "start": 222.955,
+      "end": 228.667,
+      "text": "这个边界非常重要：准备完成不等于 Bean 已经创建。",
+      "lines": [
+        "这个边界非常重要：准备完成不等于 Bean 已经创建。"
+      ]
+    },
+    {
+      "start": 228.986,
+      "end": 236.712,
+      "text": "当 refresh 完成后，正式 ApplicationContext 已经拥有自己的 ApplicationEventMulticaster。",
+      "lines": [
+        "当 refresh 完成后，正式 ApplicationContext",
+        "已经拥有自己的 ApplicationEventMulticaster。"
+      ]
+    },
+    {
+      "start": 236.712,
+      "end": 243.587,
+      "text": "EventPublishingRunListener 不再使用早期广播器，而是调用 context.publishEvent。",
+      "lines": [
+        "EventPublishingRunListener",
+        "不再使用早期广播器，而是调用 context.publishEvent。"
+      ]
+    },
+    {
+      "start": 243.587,
+      "end": 252.787,
+      "text": "这里不是两套互不相关的事件系统，而是同一条启动通知链在不同阶段选择不同运输工具。",
+      "lines": [
+        "这里不是两套互不相关的事件系统，而是同一条启动通知链在不同阶段",
+        "选择不同运输工具。"
+      ]
+    },
+    {
+      "start": 252.787,
+      "end": 263.819,
+      "text": "早期广播器跨过容器尚未可用的空档，正式上下文接管后续事件，并沿用已经加入其中的 ApplicationListener。",
+      "lines": [
+        "早期广播器跨过容器尚未可用的空档，正式上下文接管后续事件，",
+        "并沿用已经加入其中的 ApplicationListener。"
+      ]
+    },
+    {
+      "start": 264.15,
+      "end": 270.001,
+      "text": "refresh 返回后，正式上下文会发布 ApplicationStartedEvent。",
+      "lines": [
+        "refresh 返回后，正式上下文会发布",
+        "ApplicationStartedEvent。"
+      ]
+    },
+    {
+      "start": 270.001,
+      "end": 273.649,
+      "text": "紧接着，Liveness 被设为 CORRECT。",
+      "lines": [
+        "紧接着，Liveness 被设为 CORRECT。"
+      ]
+    },
+    {
+      "start": 273.649,
+      "end": 278.794,
+      "text": "随后 run 方法执行 ApplicationRunner 和 CommandLineRunner。",
+      "lines": [
+        "随后 run 方法执行 ApplicationRunner 和",
+        "CommandLineRunner。"
+      ]
+    },
+    {
+      "start": 278.794,
+      "end": 283.794,
+      "text": "只有 Runner 全部完成，ApplicationReadyEvent 才会发布。",
+      "lines": [
+        "只有 Runner 全部完成，",
+        "ApplicationReadyEvent才会发布。"
+      ]
+    },
+    {
+      "start": 283.794,
+      "end": 288.591,
+      "text": "然后，Readiness 才切换为 ACCEPTING_TRAFFIC。",
+      "lines": [
+        "然后，Readiness 才切换为 ACCEPTING_TRAFFIC。"
+      ]
+    },
+    {
+      "start": 288.591,
+      "end": 295.626,
+      "text": "因此 Started 只说明上下文已经刷新，Ready 才表示启动任务已经走完。",
+      "lines": [
+        "因此 Started 只说明上下文已经刷新，Ready",
+        "才表示启动任务已经走完。"
+      ]
+    },
+    {
+      "start": 295.626,
+      "end": 300.844,
+      "text": "健康检查和流量门禁必须区分这两个时刻。",
+      "lines": [
+        "健康检查和流量门禁必须区分这两个时刻。"
+      ]
+    },
+    {
+      "start": 301.186,
+      "end": 309.028,
+      "text": "启动失败时，正式上下文可能还没有创建，也可能已经存在但没有激活。",
+      "lines": [
+        "启动失败时，正式上下文可能还没有创建，也可能已经存在但没有激活。"
+      ]
+    },
+    {
+      "start": 309.028,
+      "end": 315.511,
+      "text": "如果上下文仍然活跃，failed 会直接调用 context.publishEvent。",
+      "lines": [
+        "如果上下文仍然活跃，failed 会直接调用",
+        "context.publishEvent。"
+      ]
+    },
+    {
+      "start": 315.511,
+      "end": 319.667,
+      "text": "否则，事件发布器会回到早期广播器。",
+      "lines": [
+        "否则，事件发布器会回到早期广播器。"
+      ]
+    },
+    {
+      "start": 319.667,
+      "end": 324.013,
+      "text": "它会先补入上下文里已经登记的监听器。",
+      "lines": [
+        "它会先补入上下文里已经登记的监听器。"
+      ]
+    },
+    {
+      "start": 324.013,
+      "end": 327.705,
+      "text": "然后，再发送 ApplicationFailedEvent。",
+      "lines": [
+        "然后，再发送 ApplicationFailedEvent。"
+      ]
+    },
+    {
+      "start": 327.705,
+      "end": 335.612,
+      "text": "它还设置 LoggingErrorHandler，避免某个失败监听器再次抛错时掩盖最初异常。",
+      "lines": [
+        "它还设置 LoggingErrorHandler，",
+        "避免某个失败监听器再次抛错时掩盖最初异常。"
+      ]
+    },
+    {
+      "start": 335.612,
+      "end": 342.531,
+      "text": "失败通知必须尽量可靠，因为诊断信息恰恰在这时最重要。",
+      "lines": [
+        "失败通知必须尽量可靠，因为诊断信息恰恰在这时最重要。"
+      ]
+    },
+    {
+      "start": 342.854,
+      "end": 347.033,
+      "text": "现在可以用事件顺序验证启动过程。",
+      "lines": [
+        "现在可以用事件顺序验证启动过程。"
+      ]
+    },
+    {
+      "start": 347.033,
+      "end": 357.222,
+      "text": "需要监听 Starting 或 EnvironmentPrepared，就不能只声明一个普通 Bean，因为那些事件发生时容器还不存在。",
+      "lines": [
+        "需要监听 Starting 或 EnvironmentPrepared，",
+        "就不能只声明一个普通 Bean，因为那些事件发生时容器还不存在。"
+      ]
+    },
+    {
+      "start": 357.222,
+      "end": 363.734,
+      "text": "监听器应提前交给 SpringApplication，或者通过 spring.factories 注册。",
+      "lines": [
+        "监听器应提前交给 SpringApplication，或者通过",
+        "spring.factories 注册。"
+      ]
+    },
+    {
+      "start": 363.734,
+      "end": 371.742,
+      "text": "只关心 Started、Ready 等后期事件时，正式上下文中的监听器才来得及接收。",
+      "lines": [
+        "只关心 Started、Ready 等后期事件时，",
+        "正式上下文中的监听器才来得及接收。"
+      ]
+    },
+    {
+      "start": 371.742,
+      "end": 376.365,
+      "text": "下一集我们沿 EnvironmentPrepared 继续向下。",
+      "lines": [
+        "下一集我们沿 EnvironmentPrepared 继续向下。"
+      ]
+    },
+    {
+      "start": 376.365,
+      "end": 386.219,
+      "text": "届时会看清命令行参数、系统环境和 application 配置，如何在 Bean 创建前组成最终 Environment。",
+      "lines": [
+        "届时会看清命令行参数、系统环境和 application 配置，如何在",
+        "Bean 创建前组成最终 Environment。"
+      ]
+    }
+  ],
+  "duration": 388.168,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

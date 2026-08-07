@@ -1,0 +1,1 @@
+验证这条链路最直接的方法，是在 run 返回后打印 context.getClass。普通任务会看到 AnnotationConfigApplicationContext。MVC 项目会看到 Servlet WebServer 上下文。只使用 WebFlux 的项目则得到 Reactive WebServer 上下文。再对照依赖树和应用类型配置，就能判断结果来自自动推导还是显式覆盖。现在，正确的容器外壳已经创建并准备好。下一集继续进入 prepareContext 的 load，看看主配置类怎样一步步变成 BeanDefinition。

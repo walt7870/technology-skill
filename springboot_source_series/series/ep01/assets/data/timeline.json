@@ -1,0 +1,844 @@
+{
+  "episode": {
+    "id": "ep01",
+    "number": 1,
+    "title": "一个 Spring Boot 应用是怎样启动起来的",
+    "subtitle": "从静态工程到可访问服务，先建立完整启动模型",
+    "coverTitle": "一个应用是怎样启动起来的",
+    "coverSubtitle": "从静态工程到运行服务"
+  },
+  "sourceBaseline": {
+    "springBoot": "4.1.0",
+    "springFramework": "7.0.8",
+    "java": "25"
+  },
+  "scenes": [
+    {
+      "kicker": "现象",
+      "heading": "从磁盘上的工程，到可以响应请求的服务",
+      "summary": "点击运行后的几秒钟，应用完成了一次从静态材料到运行系统的转换",
+      "visual": {
+        "type": "opening",
+        "before": [
+          "UserApplication.java",
+          "application.yml",
+          "依赖包"
+        ],
+        "after": [
+          "8080 LISTENING",
+          "GET /users/1",
+          "200 OK · { id: 1 }"
+        ],
+        "phases": [
+          "读配置",
+          "找组件",
+          "造对象",
+          "开服务"
+        ]
+      },
+      "text": "一个 Spring Boot 项目，在启动前，只是磁盘上的代码、配置文件和依赖。点击运行几秒后，它却能监听端口、连接数据库，并响应浏览器发来的请求。看似只执行了一行 SpringApplication.run，这几秒里，应用究竟完成了哪些准备？要读懂启动源码，需要先看清这条由静态工程变成运行服务的完整路径。",
+      "index": 0,
+      "start": 0,
+      "end": 31.944,
+      "duration": 31.944
+    },
+    {
+      "kicker": "整体流程",
+      "heading": "启动的本质，是把静态工程组装成运行中的服务",
+      "summary": "先看懂四个准备动作，再把它们翻译成源码中的类和方法",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "读配置",
+            "端口、数据库"
+          ],
+          [
+            "找组件",
+            "接请求、业务、数据"
+          ],
+          [
+            "造对象",
+            "创建并连接"
+          ],
+          [
+            "开服务",
+            "监听 8080"
+          ]
+        ],
+        "active": 0
+      },
+      "text": "这条路径可以先分成四个动作。第一，读取端口、数据库地址等外部配置。第二，找到项目中负责接收请求、处理业务和读取数据的类。这里说的组件，就是这些承担具体工作的类。第三，把这些类创建成 Java 对象，并把相互依赖的对象连接起来。第四，启动网络服务，开始监听端口。四步完成，磁盘上的工程才真正成为可以接收请求的服务。",
+      "index": 1,
+      "start": 32.164,
+      "end": 70.156,
+      "duration": 37.992
+    },
+    {
+      "kicker": "具体例子",
+      "heading": "用一次 GET /users/1，看清启动为什么要做这四步",
+      "summary": "请求能够走通，是因为配置、工作对象和网络入口都已提前准备好",
+      "visual": {
+        "type": "sequence",
+        "actors": [
+          "浏览器",
+          "接收请求的类",
+          "处理业务的类",
+          "读取数据的类"
+        ],
+        "messages": [
+          [
+            0,
+            1,
+            "GET /users/1 : 8080"
+          ],
+          [
+            1,
+            2,
+            "查询用户 1"
+          ],
+          [
+            2,
+            3,
+            "读取数据库"
+          ],
+          [
+            3,
+            0,
+            "200 OK · 用户数据"
+          ]
+        ],
+        "focus": 0
+      },
+      "text": "把四个动作放进一个具体请求里，就容易理解了。浏览器向 8080 端口发送 GET /users/1。接收请求的对象把任务交给用户业务对象。业务对象再调用读取数据的对象。如果应用不知道端口和数据库地址，这条路无从开始。三个工作对象没有创建并连接，请求就会在中途断开。网络服务没有监听 8080，浏览器连应用的门都进不来。启动，就是提前把这条请求链准备完整。",
+      "index": 2,
+      "start": 70.376,
+      "end": 111.752,
+      "duration": 41.376
+    },
+    {
+      "kicker": "两个术语",
+      "heading": "Environment 保存配置，BeanDefinition 记录对象说明书",
+      "summary": "一个回答应用有哪些配置值，一个回答将来需要创建哪些对象",
+      "visual": {
+        "type": "layers",
+        "layers": [
+          [
+            "Environment · 配置集合",
+            "server.port = 8080 · datasource.url = jdbc:mysql://db/users"
+          ],
+          [
+            "BeanDefinition · 对象说明书",
+            "接收请求的类 · 用户业务类 · 数据读取类 · 尚未创建对象"
+          ]
+        ],
+        "active": 0
+      },
+      "text": "接下来，把前两个动作翻译成源码术语。应用读取并整理出来的配置集合，叫 Environment。它不是操作系统环境，而是应用当前可以查询的有序配置集合。在这个例子里，它包含 server.port 等于 8080，以及数据库地址。容器找到一个需要管理的类时，会先登记一份 BeanDefinition。它记录类名、作用域和创建方式，像对象的制造说明书。注意，此时只有说明书，还没有真正的 Java 对象。",
+      "index": 3,
+      "start": 111.972,
+      "end": 153.252,
+      "duration": 41.28
+    },
+    {
+      "kicker": "对象与容器",
+      "heading": "Bean 是对象，ApplicationContext 是管理对象的 Spring 容器",
+      "summary": "这里的容器不是 Docker，而是创建、保管并连接 Java 对象的运行空间",
+      "visual": {
+        "type": "container",
+        "inputs": [
+          "BeanDefinition: 请求入口",
+          "BeanDefinition: 用户业务",
+          "BeanDefinition: 数据读取"
+        ],
+        "shell": "ApplicationContext · Bean → Bean → Bean"
+      },
+      "text": "根据 BeanDefinition 创建出来，并交给 Spring 管理的 Java 对象，叫 Bean。创建、保管这些 Bean，并为它们连接依赖关系的运行空间，叫 ApplicationContext。这里的容器不是 Docker；它是 Spring 容器。请求入口、用户业务和数据读取三个对象，会在这个容器里被创建并连接。当这些对象准备完成，WebServer 再监听 8080 端口，浏览器的请求才有入口，也有一条完整的处理路线。",
+      "index": 4,
+      "start": 153.472,
+      "end": 191.632,
+      "duration": 38.16
+    },
+    {
+      "kicker": "职责边界",
+      "heading": "Spring Boot 组织启动顺序，Spring Framework 执行容器机制",
+      "summary": "Boot 像启动总调度，Framework 提供对象创建和请求处理的基础能力",
+      "visual": {
+        "type": "layers",
+        "layers": [
+          [
+            "Spring Boot · 启动编排",
+            "决定顺序 · 选择默认实现 · 串联各阶段"
+          ],
+          [
+            "Spring Framework · 容器机制",
+            "创建 Bean · 连接依赖 · 管理生命周期 · 分派请求"
+          ]
+        ],
+        "active": 0
+      },
+      "text": "这时再看 Spring Boot 和 Spring Framework 的分工。Spring Boot 负责组织启动过程。它决定先做什么，选择适合当前应用的默认实现，并把各个阶段串起来。Spring Framework 提供底层容器机制。它登记对象说明书、创建 Bean、连接依赖、管理生命周期，并支持请求分派。Boot 没有替代 Framework。它更像启动总调度，让 Framework 的能力按照一个可直接运行的顺序协同工作。",
+      "index": 5,
+      "start": 191.852,
+      "end": 230.084,
+      "duration": 38.232
+    },
+    {
+      "kicker": "关键分界",
+      "heading": "refresh 是准备工作进入对象创建阶段的分界",
+      "summary": "进入 refresh 之后，说明书开始变成对象，Web 应用也会启动网络服务",
+      "visual": {
+        "type": "bridge",
+        "left": [
+          "整理 Environment",
+          "登记 BeanDefinition",
+          "准备 Context"
+        ],
+        "right": [
+          "创建 Bean",
+          "连接依赖",
+          "启动 WebServer"
+        ],
+        "focus": "refresh()"
+      },
+      "text": "在源码地图上，refresh 是一个关键分界。进入它之前，启动过程主要在整理 Environment 和登记 BeanDefinition。同时，它还会准备 ApplicationContext 这层容器外壳。进入 refresh 之后，Spring Framework 开始根据说明书创建 Bean。随后，它会连接对象关系并执行初始化。对于 Web 应用，WebServer 也会在容器刷新过程中启动。现在只需要记住这条边界，里面更细的步骤会在后续沿源码逐层展开。",
+      "index": 6,
+      "start": 230.304,
+      "end": 271.392,
+      "duration": 41.088
+    },
+    {
+      "kicker": "阅读地图",
+      "heading": "四条源码主线，对应启动和请求处理的四个关键问题",
+      "summary": "类名不是需要死记的清单，而是回到完整流程中的定位坐标",
+      "visual": {
+        "type": "routes",
+        "routes": [
+          [
+            "谁组织整个启动顺序",
+            "SpringApplication.run"
+          ],
+          [
+            "容器何时真正开始工作",
+            "AbstractApplicationContext.refresh"
+          ],
+          [
+            "一个 Bean 怎样创建",
+            "doCreateBean"
+          ],
+          [
+            "HTTP 请求怎样找到方法",
+            "DispatcherServlet.doDispatch"
+          ]
+        ]
+      },
+      "text": "有了整体模型，源码入口就不再是一串孤立类名。SpringApplication.run 解释四个启动阶段怎样被组织。AbstractApplicationContext.refresh 解释容器怎样真正开始工作。doCreateBean 解释一个 Bean 怎样从说明书变成对象。DispatcherServlet.doDispatch 解释 GET /users/1 怎样找到处理方法。每条主线都在回答一个明确问题，也都能放回刚才那张从启动到请求的地图。",
+      "index": 7,
+      "start": 271.612,
+      "end": 308.38,
+      "duration": 36.768
+    },
+    {
+      "kicker": "运行验证",
+      "heading": "日志、断点、端口和真实请求，能够验证这张源码地图",
+      "summary": "源码说明机制，运行现象证明当前应用确实走通了这条路径",
+      "visual": {
+        "type": "evidence",
+        "items": [
+          [
+            "日志",
+            "配置与 WebServer 就绪"
+          ],
+          [
+            "断点",
+            "方法真实执行顺序"
+          ],
+          [
+            "端口",
+            "8080 已监听"
+          ],
+          [
+            "请求",
+            "GET /users/1 成功"
+          ]
+        ]
+      },
+      "text": "读源码不能只靠类名推测，还要回到可以观察的运行证据。启动日志能确认配置加载和 WebServer 就绪。关键方法上的断点能确认实际调用顺序。端口检查能证明 8080 已经打开。最后，真正访问 GET /users/1，才能验证请求入口、业务对象和数据对象可以协作。源码告诉我们机制为什么成立，运行现象告诉我们这一次是否真的走通。",
+      "index": 8,
+      "start": 308.6,
+      "end": 344.864,
+      "duration": 36.264
+    },
+    {
+      "kicker": "总结",
+      "heading": "SpringApplication.run 把四个启动阶段组织成一条主线",
+      "summary": "下一章从 run 方法第一行开始，把整体模型落到真实调用顺序",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "读配置",
+            "Environment"
+          ],
+          [
+            "登记说明书",
+            "BeanDefinition"
+          ],
+          [
+            "创建并连接",
+            "ApplicationContext · Bean"
+          ],
+          [
+            "开放网络",
+            "WebServer · 8080"
+          ]
+        ],
+        "active": 3
+      },
+      "text": "现在再看应用启动，主线已经清楚了。它先整理配置，再登记需要创建的类。随后由 Spring 容器创建并连接对象，最后启动 WebServer 对外监听。Environment 和 BeanDefinition，对应配置与对象说明书。ApplicationContext 和 Bean，对应容器与被管理的对象。SpringApplication.run 的职责，就是把这些阶段按正确顺序组织起来。接下来，我们沿着 run 方法的真实源码，从第一行开始，看这条启动主线怎样落到具体调用。",
+      "index": 9,
+      "start": 345.084,
+      "end": 387.348,
+      "duration": 42.264
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 7.325,
+      "text": "一个 Spring Boot 项目，在启动前，只是磁盘上的代码、配置文件和依赖。",
+      "lines": [
+        "一个 Spring Boot 项目，在启动前，只是磁盘上的代",
+        "码、配置文件和依赖。"
+      ]
+    },
+    {
+      "start": 7.325,
+      "end": 15.465,
+      "text": "点击运行几秒后，它却能监听端口、连接数据库，并响应浏览器发来的请求。",
+      "lines": [
+        "点击运行几秒后，它却能监听端口、连接数据库，并响应浏览器发来的请求。"
+      ]
+    },
+    {
+      "start": 15.465,
+      "end": 23.706,
+      "text": "看似只执行了一行 SpringApplication.run，这几秒里，应用究竟完成了哪些准备？",
+      "lines": [
+        "看似只执行了一行 SpringApplication.run，这几秒里，",
+        "应用究竟完成了哪些准备？"
+      ]
+    },
+    {
+      "start": 23.706,
+      "end": 31.889,
+      "text": "要读懂启动源码，需要先看清这条由静态工程变成运行服务的完整路径。",
+      "lines": [
+        "要读懂启动源码，需要先看清这条由静态工程变成运行服务的完整路径。"
+      ]
+    },
+    {
+      "start": 32.214,
+      "end": 35.957,
+      "text": "这条路径可以先分成四个动作。",
+      "lines": [
+        "这条路径可以先分成四个动作。"
+      ]
+    },
+    {
+      "start": 35.957,
+      "end": 40.812,
+      "text": "第一，读取端口、数据库地址等外部配置。",
+      "lines": [
+        "第一，读取端口、数据库地址等外部配置。"
+      ]
+    },
+    {
+      "start": 40.812,
+      "end": 47.265,
+      "text": "第二，找到项目中负责接收请求、处理业务和读取数据的类。",
+      "lines": [
+        "第二，找到项目中负责接收请求、处理业务和读取数据的类。"
+      ]
+    },
+    {
+      "start": 47.265,
+      "end": 52.105,
+      "text": "这里说的组件，就是这些承担具体工作的类。",
+      "lines": [
+        "这里说的组件，就是这些承担具体工作的类。"
+      ]
+    },
+    {
+      "start": 52.105,
+      "end": 58.879,
+      "text": "第三，把这些类创建成 Java 对象，并把相互依赖的对象连接起来。",
+      "lines": [
+        "第三，把这些类创建成 Java 对象，并把相互依赖的对象连接起来。"
+      ]
+    },
+    {
+      "start": 58.879,
+      "end": 63.21,
+      "text": "第四，启动网络服务，开始监听端口。",
+      "lines": [
+        "第四，启动网络服务，开始监听端口。"
+      ]
+    },
+    {
+      "start": 63.21,
+      "end": 70.1,
+      "text": "四步完成，磁盘上的工程才真正成为可以接收请求的服务。",
+      "lines": [
+        "四步完成，磁盘上的工程才真正成为可以接收请求的服务。"
+      ]
+    },
+    {
+      "start": 70.426,
+      "end": 75.579,
+      "text": "把四个动作放进一个具体请求里，就容易理解了。",
+      "lines": [
+        "把四个动作放进一个具体请求里，就容易理解了。"
+      ]
+    },
+    {
+      "start": 75.579,
+      "end": 80.288,
+      "text": "浏览器向 8080 端口发送 GET /users/1。",
+      "lines": [
+        "浏览器向 8080 端口发送 GET /users/1。"
+      ]
+    },
+    {
+      "start": 80.288,
+      "end": 84.896,
+      "text": "接收请求的对象把任务交给用户业务对象。",
+      "lines": [
+        "接收请求的对象把任务交给用户业务对象。"
+      ]
+    },
+    {
+      "start": 84.896,
+      "end": 88.646,
+      "text": "业务对象再调用读取数据的对象。",
+      "lines": [
+        "业务对象再调用读取数据的对象。"
+      ]
+    },
+    {
+      "start": 88.646,
+      "end": 94.46,
+      "text": "如果应用不知道端口和数据库地址，这条路无从开始。",
+      "lines": [
+        "如果应用不知道端口和数据库地址，这条路无从开始。"
+      ]
+    },
+    {
+      "start": 94.46,
+      "end": 100.666,
+      "text": "三个工作对象没有创建并连接，请求就会在中途断开。",
+      "lines": [
+        "三个工作对象没有创建并连接，请求就会在中途断开。"
+      ]
+    },
+    {
+      "start": 100.666,
+      "end": 106.945,
+      "text": "网络服务没有监听 8080，浏览器连应用的门都进不来。",
+      "lines": [
+        "网络服务没有监听 8080，浏览器连应用的门都进不来。"
+      ]
+    },
+    {
+      "start": 106.945,
+      "end": 111.698,
+      "text": "启动，就是提前把这条请求链准备完整。",
+      "lines": [
+        "启动，就是提前把这条请求链准备完整。"
+      ]
+    },
+    {
+      "start": 112.022,
+      "end": 116.579,
+      "text": "接下来，把前两个动作翻译成源码术语。",
+      "lines": [
+        "接下来，把前两个动作翻译成源码术语。"
+      ]
+    },
+    {
+      "start": 116.579,
+      "end": 121.826,
+      "text": "应用读取并整理出来的配置集合，叫 Environment。",
+      "lines": [
+        "应用读取并整理出来的配置集合，叫 Environment。"
+      ]
+    },
+    {
+      "start": 121.826,
+      "end": 128.483,
+      "text": "它不是操作系统环境，而是应用当前可以查询的有序配置集合。",
+      "lines": [
+        "它不是操作系统环境，而是应用当前可以查询的有序配置集合。"
+      ]
+    },
+    {
+      "start": 128.483,
+      "end": 135.547,
+      "text": "在这个例子里，它包含 server.port 等于 8080，以及数据库地址。",
+      "lines": [
+        "在这个例子里，它包含 server.port 等于",
+        "8080，以及数据库地址。"
+      ]
+    },
+    {
+      "start": 135.547,
+      "end": 141.492,
+      "text": "容器找到一个需要管理的类时，会先登记一份 BeanDefinition。",
+      "lines": [
+        "容器找到一个需要管理的类时，会先登记一份 BeanDefinition。"
+      ]
+    },
+    {
+      "start": 141.492,
+      "end": 147.8,
+      "text": "它记录类名、作用域和创建方式，像对象的制造说明书。",
+      "lines": [
+        "它记录类名、作用域和创建方式，像对象的制造说明书。"
+      ]
+    },
+    {
+      "start": 147.8,
+      "end": 153.192,
+      "text": "注意，此时只有说明书，还没有真正的 Java 对象。",
+      "lines": [
+        "注意，此时只有说明书，还没有真正的 Java 对象。"
+      ]
+    },
+    {
+      "start": 153.522,
+      "end": 159.852,
+      "text": "根据 BeanDefinition 创建出来，并交给 Spring 管理的 Java 对象，叫 Bean。",
+      "lines": [
+        "根据 BeanDefinition 创建出来，并交给 Spring",
+        "管理的 Java 对象，叫 Bean。"
+      ]
+    },
+    {
+      "start": 159.852,
+      "end": 167.934,
+      "text": "创建、保管这些 Bean，并为它们连接依赖关系的运行空间，叫 ApplicationContext。",
+      "lines": [
+        "创建、保管这些 Bean，并为它们连接依赖关系的运行空间，叫",
+        "ApplicationContext。"
+      ]
+    },
+    {
+      "start": 167.934,
+      "end": 172.367,
+      "text": "这里的容器不是 Docker；它是 Spring 容器。",
+      "lines": [
+        "这里的容器不是 Docker；它是 Spring 容器。"
+      ]
+    },
+    {
+      "start": 172.367,
+      "end": 180.39,
+      "text": "请求入口、用户业务和数据读取三个对象，会在这个容器里被创建并连接。",
+      "lines": [
+        "请求入口、用户业务和数据读取三个对象，会在这个容器里被创建并连接。"
+      ]
+    },
+    {
+      "start": 180.39,
+      "end": 191.567,
+      "text": "当这些对象准备完成，WebServer 再监听 8080 端口，浏览器的请求才有入口，也有一条完整的处理路线。",
+      "lines": [
+        "当这些对象准备完成，WebServer 再监听 8080 端口，",
+        "浏览器的请求才有入口，也有一条完整的处理路线。"
+      ]
+    },
+    {
+      "start": 191.902,
+      "end": 196.445,
+      "text": "这时再看 Spring Boot 和 Spring Framework 的分工。",
+      "lines": [
+        "这时再看 Spring Boot 和 Spring",
+        "Framework的分工。"
+      ]
+    },
+    {
+      "start": 196.445,
+      "end": 199.758,
+      "text": "Spring Boot 负责组织启动过程。",
+      "lines": [
+        "Spring Boot 负责组织启动过程。"
+      ]
+    },
+    {
+      "start": 199.758,
+      "end": 207.171,
+      "text": "它决定先做什么，选择适合当前应用的默认实现，并把各个阶段串起来。",
+      "lines": [
+        "它决定先做什么，选择适合当前应用的默认实现，并把各个阶段串起来。"
+      ]
+    },
+    {
+      "start": 207.171,
+      "end": 210.936,
+      "text": "Spring Framework 提供底层容器机制。",
+      "lines": [
+        "Spring Framework 提供底层容器机制。"
+      ]
+    },
+    {
+      "start": 210.936,
+      "end": 218.857,
+      "text": "它登记对象说明书、创建 Bean、连接依赖、管理生命周期，并支持请求分派。",
+      "lines": [
+        "它登记对象说明书、创建 Bean、连接依赖、管理生命周",
+        "期，并支持请求分派。"
+      ]
+    },
+    {
+      "start": 218.857,
+      "end": 221.546,
+      "text": "Boot 没有替代 Framework。",
+      "lines": [
+        "Boot 没有替代 Framework。"
+      ]
+    },
+    {
+      "start": 221.546,
+      "end": 230.02,
+      "text": "它更像启动总调度，让 Framework 的能力按照一个可直接运行的顺序协同工作。",
+      "lines": [
+        "它更像启动总调度，让 Framework",
+        "的能力按照一个可直接运行的顺序协同工作。"
+      ]
+    },
+    {
+      "start": 230.354,
+      "end": 234.722,
+      "text": "在源码地图上，refresh 是一个关键分界。",
+      "lines": [
+        "在源码地图上，refresh 是一个关键分界。"
+      ]
+    },
+    {
+      "start": 234.722,
+      "end": 241.263,
+      "text": "进入它之前，启动过程主要在整理 Environment 和登记 BeanDefinition。",
+      "lines": [
+        "进入它之前，启动过程主要在整理 Environment 和登记",
+        "BeanDefinition。"
+      ]
+    },
+    {
+      "start": 241.263,
+      "end": 246.946,
+      "text": "同时，它还会准备 ApplicationContext 这层容器外壳。",
+      "lines": [
+        "同时，它还会准备 ApplicationContext 这层容器外壳。"
+      ]
+    },
+    {
+      "start": 246.946,
+      "end": 252.498,
+      "text": "进入 refresh 之后，Spring Framework 开始根据说明书创建 Bean。",
+      "lines": [
+        "进入 refresh 之后，Spring Framework",
+        "开始根据说明书创建 Bean。"
+      ]
+    },
+    {
+      "start": 252.498,
+      "end": 257.222,
+      "text": "随后，它会连接对象关系并执行初始化。",
+      "lines": [
+        "随后，它会连接对象关系并执行初始化。"
+      ]
+    },
+    {
+      "start": 257.222,
+      "end": 262.673,
+      "text": "对于 Web 应用，WebServer 也会在容器刷新过程中启动。",
+      "lines": [
+        "对于 Web 应用，WebServer 也会在容器刷新过程中启动。"
+      ]
+    },
+    {
+      "start": 262.673,
+      "end": 271.321,
+      "text": "现在只需要记住这条边界，里面更细的步骤会在后续沿源码逐层展开。",
+      "lines": [
+        "现在只需要记住这条边界，里面更细的步骤会在后续沿源码逐层展开。"
+      ]
+    },
+    {
+      "start": 271.662,
+      "end": 277.353,
+      "text": "有了整体模型，源码入口就不再是一串孤立类名。",
+      "lines": [
+        "有了整体模型，源码入口就不再是一串孤立类名。"
+      ]
+    },
+    {
+      "start": 277.353,
+      "end": 282.411,
+      "text": "SpringApplication.run 解释四个启动阶段怎样被组织。",
+      "lines": [
+        "SpringApplication.run 解释四个启动阶段怎样被组织。"
+      ]
+    },
+    {
+      "start": 282.411,
+      "end": 288.632,
+      "text": "AbstractApplicationContext.refresh 解释容器怎样真正开始工作。",
+      "lines": [
+        "AbstractApplicationContext.refresh",
+        "解释容器怎样真正开始工作。"
+      ]
+    },
+    {
+      "start": 288.632,
+      "end": 293.777,
+      "text": "doCreateBean 解释一个 Bean 怎样从说明书变成对象。",
+      "lines": [
+        "doCreateBean 解释一个 Bean 怎样从说明书变成对象。"
+      ]
+    },
+    {
+      "start": 293.777,
+      "end": 299.649,
+      "text": "DispatcherServlet.doDispatch 解释 GET /users/1 怎样找到处理方法。",
+      "lines": [
+        "DispatcherServlet.doDispatch 解释 GET",
+        "/users/1 怎样找到处理方法。"
+      ]
+    },
+    {
+      "start": 299.649,
+      "end": 308.312,
+      "text": "每条主线都在回答一个明确问题，也都能放回刚才那张从启动到请求的地图。",
+      "lines": [
+        "每条主线都在回答一个明确问题，也都能放回刚才那张从启动到请求的地图。"
+      ]
+    },
+    {
+      "start": 308.65,
+      "end": 314.733,
+      "text": "读源码不能只靠类名推测，还要回到可以观察的运行证据。",
+      "lines": [
+        "读源码不能只靠类名推测，还要回到可以观察的运行证据。"
+      ]
+    },
+    {
+      "start": 314.733,
+      "end": 319.602,
+      "text": "启动日志能确认配置加载和 WebServer 就绪。",
+      "lines": [
+        "启动日志能确认配置加载和 WebServer 就绪。"
+      ]
+    },
+    {
+      "start": 319.602,
+      "end": 324.297,
+      "text": "关键方法上的断点能确认实际调用顺序。",
+      "lines": [
+        "关键方法上的断点能确认实际调用顺序。"
+      ]
+    },
+    {
+      "start": 324.297,
+      "end": 328.309,
+      "text": "端口检查能证明 8080 已经打开。",
+      "lines": [
+        "端口检查能证明 8080 已经打开。"
+      ]
+    },
+    {
+      "start": 328.309,
+      "end": 337.204,
+      "text": "最后，真正访问 GET /users/1，才能验证请求入口、业务对象和数据对象可以协作。",
+      "lines": [
+        "最后，真正访问 GET /users/1，才能验证请求入口、",
+        "业务对象和数据对象可以协作。"
+      ]
+    },
+    {
+      "start": 337.204,
+      "end": 344.806,
+      "text": "源码告诉我们机制为什么成立，运行现象告诉我们这一次是否真的走通。",
+      "lines": [
+        "源码告诉我们机制为什么成立，运行现象告诉我们这一次是否真的走通。"
+      ]
+    },
+    {
+      "start": 345.134,
+      "end": 349.618,
+      "text": "现在再看应用启动，主线已经清楚了。",
+      "lines": [
+        "现在再看应用启动，主线已经清楚了。"
+      ]
+    },
+    {
+      "start": 349.618,
+      "end": 353.819,
+      "text": "它先整理配置，再登记需要创建的类。",
+      "lines": [
+        "它先整理配置，再登记需要创建的类。"
+      ]
+    },
+    {
+      "start": 353.819,
+      "end": 360.723,
+      "text": "随后由 Spring 容器创建并连接对象，最后启动 WebServer 对外监听。",
+      "lines": [
+        "随后由 Spring 容器创建并连接对象，最后启动",
+        "WebServer对外监听。"
+      ]
+    },
+    {
+      "start": 360.723,
+      "end": 365.709,
+      "text": "Environment 和 BeanDefinition，对应配置与对象说明书。",
+      "lines": [
+        "Environment 和 BeanDefinition，",
+        "对应配置与对象说明书。"
+      ]
+    },
+    {
+      "start": 365.709,
+      "end": 370.999,
+      "text": "ApplicationContext 和 Bean，对应容器与被管理的对象。",
+      "lines": [
+        "ApplicationContext 和 Bean，",
+        "对应容器与被管理的对象。"
+      ]
+    },
+    {
+      "start": 370.999,
+      "end": 377.54,
+      "text": "SpringApplication.run 的职责，就是把这些阶段按正确顺序组织起来。",
+      "lines": [
+        "SpringApplication.run 的职责，",
+        "就是把这些阶段按正确顺序组织起来。"
+      ]
+    },
+    {
+      "start": 377.54,
+      "end": 387.278,
+      "text": "接下来，我们沿着 run 方法的真实源码，从第一行开始，看这条启动主线怎样落到具体调用。",
+      "lines": [
+        "接下来，我们沿着 run 方法的真实源码，从第一行开始，",
+        "看这条启动主线怎样落到具体调用。"
+      ]
+    }
+  ],
+  "duration": 389.248,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

@@ -1,0 +1,1 @@
+refresh 返回后，Boot 记录 started 耗时，并发布 ApplicationStartedEvent。随后应用被认为处于存活状态。接着 callRunners 按顺序执行两个 Runner。它们分别是 ApplicationRunner 和 CommandLineRunner。Runner 完成以后，Boot 才发布 ApplicationReadyEvent。随后 Readiness 切换为接受流量。Started 表示上下文已经刷新，Ready 才更接近应用可对外服务。

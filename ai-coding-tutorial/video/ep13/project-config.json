@@ -1,0 +1,252 @@
+{
+  "title": "Harness Engineering：决定 Agent 上限的运行系统",
+  "outputFile": "output/harness-engineering.mp4",
+  "compositionId": "harness-engineering",
+  "brand": "AI 编程 / Harness",
+  "subbrand": "CONTEXT · TOOLS · STATE · CONTROL",
+  "registerLeft": "THE SYSTEM AROUND THE MODEL",
+  "registerRight": "RUNTIME · POLICY · EVIDENCE · 2026-07-21",
+  "chapters": ["概念与边界", "八个控制面", "长任务与恢复", "诊断与生产治理"],
+  "scenes": [
+    {
+      "chapter": 0,
+      "kicker": "全章地图",
+      "title": "Harness 决定模型看见什么、能做什么、怎样恢复以及何时完成",
+      "type": "prompt",
+      "promptLabel": "COMMON DIAGNOSIS",
+      "prompt": "Agent 不稳定，换一个更强模型就够了吗？",
+      "promptNote": "重复失败可能来自上下文、工具、权限、状态或验证",
+      "responseLabel": "HARNESS VIEW",
+      "response": "8 Planes",
+      "questions": ["概念怎样分层", "控制面怎样协作", "长任务怎样接力"],
+      "responseNote": "最后用失败症状定位控制面和生产边界",
+      "stamp": "模型能力 ≠ 系统能力",
+      "points": ["先把 Model、Loop、Harness、Framework 和 Product 分开", "再深入输入、上下文、工具、权限、状态、控制、观测与评估"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "概念分层",
+      "title": "模型负责候选动作，Loop 负责循环，Harness 负责运行控制",
+      "type": "figure",
+      "asset": "ep16/fig-01.png",
+      "points": ["Framework 和 SDK 是构建载体，Agent Product 是面向用户的完整体验", "同一模型在不同 Harness 中会表现出完全不同的工程能力"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "旧概念对比",
+      "title": "Prompt、RAG、Memory、Workflow 和 LLMOps 只覆盖 Harness 的部分职责",
+      "type": "terminal",
+      "label": "CONCEPT MAP / NOT SYNONYMS",
+      "lines": [
+        "prompt engineering .. shapes one or more model inputs",
+        "RAG ................. retrieves external knowledge",
+        "memory .............. persists messages or facts",
+        "workflow ............ defines a code-controlled path",
+        "agent loop .......... repeats decision and feedback",
+        "framework / SDK ..... APIs used to build the runtime",
+        "LLMOps .............. lifecycle, evals, observability, cost",
+        "harness ............. controls one agent run end to end"
+      ],
+      "points": ["这些概念可以组合，但不能互相替代", "Harness 的独特边界是一次 Agent Run 的执行、状态和治理"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "控制面全景",
+      "title": "Harness 用八个控制面把模型决策连接到真实环境",
+      "type": "figure",
+      "asset": "ep16/fig-02.png",
+      "points": ["Input、Context、Tools 与 Permission 决定这一轮能发生什么", "State、Control、Observability 与 Evaluation 决定能否持续和交付"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "控制边界",
+      "title": "Agent Loop 在 Harness 内运行，用户、策略、外部系统和审批位于边界处",
+      "type": "figure",
+      "asset": "ep16/fig-03.png",
+      "points": ["Harness 不是静态包装，而是参与每一个 Turn", "副作用进入真实系统前必须经过策略和责任边界"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "Context Pipeline",
+      "title": "稳定指令、任务状态、按需检索、工具和近期轨迹组成每轮输入",
+      "type": "figure",
+      "asset": "ep16/fig-04.png",
+      "points": ["目标是最小充分事实，不是填满上下文窗口", "来源、优先级、推断和已验证事实必须可区分"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "Tool Gateway",
+      "title": "一次工具调用要经过 Schema、Policy、审批、隔离执行和 Trace",
+      "type": "figure",
+      "asset": "ep16/fig-05.png",
+      "points": ["工具是受控副作用管线，不是模型直接调用函数", "错误格式、超时、幂等和并发属于工具接口的一部分"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "Permission",
+      "title": "越重要的边界越要从提示词下沉到沙箱、身份和远程门禁",
+      "type": "figure",
+      "asset": "ep16/fig-06.png",
+      "points": ["自然语言提高正确选择概率，硬控制限制最坏结果", "权限应按任务阶段动态开放，而不是一次允许全部"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "执行策略",
+      "title": "模型动作先变成 Policy Decision，再变成真实工具副作用",
+      "type": "code",
+      "label": "TOOL EXECUTION GATEWAY",
+      "code": [
+        "request = parse_tool_call(model_output)",
+        "schema.validate(request)",
+        "decision = policy.evaluate(request, run_state)",
+        "if decision.requires_approval: pause(run_id)",
+        "if decision.denied: return model_visible_rejection",
+        "outcome = sandbox.execute(request, timeout, identity)",
+        "trace.append(request, decision, outcome)",
+        "return normalize_observation(outcome)"
+      ],
+      "focus": [2, 3, 4, 5, 6, 7, 8],
+      "points": ["批准和拒绝都成为可观察事件", "执行前后均记录状态，避免未知副作用被盲目重试"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "State",
+      "title": "Run State、Task Ledger、环境快照和证据存储让任务可恢复",
+      "type": "figure",
+      "asset": "ep16/fig-07.png",
+      "points": ["可恢复性来自外部状态工件，不来自无限延长聊天历史", "Checkpoint 必须同时描述任务和真实环境"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "Control",
+      "title": "预算限制最多运行多久，完成门禁决定何时可以交付",
+      "type": "figure",
+      "asset": "ep16/fig-08.png",
+      "points": ["Turn、Token、时间、费用和无进展是不同控制信号", "Stop Reason 与 Completion Verdict 必须分开"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "Observability",
+      "title": "Trace 连接 Model、Tool、State、Approval、Verification 与 Stop",
+      "type": "figure",
+      "asset": "ep16/fig-09.png",
+      "points": ["观测目标是重建因果链，而不是保存完整聊天录像", "敏感输入和工具输出需要最小化、脱敏和访问控制"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "Evaluation",
+      "title": "完成判断优先使用确定性工具，再使用模型 Judge 和人工 Review",
+      "type": "terminal",
+      "label": "EVALUATION LADDER",
+      "lines": [
+        "format / schema ........ deterministic",
+        "compile / unit test .... deterministic",
+        "integration / HTTP ..... environment evidence",
+        "browser / screenshot ... rendered behavior",
+        "policy / security ...... hard boundary",
+        "LLM judge .............. fuzzy, sampled, costly",
+        "human reviewer ......... business and architecture",
+        "owner decision ......... final delivery responsibility"
+      ],
+      "points": ["评估贯穿探索、实现和交付，不只发生在结尾", "模型最终文本不能绕过确定性证据和责任人"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "长任务",
+      "title": "Initializer、增量 Session、Checkpoint 和 Handoff 跨越多个上下文",
+      "type": "figure",
+      "asset": "ep16/fig-10.png",
+      "points": ["Compaction 延长会话，却不能完整保存项目状态", "Feature List、Git、进度和端到端测试构成外部记忆"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "会话协议",
+      "title": "每个长任务 Session 都先恢复态势，只推进一个可验证增量",
+      "type": "code",
+      "label": "LONG-RUN SESSION CONTRACT",
+      "code": [
+        "start: pwd + git log + task ledger + progress",
+        "baseline: launch environment + smoke test",
+        "select: highest-priority failing feature",
+        "implement: one bounded increment",
+        "verify: focused + end-to-end behavior",
+        "checkpoint: commit + evidence + stop reason",
+        "handoff: completed, remaining, risks, next action",
+        "never infer completion from existing code volume"
+      ],
+      "focus": [1, 2, 3, 5, 6, 7, 8],
+      "points": ["外部工件让新上下文无需记住旧对话", "单增量和干净结束减少半实现状态"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "Framework 边界",
+      "title": "Runner 和 SDK 提供构建原语，却不会自动补齐生产 Harness",
+      "type": "terminal",
+      "label": "SDK DEMO VS PRODUCTION HARNESS",
+      "lines": [
+        "Runner loop ................. usually provided",
+        "tool schema ................. usually provided",
+        "organization identity ....... application/platform work",
+        "sandbox and network ......... environment work",
+        "durable state and recovery .. system design work",
+        "cost and quota .............. platform work",
+        "representative evals ........ product/team work",
+        "delivery responsibility ..... human and organization"
+      ],
+      "points": ["Framework 是实现载体，不等于生产能力声明", "选型应从控制面缺口开始，而不是从 API 数量开始"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "故障诊断",
+      "title": "从读错文件、重复工具、越权和过早完成定位具体控制面",
+      "type": "figure",
+      "asset": "ep16/fig-11.png",
+      "points": ["先定位 Input、Context、Tools、Permission、State、Control、Observe 或 Evaluation", "控制面合理后再判断模型是否能力不足"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "Coding Harness",
+      "title": "Brownfield 修改需要任务入口、上下文、工具、策略、状态、验证和 Trace 协作",
+      "type": "code",
+      "label": "MINIMUM CODING AGENT HARNESS",
+      "code": [
+        "TaskIntake -> goal, scope, acceptance",
+        "ContextBuilder -> rules, git, code, tests",
+        "Runner -> model + agent loop",
+        "ToolGateway -> search, patch, test, browser",
+        "Policy -> workspace writes, remote approval",
+        "StateStore -> ledger, checkpoint, resume",
+        "Verifier -> tests, HTTP, diff review",
+        "Trace -> turn, tool, approval, evidence, stop"
+      ],
+      "focus": [1, 2, 4, 5, 6, 7, 8],
+      "points": ["组件少不代表控制弱，关键是职责完整和边界可测试", "远程推送与部署仍需要新的明确授权"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "生产边界",
+      "title": "企业 Harness 还要治理租户、身份、数据、供应链、评估和事件响应",
+      "type": "terminal",
+      "label": "PRODUCTION HARNESS / ORGANIZATION LAYER",
+      "lines": [
+        "tenant isolation + workload identity",
+        "short-lived credentials + data residency",
+        "sandbox + egress allowlist + quotas",
+        "versioned rules, skills, hooks, MCP servers",
+        "durable state + idempotent side effects",
+        "trace minimization + retention + access control",
+        "trajectory evals + failure distribution",
+        "branch protection + owner + rollback"
+      ],
+      "points": ["Harness 降低失败概率和破坏半径，不能替代业务责任", "能力升级必须同时回归轨迹、权限、成本和恢复"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "本章总结",
+      "title": "Harness Engineering 把模型能力转化为可控、可恢复、可验证的系统能力",
+      "type": "figure",
+      "asset": "ep16/fig-02.png",
+      "points": ["模型选动作，Loop 连接反馈，Harness 管运行生命周期", "模型越强、任务越长、工具越多，Harness 越重要"]
+    }
+  ]
+}

@@ -1,0 +1,911 @@
+{
+  "episode": {
+    "id": "ep17",
+    "number": 17,
+    "title": "AOP 代理生成源码",
+    "subtitle": "从 Advisor 匹配到方法拦截链",
+    "coverTitle": "一个 Bean 怎样变成代理",
+    "coverSubtitle": "匹配、建代理与方法调用"
+  },
+  "sourceBaseline": {
+    "springBoot": "4.1.0",
+    "springFramework": "7.0.8",
+    "java": "25"
+  },
+  "scenes": [
+    {
+      "kicker": "先分清两个对象",
+      "heading": "容器注入的 UserService，可能已经不是构造出来的原始实例",
+      "summary": "目标对象负责业务，代理对象成为调用者拿到的容器 Bean",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "target",
+            "business object"
+          ],
+          [
+            "advisor",
+            "where + what"
+          ],
+          [
+            "proxy",
+            "container Bean"
+          ],
+          [
+            "caller",
+            "calls proxy"
+          ]
+        ],
+        "active": 2
+      },
+      "text": "假设 UserService 的 save 方法需要日志或事务增强。Spring 不必把这些代码复制进 UserService。容器可以保留原始目标对象，再创建一个代理对象。其他 Bean 注入 UserService 时拿到代理。调用先进入代理，再由代理决定执行哪些增强，最后才进入目标方法。所以理解 AOP 的第一步，是区分负责业务的 target 和容器对外暴露的 proxy。",
+      "index": 0,
+      "start": 0,
+      "end": 35.088,
+      "duration": 35.088
+    },
+    {
+      "kicker": "先看完整地图",
+      "heading": "找候选、判断适用、创建代理、选择策略，再把方法调用交给拦截链",
+      "summary": "代理创建发生在 Bean 生命周期中，代理运行发生在以后每次方法调用时",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "raw Bean",
+          "find advisors",
+          "match class",
+          "sort",
+          "ProxyFactory",
+          "JDK or CGLIB",
+          "proxy Bean",
+          "invoke chain"
+        ],
+        "active": 2
+      },
+      "text": "先看完整流程。Bean 初始化完成后，自动代理创建器检查当前对象。它从 BeanFactory 找到候选 Advisor，再判断哪些 Advisor 能用于当前类型。没有匹配结果就返回原对象。有匹配结果则排序，创建 ProxyFactory，装入目标对象、暴露接口和 Advisor。代理工厂再选择 JDK 动态代理或 CGLIB 子类代理。以后调用代理方法时，框架为当前方法取得拦截器链，并让它们依次执行。",
+      "index": 1,
+      "start": 35.308,
+      "end": 75.556,
+      "duration": 40.248
+    },
+    {
+      "kicker": "入口接在 after 回调",
+      "heading": "AbstractAutoProxyCreator 在初始化后调用 wrapIfNecessary",
+      "summary": "有适用增强就返回代理，没有就让原始 Bean 继续进入单例缓存",
+      "visual": {
+        "type": "code",
+        "title": "postProcessAfterInitialization",
+        "lines": [
+          "cacheKey(beanClass, beanName)",
+          "remove early reference marker",
+          "wrapIfNecessary(bean, name, key)",
+          "find advice and advisors",
+          "createProxy(...) or return bean"
+        ],
+        "active": 2
+      },
+      "text": "上一集看到，初始化后处理器可以替换当前引用。AbstractAutoProxyCreator 就实现了这个入口。postProcessAfterInitialization 先生成缓存键，并协调上一集提到的早期引用。如果没有已经建立的早期包装，就进入 wrapIfNecessary。基础设施类和明确跳过的对象直接返回。其余对象查询专属拦截器和 Advisor。结果不是 DO_NOT_PROXY 时才创建代理，否则记录无需代理并返回原 Bean。",
+      "index": 2,
+      "start": 75.776,
+      "end": 116.456,
+      "duration": 40.68
+    },
+    {
+      "kicker": "Advisor 是可匹配的增强单元",
+      "heading": "Pointcut 回答在哪里增强，Advice 回答命中后执行什么",
+      "summary": "Advisor 把匹配规则和增强行为组合起来，供自动代理创建器统一筛选",
+      "visual": {
+        "type": "layers",
+        "layers": [
+          [
+            "Advisor",
+            "match rule + behavior"
+          ],
+          [
+            "Pointcut",
+            "class filter + method matcher"
+          ],
+          [
+            "Advice",
+            "interceptor behavior"
+          ],
+          [
+            "target",
+            "candidate Bean"
+          ]
+        ],
+        "active": 0
+      },
+      "text": "这里先把三个概念分开。Pointcut 是匹配规则。它通常包含 ClassFilter 和 MethodMatcher，用来判断目标类与方法。Advice 是命中后要执行的行为，运行时常被适配成 MethodInterceptor。Advisor 把 Pointcut 和 Advice 组合成一个可排序单元。自动代理创建器不是看到某个注解就直接造代理，而是把注解等配置转换为 Advisor，再用统一模型判断它能否应用到当前 Bean。",
+      "index": 3,
+      "start": 116.676,
+      "end": 154.38,
+      "duration": 37.704
+    },
+    {
+      "kicker": "候选不等于适用",
+      "heading": "先找全部候选，再筛出当前类可用的 Advisor",
+      "summary": "类过滤不匹配可直接淘汰，方法匹配则检查目标类及其接口",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "candidate",
+            "Advisor beans"
+          ],
+          [
+            "class filter",
+            "target type"
+          ],
+          [
+            "method match",
+            "any method"
+          ],
+          [
+            "eligible",
+            "keep"
+          ],
+          [
+            "order",
+            "sort chain"
+          ]
+        ],
+        "active": 2
+      },
+      "text": "Advisor 代理创建器先调用 findCandidateAdvisors。候选通常来自 BeanFactory 中的 Advisor Bean。AopUtils 随后逐个判断是否适用。Pointcut 的 ClassFilter 不匹配，可以立即排除。类通过后，再检查用户类以及它实现的接口中，是否至少有一个方法满足 MethodMatcher。留下的 Advisor 会扩展并排序。只有结果非空，这个 Bean 才需要进入代理创建。",
+      "index": 4,
+      "start": 154.6,
+      "end": 189.448,
+      "duration": 34.848
+    },
+    {
+      "kicker": "ProxyFactory 组装代理配置",
+      "heading": "目标来源、暴露接口和已排序 Advisor，一起进入代理工厂",
+      "summary": "自动代理创建器负责准备配置，AopProxyFactory 负责选择具体实现",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "target source",
+            "raw Bean"
+          ],
+          [
+            "interfaces",
+            "exposed API"
+          ],
+          [
+            "advisors",
+            "sorted rules"
+          ],
+          [
+            "ProxyFactory",
+            "proxy config"
+          ],
+          [
+            "getProxy",
+            "runtime object"
+          ]
+        ],
+        "active": 3
+      },
+      "text": "createProxy 会新建 ProxyFactory，并复制自动代理创建器的通用配置。它把目标对象包装成 TargetSource，确定需要暴露的接口，再加入已经筛选和排序的 Advisor。ProxyFactory 保存的是一份 advised 配置。真正调用 getProxy 时，它把配置交给 AopProxyFactory。这个分工很重要：前半段决定代理里装什么，后半段才决定用哪一种 Java 机制生成代理。",
+      "index": 5,
+      "start": 189.668,
+      "end": 224.876,
+      "duration": 35.208
+    },
+    {
+      "kicker": "JDK 还是 CGLIB",
+      "heading": "选择不只看业务类有没有接口，还要看代理配置和实际暴露接口",
+      "summary": "JDK 代理围绕接口生成，CGLIB 通过目标类的子类覆盖可拦截方法",
+      "visual": {
+        "type": "evidence",
+        "items": [
+          [
+            "target class mode",
+            "prefer CGLIB"
+          ],
+          [
+            "user interfaces",
+            "JDK possible"
+          ],
+          [
+            "no interfaces",
+            "CGLIB class"
+          ],
+          [
+            "interface target",
+            "JDK proxy"
+          ],
+          [
+            "final boundary",
+            "cannot override"
+          ]
+        ]
+      },
+      "text": "DefaultAopProxyFactory 读取 advised 配置。如果要求代理目标类、启用优化，或没有用户提供的接口，它通常进入类代理分支。目标确实是普通类时，会创建 CGLIB 代理。目标本身是接口、已有 JDK 代理或 lambda 时，仍选择 JDK 代理。其他配置下使用 JDK 动态代理。JDK 代理围绕接口工作。CGLIB 创建目标类子类，因此 final 类不能被继承，final 方法也不能通过覆盖来拦截。",
+      "index": 6,
+      "start": 225.096,
+      "end": 265.296,
+      "duration": 40.2
+    },
+    {
+      "kicker": "调用时才建立当前方法的链",
+      "heading": "代理收到方法调用后，为这个方法取得拦截器，再逐个执行 proceed",
+      "summary": "最后一个拦截器继续执行时，才真正通过反射进入目标方法",
+      "visual": {
+        "type": "sequence",
+        "actors": [
+          "caller",
+          "proxy",
+          "interceptor A",
+          "interceptor B",
+          "target"
+        ],
+        "messages": [
+          [
+            0,
+            1,
+            "save()"
+          ],
+          [
+            1,
+            2,
+            "invoke"
+          ],
+          [
+            2,
+            3,
+            "proceed"
+          ],
+          [
+            3,
+            4,
+            "proceed target"
+          ],
+          [
+            4,
+            0,
+            "result"
+          ]
+        ],
+        "focus": 3
+      },
+      "text": "代理对象生成后，增强还没有执行。调用者真正调用 save 时，JDK 代理的 invoke 或 CGLIB 的 intercept 才接管请求。框架根据当前方法取得匹配的拦截器链，并创建 MethodInvocation。ReflectiveMethodInvocation 的索引从负一开始。每次 proceed 都取出下一个拦截器。拦截器可以在继续前后加入行为。索引到达链尾时，invokeJoinpoint 才通过反射调用目标方法。",
+      "index": 7,
+      "start": 265.516,
+      "end": 301.612,
+      "duration": 36.096
+    },
+    {
+      "kicker": "代理有明确边界",
+      "heading": "只有经过代理的调用才进拦截链，内部自调用会绕过代理",
+      "summary": "代理不是修改类本身，因此调用路径决定增强是否有机会介入",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "external call",
+            "proxy entry"
+          ],
+          [
+            "interceptor",
+            "advice runs"
+          ],
+          [
+            "target A",
+            "business method"
+          ],
+          [
+            "this call B",
+            "direct target"
+          ],
+          [
+            "result",
+            "B not intercepted"
+          ]
+        ],
+        "active": 3
+      },
+      "text": "AOP 代理最重要的边界来自调用路径。外部对象拿着代理引用调用方法，入口自然经过拦截链。但目标方法内部使用 this 调用同一个对象的另一个方法，这次调用直接发生在目标对象内部，不会重新回到外层代理。因此对应 Advisor 没有机会介入。私有方法也不属于常规代理可覆盖的调用入口。许多事务失效问题，本质上不是注解没读到，而是调用根本没有经过代理。",
+      "index": 8,
+      "start": 301.832,
+      "end": 340.064,
+      "duration": 38.232
+    },
+    {
+      "kicker": "把创建与调用连起来",
+      "heading": "初始化后筛 Advisor 并生成代理，运行时再按方法执行拦截器链",
+      "summary": "下一集把事务 Advisor 放进这条通用链路，追踪开启、提交与回滚",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "after init",
+            "check Bean"
+          ],
+          [
+            "eligible",
+            "match Advisor"
+          ],
+          [
+            "build",
+            "ProxyFactory"
+          ],
+          [
+            "proxy",
+            "container ref"
+          ],
+          [
+            "invoke",
+            "interceptor chain"
+          ],
+          [
+            "target",
+            "business call"
+          ]
+        ],
+        "active": 4
+      },
+      "text": "现在把两条时间线合起来。Bean 创建阶段，AbstractAutoProxyCreator 在初始化后检查当前对象。Advisor 创建器寻找候选、匹配目标类并排序。ProxyFactory 装入目标、接口和 Advisor，再选择 JDK 或 CGLIB 生成代理。运行阶段，每次代理方法调用都会为当前方法取得拦截器链。proceed 逐站执行，最后进入目标方法。下一集把声明式事务放进这套通用机制，看事务 Advisor 怎样开启、提交或回滚事务。",
+      "index": 9,
+      "start": 340.284,
+      "end": 383.916,
+      "duration": 43.632
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 5.232,
+      "text": "假设 UserService 的 save 方法需要日志或事务增强。",
+      "lines": [
+        "假设 UserService 的 save 方法需要日志或事务增强。"
+      ]
+    },
+    {
+      "start": 5.232,
+      "end": 9.723,
+      "text": "Spring 不必把这些代码复制进 UserService。",
+      "lines": [
+        "Spring 不必把这些代码复制进 UserService。"
+      ]
+    },
+    {
+      "start": 9.723,
+      "end": 15.334,
+      "text": "容器可以保留原始目标对象，再创建一个代理对象。",
+      "lines": [
+        "容器可以保留原始目标对象，再创建一个代理对象。"
+      ]
+    },
+    {
+      "start": 15.334,
+      "end": 19.302,
+      "text": "其他 Bean 注入 UserService 时拿到代理。",
+      "lines": [
+        "其他 Bean 注入 UserService 时拿到代理。"
+      ]
+    },
+    {
+      "start": 19.302,
+      "end": 26.947,
+      "text": "调用先进入代理，再由代理决定执行哪些增强，最后才进入目标方法。",
+      "lines": [
+        "调用先进入代理，再由代理决定执行哪些增强，最后才进入目标方法。"
+      ]
+    },
+    {
+      "start": 26.947,
+      "end": 35.014,
+      "text": "所以理解 AOP 的第一步，是区分负责业务的 target 和容器对外暴露的 proxy。",
+      "lines": [
+        "所以理解 AOP 的第一步，是区分负责业务的 target",
+        "和容器对外暴露的 proxy。"
+      ]
+    },
+    {
+      "start": 35.358,
+      "end": 37.604,
+      "text": "先看完整流程。",
+      "lines": [
+        "先看完整流程。"
+      ]
+    },
+    {
+      "start": 37.604,
+      "end": 43.374,
+      "text": "Bean 初始化完成后，自动代理创建器检查当前对象。",
+      "lines": [
+        "Bean 初始化完成后，自动代理创建器检查当前对象。"
+      ]
+    },
+    {
+      "start": 43.374,
+      "end": 50.613,
+      "text": "它从 BeanFactory 找到候选 Advisor，再判断哪些 Advisor 能用于当前类型。",
+      "lines": [
+        "它从 BeanFactory 找到候选 Advisor，再判断哪些",
+        "Advisor 能用于当前类型。"
+      ]
+    },
+    {
+      "start": 50.613,
+      "end": 54.028,
+      "text": "没有匹配结果就返回原对象。",
+      "lines": [
+        "没有匹配结果就返回原对象。"
+      ]
+    },
+    {
+      "start": 54.028,
+      "end": 61.819,
+      "text": "有匹配结果则排序，创建 ProxyFactory，装入目标对象、暴露接口和 Advisor。",
+      "lines": [
+        "有匹配结果则排序，创建 ProxyFactory，装入目标对象、",
+        "暴露接口和 Advisor。"
+      ]
+    },
+    {
+      "start": 61.819,
+      "end": 67.153,
+      "text": "代理工厂再选择 JDK 动态代理或 CGLIB 子类代理。",
+      "lines": [
+        "代理工厂再选择 JDK 动态代理或 CGLIB 子类代理。"
+      ]
+    },
+    {
+      "start": 67.153,
+      "end": 75.496,
+      "text": "以后调用代理方法时，框架为当前方法取得拦截器链，并让它们依次执行。",
+      "lines": [
+        "以后调用代理方法时，框架为当前方法取得拦截器链，并让它们依次执行。"
+      ]
+    },
+    {
+      "start": 75.826,
+      "end": 81.313,
+      "text": "上一集看到，初始化后处理器可以替换当前引用。",
+      "lines": [
+        "上一集看到，初始化后处理器可以替换当前引用。"
+      ]
+    },
+    {
+      "start": 81.313,
+      "end": 85.95,
+      "text": "AbstractAutoProxyCreator 就实现了这个入口。",
+      "lines": [
+        "AbstractAutoProxyCreator 就实现了这个入口。"
+      ]
+    },
+    {
+      "start": 85.95,
+      "end": 93.363,
+      "text": "postProcessAfterInitialization 先生成缓存键，并协调上一集提到的早期引用。",
+      "lines": [
+        "postProcessAfterInitialization",
+        "先生成缓存键，并协调上一集提到的早期引用。"
+      ]
+    },
+    {
+      "start": 93.363,
+      "end": 98.464,
+      "text": "如果没有已经建立的早期包装，就进入 wrapIfNecessary。",
+      "lines": [
+        "如果没有已经建立的早期包装，就进入 wrapIfNecessary。"
+      ]
+    },
+    {
+      "start": 98.464,
+      "end": 103.203,
+      "text": "基础设施类和明确跳过的对象直接返回。",
+      "lines": [
+        "基础设施类和明确跳过的对象直接返回。"
+      ]
+    },
+    {
+      "start": 103.203,
+      "end": 107.476,
+      "text": "其余对象查询专属拦截器和 Advisor。",
+      "lines": [
+        "其余对象查询专属拦截器和 Advisor。"
+      ]
+    },
+    {
+      "start": 107.476,
+      "end": 116.4,
+      "text": "结果不是 DO_NOT_PROXY 时才创建代理，否则记录无需代理并返回原 Bean。",
+      "lines": [
+        "结果不是 DO_NOT_PROXY 时才创建代理，",
+        "否则记录无需代理并返回原 Bean。"
+      ]
+    },
+    {
+      "start": 116.726,
+      "end": 119.67,
+      "text": "这里先把三个概念分开。",
+      "lines": [
+        "这里先把三个概念分开。"
+      ]
+    },
+    {
+      "start": 119.67,
+      "end": 122.184,
+      "text": "Pointcut 是匹配规则。",
+      "lines": [
+        "Pointcut 是匹配规则。"
+      ]
+    },
+    {
+      "start": 122.184,
+      "end": 128.565,
+      "text": "它通常包含 ClassFilter 和 MethodMatcher，用来判断目标类与方法。",
+      "lines": [
+        "它通常包含 ClassFilter 和 MethodMatcher，",
+        "用来判断目标类与方法。"
+      ]
+    },
+    {
+      "start": 128.565,
+      "end": 135.295,
+      "text": "Advice 是命中后要执行的行为，运行时常被适配成 MethodInterceptor。",
+      "lines": [
+        "Advice 是命中后要执行的行为，运行时常被适配成",
+        "MethodInterceptor。"
+      ]
+    },
+    {
+      "start": 135.295,
+      "end": 140.338,
+      "text": "Advisor 把 Pointcut 和 Advice 组合成一个可排序单元。",
+      "lines": [
+        "Advisor 把 Pointcut 和 Advice",
+        "组合成一个可排序单元。"
+      ]
+    },
+    {
+      "start": 140.338,
+      "end": 154.321,
+      "text": "自动代理创建器不是看到某个注解就直接造代理，而是把注解等配置转换为 Advisor，再用统一模型判断它能否应用到当前 Bean。",
+      "lines": [
+        "自动代理创建器不是看到某个注解就直接造代理，而是把注解等配置转换为",
+        "Advisor，再用统一模型判断它能否应用到当前 Bean。"
+      ]
+    },
+    {
+      "start": 154.65,
+      "end": 159.352,
+      "text": "Advisor 代理创建器先调用 findCandidateAdvisors。",
+      "lines": [
+        "Advisor 代理创建器先调用",
+        "findCandidateAdvisors。"
+      ]
+    },
+    {
+      "start": 159.352,
+      "end": 163.64,
+      "text": "候选通常来自 BeanFactory 中的 Advisor Bean。",
+      "lines": [
+        "候选通常来自 BeanFactory 中的 Advisor Bean。"
+      ]
+    },
+    {
+      "start": 163.64,
+      "end": 167.39,
+      "text": "AopUtils 随后逐个判断是否适用。",
+      "lines": [
+        "AopUtils 随后逐个判断是否适用。"
+      ]
+    },
+    {
+      "start": 167.39,
+      "end": 171.547,
+      "text": "Pointcut 的 ClassFilter 不匹配，可以立即排除。",
+      "lines": [
+        "Pointcut 的 ClassFilter 不匹配，可以立即排除。"
+      ]
+    },
+    {
+      "start": 171.547,
+      "end": 180.166,
+      "text": "类通过后，再检查用户类以及它实现的接口中，是否至少有一个方法满足 MethodMatcher。",
+      "lines": [
+        "类通过后，再检查用户类以及它实现的接口中，是否至少有一个方法满足",
+        "MethodMatcher。"
+      ]
+    },
+    {
+      "start": 180.166,
+      "end": 184.062,
+      "text": "留下的 Advisor 会扩展并排序。",
+      "lines": [
+        "留下的 Advisor 会扩展并排序。"
+      ]
+    },
+    {
+      "start": 184.062,
+      "end": 189.381,
+      "text": "只有结果非空，这个 Bean 才需要进入代理创建。",
+      "lines": [
+        "只有结果非空，这个 Bean 才需要进入代理创建。"
+      ]
+    },
+    {
+      "start": 189.718,
+      "end": 196.862,
+      "text": "createProxy 会新建 ProxyFactory，并复制自动代理创建器的通用配置。",
+      "lines": [
+        "createProxy 会新建 ProxyFactory，",
+        "并复制自动代理创建器的通用配置。"
+      ]
+    },
+    {
+      "start": 196.862,
+      "end": 205.83,
+      "text": "它把目标对象包装成 TargetSource，确定需要暴露的接口，再加入已经筛选和排序的 Advisor。",
+      "lines": [
+        "它把目标对象包装成 TargetSource，确定需要暴露的接口，",
+        "再加入已经筛选和排序的 Advisor。"
+      ]
+    },
+    {
+      "start": 205.83,
+      "end": 209.944,
+      "text": "ProxyFactory 保存的是一份 advised 配置。",
+      "lines": [
+        "ProxyFactory 保存的是一份 advised 配置。"
+      ]
+    },
+    {
+      "start": 209.944,
+      "end": 215.467,
+      "text": "真正调用 getProxy 时，它把配置交给 AopProxyFactory。",
+      "lines": [
+        "真正调用 getProxy 时，它把配置交给",
+        "AopProxyFactory。"
+      ]
+    },
+    {
+      "start": 215.467,
+      "end": 224.813,
+      "text": "这个分工很重要：前半段决定代理里装什么，后半段才决定用哪一种 Java 机制生成代理。",
+      "lines": [
+        "这个分工很重要：前半段决定代理里装什么，后半段才决定用哪一种",
+        "Java机制生成代理。"
+      ]
+    },
+    {
+      "start": 225.146,
+      "end": 229.034,
+      "text": "DefaultAopProxyFactory 读取 advised 配置。",
+      "lines": [
+        "DefaultAopProxyFactory 读取",
+        "advised配置。"
+      ]
+    },
+    {
+      "start": 229.034,
+      "end": 237.697,
+      "text": "如果要求代理目标类、启用优化，或没有用户提供的接口，它通常进入类代理分支。",
+      "lines": [
+        "如果要求代理目标类、启用优化，或没有用户提供的接口，",
+        "它通常进入类代理分支。"
+      ]
+    },
+    {
+      "start": 237.697,
+      "end": 242.421,
+      "text": "目标确实是普通类时，会创建 CGLIB 代理。",
+      "lines": [
+        "目标确实是普通类时，会创建 CGLIB 代理。"
+      ]
+    },
+    {
+      "start": 242.421,
+      "end": 249.659,
+      "text": "目标本身是接口、已有 JDK 代理或 lambda 时，仍选择 JDK 代理。",
+      "lines": [
+        "目标本身是接口、已有 JDK 代理或 lambda 时，",
+        "仍选择 JDK代理。"
+      ]
+    },
+    {
+      "start": 249.659,
+      "end": 253.322,
+      "text": "其他配置下使用 JDK 动态代理。",
+      "lines": [
+        "其他配置下使用 JDK 动态代理。"
+      ]
+    },
+    {
+      "start": 253.322,
+      "end": 256.476,
+      "text": "JDK 代理围绕接口工作。",
+      "lines": [
+        "JDK 代理围绕接口工作。"
+      ]
+    },
+    {
+      "start": 256.476,
+      "end": 265.241,
+      "text": "CGLIB 创建目标类子类，因此 final 类不能被继承，final 方法也不能通过覆盖来拦截。",
+      "lines": [
+        "CGLIB 创建目标类子类，因此 final 类不能被继承，final",
+        "方法也不能通过覆盖来拦截。"
+      ]
+    },
+    {
+      "start": 265.566,
+      "end": 269.745,
+      "text": "代理对象生成后，增强还没有执行。",
+      "lines": [
+        "代理对象生成后，增强还没有执行。"
+      ]
+    },
+    {
+      "start": 269.745,
+      "end": 277.216,
+      "text": "调用者真正调用 save 时，JDK 代理的 invoke 或 CGLIB 的 intercept 才接管请求。",
+      "lines": [
+        "调用者真正调用 save 时，JDK 代理的 invoke 或",
+        "CGLIB 的 intercept 才接管请求。"
+      ]
+    },
+    {
+      "start": 277.216,
+      "end": 283.626,
+      "text": "框架根据当前方法取得匹配的拦截器链，并创建 MethodInvocation。",
+      "lines": [
+        "框架根据当前方法取得匹配的拦截器链，并创建",
+        "MethodInvocation。"
+      ]
+    },
+    {
+      "start": 283.626,
+      "end": 287.754,
+      "text": "ReflectiveMethodInvocation 的索引从负一开始。",
+      "lines": [
+        "ReflectiveMethodInvocation 的索引从负一开始。"
+      ]
+    },
+    {
+      "start": 287.754,
+      "end": 291.271,
+      "text": "每次 proceed 都取出下一个拦截器。",
+      "lines": [
+        "每次 proceed 都取出下一个拦截器。"
+      ]
+    },
+    {
+      "start": 291.271,
+      "end": 295.138,
+      "text": "拦截器可以在继续前后加入行为。",
+      "lines": [
+        "拦截器可以在继续前后加入行为。"
+      ]
+    },
+    {
+      "start": 295.138,
+      "end": 301.562,
+      "text": "索引到达链尾时，invokeJoinpoint 才通过反射调用目标方法。",
+      "lines": [
+        "索引到达链尾时，invokeJoinpoint 才通过反射调用目标方法。"
+      ]
+    },
+    {
+      "start": 301.882,
+      "end": 305.959,
+      "text": "AOP 代理最重要的边界来自调用路径。",
+      "lines": [
+        "AOP 代理最重要的边界来自调用路径。"
+      ]
+    },
+    {
+      "start": 305.959,
+      "end": 312.006,
+      "text": "外部对象拿着代理引用调用方法，入口自然经过拦截链。",
+      "lines": [
+        "外部对象拿着代理引用调用方法，入口自然经过拦截链。"
+      ]
+    },
+    {
+      "start": 312.006,
+      "end": 323.154,
+      "text": "但目标方法内部使用 this 调用同一个对象的另一个方法，这次调用直接发生在目标对象内部，不会重新回到外层代理。",
+      "lines": [
+        "但目标方法内部使用 this 调用同一个对象的另一个方法，",
+        "这次调用直接发生在目标对象内部，不会重新回到外层代理。"
+      ]
+    },
+    {
+      "start": 323.154,
+      "end": 326.744,
+      "text": "因此对应 Advisor 没有机会介入。",
+      "lines": [
+        "因此对应 Advisor 没有机会介入。"
+      ]
+    },
+    {
+      "start": 326.744,
+      "end": 332.05,
+      "text": "私有方法也不属于常规代理可覆盖的调用入口。",
+      "lines": [
+        "私有方法也不属于常规代理可覆盖的调用入口。"
+      ]
+    },
+    {
+      "start": 332.05,
+      "end": 340.015,
+      "text": "许多事务失效问题，本质上不是注解没读到，而是调用根本没有经过代理。",
+      "lines": [
+        "许多事务失效问题，本质上不是注解没读到，而是调用根本没有经过代理。"
+      ]
+    },
+    {
+      "start": 340.334,
+      "end": 343.292,
+      "text": "现在把两条时间线合起来。",
+      "lines": [
+        "现在把两条时间线合起来。"
+      ]
+    },
+    {
+      "start": 343.292,
+      "end": 350.124,
+      "text": "Bean 创建阶段，AbstractAutoProxyCreator 在初始化后检查当前对象。",
+      "lines": [
+        "Bean 创建阶段，AbstractAutoProxyCreator",
+        "在初始化后检查当前对象。"
+      ]
+    },
+    {
+      "start": 350.124,
+      "end": 355.429,
+      "text": "Advisor 创建器寻找候选、匹配目标类并排序。",
+      "lines": [
+        "Advisor 创建器寻找候选、匹配目标类并排序。"
+      ]
+    },
+    {
+      "start": 355.429,
+      "end": 363.176,
+      "text": "ProxyFactory 装入目标、接口和 Advisor，再选择 JDK 或 CGLIB 生成代理。",
+      "lines": [
+        "ProxyFactory 装入目标、接口和 Advisor，再选择",
+        "JDK 或 CGLIB 生成代理。"
+      ]
+    },
+    {
+      "start": 363.176,
+      "end": 369.513,
+      "text": "运行阶段，每次代理方法调用都会为当前方法取得拦截器链。",
+      "lines": [
+        "运行阶段，每次代理方法调用都会为当前方法取得拦截器链。"
+      ]
+    },
+    {
+      "start": 369.513,
+      "end": 373.845,
+      "text": "proceed 逐站执行，最后进入目标方法。",
+      "lines": [
+        "proceed 逐站执行，最后进入目标方法。"
+      ]
+    },
+    {
+      "start": 373.845,
+      "end": 383.845,
+      "text": "下一集把声明式事务放进这套通用机制，看事务 Advisor 怎样开启、提交或回滚事务。",
+      "lines": [
+        "下一集把声明式事务放进这套通用机制，看事务 Advisor 怎样开",
+        "启、提交或回滚事务。"
+      ]
+    }
+  ],
+  "duration": 385.816,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

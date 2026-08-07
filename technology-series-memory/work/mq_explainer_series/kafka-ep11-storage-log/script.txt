@@ -1,0 +1,1 @@
+Kafka 的底层存储围绕追加日志展开。每个 Partition 对应一组日志文件，日志会被切成多个 Segment。Segment 不是只有数据文件，还会有 Offset Index 和 Time Index，帮助按 Offset 或时间快速定位大概位置。Kafka 写入是顺序追加，适合磁盘吞吐；读取时通过索引定位，再顺序扫描。Retention 决定数据保留多久或保留多大。Log Compaction 则按 Key 保留较新的值，适合状态快照类 Topic。理解存储结构，就能理解 Kafka 为什么擅长大吞吐事件流，而不是随机更新数据库。

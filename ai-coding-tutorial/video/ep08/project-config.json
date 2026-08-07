@@ -1,0 +1,245 @@
+{
+  "title": "Agent 可执行的任务契约：把需求写成可验证交付",
+  "outputFile": "output/executable-task-contract.mp4",
+  "compositionId": "executable-task-contract",
+  "brand": "AI 编程 / 任务契约",
+  "subbrand": "GOAL · SCOPE · ACCEPTANCE · EVIDENCE",
+  "registerLeft": "FROM REQUEST TO CONTRACT",
+  "registerRight": "SPEC-DRIVEN DELIVERY · 2026-07-20",
+  "chapters": ["契约结构", "场景与边界", "证据与流转", "质量与治理"],
+  "scenes": [
+    {
+      "chapter": 0,
+      "kicker": "全章地图",
+      "title": "一份可执行任务必须让目标、边界、验证和交付互相闭合",
+      "type": "prompt",
+      "promptLabel": "REQUEST / BEFORE",
+      "prompt": "给订单服务加个取消功能，顺便优化一下代码",
+      "promptNote": "目标、范围、异常和完成定义全部缺失",
+      "responseLabel": "CONTRACT / AFTER",
+      "response": "8 Parts",
+      "questions": ["改变什么行为", "哪些不能改", "怎样证明完成"],
+      "responseNote": "契约不是长 Prompt，而是可检查的交付接口",
+      "stamp": "模糊输入 → 大范围返工",
+      "points": ["先拆解八个字段，再用订单取消建立可运行示例", "最后把契约连接到 Agent、测试、PR 和证据链"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "八个字段",
+      "title": "目标、背景、范围、非目标、约束、验收、验证与交付物缺一不可",
+      "type": "figure",
+      "asset": "ep05/fig-01.png",
+      "points": ["字段共同定义任务，而不是八段装饰文字", "任何关键决定都应落到可检查位置"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "行为目标",
+      "title": "Goal 描述可观察变化，不提前绑死实现方案",
+      "type": "code",
+      "label": "GOAL / BEHAVIOR CHANGE",
+      "code": [
+        "bad: add cancelOrder method and an enum",
+        "good: clients can cancel an existing order",
+        "observable: POST /api/orders/{id}/cancel",
+        "created -> cancelled returns HTTP 200",
+        "cancelled -> cancelled remains HTTP 200",
+        "paid -> unchanged and returns HTTP 409",
+        "missing -> HTTP 404",
+        "implementation remains open until exploration"
+      ],
+      "focus": [2, 3, 4, 5, 6, 7, 8],
+      "points": ["目标先定义外部行为，方案在代码库事实后形成", "把方法名写成目标会掩盖更合适的实现"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "歧义成本",
+      "title": "越晚消除歧义，影响范围和返工成本越大",
+      "type": "figure",
+      "asset": "ep05/fig-02.png",
+      "points": ["需求阶段的一句话，可能在数据库、API 和测试中复制", "先列决策点比让 Agent 自行猜测更便宜"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "Prompt 对比",
+      "title": "好任务不是更礼貌，而是信息结构更完整",
+      "type": "figure",
+      "asset": "ep05/fig-03.png",
+      "points": ["坏 Prompt 把范围、异常和验证留给 Agent 发明", "好契约允许 Agent 在边界内自主选择实现"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "Given When Then",
+      "title": "场景语言把抽象目标变成可以执行的状态变化",
+      "type": "figure",
+      "asset": "ep05/fig-04.png",
+      "points": ["Given 固定前置状态，When 定义动作，Then 约束结果", "成功、幂等、冲突和不存在都要进入验收"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "领域状态",
+      "title": "订单取消示例把业务规则放进状态模型而不是 Controller 分支",
+      "type": "code",
+      "label": "ORDER CANCEL / DOMAIN CONTRACT",
+      "code": [
+        "CREATED --cancel--> CANCELLED",
+        "CANCELLED --cancel--> CANCELLED  // idempotent",
+        "PAID --cancel--> CONFLICT        // unchanged",
+        "missing id -> NOT_FOUND",
+        "Order.cancel() owns state transition",
+        "OrderService.cancel(id) owns lookup and save",
+        "Controller maps domain result to HTTP",
+        "database schema remains unchanged"
+      ],
+      "focus": [1, 2, 3, 4, 5, 6, 7, 8],
+      "points": ["验收场景应与领域责任一致", "HTTP、服务和领域层分别承担不同契约"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "范围边界",
+      "title": "Scope、Non-goals 与禁止事项共同限制爆炸半径",
+      "type": "figure",
+      "asset": "ep05/fig-05.png",
+      "points": ["范围说明允许改什么，非目标说明本次不解决什么", "禁止事项用于保护数据库、公共 API 和用户改动"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "可检查约束",
+      "title": "约束必须能够被命令、Diff、策略或人工审查判定",
+      "type": "figure",
+      "asset": "ep05/fig-06.png",
+      "points": ["不改表、保持兼容、禁止网络都应有检查方法", "无法检查的口号不能成为 Agent 边界"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "冲突处理",
+      "title": "需求冲突要在实现前暴露，不能让 Agent 静默选边",
+      "type": "terminal",
+      "label": "CONTRACT CONFLICT / ESCALATION",
+      "tone": "danger",
+      "lines": [
+        "acceptance: paid order returns 409",
+        "constraint: all requests must return 200",
+        "status: CONFLICTING REQUIREMENTS",
+        "agent action: stop implementation",
+        "question: preserve domain conflict semantics?",
+        "decision owner: product + API maintainer",
+        "record resolution in acceptance criteria"
+      ],
+      "points": ["静默猜测会把产品决定伪装成代码实现", "冲突升级是正确交付状态，不是 Agent 失败"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "工件流转",
+      "title": "同一任务信息要在 Issue、Agent、测试、PR 和 Review 中保持一致",
+      "type": "figure",
+      "asset": "ep05/fig-07.png",
+      "points": ["任务契约是阶段间接口，不是只给模型看的提示词", "PR 应回链验收项和验证证据"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "可复用模板",
+      "title": "模板控制信息位置，但每个字段仍要写真实决策",
+      "type": "code",
+      "label": "TASK-CONTRACT.MD",
+      "code": [
+        "Goal: observable behavior change",
+        "Background: repository facts and reason",
+        "Scope: allowed components and artifacts",
+        "Non-goals: deferred work and forbidden expansion",
+        "Constraints: compatibility, data, security, time",
+        "Acceptance: Given / When / Then scenarios",
+        "Verification: exact commands and review evidence",
+        "Deliverables: diff, tests, risks, remaining limits"
+      ],
+      "focus": [1, 2, 3, 4, 5, 6, 7, 8],
+      "points": ["模板不是为了写长，而是为了减少隐含决定", "仓库规则和单次任务契约要分开维护"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "验收证据",
+      "title": "每个验收场景都要能追到失败、实现、验证和审查",
+      "type": "figure",
+      "asset": "ep05/fig-08.png",
+      "points": ["证据链防止 Done 变成无法复核的主张", "独立 Review 检查测试是否真正约束需求"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "交付矩阵",
+      "title": "验收项和证据一一对应，才能发现遗漏与假绿",
+      "type": "terminal",
+      "label": "ACCEPTANCE -> EVIDENCE MATRIX",
+      "lines": [
+        "AC1 created cancel 200 .... OrderServiceTest + MockMvc PASS",
+        "AC2 repeated cancel 200 ... idempotency test PASS",
+        "AC3 paid cancel 409 ........ conflict test PASS",
+        "AC4 missing cancel 404 ..... not-found test PASS",
+        "AC5 no schema change ........ git diff migrations CLEAN",
+        "AC6 save behavior ........... repository verify PASS",
+        "review: domain owns transition ................ PASS"
+      ],
+      "points": ["没有证据的验收项不能标记完成", "一个测试也不应被含糊地映射到所有需求"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "质量门",
+      "title": "契约在进入实现前先通过完整性、一致性和可验证性检查",
+      "type": "figure",
+      "asset": "ep05/fig-09.png",
+      "points": ["任务质量门比实现后返工成本低得多", "不能通过的契约先澄清、拆分或补验证"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "任务类型",
+      "title": "缺陷、迁移、功能和探索任务需要不同契约重心",
+      "type": "metric",
+      "label": "CONTRACT EMPHASIS BY TASK",
+      "metrics": [["B", "BUG"], ["M", "MIGRATION"], ["F", "FEATURE"], ["R", "RESEARCH"]],
+      "lines": ["bug: reproduction", "migration: inventory", "feature: scenarios", "research: questions"],
+      "points": ["统一字段保持可读性，重点内容随任务类型变化", "探索任务的交付物可以是证据和决策，不必强行写代码"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "五分钟评审",
+      "title": "实现前用五个问题快速发现高成本歧义",
+      "type": "terminal",
+      "label": "FIVE-MINUTE CONTRACT REVIEW",
+      "lines": [
+        "1 can a stranger describe the behavior change?",
+        "2 are success, conflict and absence explicit?",
+        "3 is scope separate from non-goals?",
+        "4 can every constraint be checked?",
+        "5 does each acceptance item have evidence?",
+        "if no -> clarify before implementation",
+        "if risky -> narrow authority and add reviewer"
+      ],
+      "points": ["评审关注信息缺口，不讨论无关实现细节", "五分钟澄清可能节省数小时错误实现"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "治理边界",
+      "title": "任务契约要可演进，但变更必须显式记录和重新验收",
+      "type": "code",
+      "label": "CONTRACT CHANGE CONTROL",
+      "code": [
+        "v1 acceptance: paid cancel -> 409",
+        "new decision: paid cancel enters refund workflow",
+        "do not silently patch implementation",
+        "update goal, scope, state model and tests",
+        "record decision owner and timestamp",
+        "invalidate obsolete evidence",
+        "rerun focused and regression verification",
+        "deliver remaining assumptions explicitly"
+      ],
+      "focus": [1, 2, 3, 4, 5, 6, 7, 8],
+      "points": ["契约不是冻结需求，而是控制需求变化", "边界变化后旧证据不能继续证明新目标"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "本章总结",
+      "title": "让 Agent 执行之前，先让任务本身通过工程验收",
+      "type": "figure",
+      "asset": "ep05/fig-01.png",
+      "points": ["八个字段把意图变成边界、场景、验证和交付接口", "契约沿 Issue、测试、PR 与 Review 流动并持续保持一致"]
+    }
+  ]
+}

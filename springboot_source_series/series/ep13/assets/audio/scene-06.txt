@@ -1,0 +1,1 @@
+ConditionalOnMissingBean 最常见的用法，是放在自动配置的 Bean 方法上。如果注解没有显式指定类型、名称或注解，OnBeanCondition 就以这个 Bean 方法的返回类型作为目标。它查询 BeanFactory 当前已经处理的 BeanDefinition。没有符合条件的候选，MissingBean 才匹配，Reader 可以登记默认定义。如果用户定义已经存在，条件不匹配，默认定义直接跳过。这里比较的核心仍是注册信息，不需要先把两个业务对象都创建出来。

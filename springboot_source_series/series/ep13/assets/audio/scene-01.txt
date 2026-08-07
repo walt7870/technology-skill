@@ -1,0 +1,1 @@
+先看完整流程。ConditionEvaluator 接收配置类或 Bean 方法的注解元数据。它先确认其中是否存在 Conditional，再收集对应的 Condition 实现并排序。随后只执行属于当前阶段的条件。ConditionContext 向条件提供注册表、BeanFactory 和 Environment。它还提供资源加载器和类加载器。每个 Condition 返回匹配或不匹配。只要当前阶段有一个必要条件不匹配，shouldSkip 就返回 true。当前配置或 Bean 方法不再进入后续注册。

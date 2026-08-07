@@ -1,0 +1,1 @@
+RocketMQ Producer 发送消息前，会先从 NameServer 获取 Topic 路由。普通发送可以同步、异步或单向。同步发送等待结果，适合重要消息；异步发送通过回调拿结果，适合高吞吐但仍关心成功失败；单向发送不等待响应，延迟低但可靠性弱。发送时还要选择 MessageQueue，普通消息可以轮询，顺序消息会按业务 Key 固定到同一队列。对比 Kafka，Kafka Producer 更强调批量、压缩、acks 和分区器；RocketMQ Producer 更常被业务直接感知发送模式、队列选择和事务消息入口。

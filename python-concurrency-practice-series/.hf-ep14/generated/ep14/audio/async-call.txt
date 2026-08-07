@@ -1,0 +1,3 @@
+API 调用模板里，每个任务都要带 item_id 和 idempotency_key。
+请求外面包 timeout，异常转成状态，而不是让一个任务拖垮整批。
+批量调用再通过 Semaphore 控制窗口。

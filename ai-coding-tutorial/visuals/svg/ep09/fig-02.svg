@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="#287E79" stroke-width="1" opacity="0.12"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#B84A3A"/></marker>
+    <marker id="arrowInk" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#172126"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="#F2F0EA"/>
+  <rect x="250" width="1350" height="900" fill="url(#grid)"/>
+  <rect width="250" height="900" fill="#172126"/>
+  <rect x="0" y="0" width="9" height="900" fill="#287E79"/>
+  <rect x="28" y="48" width="17" height="17" fill="#B84A3A" transform="rotate(45 36.5 56.5)"/>
+  <text x="62" y="64" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" letter-spacing="0"><tspan x="62" dy="0">AI CODING / 工程</tspan></text>
+  <text x="36" y="130" text-anchor="start" fill="#9EC8C4" font-family="SF Mono, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">第 09 篇</tspan></text>
+  <text x="36" y="172" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">实战探索</tspan></text>
+  <rect x="28" y="214" width="194" height="3" fill="#E7B64D"/>
+  <text x="36" y="790" text-anchor="start" fill="#E7B64D" font-family="SF Mono, Menlo, monospace" font-size="56" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">02</tspan></text>
+  <text x="112" y="788" text-anchor="start" fill="#AAB8B9" font-family="SF Mono, Menlo, monospace" font-size="20" font-weight="700" letter-spacing="0"><tspan x="112" dy="0">/ 11</tspan></text>
+  <text x="1540" y="175" text-anchor="end" fill="#287E79" opacity="0.13" font-family="SF Mono, Menlo, monospace" font-size="88" font-weight="900" letter-spacing="0"><tspan x="1540" dy="0">EXPLORE FIRST</tspan></text>
+  <text x="315" y="58" text-anchor="start" fill="#287E79" font-family="SF Mono, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="0"><tspan x="315" dy="0">FLOW</tspan></text>
+  <text x="315" y="112" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="44" font-weight="700" letter-spacing="0"><tspan x="315" dy="0">创建订单的请求链</tspan></text>
+  
+  <rect x="295" y="200" width="1265" height="545" rx="10" fill="#F9F8F3" stroke="#91A39F" stroke-width="2"/>
+  <path d="M 500.83333333333337 475 L 517.8333333333334 475" fill="none" stroke="#B84A3A" stroke-width="4"  marker-end="url(#arrow)"/><path d="M 708.6666666666667 475 L 725.6666666666667 475" fill="none" stroke="#B84A3A" stroke-width="4"  marker-end="url(#arrow)"/><path d="M 916.5 475 L 933.5 475" fill="none" stroke="#B84A3A" stroke-width="4"  marker-end="url(#arrow)"/><path d="M 1124.3333333333335 475 L 1141.3333333333335 475" fill="none" stroke="#B84A3A" stroke-width="4"  marker-end="url(#arrow)"/><path d="M 1332.1666666666667 475 L 1349.1666666666667 475" fill="none" stroke="#B84A3A" stroke-width="4"  marker-end="url(#arrow)"/><g>
+    <rect x="315" y="395" width="185.83333333333334" height="160" rx="8" fill="#E5EFEB" stroke="#4D72A8" stroke-width="3"/>
+    <rect x="315" y="395" width="10" height="160" rx="4" fill="#4D72A8"/>
+    <text x="412.9166666666667" y="443" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" letter-spacing="0"><tspan x="412.9166666666667" dy="0">HTTP POST</tspan></text>
+    <text x="412.9166666666667" y="525" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="412.9166666666667" dy="0">CreateOrderRequest</tspan></text>
+  </g><g>
+    <rect x="522.8333333333334" y="395" width="185.83333333333334" height="160" rx="8" fill="#E8EEF6" stroke="#4D72A8" stroke-width="3"/>
+    <rect x="522.8333333333334" y="395" width="10" height="160" rx="4" fill="#4D72A8"/>
+    <text x="620.75" y="443" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" letter-spacing="0"><tspan x="620.75" dy="0">Controller</tspan></text>
+    <text x="620.75" y="525" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="620.75" dy="0">协议适配</tspan></text>
+  </g><g>
+    <rect x="730.6666666666667" y="395" width="185.83333333333334" height="160" rx="8" fill="#FFF5CF" stroke="#4D72A8" stroke-width="3"/>
+    <rect x="730.6666666666667" y="395" width="10" height="160" rx="4" fill="#4D72A8"/>
+    <text x="828.5833333333334" y="443" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" letter-spacing="0"><tspan x="828.5833333333334" dy="0">OrderService</tspan></text>
+    <text x="828.5833333333334" y="525" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="828.5833333333334" dy="0">业务校验</tspan></text>
+  </g><g>
+    <rect x="938.5" y="395" width="185.83333333333334" height="160" rx="8" fill="#F8E6E1" stroke="#4D72A8" stroke-width="3"/>
+    <rect x="938.5" y="395" width="10" height="160" rx="4" fill="#4D72A8"/>
+    <text x="1036.4166666666667" y="443" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" letter-spacing="0"><tspan x="1036.4166666666667" dy="0">Order</tspan></text>
+    <text x="1036.4166666666667" y="525" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="1036.4166666666667" dy="0">领域数据</tspan></text>
+  </g><g>
+    <rect x="1146.3333333333335" y="395" width="185.83333333333334" height="160" rx="8" fill="#E5EFEB" stroke="#4D72A8" stroke-width="3"/>
+    <rect x="1146.3333333333335" y="395" width="10" height="160" rx="4" fill="#4D72A8"/>
+    <text x="1244.2500000000002" y="443" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" letter-spacing="0"><tspan x="1244.2500000000002" dy="0">Repository</tspan></text>
+    <text x="1244.2500000000002" y="525" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="1244.2500000000002" dy="0">保存</tspan></text>
+  </g><g>
+    <rect x="1354.1666666666667" y="395" width="185.83333333333334" height="160" rx="8" fill="#E8EEF6" stroke="#287E79" stroke-width="3"/>
+    <rect x="1354.1666666666667" y="395" width="10" height="160" rx="4" fill="#287E79"/>
+    <text x="1452.0833333333335" y="443" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" letter-spacing="0"><tspan x="1452.0833333333335" dy="0">HTTP 201</tspan></text>
+    <text x="1452.0833333333335" y="525" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="1452.0833333333335" dy="0">返回 Location</tspan></text>
+  </g>
+  <rect x="295" y="772" width="1265" height="86" rx="6" fill="#172126"/>
+  <circle cx="332" cy="815" r="8" fill="#E7B64D"/>
+  <text x="356" y="823" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="650" letter-spacing="0"><tspan x="356" dy="0">取消订单必须沿用现有分层，而不是另起一套结构。</tspan></text>
+  <text x="1540" y="46" text-anchor="end" fill="#5D706E" font-family="SF Mono, Menlo, monospace" font-size="15">1600 × 900 · STRUCTURE FIGURE</text>
+</svg>

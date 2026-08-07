@@ -1,0 +1,1 @@
+CDN 缓存键通常包含域名和路径，并按配置选择 Query、Header 或 Cookie。若用户身份字段未进入 Key，私有内容可能串给其他用户。若把所有随机参数都纳入 Key，命中率又会下降。Cache-Control、Vary、ETag 与清除策略需要共同设计。

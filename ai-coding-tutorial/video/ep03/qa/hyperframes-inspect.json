@@ -1,0 +1,1231 @@
+{
+  "schemaVersion": 1,
+  "duration": 1092.128,
+  "samples": [
+    24.821,
+    74.463,
+    124.105,
+    173.748,
+    223.39,
+    273.032,
+    322.674,
+    372.316,
+    421.959,
+    471.601,
+    521.243,
+    570.885,
+    620.527,
+    670.169,
+    719.812,
+    769.454,
+    819.096,
+    868.738,
+    918.38,
+    968.023,
+    1017.665,
+    1067.307
+  ],
+  "tolerance": 2,
+  "strict": false,
+  "collapseStatic": true,
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 0,
+  "infoCount": 37,
+  "issueCount": 37,
+  "totalIssueCount": 37,
+  "truncated": false,
+  "issues": [
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.brand.anim > div:nth-of-type(1) > b:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "AI 编程 / 上下文工程",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": -8.58,
+        "top": 59,
+        "right": 177.81,
+        "bottom": 114,
+        "width": 186.39,
+        "height": 55
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "left": 8.58
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.brand.anim > div:nth-of-type(1) > small:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "CONTEXT · RULES · SKILLS · HOOKS",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": -8.58,
+        "top": 128,
+        "right": 149.06,
+        "bottom": 164,
+        "width": 157.64,
+        "height": 36
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "left": 8.58
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "li.anim > span:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "01",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": -17.16,
+        "top": 252,
+        "right": 3.87,
+        "bottom": 272,
+        "width": 21.03,
+        "height": 20
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "left": 17.16
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "li.anim.active > span:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "02",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": -17.16,
+        "top": 334,
+        "right": 3.87,
+        "bottom": 354,
+        "width": 21.03,
+        "height": 20
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "left": 17.16
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "li.anim > span:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "03",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": -17.16,
+        "top": 416,
+        "right": 3.87,
+        "bottom": 436,
+        "width": 21.03,
+        "height": 20
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "left": 17.16
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "li.anim > span:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "04",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": -17.16,
+        "top": 498,
+        "right": 3.87,
+        "bottom": 518,
+        "width": 21.03,
+        "height": 20
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "left": 17.16
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.register.register-left",
+      "containerSelector": "#ai-coding-video",
+      "text": "CONTEXT ENGINEERING 10",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2192.84,
+        "top": 24,
+        "right": 2437.64,
+        "bottom": 45,
+        "width": 244.8,
+        "height": 21
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 517.64
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.register.register-right",
+      "containerSelector": "#ai-coding-video",
+      "text": "INFORMATION CONTROL · 2026-07-20",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 3346.78,
+        "top": 24,
+        "right": 3702.84,
+        "bottom": 45,
+        "width": 356.06,
+        "height": 21
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 1782.84
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.brand.anim > div:nth-of-type(1) > b:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "AI 编程 / 上下文工程",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 1911.42,
+        "top": 59,
+        "right": 2097.81,
+        "bottom": 114,
+        "width": 186.39,
+        "height": 55
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 177.81
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.brand.anim > div:nth-of-type(1) > small:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "CONTEXT · RULES · SKILLS · HOOKS",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 1911.42,
+        "top": 128,
+        "right": 2069.06,
+        "bottom": 164,
+        "width": 157.64,
+        "height": 36
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 149.06
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "li.anim > span:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "01",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 1902.84,
+        "top": 252,
+        "right": 1923.87,
+        "bottom": 272,
+        "width": 21.03,
+        "height": 20
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 3.87
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "li.anim.active > span:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "02",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 1902.84,
+        "top": 334,
+        "right": 1923.87,
+        "bottom": 354,
+        "width": 21.03,
+        "height": 20
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 3.87
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "li.anim > span:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "03",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 1902.84,
+        "top": 416,
+        "right": 1923.87,
+        "bottom": 436,
+        "width": 21.03,
+        "height": 20
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 3.87
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "li.anim > span:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "04",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 1902.84,
+        "top": 498,
+        "right": 1923.87,
+        "bottom": 518,
+        "width": 21.03,
+        "height": 20
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 3.87
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.scene-count.anim > span:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "/ 21",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 1956.67,
+        "top": 998,
+        "right": 2001.19,
+        "bottom": 1019,
+        "width": 44.52,
+        "height": 21
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 81.19
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.kicker",
+      "containerSelector": "#ai-coding-video",
+      "text": "会话交接",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2222.84,
+        "top": 67,
+        "right": 2310.84,
+        "bottom": 89,
+        "width": 88,
+        "height": 22
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 390.84
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "header.scene-header.anim > h2:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "Handoff 是新会话的启动索引，不是聊天记录摘要",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2222.84,
+        "top": 112,
+        "right": 3343.3,
+        "bottom": 162,
+        "width": 1120.45,
+        "height": 50
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 1423.3
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.window-bar.anim > b:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "HANDOFF.MD",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2292.84,
+        "top": 268,
+        "right": 2397.94,
+        "bottom": 288,
+        "width": 105.09,
+        "height": 20
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 477.94
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.window-bar.anim > span:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "JAVA / REAL DIFF",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 3464.7,
+        "top": 268,
+        "right": 3632.84,
+        "bottom": 288,
+        "width": 168.14,
+        "height": 20
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 1712.84
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.code-line.anim > span:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "01",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2314.84,
+        "top": 345.5,
+        "right": 2334.62,
+        "bottom": 363.5,
+        "width": 19.78,
+        "height": 18
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 414.62
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.code-line.anim > code:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "goal / non-goals",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2368.84,
+        "top": 343.25,
+        "right": 2556.77,
+        "bottom": 365.25,
+        "width": 187.92,
+        "height": 22
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 636.77
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.code-line.anim > span:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "02",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2310.84,
+        "top": 391.5,
+        "right": 2330.62,
+        "bottom": 409.5,
+        "width": 19.78,
+        "height": 18
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 410.62
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.code-line.anim > code:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "authoritative files already checked",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2364.84,
+        "top": 389.25,
+        "right": 2775.94,
+        "bottom": 411.25,
+        "width": 411.09,
+        "height": 22
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 855.94
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.code-line.anim > span:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "03",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2314.84,
+        "top": 437.5,
+        "right": 2334.62,
+        "bottom": 455.5,
+        "width": 19.78,
+        "height": 18
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 414.62
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.code-line.anim > code:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "confirmed decisions and reasons",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2368.84,
+        "top": 435.25,
+        "right": 2732.95,
+        "bottom": 457.25,
+        "width": 364.11,
+        "height": 22
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 812.95
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.code-line.anim > span:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "04",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2314.84,
+        "top": 483.5,
+        "right": 2334.62,
+        "bottom": 501.5,
+        "width": 19.78,
+        "height": 18
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 414.62
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.code-line.anim > code:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "changed files and current git status",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2368.84,
+        "top": 481.25,
+        "right": 2791.67,
+        "bottom": 503.25,
+        "width": 422.83,
+        "height": 22
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 871.67
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.code-line.anim > span:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "05",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2314.84,
+        "top": 529.5,
+        "right": 2334.62,
+        "bottom": 547.5,
+        "width": 19.78,
+        "height": 18
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 414.62
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.code-line.anim > code:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "commands passed / failed with exit codes",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2368.84,
+        "top": 527.25,
+        "right": 2838.66,
+        "bottom": 549.25,
+        "width": 469.81,
+        "height": 22
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 918.66
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.code-line.anim > span:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "06",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2314.84,
+        "top": 575.5,
+        "right": 2334.62,
+        "bottom": 593.5,
+        "width": 19.78,
+        "height": 18
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 414.62
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.code-line.anim > code:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "unresolved risks and false leads",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2368.84,
+        "top": 573.25,
+        "right": 2744.69,
+        "bottom": 595.25,
+        "width": 375.84,
+        "height": 22
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 824.69
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.code-line.anim > span:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "07",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2314.84,
+        "top": 621.5,
+        "right": 2334.62,
+        "bottom": 639.5,
+        "width": 19.78,
+        "height": 18
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 414.62
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.code-line.anim > code:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "next single recommended action",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2368.84,
+        "top": 619.25,
+        "right": 2721.2,
+        "bottom": 641.25,
+        "width": 352.36,
+        "height": 22
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 801.2
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.code-line.anim > span:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "08",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2314.84,
+        "top": 667.5,
+        "right": 2334.62,
+        "bottom": 685.5,
+        "width": 19.78,
+        "height": 18
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 414.62
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.code-line.anim > code:nth-of-type(1)",
+      "containerSelector": "#ai-coding-video",
+      "text": "verification to repeat before trusting this handoff",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2368.84,
+        "top": 665.25,
+        "right": 2967.86,
+        "bottom": 687.25,
+        "width": 599.02,
+        "height": 22
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 1047.86
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.anim",
+      "containerSelector": "#ai-coding-video",
+      "text": "保留决策与证据，不复制全部聊天",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 2275.84,
+        "top": 891,
+        "right": 2590.84,
+        "bottom": 912,
+        "width": 315,
+        "height": 21
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 670.84
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    },
+    {
+      "code": "canvas_overflow",
+      "severity": "info",
+      "time": 471.601,
+      "selector": "div.anim",
+      "containerSelector": "#ai-coding-video",
+      "text": "接手者先验证环境，再信任交接结论",
+      "message": "Text extends outside the composition canvas.",
+      "rect": {
+        "left": 3024.84,
+        "top": 891,
+        "right": 3360.84,
+        "bottom": 912,
+        "width": 336,
+        "height": 21
+      },
+      "containerRect": {
+        "left": 0,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": {
+        "right": 1440.84
+      },
+      "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+      "firstSeen": 471.601,
+      "lastSeen": 471.601,
+      "occurrences": 1
+    }
+  ],
+  "_meta": {
+    "version": "0.7.54",
+    "latestVersion": "0.7.64",
+    "updateAvailable": true,
+    "deprecated": true
+  }
+}
+'hyperframes inspect' is deprecated and will be removed in a future release. Use 'hyperframes check' instead.

@@ -1,0 +1,24 @@
+{
+  "video": "/Users/niu/project/AI/技术科普/ai-coding-tutorial/video/ep09/output/cloud-agent-worktree-multi-agent.mp4",
+  "cover": "/Users/niu/project/AI/技术科普/ai-coding-tutorial/video/ep09/output/covers/cover-01.png",
+  "title": "Cloud Agent、Worktree 与多 Agent：并行不是复制任务",
+  "description": "本视频含 AI 辅助生成内容，旁白为合成语音。\n\n更多 Agent 只会增加执行容量，不会自动创造任务独立性；并行收益必须超过协调、集成和 Review 成本。\n\n你会看到：\n• Cloud Agent 的远程执行拓扑\n• Worktree 隔离什么、不隔离什么\n• 多 Agent 角色与任务契约\n• 如何处理语义冲突、交接和集成验证\n\nAI 编程深度系列持续更新：不追逐神奇 Prompt，重点讨论任务契约、上下文、工具、权限、验证和工程责任。",
+  "dynamic": "Cloud Agent、Worktree 与多 Agent：并行不是复制任务\n用工程证据讨论 AI 编程，不把生成代码等同于完成。",
+  "tags": [
+    "AI编程",
+    "人工智能",
+    "软件工程",
+    "程序员",
+    "CloudAgent",
+    "MultiAgent",
+    "GitWorktree",
+    "并行开发",
+    "CodingAgent"
+  ],
+  "tid": 231,
+  "copyright": "original",
+  "source": "",
+  "no_reprint": 1,
+  "scheduled_at": "2026-07-29 14:48:00",
+  "dtime": 1785307680
+}

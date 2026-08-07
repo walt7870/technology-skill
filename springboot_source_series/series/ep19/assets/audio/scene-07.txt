@@ -1,0 +1,1 @@
+普通非懒加载单例创建完成后，refresh 进入 finishRefresh。它初始化 LifecycleProcessor，并调用 onRefresh。处理器按 phase 启动可自动启动的 SmartLifecycle。WebServerStartStopLifecycle.start 随即调用 webServer.start。TomcatWebServer 会把先前移除的 Connector 加回 Service，完成延迟加载并检查 Connector 状态。到这里，配置端口才真正开始监听。

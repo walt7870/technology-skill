@@ -1,0 +1,1 @@
+最后用“识别抽象泄漏并给出源码系列地图”形成生产判断。平台要记录抽象泄漏、逃生舱口、租户隔离和团队责任，并把 API Server、Informer、Scheduler、kubelet 等入口交给后续源码系列。 适用条件是问题规模和团队能力确实需要这套机制；不适用条件是复杂度大于收益，或关键依赖没有高可用与回退方案。源码阅读只定位到 Crossplane compositions、Cluster API controllers、multi-cluster fleet patterns，函数级调用链留给后续源码系列。 验证这一段时，还要记录本层输入、输出和等待时间，避免只凭最终结果判断。

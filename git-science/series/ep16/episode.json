@@ -1,0 +1,177 @@
+{
+  "number": 16,
+  "title": "Git 与 CI/CD 自动化发布",
+  "chapters": [
+    "触发模型",
+    "构建验证",
+    "制品发布",
+    "可追溯性"
+  ],
+  "scenes": [
+    {
+      "kicker": "事件入口",
+      "title": "提交和引用更新触发自动化",
+      "text": "CI 平台通常监听 push、Pull Request、tag 或手工事件。触发条件应明确分支、路径和权限，避免任意外部分支获得生产凭据。Git 事件提供上下文，但流水线仍要验证取得的提交。",
+      "kind": "flow",
+      "items": [
+        "Git Event",
+        "Trigger Rules",
+        "Pipeline",
+        "Permissions"
+      ],
+      "points": [
+        "触发与授权分开设计",
+        "记录精确 commit id"
+      ]
+    },
+    {
+      "kicker": "检出策略",
+      "title": "CI 工作区可能不是完整普通克隆",
+      "text": "Runner 常使用浅克隆、detached HEAD 或合并后的临时提交。版本计算、标签查找和 diff 范围可能因此不同。流水线需要明确 fetch depth、目标引用和比较基线，不能假设本地开发环境状态。",
+      "kind": "stack",
+      "items": [
+        "Shallow Clone",
+        "Detached HEAD",
+        "Synthetic Merge",
+        "Fetch Depth"
+      ],
+      "points": [
+        "CI 检出模型写入文档",
+        "需要历史的步骤显式获取"
+      ]
+    },
+    {
+      "kicker": "验证顺序",
+      "title": "快速检查优先，昂贵测试按风险展开",
+      "text": "流水线可以先执行格式、静态分析和单元测试，再进入集成、性能与安全检查。路径影响分析能减少无关任务，但关键共享模块变更要扩大覆盖。失败应映射到具体提交和日志。",
+      "kind": "funnel",
+      "items": [
+        "Lint",
+        "Unit",
+        "Integration",
+        "Security",
+        "Performance"
+      ],
+      "points": [
+        "优先缩短首个反馈",
+        "跳过测试要有可解释依据"
+      ]
+    },
+    {
+      "kicker": "可重复构建",
+      "title": "同一提交应产生可验证制品",
+      "text": "构建环境、依赖锁文件、工具版本和环境变量会影响结果。流水线应固定依赖并记录构建元数据，把源码 commit、构建任务和制品摘要关联起来。仅使用 latest 标签无法完成追踪。",
+      "kind": "flow",
+      "items": [
+        "Commit",
+        "Locked Dependencies",
+        "Build",
+        "Artifact Digest"
+      ],
+      "points": [
+        "构建输入必须可审计",
+        "制品使用不可变标识"
+      ]
+    },
+    {
+      "kicker": "分支门禁",
+      "title": "状态检查保护合并而不是替代评审",
+      "text": "受保护主线可以要求指定 CI Check 成功。检查名称和规则要稳定，避免重命名后门禁失效。自动测试证明已定义规则通过，设计、数据迁移和业务风险仍需要人工评审。",
+      "kind": "shield",
+      "items": [
+        "Required Checks",
+        "Review",
+        "Merge Queue",
+        "Protected Main"
+      ],
+      "points": [
+        "机器证据与人工判断互补",
+        "门禁配置也要变更审查"
+      ]
+    },
+    {
+      "kicker": "合并队列",
+      "title": "并行通过的分支合并后仍可能互相破坏",
+      "text": "多个分支分别基于旧 main 通过测试，不代表按顺序合并后仍通过。Merge Queue 会基于最新队列状态构造候选结果并重新验证，降低主线被并发合并破坏的概率。",
+      "kind": "timeline",
+      "items": [
+        "PR A passed",
+        "PR B passed",
+        "Queue Rebase",
+        "Test Combined",
+        "Merge"
+      ],
+      "points": [
+        "验证最终集成状态",
+        "吞吐量与测试时间需要平衡"
+      ]
+    },
+    {
+      "kicker": "Tag 发布",
+      "title": "发布流水线应绑定受保护标签或提交",
+      "text": "创建版本标签后，流水线构建或选择已经验证的制品，生成发布说明并推送到制品仓库。更稳妥的方式是测试阶段产生一次制品，发布阶段只晋级相同摘要，而不是重新构建。",
+      "kind": "flow",
+      "items": [
+        "Tag",
+        "Select Artifact",
+        "Sign",
+        "Publish",
+        "Promote"
+      ],
+      "points": [
+        "发布不重复生成不同内容",
+        "标签权限需要保护"
+      ]
+    },
+    {
+      "kicker": "环境部署",
+      "title": "Git 分支不应直接等同于运行环境",
+      "text": "测试、预发和生产的差异应主要来自部署配置和权限，而不是三条长期环境分支。部署记录需要关联 commit 和制品摘要，回滚则选择已知可用制品并记录新部署事件。",
+      "kind": "compare",
+      "items": [
+        "代码历史",
+        "制品版本",
+        "环境配置",
+        "部署记录"
+      ],
+      "points": [
+        "环境状态独立审计",
+        "避免长期环境分支漂移"
+      ]
+    },
+    {
+      "kicker": "供应链证明",
+      "title": "从提交到制品的过程可以生成证明",
+      "text": "构建系统可以保存来源仓库、提交、工作流版本、Runner 身份、依赖和制品摘要，并对结果签名。部署端验证这些证明，可以降低未知来源制品进入环境的风险。",
+      "kind": "layers",
+      "items": [
+        "Source",
+        "Build Provenance",
+        "Signed Artifact",
+        "Admission"
+      ],
+      "points": [
+        "证明链覆盖构建过程",
+        "Runner 和密钥同样需要保护"
+      ]
+    },
+    {
+      "kicker": "自动化闭环",
+      "title": "失败和回滚也要回到 Git 历史",
+      "text": "流水线失败应提供可定位日志；生产故障的修复或回滚配置应经过受控变更，并关联事故记录。最终能够从用户故障追到部署、制品、构建和提交，再用测试阻止同类问题复发。",
+      "kind": "cycle",
+      "items": [
+        "Commit",
+        "CI",
+        "Artifact",
+        "Deploy",
+        "Observe",
+        "Fix"
+      ],
+      "points": [
+        "双向追踪源码与运行状态",
+        "把事故结论沉淀为自动检查"
+      ]
+    }
+  ]
+}

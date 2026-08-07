@@ -1,0 +1,1 @@
+TransactionAspectSupport 不直接写死 JDBC 或其他资源操作。PlatformTransactionManager 提供统一合同。抽象事务管理器处理传播、同步和 TransactionStatus。真正的开始、提交、回滚与清理，再交给具体模板方法。Status 记录当前作用域是否新事务、是否持有保存点，以及是否标记 rollback-only。这样同一套声明式事务链可以适配不同资源策略。

@@ -1,0 +1,1 @@
+托管实体被读取时，Provider 可以保留用于比较的状态。它也可以通过字节码增强，记录哪些属性发生变化。业务代码修改字段后，不需要显式 update。flush 到来时，Provider 会检查变化。随后生成需要的 INSERT、UPDATE 或 DELETE。最后把这些语句交给 JDBC。

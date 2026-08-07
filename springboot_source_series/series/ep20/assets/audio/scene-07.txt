@@ -1,0 +1,1 @@
+invokeForRequest 先调用 getMethodArgumentValues。它逐个检查 Controller 方法参数。每个参数都要由支持它的 HandlerMethodArgumentResolver 处理。路径变量从 URI 模板取值。请求参数读取查询串或表单。请求体通常借助 HttpMessageConverter 反序列化。ServletRequest 等原生对象可以直接提供。所有参数组成 Object 数组后，doInvoke 才反射调用真正的 Controller 方法。

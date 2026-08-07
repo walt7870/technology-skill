@@ -1,0 +1,1 @@
+现在可以用事件顺序验证启动过程。需要监听 Starting 或 EnvironmentPrepared，就不能只声明一个普通 Bean，因为那些事件发生时容器还不存在。监听器应提前交给 SpringApplication，或者通过 spring.factories 注册。只关心 Started、Ready 等后期事件时，正式上下文中的监听器才来得及接收。下一集我们沿 EnvironmentPrepared 继续向下。届时会看清命令行参数、系统环境和 application 配置，如何在 Bean 创建前组成最终 Environment。

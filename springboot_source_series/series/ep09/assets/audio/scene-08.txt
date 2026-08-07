@@ -1,0 +1,1 @@
+接下来是一条可选分支。当前不能处于 Native Image，工厂还必须存在 loadTimeWeaver。两个条件都满足，Spring 才加入 LoadTimeWeaverAwareProcessor。它还设置临时 ContextTypeMatchClassLoader，帮助类型匹配避免过早触发类织入。普通应用没有这个 Bean，就完全跳过。最后，prepareBeanFactory 检查四个固定名称。若本地不存在，就把 environment、两份系统属性映射和 applicationStartup 作为现成单例登记。它们不经历 BeanDefinition 创建链，也不会覆盖已有同名对象。

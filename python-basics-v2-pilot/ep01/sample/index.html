@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920,height=1080">
+    <title>Python 基础全景课 EP01 试播样片</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./assets/data/sample-data.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      @font-face { font-family: "PingFang SC"; src: local("PingFang SC"); }
+      @font-face { font-family: "Noto Sans CJK SC"; src: local("Noto Sans CJK SC"); }
+      @font-face { font-family: "Microsoft YaHei"; src: local("Microsoft YaHei"); }
+      @font-face { font-family: "SF Mono"; src: local("SF Mono"); }
+      html, body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #eef2ee;
+        color: #172629;
+        font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background:
+          linear-gradient(90deg, rgba(18, 56, 60, 0.055) 1px, transparent 1px),
+          linear-gradient(rgba(18, 56, 60, 0.055) 1px, transparent 1px),
+          #eef2ee;
+        background-size: 56px 56px;
+      }
+      .layout {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: 390px 1fr;
+      }
+      .rail {
+        padding: 54px 36px;
+        background: #12383c;
+        color: #f4faf8;
+        border-right: 7px solid #d9a441;
+      }
+      .mark {
+        width: 34px;
+        height: 34px;
+        margin-bottom: 30px;
+        border-radius: 8px;
+        background: #c94b3d;
+        transform: rotate(45deg);
+      }
+      .rail h2 {
+        margin: 0;
+        font-size: 31px;
+        line-height: 1.22;
+        letter-spacing: 0;
+      }
+      .rail .meta {
+        margin-top: 14px;
+        color: #b9d0ce;
+        font-size: 19px;
+        line-height: 1.45;
+      }
+      .nav {
+        margin: 54px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 13px;
+      }
+      .nav li {
+        display: grid;
+        grid-template-columns: 58px 1fr;
+        align-items: center;
+        min-height: 52px;
+        padding: 10px 12px;
+        border-left: 4px solid transparent;
+        color: #d9e6e4;
+        font-size: 18px;
+        line-height: 1.25;
+      }
+      .nav li.active {
+        background: rgba(255, 255, 255, 0.08);
+        border-left-color: #d9a441;
+        color: #fff;
+      }
+      .nav b {
+        color: #f0c86a;
+        font-family: "SF Mono", ui-monospace, monospace;
+        font-size: 14px;
+      }
+      .stage {
+        position: relative;
+        padding: 64px 84px 168px;
+        overflow: hidden;
+      }
+      .scene {
+        position: absolute;
+        inset: 64px 84px 168px;
+        opacity: 0;
+        display: grid;
+        grid-template-rows: auto auto 1fr;
+        gap: 28px;
+      }
+      .kicker {
+        color: #2f75ff;
+        font-size: 25px;
+        font-weight: 850;
+      }
+      .scene h1 {
+        margin: 0;
+        max-width: 1160px;
+        color: #172629;
+        font-size: 66px;
+        line-height: 1.13;
+        letter-spacing: 0;
+      }
+      .summary {
+        max-width: 1200px;
+        padding: 20px 26px;
+        border-left: 7px solid #c94b3d;
+        background: rgba(255, 255, 255, 0.74);
+        box-shadow: 0 18px 42px rgba(23, 38, 41, 0.1);
+        font-size: 27px;
+        line-height: 1.44;
+      }
+      .visual {
+        min-height: 0;
+        padding: 38px;
+        border: 2px solid rgba(18, 56, 60, 0.24);
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 24px 58px rgba(18, 56, 60, 0.13);
+      }
+      .map {
+        height: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1.35fr 1fr;
+        align-items: center;
+        gap: 28px;
+      }
+      .center-node {
+        min-height: 176px;
+        display: grid;
+        place-items: center;
+        border: 3px solid #12383c;
+        background: #f7faf7;
+        color: #12383c;
+        font-size: 50px;
+        font-weight: 900;
+        text-align: center;
+        box-shadow: 0 18px 35px rgba(18, 56, 60, 0.12);
+      }
+      .stack {
+        display: grid;
+        gap: 18px;
+      }
+      .pill {
+        min-height: 78px;
+        display: grid;
+        place-items: center;
+        padding: 12px 18px;
+        border: 2px solid rgba(18, 56, 60, 0.22);
+        background: #f9fbf8;
+        color: #253638;
+        font-size: 26px;
+        font-weight: 800;
+        text-align: center;
+      }
+      .pill.ai {
+        border-color: rgba(47, 117, 255, 0.6);
+        background: #eef4ff;
+        color: #1d4fcc;
+      }
+      .three-points {
+        height: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        align-items: stretch;
+      }
+      .point {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        gap: 18px;
+        padding: 28px;
+        border-top: 8px solid #d9a441;
+        background: #f9fbf8;
+        box-shadow: 0 14px 34px rgba(18, 56, 60, 0.1);
+      }
+      .point b {
+        color: #c94b3d;
+        font-family: "SF Mono", ui-monospace, monospace;
+        font-size: 22px;
+      }
+      .point span {
+        align-self: center;
+        color: #182a2d;
+        font-size: 33px;
+        line-height: 1.28;
+        font-weight: 850;
+      }
+      .flow {
+        height: 100%;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 20px;
+        align-items: center;
+      }
+      .flow .box {
+        min-height: 138px;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        border: 2px solid rgba(18, 56, 60, 0.24);
+        background: #f9fbf8;
+        color: #1c3133;
+        font-size: 27px;
+        font-weight: 850;
+        line-height: 1.25;
+        text-align: center;
+      }
+      .flow .box.hot {
+        border-color: rgba(47, 117, 255, 0.62);
+        background: #eef4ff;
+        color: #1d4fcc;
+      }
+      .caption {
+        position: absolute;
+        left: 442px;
+        right: 78px;
+        bottom: 50px;
+        min-height: 80px;
+        display: grid;
+        place-items: center;
+        padding: 16px 36px;
+        background: rgba(18, 56, 60, 0.93);
+        color: #fff;
+        font-size: 34px;
+        line-height: 1.25;
+        text-align: center;
+        opacity: 0;
+      }
+      .progress {
+        position: absolute;
+        left: 390px;
+        right: 0;
+        bottom: 0;
+        height: 12px;
+        background: rgba(18, 56, 60, 0.12);
+      }
+      .progress i {
+        display: block;
+        height: 100%;
+        width: 100%;
+        transform-origin: left center;
+        transform: scaleX(0);
+        background: #d9a441;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="python-basics-v2-ep01-sample" data-start="0" data-duration="71.52" data-width="1920" data-height="1080">
+      <audio id="narration" src="./assets/audio/narration.wav" data-start="0" data-duration="71.52" data-track-index="3"></audio>
+      <div class="layout">
+        <aside class="rail">
+          <div class="mark"></div>
+          <h2>Python 基础全景课</h2>
+          <div class="meta">EP01 试播样片<br>稳定知识类男声</div>
+          <ul class="nav">
+            <li data-nav="open" class="active"><b>01</b><span>先建立地图</span></li>
+            <li data-nav="three"><b>02</b><span>本期三件事</span></li>
+            <li data-nav="general"><b>03</b><span>通用语言</span></li>
+          </ul>
+        </aside>
+        <main class="stage">
+          <section class="scene" id="scene-open">
+            <div class="kicker">不是先背语法</div>
+            <h1>先看清 Python 在技术世界里的位置</h1>
+            <div class="summary">Python 的入口不是一串孤立语法，而是一张连接自动化、数据、Web 和 AI 的地图。</div>
+            <div class="visual">
+              <div class="map">
+                <div class="stack">
+                  <div class="pill">自动化脚本</div>
+                  <div class="pill">数据分析</div>
+                </div>
+                <div class="center-node">Python</div>
+                <div class="stack">
+                  <div class="pill">Web 后端</div>
+                  <div class="pill ai">AI 应用</div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="scene" id="scene-three">
+            <div class="kicker">本期讲三件事</div>
+            <h1>语言本身、学习原因、生态方向</h1>
+            <div class="summary">先建立总览，再进入语法。这样后面每个知识点都知道自己属于哪一层。</div>
+            <div class="visual">
+              <div class="three-points">
+                <div class="point"><b>01</b><span>Python 是什么语言</span></div>
+                <div class="point"><b>02</b><span>为什么适合入门和项目</span></div>
+                <div class="point"><b>03</b><span>为什么连接数据、Web 和 AI</span></div>
+              </div>
+            </div>
+          </section>
+          <section class="scene" id="scene-general">
+            <div class="kicker">通用编程语言</div>
+            <h1>从一个小脚本，到一个 AI 应用</h1>
+            <div class="summary">Python 的优势不是只会做一件事，而是能用同一套基础能力连接不同场景。</div>
+            <div class="visual">
+              <div class="flow">
+                <div class="box">脚本</div>
+                <div class="box">文件</div>
+                <div class="box">数据</div>
+                <div class="box">接口</div>
+                <div class="box hot">大模型</div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+      <div class="caption" id="caption"></div>
+      <div class="progress"><i></i></div>
+    </div>
+    <script>
+      const sample = window.PY_V2_SAMPLE;
+      const tl = gsap.timeline({ paused: true });
+      const scenes = [
+        { id: "open", element: "#scene-open", start: 0, end: 17.866 },
+        { id: "three", element: "#scene-three", start: 17.866, end: 47.223 },
+        { id: "general", element: "#scene-general", start: 47.223, end: 71.52 }
+      ];
+      const showScene = (sceneId) => {
+        document.querySelectorAll(".nav li").forEach((item) => {
+          item.classList.toggle("active", item.dataset.nav === sceneId);
+        });
+      };
+      scenes.forEach((scene) => {
+        tl.set(scene.element, { opacity: 1 }, scene.start);
+        tl.call(() => showScene(scene.id), [], scene.start);
+        tl.from(`${scene.element} h1`, { y: 28, opacity: 0, duration: 0.65, ease: "power3.out" }, scene.start + 0.12);
+        tl.from(`${scene.element} .summary`, { y: 18, opacity: 0, duration: 0.55, ease: "power3.out" }, scene.start + 0.36);
+        tl.from(`${scene.element} .visual`, { y: 22, opacity: 0, duration: 0.65, ease: "power3.out" }, scene.start + 0.62);
+        tl.to(scene.element, { opacity: 0, duration: 0.35, ease: "power1.inOut" }, Math.max(scene.start, scene.end - 0.35));
+      });
+      const caption = document.getElementById("caption");
+      sample.captions.forEach((cue) => {
+        tl.call(() => { caption.textContent = cue.text.trim(); }, [], cue.start);
+        tl.set(caption, { opacity: 1 }, cue.start);
+        tl.set(caption, { opacity: 0 }, cue.end);
+      });
+      tl.to(".progress i", { scaleX: 1, duration: 71.52, ease: "none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["python-basics-v2-ep01-sample"] = tl;
+    </script>
+  </body>
+</html>

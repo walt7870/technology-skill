@@ -1,0 +1,1 @@
+上一集已经看到，environmentPrepared 事件会触发一组环境后处理器。其中，关键的 Config Data 后处理器专门负责配置文件。它创建 ConfigDataEnvironment，然后调用 processAndApply。这个方法结束时，application 配置和 Profile 已经写回 Environment。之后，SpringApplication 才会继续绑定 spring.main，并创建 ApplicationContext。这个时序很关键。配置文件之所以能影响日志、上下文类型和 Bean 创建，是因为它们在正式容器出现之前就已经加载完成。

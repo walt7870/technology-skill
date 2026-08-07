@@ -1,0 +1,1 @@
+很多人第一次写 Operator，会把它理解成：监听到 CR 创建事件，然后按顺序创建 Deployment 和 Service。这个版本通常能演示，却扛不住生产。事件会重复，Watch 会断线，进程会在执行一半时重启，用户会手工修改子资源，外部 API 也可能超时。成熟 Operator 保存的是声明式意图，并通过持续 Reconcile 修正偏差。今天我们拆开 controller-runtime 的 Manager、Cache、Watch、WorkQueue、Reconcile 和 Client，看一条对象变化怎样变成一次可靠调谐。

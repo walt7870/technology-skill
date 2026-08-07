@@ -1,0 +1,1 @@
+先建立三个角色。BeanDefinition 保存怎样创建一个 Bean。BeanDefinitionRegistry 是定义注册表，负责按名称保存和查询这些档案。BeanFactory 在后面的 refresh 中读取定义，解决依赖并创建实例。比如主配置类被登记后，注册表里会出现一个名称和一份定义。但这不代表主配置对象已经存在。注册表像目录，BeanDefinition 像建造图纸，最终 Bean 才是按图纸建成的对象。这样就能分清 load 和实例化的边界。

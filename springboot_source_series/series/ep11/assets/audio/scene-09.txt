@@ -1,0 +1,1 @@
+现在可以把整条链收回来。ConfigurationClassParser 从一个配置候选出发，按固定顺序检查类内结构。ComponentScan 根据包范围找到候选并立即登记 BeanDefinition，其中的配置候选会重新进入 Parser。Import 按目标类型继续递归、调用 Selector，或把 Registrar 保存到模型。DeferredImportSelector 则在首批解析完后分组选择，再把结果送回 Import 链。到这里仍然主要是定义和模型的扩展。下一集进入 AutoConfigurationImportSelector。我们看 Boot 怎样找到大批候选，并将它们送进延迟导入链。

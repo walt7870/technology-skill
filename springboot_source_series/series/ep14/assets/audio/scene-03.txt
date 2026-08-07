@@ -1,0 +1,1 @@
+AbstractBeanFactory 的 getBean 很薄，主要工作在 doGetBean。它先把别名和 FactoryBean 前缀等输入转成标准 beanName，然后查单例缓存。已完成的单例可以直接返回，正在创建时也可能查到早期引用。只有未命中时，它才继续找合并定义，检查定义状态，并处理 dependsOn。最后再根据 singleton、prototype 或自定义 scope 进入对应创建分支。

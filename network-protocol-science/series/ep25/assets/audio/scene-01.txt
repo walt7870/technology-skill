@@ -1,0 +1,1 @@
+QUIC 把 TLS 握手消息放入自己的 CRYPTO Frame。Initial Packet 使用可公开推导的初始密钥保护格式，真正身份仍由服务器证书验证。正常首次连接约一倍 RTT 后即可安全发送应用数据，比先完成 TCP 再完成 TLS 少一段串行等待。

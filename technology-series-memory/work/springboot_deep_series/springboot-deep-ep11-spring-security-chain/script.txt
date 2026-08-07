@@ -1,0 +1,19 @@
+这一集看 Spring Security。它的核心不是几个配置方法，而是一条过滤器链。认证、授权、会话、CSRF、CORS、异常处理，都是在请求进入 Controller 之前，通过 SecurityFilterChain 按顺序处理的。
+
+入口通常是 DelegatingFilterProxy。它是 Servlet Filter，但真正工作会委托给 Spring 容器里的 FilterChainProxy。这样安全能力既能处在 Servlet Filter 的外层位置，又能使用 Spring 容器管理的 Bean。FilterChainProxy 再根据请求匹配合适的 SecurityFilterChain。
+
+SecurityFilterChain 由一组安全过滤器组成。不同过滤器负责不同阶段：提取登录凭证、处理认证结果、保存 SecurityContext、做异常转换、执行授权判断。顺序非常重要，因为后面的授权通常依赖前面已经建立好的认证信息。随意插入自定义过滤器，最容易出问题的就是位置不对。
+
+认证解决“你是谁”。AuthenticationManager 接收一个 Authentication 请求对象，交给一个或多个 AuthenticationProvider 判断。Provider 可能读取 UserDetailsService、校验密码、验证短信码、解析 JWT，最终返回一个已认证的 Authentication。这里的设计允许多种认证方式并存。
+
+授权解决“你能做什么”。请求到达授权过滤器时，SecurityContext 里应该已经有当前用户信息。授权逻辑会根据 URL 规则、角色、权限、表达式或自定义授权管理器判断是否放行。方法级权限则发生在方法调用层，适合保护 Service 或业务能力边界；Web 权限适合保护入口路径。
+
+SecurityContextHolder 默认基于 ThreadLocal 保存上下文，所以线程边界很重要。普通 MVC 请求在同一线程里处理，读取上下文比较直接。异步执行、线程池任务、响应式编程则需要额外的上下文传播机制，否则子线程里可能拿不到认证信息。
+
+CSRF、CORS、Session、JWT 不要混着理解。CORS 是浏览器跨域访问控制。CSRF 主要防止浏览器自动携带 Cookie 时被跨站请求利用。Session 适合服务端保存登录态的传统 Web。JWT 常用于无状态 API，但要处理签名、过期、撤销、刷新和泄漏风险。没有一种方案适合所有场景。
+
+Spring Security 的学习主线是：请求先进过滤器链，认证建立身份，SecurityContext 承载身份，授权决定访问，异常处理转换失败结果，线程边界决定上下文是否可见。抓住这条链，就不会只在配置 DSL 里打转，而能知道每个安全能力真正插在请求路径的哪个位置。
+
+安全链路还要考虑状态管理。Session 模式下，服务端掌握登录态，强制下线和权限变更更容易控制，但需要会话存储和集群共享。JWT 模式下，服务端压力小，适合跨服务传递身份，但令牌一旦签发，在过期前撤销会更复杂，必须配合短有效期、刷新机制、黑名单或版本号。选择哪种方式，要看系统是否需要强控制、是否跨端、是否跨服务。
+
+自定义安全逻辑不要随便塞进 Controller。入口认证、Token 解析、上下文建立应该放在过滤器链中；业务级权限可以放在方法权限或领域规则里；审计日志可以放在认证成功、授权失败或关键业务事件处。分层清楚以后，安全逻辑不会散落在每个接口方法里，也更容易做统一测试和风险审计。

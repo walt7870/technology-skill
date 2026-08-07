@@ -1,0 +1,8 @@
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep08/midpoints/01-intro.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep08/midpoints/02-loop-needs-chance.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep08/midpoints/03-blocking-map.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep08/midpoints/04-to-thread.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep08/midpoints/05-executor-boundary.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep08/midpoints/06-mixed-system.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep08/midpoints/07-diagnose.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep08/midpoints/08-close.jpg'

@@ -1,0 +1,1 @@
+业务代码调用 Mapper 方法后，动态代理先定位映射语句。映射配置根据参数生成 BoundSql。参数处理器把 Java 值绑定到预编译语句。Executor 通过 JDBC 发起查询或更新。数据库返回结果后，结果处理器按 ResultMap 创建对象。TypeHandler 完成其中的类型转换。

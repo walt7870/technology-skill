@@ -1,0 +1,78 @@
+'hyperframes inspect' is deprecated and will be removed in a future release. Use 'hyperframes check' instead.
+{
+  "schemaVersion": 1,
+  "duration": 271.644,
+  "samples": [
+    6.174,
+    18.521,
+    30.869,
+    43.216,
+    55.564,
+    67.911,
+    80.258,
+    92.606,
+    104.953,
+    117.301,
+    129.648,
+    141.996,
+    154.343,
+    166.691,
+    179.038,
+    191.386,
+    203.733,
+    216.08,
+    228.428,
+    240.775,
+    253.123,
+    265.47
+  ],
+  "tolerance": 2,
+  "strict": false,
+  "collapseStatic": true,
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 1,
+  "infoCount": 0,
+  "issueCount": 1,
+  "totalIssueCount": 1,
+  "truncated": false,
+  "issues": [
+    {
+      "code": "container_overflow",
+      "severity": "warning",
+      "time": 30.869,
+      "selector": "g.spectrum-bars.mini",
+      "containerSelector": "div.spectrum > svg:nth-of-type(1)",
+      "message": "Element extends outside a clipping layout container.",
+      "rect": {
+        "left": 751.51,
+        "top": 669.29,
+        "right": 1573.64,
+        "bottom": 738.18,
+        "width": 822.14,
+        "height": 68.89
+      },
+      "containerRect": {
+        "left": 625,
+        "top": 343.59,
+        "right": 1725,
+        "bottom": 683.59,
+        "width": 1100,
+        "height": 340
+      },
+      "overflow": {
+        "bottom": 54.59
+      },
+      "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+      "firstSeen": 30.869,
+      "lastSeen": 43.216,
+      "occurrences": 2
+    }
+  ],
+  "_meta": {
+    "version": "0.7.54",
+    "latestVersion": "0.7.55",
+    "updateAvailable": true,
+    "deprecated": true
+  }
+}

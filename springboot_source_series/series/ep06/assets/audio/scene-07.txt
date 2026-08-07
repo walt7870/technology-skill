@@ -1,0 +1,1 @@
+源码中还存在一条 AOT 分支。普通 JVM 模式会创建 AnnotationConfig 开头的上下文，继续在运行时处理注解配置。使用生成产物时，非 Web 场景回退为 GenericApplicationContext。Servlet 和 Reactive 工厂也会改用基础 WebServer 上下文。它们的类名不再带 AnnotationConfig 前缀。随后，SpringApplication 加入构建阶段生成的 ApplicationContextInitializer。容器需要的注册工作已经提前变成代码，运行时不再重复同样的注解解析路径。

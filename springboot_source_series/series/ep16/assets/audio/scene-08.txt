@@ -1,0 +1,1 @@
+还有一个容易忽略的启动陷阱。BeanPostProcessor 自己也是 Bean，注册它之前必须先实例化它。如果处理器又立即依赖普通业务 Bean，业务 Bean 会在处理器链尚未完整时提前创建。它可能错过后续处理，甚至无法自动代理。注册委托会临时加入 BeanPostProcessorChecker。发现这种对象时，它会记录 not eligible for all BeanPostProcessors 的警告。接口文档也建议，通过配置类声明处理器时优先使用静态 Bean 方法，并尽量减少依赖。

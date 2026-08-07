@@ -1,0 +1,236 @@
+{
+  "title": "AI 编程进入 Agent 时代：从代码建议到可验证交付",
+  "outputFile": "output/ai-coding-agent-era.mp4",
+  "compositionId": "ai-coding-agent-era",
+  "brand": "AI 编程 / AGENT 时代",
+  "subbrand": "MODEL · HARNESS · TOOLS · EVIDENCE",
+  "registerLeft": "FROM SUGGESTION TO ACTION",
+  "registerRight": "HUMAN CONTROL · VERIFIED 2026-07-20",
+  "chapters": ["能力演进", "工程闭环", "任务适配", "生产边界"],
+  "scenes": [
+    {
+      "chapter": 0,
+      "kicker": "全章地图",
+      "title": "理解 Agent 时代，要同时看能力、闭环、任务与责任",
+      "type": "prompt",
+      "promptLabel": "AI CODING / SYSTEM MAP",
+      "prompt": "代码补全只是起点，真正变化是模型开始读取环境、调用工具并反馈结果",
+      "promptNote": "本章先建立全局坐标，再逐层进入机制",
+      "responseLabel": "FOUR QUESTIONS",
+      "response": "4 Layers",
+      "questions": ["能力怎样演进", "闭环怎样成立", "任务怎样选择"],
+      "responseNote": "最后回到权限、验证与人的责任",
+      "stamp": "会生成 ≠ 会交付",
+      "points": ["先区分补全、对话、Agent 与云端委托", "再用任务可描述性和可验证性决定自治上限"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "能力演进",
+      "title": "从补全到 Review Agent，变化的是行动半径和反馈深度",
+      "type": "figure",
+      "asset": "ep01/fig-01.png",
+      "points": ["能力不是简单替代，而是不断扩展人机协作阶段", "入口越多，越需要统一任务契约和证据"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "自治阶梯",
+      "title": "自治提升并没有移除人，只是改变人的介入位置",
+      "type": "figure",
+      "asset": "ep01/fig-02.png",
+      "points": ["低自治在人写代码时给建议，高自治在人设定边界后执行", "风险越高，人越应靠近授权和验收节点"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "系统组成",
+      "title": "Coding Agent 是模型、Harness、工具、上下文与反馈的组合",
+      "type": "figure",
+      "asset": "ep01/fig-03.png",
+      "points": ["只比较模型会忽略执行环境和控制系统", "同一模型在不同 Harness 中可能表现完全不同"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "行动循环",
+      "title": "Agent 通过观察、选择动作、执行和读取结果持续推进",
+      "type": "code",
+      "label": "AGENT CONTROL LOOP",
+      "code": [
+        "goal <- executable task contract",
+        "state <- repository + git + tests + constraints",
+        "observe(state)",
+        "action <- model.select(tool, arguments)",
+        "result <- harness.execute(action, policy)",
+        "state <- state + structured feedback",
+        "stop when acceptance evidence is sufficient",
+        "escalate when authority or information is missing"
+      ],
+      "focus": [1, 2, 4, 5, 6, 7, 8],
+      "points": ["工具结果是下一轮推理的事实输入", "停止条件比无限继续尝试更接近工程控制"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "职责分工",
+      "title": "人、Agent、确定性工具和人工评审各有不可替代的位置",
+      "type": "figure",
+      "asset": "ep01/fig-04.png",
+      "points": ["Agent 擅长搜索、生成和尝试，测试擅长确定性判定", "目标取舍、风险授权和责任仍由人承担"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "工程闭环",
+      "title": "生成代码只占闭环中间一段，前后都有门禁",
+      "type": "figure",
+      "asset": "ep01/fig-05.png",
+      "points": ["任务契约决定方向，仓库探索提供真实约束", "测试、Diff 和 Review 共同形成交付证据"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "证据轨迹",
+      "title": "可信完成不是一句 Done，而是一条可复查的执行轨迹",
+      "type": "terminal",
+      "label": "DELIVERY TRACE / LOCAL TASK",
+      "lines": [
+        "01 baseline: git status + focused tests .... recorded",
+        "02 scope: service + controller only ........ bounded",
+        "03 failing test: PAID cancel -> 409 ......... reproduced",
+        "04 implementation: state transition ......... changed",
+        "05 focused tests ............................ PASS",
+        "06 full suite ............................... PASS",
+        "07 diff + risk review ....................... reviewed",
+        "08 remaining limitation ..................... declared"
+      ],
+      "points": ["证据需要能被第二个人独立复核", "全绿只证明已运行的检查，不证明业务目标天然正确"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "失败反馈",
+      "title": "高质量反馈让 Agent 修正根因，低质量反馈只会放大猜测",
+      "type": "code",
+      "label": "FEEDBACK QUALITY",
+      "code": [
+        "weak: tests failed",
+        "better: OrderServiceTest.cancelPaid -> expected 409",
+        "best: expected PAID unchanged; actual CANCELLED",
+        "include command, exit code and focused stack",
+        "exclude unrelated logs and secrets",
+        "classify retryable vs non-retryable",
+        "preserve the original failing assertion",
+        "stop when failure requires a product decision"
+      ],
+      "focus": [2, 3, 4, 5, 6, 7, 8],
+      "points": ["反馈越结构化，下一次动作越容易收敛", "业务歧义不能靠更多重试自动消失"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "任务象限",
+      "title": "可描述性与可验证性共同决定任务适不适合委托",
+      "type": "figure",
+      "asset": "ep01/fig-06.png",
+      "points": ["高可描述、高可验证的任务最适合 Agent 闭环", "低可验证任务需要缩小范围并提高人工介入"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "选择示例",
+      "title": "同样是写代码，任务适配度可能相差一个数量级",
+      "type": "metric",
+      "label": "TASK FIT / DESCRIPTION x VERIFICATION",
+      "metrics": [["A", "API MIGRATION"], ["B", "KNOWN BUG"], ["C", "NEW DOMAIN"], ["D", "PROD INCIDENT"]],
+      "lines": ["A/B: narrow + testable", "C: clarify first", "D: human-led control"],
+      "points": ["机械迁移和有复现测试的缺陷通常更容易委托", "新领域设计和线上事故不能只追求自动完成"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "同步与异步",
+      "title": "同步适合快速纠偏，异步适合环境稳定的长任务",
+      "type": "figure",
+      "asset": "ep01/fig-07.png",
+      "points": ["同步降低方向错误的持续时间，异步转移等待成本", "异步任务必须附带可接手的状态和证据"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "停止条件",
+      "title": "Agent 知道何时停止，和知道下一步做什么同样重要",
+      "type": "terminal",
+      "label": "STOP / CONTINUE / ESCALATE",
+      "lines": [
+        "acceptance evidence complete ............... STOP",
+        "focused test fails with actionable trace ... CONTINUE",
+        "same root cause repeats three times ........ ESCALATE",
+        "scope expansion required ................... ASK",
+        "production credential needed .............. DENY",
+        "unrelated user changes detected ........... PRESERVE",
+        "business rule conflicts with spec ......... DECISION"
+      ],
+      "points": ["停止条件防止为了看起来忙而持续修改", "缺权限、缺信息和目标冲突都应显式升级"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "原型到生产",
+      "title": "Vibe 原型可以探索方向，生产系统必须逐层补齐门禁",
+      "type": "figure",
+      "asset": "ep01/fig-08.png",
+      "points": ["原型允许用速度换认知，生产要偿还验证和治理债务", "不能把一次可运行演示误认为可运营系统"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "最小工作法",
+      "title": "一个可复用的 Agent 工作单元从基线和契约开始",
+      "type": "code",
+      "label": "MINIMUM EXECUTABLE TASK",
+      "code": [
+        "goal: cancel an order through one new endpoint",
+        "scope: domain + repository + service + controller",
+        "non-goal: no schema change, no deployment",
+        "accept: 200 idempotent / 404 missing / 409 paid",
+        "verify: focused tests + full suite + diff review",
+        "authority: local files and tests only",
+        "deliver: changed files, commands, evidence, risks",
+        "stop: acceptance met or product decision required"
+      ],
+      "focus": [1, 2, 3, 4, 5, 6, 7, 8],
+      "points": ["契约把自然语言目标变成可执行边界", "越高风险的动作越要收窄权限并增加独立验证"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "团队采用",
+      "title": "从个人辅助到受控委托，成熟度来自反馈闭环",
+      "type": "metric",
+      "label": "ADOPTION PATH / CONTROL MATURITY",
+      "metrics": [["01", "ASSIST"], ["02", "PAIR"], ["03", "DELEGATE"], ["04", "PLATFORM"]],
+      "lines": ["measure real tasks", "reuse rules and tests", "expand only after evidence"],
+      "points": ["先建立可测基线，再扩大任务长度和权限", "席位数量不是成熟度，组织反馈闭环才是"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "常见误区",
+      "title": "多数返工来自边界错误，而不是模型不会写语法",
+      "type": "terminal",
+      "label": "FAILURE PATTERNS / DO NOT SHIP",
+      "tone": "danger",
+      "lines": [
+        "task: complete the whole project ........... TOO BROAD",
+        "claim: explanation equals repository fact . FALSE",
+        "policy: maximum autonomy for every task .... UNSAFE",
+        "test: rewrite assertion to make CI green ... INVALID",
+        "context: dump every file and log ........... NOISY",
+        "delivery: done, no commands or diff ......... UNVERIFIED"
+      ],
+      "points": ["扩大上下文和自治不能弥补模糊任务", "测试必须约束实现，不能被实现反向改写"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "责任边界",
+      "title": "最终边界是：Agent 可以行动，但不能替组织承担责任",
+      "type": "figure",
+      "asset": "ep01/fig-09.png",
+      "points": ["权限、数据、合并和发布都需要明确责任主体", "可控 Agent 的目标是提高交付能力，不是隐藏决策过程"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "本章总结",
+      "title": "用四个问题把 Agent 放回真实工程系统",
+      "type": "figure",
+      "asset": "ep01/fig-05.png",
+      "points": ["先问任务能否描述和验证，再决定同步、异步与自治", "最后用权限边界、测试证据和人工责任关闭闭环"]
+    }
+  ]
+}

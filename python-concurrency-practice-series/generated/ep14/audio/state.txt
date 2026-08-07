@@ -1,0 +1,3 @@
+ASR 和 TTS 批处理不要只保存最终文本。
+任务表要记录 pending、running、done、failed、charged、attempt 和 cost。
+这样重启后能跳过已完成，定位已扣费但未落盘的任务。

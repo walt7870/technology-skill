@@ -1,0 +1,1 @@
+prepareEnvironment 会两次调用 ConfigurationPropertySources.attach。这个方法不是把配置再复制一份。它会在 Environment 前面附加一个适配器，把各层 PropertySource 转成配置绑定可用的视图。这层视图会动态跟踪底层来源的增加和删除。它也让 server.port 和 SERVER_PORT 这类不同写法，能按配置名规则参与绑定。第二次 attach 发生在可能的环境类型转换之后，确保返回的 Environment 仍然拥有正确适配视图。

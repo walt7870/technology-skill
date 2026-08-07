@@ -1,0 +1,1 @@
+处理 Import 之前，Parser 会递归收集当前类以及它的组合注解上携带的 Import。processImports 再把每个目标分流。普通配置类会登记导入关系，然后当成新候选继续递归。ImportSelector 会被实例化，它返回的类名再回到 processImports。ImportBeanDefinitionRegistrar 则会保存进 ConfigurationClass 模型。稍后由 Reader 调用它登记定义。如果 Selector 还实现 DeferredImportSelector，它会先进队列。这一刻不会直接展开。

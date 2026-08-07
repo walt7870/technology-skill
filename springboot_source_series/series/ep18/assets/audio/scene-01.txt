@@ -1,0 +1,1 @@
+先看完整流程。TransactionAttributeSource 读取方法和目标类上的事务属性。事务 Advisor 用它判断当前 Bean 是否需要代理。代理创建完成后，调用事务方法会进入 TransactionInterceptor。拦截器重新取得当前方法的事务属性。然后选择 TransactionManager，并请求 TransactionStatus。随后它继续执行拦截器链和目标方法。正常返回走提交，异常按回滚规则处理，最后清理当前调用绑定的事务信息。

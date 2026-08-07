@@ -1,0 +1,941 @@
+{
+  "episode": {
+    "id": "ep10",
+    "number": 10,
+    "title": "BeanFactoryPostProcessor 与配置类解析",
+    "subtitle": "看懂处理器怎样在对象创建前扩展 BeanDefinition，并把配置类模型写回容器",
+    "coverTitle": "配置类怎样变成 BeanDefinition",
+    "coverSubtitle": "工厂后处理与配置类解析"
+  },
+  "sourceBaseline": {
+    "springBoot": "4.1.0",
+    "springFramework": "7.0.8",
+    "java": "25"
+  },
+  "scenes": [
+    {
+      "kicker": "对象尚未创建，定义已经增加",
+      "heading": "主类刚进入容器时只有一份定义，为什么刷新途中会展开出更多 BeanDefinition",
+      "summary": "变化发生在 Bean 批量实例化之前，执行者是面向工厂和注册表的后处理器",
+      "visual": {
+        "type": "sequence",
+        "actors": [
+          "初始注册表",
+          "配置类处理器",
+          "配置模型",
+          "扩展后注册表"
+        ],
+        "messages": [
+          [
+            0,
+            1,
+            "UserApplication definition"
+          ],
+          [
+            1,
+            2,
+            "parse metadata"
+          ],
+          [
+            2,
+            1,
+            "validated configuration model"
+          ],
+          [
+            1,
+            3,
+            "register @Bean and imported definitions"
+          ]
+        ],
+        "focus": 3
+      },
+      "text": "prepareBeanFactory 返回以后，业务 Bean 仍没有批量创建。但如果此时记录 BeanDefinition 数量，执行下一个 refresh 动作后，数量往往已经明显增加。主类上的配置注解、Bean 方法和导入声明，被展开成了新的对象说明书。这个变化不是扫描到类就立即发生，也不是创建业务对象时才发生。真正的入口是 invokeBeanFactoryPostProcessors。它先让一组工厂级处理器修改注册表和定义，再把更新后的图纸交给后续创建阶段。",
+      "index": 0,
+      "start": 0,
+      "end": 42.048,
+      "duration": 42.048
+    },
+    {
+      "kicker": "先建立四段全局地图",
+      "heading": "发现处理器、扩展注册表、写回定义、整理工厂，四段完成后才进入 BeanPostProcessor",
+      "summary": "先看处理器调度，再看配置类解析，避免一开始就陷入 ComponentScan 与 Import 的递归细节",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "发现处理器",
+            "context instances",
+            "bean names by type"
+          ],
+          [
+            "扩展注册表",
+            "registry callback",
+            "repeat until stable"
+          ],
+          [
+            "解析并写回",
+            "configuration model",
+            "new definitions"
+          ],
+          [
+            "整理 BeanFactory",
+            "factory callback",
+            "clear metadata cache"
+          ]
+        ],
+        "active": 1
+      },
+      "text": "整段流程可以分成四段。第一段，找到由 Context 直接加入以及由 BeanDefinition 声明的工厂处理器。第二段，优先调用能操作注册表的处理器，而且要重复发现新处理器，直到注册表稳定。第三段，ConfigurationClassPostProcessor 解析配置类，并把解析模型写回新的 BeanDefinition。第四段，再调用面向 BeanFactory 的回调，最后清理可能已经失效的合并元数据缓存。完成这些动作后，refresh 才会进入 BeanPostProcessor 的登记阶段。",
+      "index": 1,
+      "start": 42.268,
+      "end": 85.06,
+      "duration": 42.792
+    },
+    {
+      "kicker": "两个接口作用范围不同",
+      "heading": "BeanFactoryPostProcessor 能修改已有定义，RegistryPostProcessor 还能继续登记新定义",
+      "summary": "注册表回调必须先执行，工厂回调随后执行；两者处理的仍是图纸，不是普通业务对象",
+      "visual": {
+        "type": "layers",
+        "layers": [
+          [
+            "Registry processor",
+            "postProcessBeanDefinitionRegistry → add or remove definitions"
+          ],
+          [
+            "Factory processor",
+            "postProcessBeanFactory → adjust factory and existing metadata"
+          ],
+          [
+            "Bean processor",
+            "later phase → participate in each Bean lifecycle"
+          ]
+        ],
+        "active": 0
+      },
+      "text": "这里先区分三个名字相近的接口。BeanFactoryPostProcessor 面向 BeanFactory。它可以读取或修改已经存在的 BeanDefinition。注册表后处理器是它的子接口。它多了注册表回调。于是能继续登记或删除定义。它自己的注册表回调先执行，之后仍会收到 postProcessBeanFactory 回调。BeanPostProcessor 则属于下一阶段，参与每个 Bean 的创建与初始化。当前处理的是图纸和工厂规则，不是普通业务对象。",
+      "index": 2,
+      "start": 85.28,
+      "end": 125.36,
+      "duration": 40.08
+    },
+    {
+      "kicker": "多轮循环是顺序约束",
+      "heading": "PriorityOrdered、Ordered、普通处理器分批发现，新增的 RegistryPostProcessor 还要继续执行",
+      "summary": "源码故意使用多次扫描与多个列表，避免为了写法简洁而提前实例化错误的处理器",
+      "visual": {
+        "type": "code",
+        "title": "PostProcessorRegistrationDelegate",
+        "lines": [
+          "getBeanNamesForType(RegistryPostProcessor, true, false)",
+          "invoke PriorityOrdered registry processors",
+          "invoke Ordered registry processors",
+          "while (new processors appear) invoke remaining",
+          "invoke postProcessBeanFactory callbacks",
+          "clearMetadataCache()"
+        ],
+        "active": 3
+      },
+      "text": "PostProcessorRegistrationDelegate 没有把所有处理器一次取出再统一排序。它先执行 PriorityOrdered，再执行 Ordered，最后处理没有顺序接口的注册表处理器。普通组使用循环。某个处理器如果又登记了新的 RegistryPostProcessor，下一轮就把新成员找出来并执行。循环直到不再出现新处理器。查询类型时 allowEagerInit 为 false，避免为了识别处理器而初始化普通 FactoryBean。源码中的多轮扫描是执行契约，不是可以随意合并的重复代码。",
+      "index": 3,
+      "start": 125.58,
+      "end": 169.212,
+      "duration": 43.632
+    },
+    {
+      "kicker": "配置类处理器为何最先出现",
+      "heading": "ConfigurationClassPostProcessor 早已作为基础设施定义登记，并位于 PriorityOrdered 分组",
+      "summary": "它必须在其他工厂处理器读取定义前，先把 Bean 方法和导入结果补进注册表",
+      "visual": {
+        "type": "modules",
+        "items": [
+          [
+            "AnnotationConfigUtils",
+            "register infrastructure definitions"
+          ],
+          [
+            "ConfigurationClassPostProcessor",
+            "PriorityOrdered registry processor"
+          ],
+          [
+            "ConfigurationClassParser",
+            "build configuration model"
+          ],
+          [
+            "ConfigurationClassBeanDefinitionReader",
+            "write model to registry"
+          ],
+          [
+            "ConfigurationClassEnhancer",
+            "enhance selected config classes"
+          ]
+        ],
+        "active": 1
+      },
+      "text": "ConfigurationClassPostProcessor 并不是这一刻凭空出现。创建注解型 Context 时，AnnotationConfigUtils 已经提前登记它。对应的 BeanDefinition 属于基础设施。它实现注册表后处理接口和 PriorityOrdered，因此会进入最早一组。它在这一组内返回最低优先级。也就是先尊重同组中更靠前的基础设施处理器，但仍早于 Ordered 和普通处理器。这样，其他工厂处理器读取定义时，Bean 方法与导入结果已经有机会被补齐。",
+      "index": 4,
+      "start": 169.432,
+      "end": 212.176,
+      "duration": 42.744
+    },
+    {
+      "kicker": "先识别候选，再构建模型",
+      "heading": "processConfigBeanDefinitions 扫描现有定义，筛出配置候选并交给 Parser 验证",
+      "summary": "解析结果先存在 ConfigurationClass 模型中，尚未直接变成所有运行时对象",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "definition names",
+          "check candidate",
+          "sort by order",
+          "parse",
+          "validate",
+          "config model"
+        ],
+        "active": 3
+      },
+      "text": "进入 processConfigBeanDefinitions，源码先遍历当前全部 BeanDefinition 名称。ConfigurationClassUtils 逐份检查候选特征，并跳过已经处理的定义。候选再按配置类上的顺序信息排序。随后创建 ConfigurationClassParser。它读取注解元数据，并执行 parse 和 validate。这里得到的是 ConfigurationClass 模型。它记录配置类、Bean 方法、导入来源和相关资源，仍不是业务 Bean 实例。具体注解如何递归展开，下一集再进入 Parser 内部。",
+      "index": 5,
+      "start": 212.396,
+      "end": 254.876,
+      "duration": 42.48
+    },
+    {
+      "kicker": "解析与写回是两个动作",
+      "heading": "BeanDefinitionReader 把配置模型翻译成定义，新增候选会触发下一轮解析",
+      "summary": "模型写回注册表后再比较名称集合，保证新导入的配置类不会漏掉",
+      "visual": {
+        "type": "sequence",
+        "actors": [
+          "Parser model",
+          "Definition reader",
+          "BeanDefinitionRegistry"
+        ],
+        "messages": [
+          [
+            0,
+            1,
+            "configuration classes"
+          ],
+          [
+            1,
+            2,
+            "register imported config"
+          ],
+          [
+            1,
+            2,
+            "register @Bean definitions"
+          ],
+          [
+            2,
+            0,
+            "new config candidates → parse again"
+          ]
+        ],
+        "focus": 3
+      },
+      "text": "解析完成后，定义读取器才负责写回。对应类名已经显示在画面上。导入的配置类可以获得自己的 BeanDefinition。每个未被条件跳过的 Bean 方法，都会生成一份带工厂方法信息的定义。导入资源和注册器也在这里向注册表补充定义。写回以后，处理器比较新的定义名称与解析前快照。如果新增定义里还有未解析的配置候选，就再次调用 Parser。解析与写回交替进行，直到没有新的候选。",
+      "index": 6,
+      "start": 255.096,
+      "end": 297,
+      "duration": 41.904
+    },
+    {
+      "kicker": "一个 Bean 方法怎样落成图纸",
+      "heading": "实例 Bean 方法记录 factoryBeanName，静态 Bean 方法则直接记录配置类和工厂方法",
+      "summary": "此刻登记的是以后如何调用工厂方法的元数据，方法本身还没有被执行",
+      "visual": {
+        "type": "code",
+        "title": "ConfigurationClassBeanDefinitionReader",
+        "lines": [
+          "@Bean(name = \"userService\")",
+          "beanName = explicit name or method name",
+          "instance method → setFactoryBeanName(configBean)",
+          "static method → setBeanClass(configClass)",
+          "setUniqueFactoryMethodName(methodName)",
+          "registry.registerBeanDefinition(beanName, beanDef)"
+        ],
+        "active": 2
+      },
+      "text": "以一个普通 Bean 方法为例。Reader 先读取 Bean 注解里的名称和别名，没有显式名称就使用方法名。对于实例方法，定义会记录 factoryBeanName，表示将来先取得配置类对象，再调用它的工厂方法。对于静态方法，定义直接记录配置类和唯一工厂方法名。作用域、懒加载、初始化与销毁方法等属性也会写入定义。重要的是，Reader 现在只登记调用方案；Bean 方法尚未执行，userService 对象也还没有创建。",
+      "index": 7,
+      "start": 297.22,
+      "end": 339.244,
+      "duration": 42.024
+    },
+    {
+      "kicker": "注册表回调之后还有工厂回调",
+      "heading": "部分完整配置类会被增强，随后统一清理可能过期的 BeanDefinition 合并缓存",
+      "summary": "增强保证配置类内部调用 Bean 方法仍遵守容器语义，但并非所有配置类都需要代理",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "registry callback",
+            "parse candidates",
+            "write definitions"
+          ],
+          [
+            "factory callback",
+            "enhance full config",
+            "register ImportAware support"
+          ],
+          [
+            "metadata cleanup",
+            "merged definitions",
+            "remove stale cache"
+          ],
+          [
+            "next refresh step",
+            "register BPPs",
+            "no bulk Beans yet"
+          ]
+        ],
+        "active": 1
+      },
+      "text": "注册表阶段结束后，已处理的处理器还会进入工厂回调。其中，配置类处理器会增强需要代理 Bean 方法的完整配置类，并加入支持 ImportAware 的处理器。增强后的配置类即使在内部直接调用另一个 Bean 方法，也能转向容器取得受管理对象。关闭 Bean 方法代理的配置类和不需要这项语义的轻量候选，不必按同样方式增强。所有工厂处理器执行完，Delegate 清理合并 BeanDefinition 缓存，因为原始元数据可能已经被修改。",
+      "index": 8,
+      "start": 339.464,
+      "end": 381.008,
+      "duration": 41.544
+    },
+    {
+      "kicker": "用三组证据判断阶段",
+      "heading": "定义数量已经增长，配置类可能已增强，但普通单例池还没有进入批量创建高峰",
+      "summary": "下一步进入 Parser 内部，拆开 ComponentScan、Import 与延迟导入的递归链路",
+      "visual": {
+        "type": "evidence",
+        "items": [
+          [
+            "definition names",
+            "new @Bean and imports"
+          ],
+          [
+            "processed processors",
+            "registry + factory callbacks"
+          ],
+          [
+            "config attributes",
+            "candidate and enhancement marks"
+          ],
+          [
+            "singleton names",
+            "mostly infrastructure so far"
+          ],
+          [
+            "not yet",
+            "bulk business Bean creation"
+          ]
+        ]
+      },
+      "text": "断点验证这一阶段，可以看三组证据。第一，BeanDefinitionNames 在配置类处理前后明显变化，新名称来自 Bean 方法、导入配置和注册器。第二，processedBeans 能说明哪些工厂处理器已经完成注册表与工厂回调。第三，单例名称还不会快速增长。普通业务对象仍未批量创建。到这里，注解配置已经从入口类变成可执行的定义图。下一步进入配置类解析器内部。我们分别追踪 ComponentScan、Import 和延迟导入，看看它们怎样递归扩展这张图。",
+      "index": 9,
+      "start": 381.228,
+      "end": 428.604,
+      "duration": 47.376
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 5.145,
+      "text": "prepareBeanFactory 返回以后，业务 Bean 仍没有批量创建。",
+      "lines": [
+        "prepareBeanFactory 返回以后，业务",
+        "Bean仍没有批量创建。"
+      ]
+    },
+    {
+      "start": 5.145,
+      "end": 13.517,
+      "text": "但如果此时记录 BeanDefinition 数量，执行下一个 refresh 动作后，数量往往已经明显增加。",
+      "lines": [
+        "但如果此时记录 BeanDefinition 数量，执行下一个",
+        "refresh 动作后，数量往往已经明显增加。"
+      ]
+    },
+    {
+      "start": 13.517,
+      "end": 21.104,
+      "text": "主类上的配置注解、Bean 方法和导入声明，被展开成了新的对象说明书。",
+      "lines": [
+        "主类上的配置注解、Bean 方法和导入声明，被展开成了新的对象说明书。"
+      ]
+    },
+    {
+      "start": 21.104,
+      "end": 28.095,
+      "text": "这个变化不是扫描到类就立即发生，也不是创建业务对象时才发生。",
+      "lines": [
+        "这个变化不是扫描到类就立即发生，也不是创建业务对象时才发生。"
+      ]
+    },
+    {
+      "start": 28.095,
+      "end": 32.441,
+      "text": "真正的入口是 invokeBeanFactoryPostProcessors。",
+      "lines": [
+        "真正的入口是",
+        "invokeBeanFactoryPostProcessors。"
+      ]
+    },
+    {
+      "start": 32.441,
+      "end": 41.991,
+      "text": "它先让一组工厂级处理器修改注册表和定义，再把更新后的图纸交给后续创建阶段。",
+      "lines": [
+        "它先让一组工厂级处理器修改注册表和定义，",
+        "再把更新后的图纸交给后续创建阶段。"
+      ]
+    },
+    {
+      "start": 42.318,
+      "end": 45.581,
+      "text": "整段流程可以分成四段。",
+      "lines": [
+        "整段流程可以分成四段。"
+      ]
+    },
+    {
+      "start": 45.581,
+      "end": 52.442,
+      "text": "第一段，找到由 Context 直接加入以及由 BeanDefinition 声明的工厂处理器。",
+      "lines": [
+        "第一段，找到由 Context 直接加入以及由",
+        "BeanDefinition 声明的工厂处理器。"
+      ]
+    },
+    {
+      "start": 52.442,
+      "end": 61.686,
+      "text": "第二段，优先调用能操作注册表的处理器，而且要重复发现新处理器，直到注册表稳定。",
+      "lines": [
+        "第二段，优先调用能操作注册表的处理器，而且要重复发现新处理",
+        "器，直到注册表稳定。"
+      ]
+    },
+    {
+      "start": 61.686,
+      "end": 69.811,
+      "text": "第三段，ConfigurationClassPostProcessor 解析配置类，并把解析模型写回新的 BeanDefinition。",
+      "lines": [
+        "第三段，ConfigurationClassPostProcessor",
+        "解析配置类，并把解析模型写回新的 BeanDefinition。"
+      ]
+    },
+    {
+      "start": 69.811,
+      "end": 78.14,
+      "text": "第四段，再调用面向 BeanFactory 的回调，最后清理可能已经失效的合并元数据缓存。",
+      "lines": [
+        "第四段，再调用面向 BeanFactory 的回调，",
+        "最后清理可能已经失效的合并元数据缓存。"
+      ]
+    },
+    {
+      "start": 78.14,
+      "end": 85,
+      "text": "完成这些动作后，refresh 才会进入 BeanPostProcessor 的登记阶段。",
+      "lines": [
+        "完成这些动作后，refresh 才会进入",
+        "BeanPostProcessor 的登记阶段。"
+      ]
+    },
+    {
+      "start": 85.33,
+      "end": 88.753,
+      "text": "这里先区分三个名字相近的接口。",
+      "lines": [
+        "这里先区分三个名字相近的接口。"
+      ]
+    },
+    {
+      "start": 88.753,
+      "end": 92.227,
+      "text": "BeanFactoryPostProcessor 面向 BeanFactory。",
+      "lines": [
+        "BeanFactoryPostProcessor 面向",
+        "BeanFactory。"
+      ]
+    },
+    {
+      "start": 92.227,
+      "end": 96.631,
+      "text": "它可以读取或修改已经存在的 BeanDefinition。",
+      "lines": [
+        "它可以读取或修改已经存在的 BeanDefinition。"
+      ]
+    },
+    {
+      "start": 96.631,
+      "end": 100.323,
+      "text": "注册表后处理器是它的子接口。",
+      "lines": [
+        "注册表后处理器是它的子接口。"
+      ]
+    },
+    {
+      "start": 100.323,
+      "end": 102.881,
+      "text": "它多了注册表回调。",
+      "lines": [
+        "它多了注册表回调。"
+      ]
+    },
+    {
+      "start": 102.881,
+      "end": 106.37,
+      "text": "于是能继续登记或删除定义。",
+      "lines": [
+        "于是能继续登记或删除定义。"
+      ]
+    },
+    {
+      "start": 106.37,
+      "end": 113.317,
+      "text": "它自己的注册表回调先执行，之后仍会收到 postProcessBeanFactory 回调。",
+      "lines": [
+        "它自己的注册表回调先执行，之后仍会收到",
+        "postProcessBeanFactory 回调。"
+      ]
+    },
+    {
+      "start": 113.317,
+      "end": 119.553,
+      "text": "BeanPostProcessor 则属于下一阶段，参与每个 Bean 的创建与初始化。",
+      "lines": [
+        "BeanPostProcessor 则属于下一阶段，参与每个",
+        "Bean的创建与初始化。"
+      ]
+    },
+    {
+      "start": 119.553,
+      "end": 125.309,
+      "text": "当前处理的是图纸和工厂规则，不是普通业务对象。",
+      "lines": [
+        "当前处理的是图纸和工厂规则，不是普通业务对象。"
+      ]
+    },
+    {
+      "start": 125.63,
+      "end": 132.048,
+      "text": "PostProcessorRegistrationDelegate 没有把所有处理器一次取出再统一排序。",
+      "lines": [
+        "PostProcessorRegistrationDelegate",
+        "没有把所有处理器一次取出再统一排序。"
+      ]
+    },
+    {
+      "start": 132.048,
+      "end": 140.056,
+      "text": "它先执行 PriorityOrdered，再执行 Ordered，最后处理没有顺序接口的注册表处理器。",
+      "lines": [
+        "它先执行 PriorityOrdered，再执行 Ordered，",
+        "最后处理没有顺序接口的注册表处理器。"
+      ]
+    },
+    {
+      "start": 140.056,
+      "end": 142.585,
+      "text": "普通组使用循环。",
+      "lines": [
+        "普通组使用循环。"
+      ]
+    },
+    {
+      "start": 142.585,
+      "end": 150.841,
+      "text": "某个处理器如果又登记了新的 RegistryPostProcessor，下一轮就把新成员找出来并执行。",
+      "lines": [
+        "某个处理器如果又登记了新的 RegistryPostProcessor，",
+        "下一轮就把新成员找出来并执行。"
+      ]
+    },
+    {
+      "start": 150.841,
+      "end": 154.257,
+      "text": "循环直到不再出现新处理器。",
+      "lines": [
+        "循环直到不再出现新处理器。"
+      ]
+    },
+    {
+      "start": 154.257,
+      "end": 161.829,
+      "text": "查询类型时 allowEagerInit 为 false，避免为了识别处理器而初始化普通 FactoryBean。",
+      "lines": [
+        "查询类型时 allowEagerInit 为 false，",
+        "避免为了识别处理器而初始化普通 FactoryBean。"
+      ]
+    },
+    {
+      "start": 161.829,
+      "end": 169.141,
+      "text": "源码中的多轮扫描是执行契约，不是可以随意合并的重复代码。",
+      "lines": [
+        "源码中的多轮扫描是执行契约，不是可以随意合并的重复代码。"
+      ]
+    },
+    {
+      "start": 169.482,
+      "end": 174.301,
+      "text": "ConfigurationClassPostProcessor 并不是这一刻凭空出现。",
+      "lines": [
+        "ConfigurationClassPostProcessor",
+        "并不是这一刻凭空出现。"
+      ]
+    },
+    {
+      "start": 174.301,
+      "end": 180.914,
+      "text": "创建注解型 Context 时，AnnotationConfigUtils 已经提前登记它。",
+      "lines": [
+        "创建注解型 Context 时，",
+        "AnnotationConfigUtils 已经提前登记它。"
+      ]
+    },
+    {
+      "start": 180.914,
+      "end": 184.533,
+      "text": "对应的 BeanDefinition 属于基础设施。",
+      "lines": [
+        "对应的 BeanDefinition 属于基础设施。"
+      ]
+    },
+    {
+      "start": 184.533,
+      "end": 191.35,
+      "text": "它实现注册表后处理接口和 PriorityOrdered，因此会进入最早一组。",
+      "lines": [
+        "它实现注册表后处理接口和 PriorityOrdered，",
+        "因此会进入最早一组。"
+      ]
+    },
+    {
+      "start": 191.35,
+      "end": 195.144,
+      "text": "它在这一组内返回最低优先级。",
+      "lines": [
+        "它在这一组内返回最低优先级。"
+      ]
+    },
+    {
+      "start": 195.144,
+      "end": 203.865,
+      "text": "也就是先尊重同组中更靠前的基础设施处理器，但仍早于 Ordered 和普通处理器。",
+      "lines": [
+        "也就是先尊重同组中更靠前的基础设施处理器，但仍早于",
+        "Ordered和普通处理器。"
+      ]
+    },
+    {
+      "start": 203.865,
+      "end": 212.12,
+      "text": "这样，其他工厂处理器读取定义时，Bean 方法与导入结果已经有机会被补齐。",
+      "lines": [
+        "这样，其他工厂处理器读取定义时，Bean",
+        "方法与导入结果已经有机会被补齐。"
+      ]
+    },
+    {
+      "start": 212.446,
+      "end": 218.893,
+      "text": "进入 processConfigBeanDefinitions，源码先遍历当前全部 BeanDefinition 名称。",
+      "lines": [
+        "进入 processConfigBeanDefinitions，",
+        "源码先遍历当前全部 BeanDefinition 名称。"
+      ]
+    },
+    {
+      "start": 218.893,
+      "end": 225.608,
+      "text": "ConfigurationClassUtils 逐份检查候选特征，并跳过已经处理的定义。",
+      "lines": [
+        "ConfigurationClassUtils 逐份检查候选特征，",
+        "并跳过已经处理的定义。"
+      ]
+    },
+    {
+      "start": 225.608,
+      "end": 229.765,
+      "text": "候选再按配置类上的顺序信息排序。",
+      "lines": [
+        "候选再按配置类上的顺序信息排序。"
+      ]
+    },
+    {
+      "start": 229.765,
+      "end": 233.18,
+      "text": "随后创建 ConfigurationClassParser。",
+      "lines": [
+        "随后创建 ConfigurationClassParser。"
+      ]
+    },
+    {
+      "start": 233.18,
+      "end": 237.919,
+      "text": "它读取注解元数据，并执行 parse 和 validate。",
+      "lines": [
+        "它读取注解元数据，并执行 parse 和 validate。"
+      ]
+    },
+    {
+      "start": 237.919,
+      "end": 241.64,
+      "text": "这里得到的是 ConfigurationClass 模型。",
+      "lines": [
+        "这里得到的是 ConfigurationClass 模型。"
+      ]
+    },
+    {
+      "start": 241.64,
+      "end": 248.675,
+      "text": "它记录配置类、Bean 方法、导入来源和相关资源，仍不是业务 Bean 实例。",
+      "lines": [
+        "它记录配置类、Bean 方法、导入来源和相关资源，仍不是",
+        "业务 Bean实例。"
+      ]
+    },
+    {
+      "start": 248.675,
+      "end": 254.823,
+      "text": "具体注解如何递归展开，下一集再进入 Parser 内部。",
+      "lines": [
+        "具体注解如何递归展开，下一集再进入 Parser 内部。"
+      ]
+    },
+    {
+      "start": 255.146,
+      "end": 259.558,
+      "text": "解析完成后，定义读取器才负责写回。",
+      "lines": [
+        "解析完成后，定义读取器才负责写回。"
+      ]
+    },
+    {
+      "start": 259.558,
+      "end": 263.09,
+      "text": "对应类名已经显示在画面上。",
+      "lines": [
+        "对应类名已经显示在画面上。"
+      ]
+    },
+    {
+      "start": 263.09,
+      "end": 267.203,
+      "text": "导入的配置类可以获得自己的 BeanDefinition。",
+      "lines": [
+        "导入的配置类可以获得自己的 BeanDefinition。"
+      ]
+    },
+    {
+      "start": 267.203,
+      "end": 274.543,
+      "text": "每个未被条件跳过的 Bean 方法，都会生成一份带工厂方法信息的定义。",
+      "lines": [
+        "每个未被条件跳过的 Bean 方法，都会生成一份带工厂方法信息的定义。"
+      ]
+    },
+    {
+      "start": 274.543,
+      "end": 279.703,
+      "text": "导入资源和注册器也在这里向注册表补充定义。",
+      "lines": [
+        "导入资源和注册器也在这里向注册表补充定义。"
+      ]
+    },
+    {
+      "start": 279.703,
+      "end": 285.386,
+      "text": "写回以后，处理器比较新的定义名称与解析前快照。",
+      "lines": [
+        "写回以后，处理器比较新的定义名称与解析前快照。"
+      ]
+    },
+    {
+      "start": 285.386,
+      "end": 291.622,
+      "text": "如果新增定义里还有未解析的配置候选，就再次调用 Parser。",
+      "lines": [
+        "如果新增定义里还有未解析的配置候选，就再次调用 Parser。"
+      ]
+    },
+    {
+      "start": 291.622,
+      "end": 296.941,
+      "text": "解析与写回交替进行，直到没有新的候选。",
+      "lines": [
+        "解析与写回交替进行，直到没有新的候选。"
+      ]
+    },
+    {
+      "start": 297.27,
+      "end": 300.083,
+      "text": "以一个普通 Bean 方法为例。",
+      "lines": [
+        "以一个普通 Bean 方法为例。"
+      ]
+    },
+    {
+      "start": 300.083,
+      "end": 307.074,
+      "text": "Reader 先读取 Bean 注解里的名称和别名，没有显式名称就使用方法名。",
+      "lines": [
+        "Reader 先读取 Bean 注解里的名称和别名，",
+        "没有显式名称就使用方法名。"
+      ]
+    },
+    {
+      "start": 307.074,
+      "end": 316.42,
+      "text": "对于实例方法，定义会记录 factoryBeanName，表示将来先取得配置类对象，再调用它的工厂方法。",
+      "lines": [
+        "对于实例方法，定义会记录 factoryBeanName，",
+        "表示将来先取得配置类对象，再调用它的工厂方法。"
+      ]
+    },
+    {
+      "start": 316.42,
+      "end": 322.554,
+      "text": "对于静态方法，定义直接记录配置类和唯一工厂方法名。",
+      "lines": [
+        "对于静态方法，定义直接记录配置类和唯一工厂方法名。"
+      ]
+    },
+    {
+      "start": 322.554,
+      "end": 329.647,
+      "text": "作用域、懒加载、初始化与销毁方法等属性也会写入定义。",
+      "lines": [
+        "作用域、懒加载、初始化与销毁方法等属性也会写入定义。"
+      ]
+    },
+    {
+      "start": 329.647,
+      "end": 339.182,
+      "text": "重要的是，Reader 现在只登记调用方案；Bean 方法尚未执行，userService 对象也还没有创建。",
+      "lines": [
+        "重要的是，Reader 现在只登记调用方案；Bean 方法尚未执行，",
+        "userService 对象也还没有创建。"
+      ]
+    },
+    {
+      "start": 339.514,
+      "end": 345.379,
+      "text": "注册表阶段结束后，已处理的处理器还会进入工厂回调。",
+      "lines": [
+        "注册表阶段结束后，已处理的处理器还会进入工厂回调。"
+      ]
+    },
+    {
+      "start": 345.379,
+      "end": 354.652,
+      "text": "其中，配置类处理器会增强需要代理 Bean 方法的完整配置类，并加入支持 ImportAware 的处理器。",
+      "lines": [
+        "其中，配置类处理器会增强需要代理 Bean 方法的完整配置类，",
+        "并加入支持 ImportAware 的处理器。"
+      ]
+    },
+    {
+      "start": 354.652,
+      "end": 363.504,
+      "text": "增强后的配置类即使在内部直接调用另一个 Bean 方法，也能转向容器取得受管理对象。",
+      "lines": [
+        "增强后的配置类即使在内部直接调用另一个 Bean 方法，",
+        "也能转向容器取得受管理对象。"
+      ]
+    },
+    {
+      "start": 363.504,
+      "end": 371.513,
+      "text": "关闭 Bean 方法代理的配置类和不需要这项语义的轻量候选，不必按同样方式增强。",
+      "lines": [
+        "关闭 Bean 方法代理的配置类和不需要这项语义的轻量候选，",
+        "不必按同样方式增强。"
+      ]
+    },
+    {
+      "start": 371.513,
+      "end": 380.946,
+      "text": "所有工厂处理器执行完，Delegate 清理合并 BeanDefinition 缓存，因为原始元数据可能已经被修改。",
+      "lines": [
+        "所有工厂处理器执行完，Delegate 清理合并",
+        "BeanDefinition 缓存，因为原始元数据可能已经被修改。"
+      ]
+    },
+    {
+      "start": 381.278,
+      "end": 385.588,
+      "text": "断点验证这一阶段，可以看三组证据。",
+      "lines": [
+        "断点验证这一阶段，可以看三组证据。"
+      ]
+    },
+    {
+      "start": 385.588,
+      "end": 395.341,
+      "text": "第一，BeanDefinitionNames 在配置类处理前后明显变化，新名称来自 Bean 方法、导入配置和注册器。",
+      "lines": [
+        "第一，BeanDefinitionNames 在配置类处理前后明显变化，",
+        "新名称来自 Bean 方法、导入配置和注册器。"
+      ]
+    },
+    {
+      "start": 395.341,
+      "end": 402.565,
+      "text": "第二，processedBeans 能说明哪些工厂处理器已经完成注册表与工厂回调。",
+      "lines": [
+        "第二，processedBeans 能说明哪些工厂处理器已经完成",
+        "注册表与工厂回调。"
+      ]
+    },
+    {
+      "start": 402.565,
+      "end": 406.62,
+      "text": "第三，单例名称还不会快速增长。",
+      "lines": [
+        "第三，单例名称还不会快速增长。"
+      ]
+    },
+    {
+      "start": 406.62,
+      "end": 410.21,
+      "text": "普通业务对象仍未批量创建。",
+      "lines": [
+        "普通业务对象仍未批量创建。"
+      ]
+    },
+    {
+      "start": 410.21,
+      "end": 416.431,
+      "text": "到这里，注解配置已经从入口类变成可执行的定义图。",
+      "lines": [
+        "到这里，注解配置已经从入口类变成可执行的定义图。"
+      ]
+    },
+    {
+      "start": 416.431,
+      "end": 419.919,
+      "text": "下一步进入配置类解析器内部。",
+      "lines": [
+        "下一步进入配置类解析器内部。"
+      ]
+    },
+    {
+      "start": 419.919,
+      "end": 428.539,
+      "text": "我们分别追踪 ComponentScan、Import 和延迟导入，看看它们怎样递归扩展这张图。",
+      "lines": [
+        "我们分别追踪 ComponentScan、Import 和延迟导入，",
+        "看看它们怎样递归扩展这张图。"
+      ]
+    }
+  ],
+  "duration": 430.504,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

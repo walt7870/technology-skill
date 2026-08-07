@@ -1,0 +1,12 @@
+apiVersion: platform.example.io/v1beta1
+kind: AppRelease
+metadata:
+  name: demo
+  namespace: default
+spec:
+  image: nginx:1.29.0-alpine
+  replicas: 2
+  port: 80
+  host: demo.local
+  minReplicas: 2
+  maxReplicas: 6

@@ -1,0 +1,11 @@
+{
+  "name": "mybatis-science",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:video": "node build.mjs",
+    "check": "npx --yes hyperframes@0.7.54 check --json",
+    "inspect": "npx --yes hyperframes@0.7.54 inspect --json --samples 22",
+    "render": "npx --yes hyperframes@0.7.54 render --output output/mybatis-science.mp4 --quality high --fps 30"
+  }
+}

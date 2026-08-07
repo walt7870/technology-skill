@@ -1,0 +1,1 @@
+把整条链压缩起来就很清楚。先锁住并准备刷新环境，再让工厂级处理器扩展定义。然后登记参与对象创建的 BeanPostProcessor。接着补齐消息、事件、Web 与监听器能力。最后批量创建非懒加载单例，并发布刷新完成事件。观察日志或断点时，可以用三个状态判断位置。先看 BeanDefinition 数量是否继续增长。再看 BeanPostProcessor 是否已经登记。最后看单例池是否开始快速增加。下一步深入 prepareBeanFactory。我们看看原始 BeanFactory 怎样获得表达式解析、Aware 回调和默认上下文组件能力。

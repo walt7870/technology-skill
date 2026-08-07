@@ -1,0 +1,1 @@
+getHandler 会按顺序询问 HandlerMapping。注解控制器通常由 RequestMappingHandlerMapping 处理。它使用启动阶段建立的映射信息，根据路径、HTTP 方法、请求参数和媒体类型等条件寻找匹配项。结果不是立即调用 Controller，而是一个 HandlerExecutionChain。它保存 HandlerMethod，也就是 Bean 和 Java 方法，还附带当前请求适用的拦截器。

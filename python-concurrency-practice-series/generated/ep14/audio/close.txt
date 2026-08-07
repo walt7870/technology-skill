@@ -1,0 +1,4 @@
+最后把这一集收回来。
+ASR/TTS API 并发不能只看请求数量。
+先用 Semaphore 和 timeout 控制请求边界，再用 backoff、retry budget 和错误分类控制恢复，接着用状态表、幂等键和缓存避免重复副作用。
+上线前要用成功率、429、P95、duplicate、charged_failed 和 cost_total 验证系统是否真的稳定。

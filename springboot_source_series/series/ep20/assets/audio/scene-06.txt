@@ -1,0 +1,1 @@
+RequestMappingHandlerAdapter.handle 进入 invokeHandlerMethod。它创建异步请求管理对象、ServletWebRequest、WebDataBinderFactory 和 ModelFactory。随后把 HandlerMethod 包装成 ServletInvocableHandlerMethod。再装入参数解析器和返回值处理器。数据绑定工厂和参数名发现器也在这里配置。至此，通用调用工具都准备好了，但业务方法还没有执行。

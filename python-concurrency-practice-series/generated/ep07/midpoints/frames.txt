@@ -1,0 +1,8 @@
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep07/midpoints/01-intro.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep07/midpoints/02-start-vs-manage.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep07/midpoints/03-tool-map.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep07/midpoints/04-partial-success.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep07/midpoints/05-timeout-cancel.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep07/midpoints/06-failure-propagation.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep07/midpoints/07-diagnose.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep07/midpoints/08-close.jpg'

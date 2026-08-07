@@ -1,0 +1,1 @@
+ApplicationContext 可以先理解成 Spring 应用的容器。它持有 BeanFactory，也负责环境、资源、事件和生命周期。不同上下文会增加不同能力。Servlet Web 上下文知道怎样管理 ServletWebServer。Reactive 上下文则面向响应式 WebServer。但 createApplicationContext 返回时，容器还没有 refresh。此刻更像拿到一副空的运行骨架。配置来源还要装进去，主配置类还要转成 BeanDefinition，单例 Bean 和服务器也都没有完成创建。

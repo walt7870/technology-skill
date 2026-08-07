@@ -1,0 +1,1 @@
+源码第一行把 Context 的 ClassLoader 交给 BeanFactory。以后解析 Bean 类型和判断依赖类型，都使用同一套类可见性。第二行创建 StandardBeanExpressionResolver，让井号大括号表达式可以按 Spring EL 求值。解析器还能访问命名 Bean 与 Environment。第三行登记 ResourceEditorRegistrar。以后 BeanWrapper 可以把字符串转换为 Resource、File、Path、URL、URI 和 Class 等类型。三项能力共同把定义里的类名和字符串，变成对象创建需要的运行时值。

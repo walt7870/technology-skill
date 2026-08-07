@@ -1,0 +1,1 @@
+紧接着的七次 ignoreDependencyInterface 很容易被看反。它没有关闭 Aware，也没有阻止 setApplicationContext 执行。它只让接口声明的 setter 跳过普通依赖检查和按属性自动装配，因为上一行已经注册专用 Aware 处理器。如果仍把这些 setter 当作普通 JavaBean 属性，容器就会从常规 Bean 候选中再次找值。先登记专用处理器，再忽略普通装配路径，两个动作必须放在一起理解。

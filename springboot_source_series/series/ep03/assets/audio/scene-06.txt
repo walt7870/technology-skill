@@ -1,0 +1,1 @@
+当 refresh 完成后，正式 ApplicationContext 已经拥有自己的 ApplicationEventMulticaster。EventPublishingRunListener 不再使用早期广播器，而是调用 context.publishEvent。这里不是两套互不相关的事件系统，而是同一条启动通知链在不同阶段选择不同运输工具。早期广播器跨过容器尚未可用的空档，正式上下文接管后续事件，并沿用已经加入其中的 ApplicationListener。

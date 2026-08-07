@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="#287E79" stroke-width="1" opacity="0.12"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#B84A3A"/></marker>
+    <marker id="arrowInk" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#172126"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="#F2F0EA"/>
+  <rect x="250" width="1350" height="900" fill="url(#grid)"/>
+  <rect width="250" height="900" fill="#172126"/>
+  <rect x="0" y="0" width="9" height="900" fill="#287E79"/>
+  <rect x="28" y="48" width="17" height="17" fill="#B84A3A" transform="rotate(45 36.5 56.5)"/>
+  <text x="62" y="64" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" letter-spacing="0"><tspan x="62" dy="0">AI CODING / 工程</tspan></text>
+  <text x="36" y="130" text-anchor="start" fill="#9EC8C4" font-family="SF Mono, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">第 11 篇</tspan></text>
+  <text x="36" y="172" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">实战交付</tspan></text>
+  <rect x="28" y="214" width="194" height="3" fill="#E7B64D"/>
+  <text x="36" y="790" text-anchor="start" fill="#E7B64D" font-family="SF Mono, Menlo, monospace" font-size="56" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">02</tspan></text>
+  <text x="112" y="788" text-anchor="start" fill="#AAB8B9" font-family="SF Mono, Menlo, monospace" font-size="20" font-weight="700" letter-spacing="0"><tspan x="112" dy="0">/ 11</tspan></text>
+  <text x="1540" y="175" text-anchor="end" fill="#287E79" opacity="0.13" font-family="SF Mono, Menlo, monospace" font-size="88" font-weight="900" letter-spacing="0"><tspan x="1540" dy="0">EVIDENCE</tspan></text>
+  <text x="315" y="58" text-anchor="start" fill="#287E79" font-family="SF Mono, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="0"><tspan x="315" dy="0">FUNNEL</tspan></text>
+  <text x="315" y="112" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="44" font-weight="700" letter-spacing="0"><tspan x="315" dy="0">Diff 审查的正确顺序</tspan></text>
+  
+  <rect x="295" y="200" width="1265" height="545" rx="10" fill="#F9F8F3" stroke="#91A39F" stroke-width="2"/>
+  <path d="M 335 225 L 1520 225 L 1460.3 291.1666666666667 L 394.70000000000005 291.1666666666667 Z" fill="#E5EFEB" stroke="#287E79" stroke-width="3"/>
+      <text x="927.5" y="260.0833333333333" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="927.5" dy="0">任务契约</tspan></text>
+      <text x="927.5" y="287.0833333333333" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="500" letter-spacing="0"><tspan x="927.5" dy="0">先确认目标</tspan></text><path d="M 394.70000000000005 299.1666666666667 L 1460.3 299.1666666666667 L 1400.6 365.33333333333337 L 454.4 365.33333333333337 Z" fill="#E8EEF6" stroke="#4D72A8" stroke-width="3"/>
+      <text x="927.5" y="334.25" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="927.5" dy="0">改动范围</tspan></text>
+      <text x="927.5" y="361.25" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="500" letter-spacing="0"><tspan x="927.5" dy="0">寻找异常扩张</tspan></text><path d="M 454.4 373.33333333333337 L 1400.6 373.33333333333337 L 1340.9 439.50000000000006 L 514.1 439.50000000000006 Z" fill="#E5EFEB" stroke="#E7B64D" stroke-width="3"/>
+      <text x="927.5" y="408.4166666666667" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="927.5" dy="0">业务逻辑</tspan></text>
+      <text x="927.5" y="435.4166666666667" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="500" letter-spacing="0"><tspan x="927.5" dy="0">状态与失败路径</tspan></text><path d="M 514.1 447.5 L 1340.9 447.5 L 1281.1999999999998 513.6666666666666 L 573.8 513.6666666666666 Z" fill="#E8EEF6" stroke="#B84A3A" stroke-width="3"/>
+      <text x="927.5" y="482.5833333333333" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="927.5" dy="0">测试语义</tspan></text>
+      <text x="927.5" y="509.5833333333333" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="500" letter-spacing="0"><tspan x="927.5" dy="0">是否真能失败</tspan></text><path d="M 573.8 521.6666666666667 L 1281.1999999999998 521.6666666666667 L 1221.5 587.8333333333334 L 633.5 587.8333333333334 Z" fill="#E5EFEB" stroke="#287E79" stroke-width="3"/>
+      <text x="927.5" y="556.7500000000001" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="927.5" dy="0">安全性能</tspan></text>
+      <text x="927.5" y="583.7500000000001" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="500" letter-spacing="0"><tspan x="927.5" dy="0">高风险边界</tspan></text><path d="M 633.5 595.8333333333334 L 1221.5 595.8333333333334 L 1221.5 662 L 633.5 662 Z" fill="#E8EEF6" stroke="#4D72A8" stroke-width="3"/>
+      <text x="927.5" y="630.9166666666667" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="927.5" dy="0">风格</tspan></text>
+      <text x="927.5" y="657.9166666666667" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="500" letter-spacing="0"><tspan x="927.5" dy="0">最后处理</tspan></text>
+  <rect x="295" y="772" width="1265" height="86" rx="6" fill="#172126"/>
+  <circle cx="332" cy="815" r="8" fill="#E7B64D"/>
+  <text x="356" y="823" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="650" letter-spacing="0"><tspan x="356" dy="0">先审正确性和风险，再审代码风格。</tspan></text>
+  <text x="1540" y="46" text-anchor="end" fill="#5D706E" font-family="SF Mono, Menlo, monospace" font-size="15">1600 × 900 · STRUCTURE FIGURE</text>
+</svg>

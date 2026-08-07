@@ -1,0 +1,1 @@
+现在把主线收回来。refresh 先发现、排序并注册 BeanPostProcessor。普通 Bean 创建后完成属性填充，再进入 initializeBean。初始化前处理器、初始化方法和初始化后处理器依次接力。每一步都把当前引用交给下一步。专用子接口还把扩展点延伸到实例化、定义合并、早期引用和销毁。Spring 因此能在不改业务类源码的前提下组织多种容器能力。下一集进入 AbstractAutoProxyCreator。我们继续看 Advisor 匹配怎样把这个入口真正变成 AOP 代理。

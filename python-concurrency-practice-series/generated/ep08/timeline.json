@@ -1,0 +1,645 @@
+{
+  "duration": 227.974,
+  "scenes": [
+    {
+      "id": "intro",
+      "sceneIndex": 0,
+      "start": 0,
+      "end": 25.666,
+      "duration": 25.666,
+      "audioDuration": 25.416
+    },
+    {
+      "id": "loop-needs-chance",
+      "sceneIndex": 1,
+      "start": 25.666,
+      "end": 55.724,
+      "duration": 30.058,
+      "audioDuration": 29.808
+    },
+    {
+      "id": "blocking-map",
+      "sceneIndex": 2,
+      "start": 55.724,
+      "end": 83.814,
+      "duration": 28.09,
+      "audioDuration": 27.84
+    },
+    {
+      "id": "to-thread",
+      "sceneIndex": 3,
+      "start": 83.814,
+      "end": 113.536,
+      "duration": 29.722,
+      "audioDuration": 29.472
+    },
+    {
+      "id": "executor-boundary",
+      "sceneIndex": 4,
+      "start": 113.536,
+      "end": 145.658,
+      "duration": 32.122,
+      "audioDuration": 31.872
+    },
+    {
+      "id": "mixed-system",
+      "sceneIndex": 5,
+      "start": 145.658,
+      "end": 171.324,
+      "duration": 25.666,
+      "audioDuration": 25.416
+    },
+    {
+      "id": "diagnose",
+      "sceneIndex": 6,
+      "start": 171.324,
+      "end": 198.142,
+      "duration": 26.818,
+      "audioDuration": 26.568
+    },
+    {
+      "id": "close",
+      "sceneIndex": 7,
+      "start": 198.142,
+      "end": 227.974,
+      "duration": 29.832,
+      "audioDuration": 29.832
+    }
+  ],
+  "captions": [
+    {
+      "id": "intro_0_0",
+      "sceneIndex": 0,
+      "start": 0.05,
+      "end": 4.192,
+      "text": "有些代码看起来全是 async 和 await，"
+    },
+    {
+      "id": "intro_0_1",
+      "sceneIndex": 0,
+      "start": 4.192,
+      "end": 6.263,
+      "text": "但接口还是一批一批卡住。"
+    },
+    {
+      "id": "intro_1_0",
+      "sceneIndex": 0,
+      "start": 6.263,
+      "end": 10.176,
+      "text": "原因常常藏在一个普通同步函数里："
+    },
+    {
+      "id": "intro_1_1",
+      "sceneIndex": 0,
+      "start": 10.176,
+      "end": 12.377,
+      "text": "它没有让出控制权，"
+    },
+    {
+      "id": "intro_1_2",
+      "sceneIndex": 0,
+      "start": 12.377,
+      "end": 15.067,
+      "text": "事件循环只能等它结束。"
+    },
+    {
+      "id": "intro_2_0",
+      "sceneIndex": 0,
+      "start": 15.067,
+      "end": 18.328,
+      "text": "这就是伪异步最常见的形态。"
+    },
+    {
+      "id": "intro_3_0",
+      "sceneIndex": 0,
+      "start": 18.328,
+      "end": 21.372,
+      "text": "这一集讲怎么识别阻塞边界，"
+    },
+    {
+      "id": "intro_3_1",
+      "sceneIndex": 0,
+      "start": 21.372,
+      "end": 25.353,
+      "text": "以及用什么工具把阻塞调用隔离出去。"
+    },
+    {
+      "id": "loop-needs-chance_0_0",
+      "sceneIndex": 1,
+      "start": 25.716,
+      "end": 27.982,
+      "text": "asyncio 的前提，"
+    },
+    {
+      "id": "loop-needs-chance_0_1",
+      "sceneIndex": 1,
+      "start": 27.982,
+      "end": 30.625,
+      "text": "是任务在等待时能让出控制权。"
+    },
+    {
+      "id": "loop-needs-chance_1_0",
+      "sceneIndex": 1,
+      "start": 30.625,
+      "end": 34.943,
+      "text": "如果协程内部调用同步 HTTP 客户端、大文件同"
+    },
+    {
+      "id": "loop-needs-chance_1_1",
+      "sceneIndex": 1,
+      "start": 34.943,
+      "end": 37.642,
+      "text": "步读取或长时间 CPU 计算，"
+    },
+    {
+      "id": "loop-needs-chance_1_2",
+      "sceneIndex": 1,
+      "start": 37.642,
+      "end": 41.06,
+      "text": "事件循环就没有机会切到其它 Task。"
+    },
+    {
+      "id": "loop-needs-chance_2_0",
+      "sceneIndex": 1,
+      "start": 41.06,
+      "end": 44.58,
+      "text": "此时外层写了多少 await 都没用，"
+    },
+    {
+      "id": "loop-needs-chance_2_1",
+      "sceneIndex": 1,
+      "start": 44.58,
+      "end": 47.174,
+      "text": "因为真正耗时的地方没有让出。"
+    },
+    {
+      "id": "loop-needs-chance_3_0",
+      "sceneIndex": 1,
+      "start": 47.174,
+      "end": 49.357,
+      "text": "解决方向也很明确："
+    },
+    {
+      "id": "loop-needs-chance_3_1",
+      "sceneIndex": 1,
+      "start": 49.357,
+      "end": 52.025,
+      "text": "能换异步库就换异步库，"
+    },
+    {
+      "id": "loop-needs-chance_3_2",
+      "sceneIndex": 1,
+      "start": 52.025,
+      "end": 55.421,
+      "text": "不能换就把阻塞调用隔离出去。"
+    },
+    {
+      "id": "blocking-map_0_0",
+      "sceneIndex": 2,
+      "start": 55.774,
+      "end": 57.937,
+      "text": "识别阻塞来源之后，"
+    },
+    {
+      "id": "blocking-map_0_1",
+      "sceneIndex": 2,
+      "start": 57.937,
+      "end": 60.099,
+      "text": "解决工具才会清楚。"
+    },
+    {
+      "id": "blocking-map_1_0",
+      "sceneIndex": 2,
+      "start": 60.099,
+      "end": 62.176,
+      "text": "同步 requests 等网络，"
+    },
+    {
+      "id": "blocking-map_1_1",
+      "sceneIndex": 2,
+      "start": 62.176,
+      "end": 65.032,
+      "text": "就换 httpx.AsyncClient 或"
+    },
+    {
+      "id": "blocking-map_1_2",
+      "sceneIndex": 2,
+      "start": 65.032,
+      "end": 67.109,
+      "text": "aiohttp 这类异步客户端。"
+    },
+    {
+      "id": "blocking-map_2_0",
+      "sceneIndex": 2,
+      "start": 67.109,
+      "end": 70.88,
+      "text": "普通数据库客户端如果没有异步版本，"
+    },
+    {
+      "id": "blocking-map_2_1",
+      "sceneIndex": 2,
+      "start": 70.88,
+      "end": 72.876,
+      "text": "就要用线程池隔离，"
+    },
+    {
+      "id": "blocking-map_2_2",
+      "sceneIndex": 2,
+      "start": 72.876,
+      "end": 74.65,
+      "text": "或换成异步驱动。"
+    },
+    {
+      "id": "blocking-map_3_0",
+      "sceneIndex": 2,
+      "start": 74.65,
+      "end": 76.127,
+      "text": "大文件同步读写可以用"
+    },
+    {
+      "id": "blocking-map_3_1",
+      "sceneIndex": 2,
+      "start": 76.127,
+      "end": 78.784,
+      "text": "asyncio.to_thread；"
+    },
+    {
+      "id": "blocking-map_3_2",
+      "sceneIndex": 2,
+      "start": 78.784,
+      "end": 80.556,
+      "text": "CPU 密集计算则更接近"
+    },
+    {
+      "id": "blocking-map_3_3",
+      "sceneIndex": 2,
+      "start": 80.556,
+      "end": 83.509,
+      "text": "ProcessPoolExecutor。"
+    },
+    {
+      "id": "to-thread_0_0",
+      "sceneIndex": 3,
+      "start": 83.864,
+      "end": 86.851,
+      "text": "对于短时间、等待型的同步阻塞函数，"
+    },
+    {
+      "id": "to-thread_0_1",
+      "sceneIndex": 3,
+      "start": 86.851,
+      "end": 90.716,
+      "text": "可以用 asyncio.to_thread。"
+    },
+    {
+      "id": "to-thread_1_0",
+      "sceneIndex": 3,
+      "start": 90.716,
+      "end": 94.064,
+      "text": "它把同步函数放到线程里执行，"
+    },
+    {
+      "id": "to-thread_1_1",
+      "sceneIndex": 3,
+      "start": 94.064,
+      "end": 97.89,
+      "text": "让事件循环继续管理其它异步任务。"
+    },
+    {
+      "id": "to-thread_2_0",
+      "sceneIndex": 3,
+      "start": 97.89,
+      "end": 102.076,
+      "text": "比如读取一个小 JSON 配置、调用暂时没有异步"
+    },
+    {
+      "id": "to-thread_2_1",
+      "sceneIndex": 3,
+      "start": 102.076,
+      "end": 103.297,
+      "text": "版本的轻量库，"
+    },
+    {
+      "id": "to-thread_2_2",
+      "sceneIndex": 3,
+      "start": 103.297,
+      "end": 106.436,
+      "text": "可以先用 to_thread 隔离。"
+    },
+    {
+      "id": "to-thread_3_0",
+      "sceneIndex": 3,
+      "start": 106.436,
+      "end": 110.453,
+      "text": "但它不是 CPU 密集任务的完整答案，"
+    },
+    {
+      "id": "to-thread_3_1",
+      "sceneIndex": 3,
+      "start": 110.453,
+      "end": 113.202,
+      "text": "线程并发本身也要控制上限。"
+    },
+    {
+      "id": "executor-boundary_0_0",
+      "sceneIndex": 4,
+      "start": 113.586,
+      "end": 116.011,
+      "text": "如果需要更明确地管理资源，"
+    },
+    {
+      "id": "executor-boundary_0_1",
+      "sceneIndex": 4,
+      "start": 116.011,
+      "end": 120.487,
+      "text": "可以用 run_in_executor 配合线程"
+    },
+    {
+      "id": "executor-boundary_0_2",
+      "sceneIndex": 4,
+      "start": 120.487,
+      "end": 121.606,
+      "text": "池或进程池。"
+    },
+    {
+      "id": "executor-boundary_1_0",
+      "sceneIndex": 4,
+      "start": 121.606,
+      "end": 124.405,
+      "text": "同步网络库主要在等外部响应，"
+    },
+    {
+      "id": "executor-boundary_1_1",
+      "sceneIndex": 4,
+      "start": 124.405,
+      "end": 126.004,
+      "text": "适合线程池隔离；"
+    },
+    {
+      "id": "executor-boundary_1_2",
+      "sceneIndex": 4,
+      "start": 126.004,
+      "end": 130.003,
+      "text": "纯 Python 计算更适合进程池候选。"
+    },
+    {
+      "id": "executor-boundary_2_0",
+      "sceneIndex": 4,
+      "start": 130.003,
+      "end": 132.361,
+      "text": "ffmpeg 这类外部命令，"
+    },
+    {
+      "id": "executor-boundary_2_1",
+      "sceneIndex": 4,
+      "start": 132.361,
+      "end": 135.392,
+      "text": "不一定要放进 Python 进程池，"
+    },
+    {
+      "id": "executor-boundary_2_2",
+      "sceneIndex": 4,
+      "start": 135.392,
+      "end": 137.245,
+      "text": "更常见的是有界命令池。"
+    },
+    {
+      "id": "executor-boundary_3_0",
+      "sceneIndex": 4,
+      "start": 137.245,
+      "end": 139.867,
+      "text": "关键不是 API 名字，"
+    },
+    {
+      "id": "executor-boundary_3_1",
+      "sceneIndex": 4,
+      "start": 139.867,
+      "end": 143.581,
+      "text": "而是不同阻塞资源要放到正确的池里，"
+    },
+    {
+      "id": "executor-boundary_3_2",
+      "sceneIndex": 4,
+      "start": 143.581,
+      "end": 145.329,
+      "text": "并设置并发上限。"
+    },
+    {
+      "id": "mixed-system_0_0",
+      "sceneIndex": 5,
+      "start": 145.708,
+      "end": 149.598,
+      "text": "一个实战语音系统可以混合模型。"
+    },
+    {
+      "id": "mixed-system_1_0",
+      "sceneIndex": 5,
+      "start": 149.598,
+      "end": 152.739,
+      "text": "ASR API 调用用 asyncio，"
+    },
+    {
+      "id": "mixed-system_1_1",
+      "sceneIndex": 5,
+      "start": 152.739,
+      "end": 155.566,
+      "text": "轻量文件读取用 to_thread，"
+    },
+    {
+      "id": "mixed-system_1_2",
+      "sceneIndex": 5,
+      "start": 155.566,
+      "end": 158.235,
+      "text": "音频转码用 ffmpeg 命令池，"
+    },
+    {
+      "id": "mixed-system_1_3",
+      "sceneIndex": 5,
+      "start": 158.235,
+      "end": 160.277,
+      "text": "CPU 特征提取用进程池。"
+    },
+    {
+      "id": "mixed-system_2_0",
+      "sceneIndex": 5,
+      "start": 160.277,
+      "end": 162.166,
+      "text": "混合不是坏事，"
+    },
+    {
+      "id": "mixed-system_2_1",
+      "sceneIndex": 5,
+      "start": 162.166,
+      "end": 164.054,
+      "text": "混乱才是坏事。"
+    },
+    {
+      "id": "mixed-system_3_0",
+      "sceneIndex": 5,
+      "start": 164.054,
+      "end": 165.733,
+      "text": "只要边界清楚，"
+    },
+    {
+      "id": "mixed-system_3_1",
+      "sceneIndex": 5,
+      "start": 165.733,
+      "end": 168.852,
+      "text": "数据通过队列和状态表流动，"
+    },
+    {
+      "id": "mixed-system_3_2",
+      "sceneIndex": 5,
+      "start": 168.852,
+      "end": 171.011,
+      "text": "系统就能保持可控。"
+    },
+    {
+      "id": "diagnose_0_0",
+      "sceneIndex": 6,
+      "start": 171.374,
+      "end": 174.624,
+      "text": "伪异步排查要把 loop lag、慢回调和"
+    },
+    {
+      "id": "diagnose_0_1",
+      "sceneIndex": 6,
+      "start": 174.624,
+      "end": 176.636,
+      "text": "py-spy 放在一起看。"
+    },
+    {
+      "id": "diagnose_1_0",
+      "sceneIndex": 6,
+      "start": 176.636,
+      "end": 178.852,
+      "text": "开启 asyncio debug，"
+    },
+    {
+      "id": "diagnose_1_1",
+      "sceneIndex": 6,
+      "start": 178.852,
+      "end": 181.067,
+      "text": "记录 slow callback，"
+    },
+    {
+      "id": "diagnose_1_2",
+      "sceneIndex": 6,
+      "start": 181.067,
+      "end": 183.022,
+      "text": "先确认事件循环什么时候被拖住。"
+    },
+    {
+      "id": "diagnose_2_0",
+      "sceneIndex": 6,
+      "start": 183.022,
+      "end": 186.02,
+      "text": "再用 py-spy 看 Python 栈，"
+    },
+    {
+      "id": "diagnose_2_1",
+      "sceneIndex": 6,
+      "start": 186.02,
+      "end": 189.304,
+      "text": "判断是 requests、文件 I/O、CPU"
+    },
+    {
+      "id": "diagnose_2_2",
+      "sceneIndex": 6,
+      "start": 189.304,
+      "end": 189.732,
+      "text": "计算，"
+    },
+    {
+      "id": "diagnose_2_3",
+      "sceneIndex": 6,
+      "start": 189.732,
+      "end": 192.016,
+      "text": "还是某个同步库在占住 loop。"
+    },
+    {
+      "id": "diagnose_3_0",
+      "sceneIndex": 6,
+      "start": 192.016,
+      "end": 195.732,
+      "text": "如果 timeout 和 qsize 也在涨，"
+    },
+    {
+      "id": "diagnose_3_1",
+      "sceneIndex": 6,
+      "start": 195.732,
+      "end": 197.832,
+      "text": "说明阻塞已经传导到上下游。"
+    },
+    {
+      "id": "close_0_0",
+      "sceneIndex": 7,
+      "start": 198.192,
+      "end": 199.76,
+      "text": "异步系统的边界，"
+    },
+    {
+      "id": "close_0_1",
+      "sceneIndex": 7,
+      "start": 199.76,
+      "end": 202.895,
+      "text": "不是所有东西都写成 async，"
+    },
+    {
+      "id": "close_0_2",
+      "sceneIndex": 7,
+      "start": 202.895,
+      "end": 205.247,
+      "text": "而是把阻塞放到正确位置。"
+    },
+    {
+      "id": "close_1_0",
+      "sceneIndex": 7,
+      "start": 205.247,
+      "end": 207.824,
+      "text": "网络等待优先换异步客户端；"
+    },
+    {
+      "id": "close_1_1",
+      "sceneIndex": 7,
+      "start": 207.824,
+      "end": 212.582,
+      "text": "短时间同步阻塞用 to_thread 或线程池隔"
+    },
+    {
+      "id": "close_1_2",
+      "sceneIndex": 7,
+      "start": 212.582,
+      "end": 212.978,
+      "text": "离。"
+    },
+    {
+      "id": "close_2_0",
+      "sceneIndex": 7,
+      "start": 212.978,
+      "end": 217.238,
+      "text": "CPU 密集任务看进程池、原生库或外部工具；"
+    },
+    {
+      "id": "close_2_1",
+      "sceneIndex": 7,
+      "start": 217.238,
+      "end": 221.497,
+      "text": "ffmpeg 这类外部命令更适合有界命令池。"
+    },
+    {
+      "id": "close_3_0",
+      "sceneIndex": 7,
+      "start": 221.497,
+      "end": 225.42,
+      "text": "下一集进入进程池与 CPU 密集任务，"
+    },
+    {
+      "id": "close_3_1",
+      "sceneIndex": 7,
+      "start": 225.42,
+      "end": 227.897,
+      "text": "看什么时候它真的值得用。"
+    }
+  ]
+}

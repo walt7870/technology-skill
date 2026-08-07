@@ -1,0 +1,1 @@
+Unix 中每个 Socket 通常占一个文件描述符。服务进程的 soft limit 过低，会在 accept 或创建连接时收到 Too many open files。systemd、容器运行时和 Shell 可能设置不同上限。调高描述符后，还要确认应用数据结构和监控能处理对应规模。

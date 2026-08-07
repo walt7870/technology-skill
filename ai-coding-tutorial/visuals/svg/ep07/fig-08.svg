@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="#287E79" stroke-width="1" opacity="0.12"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#B84A3A"/></marker>
+    <marker id="arrowInk" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#172126"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="#F2F0EA"/>
+  <rect x="250" width="1350" height="900" fill="url(#grid)"/>
+  <rect width="250" height="900" fill="#172126"/>
+  <rect x="0" y="0" width="9" height="900" fill="#287E79"/>
+  <rect x="28" y="48" width="17" height="17" fill="#B84A3A" transform="rotate(45 36.5 56.5)"/>
+  <text x="62" y="64" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" letter-spacing="0"><tspan x="62" dy="0">AI CODING / 工程</tspan></text>
+  <text x="36" y="130" text-anchor="start" fill="#9EC8C4" font-family="SF Mono, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">第 07 篇</tspan></text>
+  <text x="36" y="172" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">仓库配置</tspan></text>
+  <rect x="28" y="214" width="194" height="3" fill="#E7B64D"/>
+  <text x="36" y="790" text-anchor="start" fill="#E7B64D" font-family="SF Mono, Menlo, monospace" font-size="56" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">08</tspan></text>
+  <text x="112" y="788" text-anchor="start" fill="#AAB8B9" font-family="SF Mono, Menlo, monospace" font-size="20" font-weight="700" letter-spacing="0"><tspan x="112" dy="0">/ 09</tspan></text>
+  <text x="1540" y="175" text-anchor="end" fill="#287E79" opacity="0.13" font-family="SF Mono, Menlo, monospace" font-size="88" font-weight="900" letter-spacing="0"><tspan x="1540" dy="0">INSTRUCTIONS</tspan></text>
+  <text x="315" y="58" text-anchor="start" fill="#287E79" font-family="SF Mono, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="0"><tspan x="315" dy="0">FLOW</tspan></text>
+  <text x="315" y="112" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="44" font-weight="700" letter-spacing="0"><tspan x="315" dy="0">错误怎样沉淀为规则</tspan></text>
+  
+  <rect x="295" y="200" width="1265" height="545" rx="10" fill="#F9F8F3" stroke="#91A39F" stroke-width="2"/>
+  <path d="M 542.4 475 L 559.4 475" fill="none" stroke="#B84A3A" stroke-width="4"  marker-end="url(#arrow)"/><path d="M 791.8 475 L 808.8 475" fill="none" stroke="#B84A3A" stroke-width="4"  marker-end="url(#arrow)"/><path d="M 1041.2 475 L 1058.2 475" fill="none" stroke="#B84A3A" stroke-width="4"  marker-end="url(#arrow)"/><path d="M 1290.6 475 L 1307.6 475" fill="none" stroke="#B84A3A" stroke-width="4"  marker-end="url(#arrow)"/><g>
+    <rect x="315" y="395" width="227.4" height="160" rx="8" fill="#E5EFEB" stroke="#4D72A8" stroke-width="3"/>
+    <rect x="315" y="395" width="10" height="160" rx="4" fill="#4D72A8"/>
+    <text x="433.7" y="443" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" letter-spacing="0"><tspan x="433.7" dy="0">Agent 重复犯错</tspan></text>
+    <text x="433.7" y="525" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="433.7" dy="0">观察模式</tspan></text>
+  </g><g>
+    <rect x="564.4" y="395" width="227.4" height="160" rx="8" fill="#E8EEF6" stroke="#4D72A8" stroke-width="3"/>
+    <rect x="564.4" y="395" width="10" height="160" rx="4" fill="#4D72A8"/>
+    <text x="683.1" y="443" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" letter-spacing="0"><tspan x="683.1" dy="0">判断频率</tspan></text>
+    <text x="683.1" y="525" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="683.1" dy="0">偶发还是高频</tspan></text>
+  </g><g>
+    <rect x="813.8" y="395" width="227.4" height="160" rx="8" fill="#FFF5CF" stroke="#4D72A8" stroke-width="3"/>
+    <rect x="813.8" y="395" width="10" height="160" rx="4" fill="#4D72A8"/>
+    <text x="932.5" y="443" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" letter-spacing="0"><tspan x="932.5" dy="0">选择载体</tspan></text>
+    <text x="932.5" y="525" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="932.5" dy="0">规则、Skill、Linter</tspan></text>
+  </g><g>
+    <rect x="1063.2" y="395" width="227.4" height="160" rx="8" fill="#F8E6E1" stroke="#4D72A8" stroke-width="3"/>
+    <rect x="1063.2" y="395" width="10" height="160" rx="4" fill="#4D72A8"/>
+    <text x="1181.9" y="443" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" letter-spacing="0"><tspan x="1181.9" dy="0">加入具体例子</tspan></text>
+    <text x="1181.9" y="525" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="1181.9" dy="0">可执行说明</tspan></text>
+  </g><g>
+    <rect x="1312.6" y="395" width="227.4" height="160" rx="8" fill="#E5EFEB" stroke="#287E79" stroke-width="3"/>
+    <rect x="1312.6" y="395" width="10" height="160" rx="4" fill="#287E79"/>
+    <text x="1431.3" y="443" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" letter-spacing="0"><tspan x="1431.3" dy="0">后续验证</tspan></text>
+    <text x="1431.3" y="525" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="1431.3" dy="0">是否减少错误</tspan></text>
+  </g>
+  <rect x="295" y="772" width="1265" height="86" rx="6" fill="#172126"/>
+  <circle cx="332" cy="815" r="8" fill="#E7B64D"/>
+  <text x="356" y="823" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="650" letter-spacing="0"><tspan x="356" dy="0">规则应从真实失败演化，不应预先堆成百科全书。</tspan></text>
+  <text x="1540" y="46" text-anchor="end" fill="#5D706E" font-family="SF Mono, Menlo, monospace" font-size="15">1600 × 900 · STRUCTURE FIGURE</text>
+</svg>

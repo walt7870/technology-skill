@@ -1,0 +1,4 @@
+代码里全是 async 和 await，接口还是一批一批卡住。
+问题常常藏在 blocking call 里，它会让 async task 把 event loop stalled。
+等待型阻塞可以用 to_thread 隔离出去，但这只是边界处理。
+如果真正的瓶颈变成计算，就要转向 CPU 密集任务。

@@ -1,0 +1,134 @@
+{
+  "dir": "springboot-deep-ep02-applicationcontext-startup",
+  "label": "Spring Boot 深入原理 / 第02集",
+  "title": "ApplicationContext 启动全链路",
+  "theme": "从 run 到 ready 的启动过程",
+  "duration": 337,
+  "script": "这一集看 SpringApplication.run 背后的完整链路。很多人看到启动日志只知道应用起来了，但真正重要的是：Spring Boot 在启动时怎样准备环境，怎样决定用哪种 ApplicationContext，怎样把配置类变成 BeanDefinition，又怎样把单例 Bean 创建出来。\n\n入口从 main 方法开始。SpringApplication 会先推断应用类型：普通应用、Servlet Web 应用，还是 Reactive Web 应用。这个判断会影响后面创建的 ApplicationContext 类型。比如 Servlet 场景通常是 AnnotationConfigServletWebServerApplicationContext，它不仅是 IoC 容器，还负责启动内嵌 Web Server。也就是说，Web 服务器不是在容器外面单独启动，而是跟 Spring 上下文刷新过程绑定在一起。\n\n接下来是 Environment 准备。Environment 可以理解成应用运行时的配置视图。命令行参数、系统属性、环境变量、application.yml、Profile 配置都会被整理成一组 PropertySource，并按优先级读取。为什么同一个配置项可能被命令行覆盖？就是因为配置来源有顺序。Profile 也是在这里参与的，它决定哪些配置文件和哪些条件 Bean 会被激活。\n\n环境准备好以后，Spring Boot 会加载和解析 BeanDefinition。配置类、组件扫描、Import、自动配置和条件注解，最终都会落成 BeanDefinition。这里要区分两件事：注册蓝图不等于创建对象。BeanDefinition 阶段是在告诉容器“有哪些对象可能需要创建，以及怎么创建”；真正实例化单例 Bean，要等 refresh 后半段。\n\nrefresh 是 ApplicationContext 的核心模板流程。它会准备 BeanFactory，执行 BeanFactoryPostProcessor，让扩展点有机会修改 BeanDefinition；注册 BeanPostProcessor，让后续 Bean 创建时可以被增强；然后实例化非懒加载的单例 Bean。很多框架能力都卡在这些阶段，比如配置类解析、自动代理创建、依赖注入和生命周期回调。\n\nWeb 应用还会在 refresh 过程中创建并启动内嵌 Tomcat、Jetty 或 Undertow。DispatcherServlet、Filter、ServletContext 初始化，也会挂到这条链路上。所以一个 Web 应用的“容器启动”和“Web 服务监听端口”不是两个互不相关的动作，而是同一个上下文刷新过程里的不同阶段。\n\n启动期间还有一条事件线。ApplicationStartingEvent 表示刚开始，EnvironmentPreparedEvent 表示环境已准备，ContextPreparedEvent 和 ContextLoadedEvent 对应上下文准备与加载，Started、Ready 表示应用已启动并可以接收流量。监听这些事件，可以做日志、预热、注册中心上报、启动诊断，但要注意不要把耗时逻辑塞进过早的阶段。\n\n如果启动失败，Spring Boot 会触发 FailureAnalyzer，尝试把异常翻译成更可读的原因，比如端口占用、配置缺失、Bean 冲突。失败后上下文会关闭，已经创建的 Bean 会走销毁逻辑，避免线程池、连接池和文件句柄悬挂。\n\n所以启动链路可以概括为：推断应用类型，准备环境，创建上下文，加载 BeanDefinition，refresh 刷新容器，实例化单例，启动 Web Server，发布 Ready 事件。理解这条线，后面分析启动慢、Bean 没生效、配置没读取到、端口没起来，就能顺着阶段定位，而不是只盯最后一段异常。\n\n再往里看，启动链路还有一个很实用的判断方法：每个阶段都在改变“可见信息”。Environment 阶段决定配置可见性，BeanDefinition 阶段决定对象蓝图可见性，refresh 后半段决定实例可见性，Ready 事件之后才代表服务能力可见。排查 Bean 没出现时，先看定义有没有注册；排查配置没生效时，先看属性源顺序；排查接口不可访问时，再看 Web Server 是否真正启动。\n\n启动慢也可以沿这条线拆。配置文件读取慢，通常发生在环境准备；类扫描和条件判断慢，发生在定义加载；数据库连接、缓存预热、远程客户端初始化慢，发生在单例创建。不要把所有耗时都归因于框架本身，很多时候是业务 Bean 在初始化阶段做了太多外部 IO。一个稳定的工程，会把必要初始化、可延迟初始化和运行期预热分开处理。",
+  "scenes": [
+    [
+      "入口",
+      "run 不是直接启动服务",
+      "SpringApplication 先判断应用类型，再选择上下文实现。",
+      "flow",
+      [
+        "main",
+        "SpringApplication",
+        "Web 类型判断",
+        "Context 类型"
+      ]
+    ],
+    [
+      "环境",
+      "Environment 是配置视图",
+      "命令行、环境变量、配置文件和 Profile 会按优先级合并。",
+      "layers",
+      [
+        "命令行参数::最高优先级覆盖",
+        "环境变量::容器化部署常用",
+        "application.yml::项目默认配置",
+        "Profile::激活环境配置"
+      ]
+    ],
+    [
+      "上下文",
+      "Context 决定运行边界",
+      "Web 应用上下文不仅管理 Bean，也会挂接内嵌服务器。",
+      "compare",
+      [
+        "Generic Context::普通 Java 应用",
+        "Servlet Web Context::Tomcat 与 MVC",
+        "Reactive Context::Netty 与 WebFlux"
+      ],
+      "应用类型",
+      "上下文能力"
+    ],
+    [
+      "蓝图",
+      "先加载定义，再创建对象",
+      "配置类、扫描、Import 和自动配置都会落成 BeanDefinition。",
+      "flow",
+      [
+        "配置类",
+        "组件扫描",
+        "Import",
+        "条件判断",
+        "BeanDefinition"
+      ]
+    ],
+    [
+      "刷新",
+      "refresh 是启动骨架",
+      "准备工厂、执行扩展点、注册后处理器、创建单例 Bean。",
+      "layers",
+      [
+        "prepareBeanFactory::准备容器基础设施",
+        "invokeFactoryProcessors::修改 Bean 蓝图",
+        "registerPostProcessors::注册增强器",
+        "finishBeanFactoryInitialization::创建单例"
+      ]
+    ],
+    [
+      "实例化",
+      "单例 Bean 在后半段创建",
+      "非懒加载 Bean 会完成构造、注入、初始化和代理包装。",
+      "flow",
+      [
+        "构造",
+        "依赖注入",
+        "初始化",
+        "代理包装",
+        "就绪"
+      ]
+    ],
+    [
+      "Web",
+      "端口监听来自上下文刷新",
+      "内嵌服务器创建和启动，是 Web 上下文生命周期的一部分。",
+      "grid",
+      [
+        "Tomcat::Servlet 容器",
+        "DispatcherServlet::请求入口",
+        "Filter::链路前置处理",
+        "ServletContext::Web 运行环境"
+      ]
+    ],
+    [
+      "事件",
+      "启动事件串起阶段",
+      "事件适合观测和轻量扩展，不适合塞入重型业务逻辑。",
+      "code",
+      [
+        "Starting::启动刚开始",
+        "EnvironmentPrepared::配置视图完成",
+        "Started::容器已刷新",
+        "Ready::可以接收流量"
+      ]
+    ],
+    [
+      "失败",
+      "启动失败也要收尾",
+      "FailureAnalyzer 给出可读原因，上下文关闭会释放已创建资源。",
+      "grid",
+      [
+        "配置缺失::绑定或校验失败",
+        "端口占用::WebServer 启动失败",
+        "Bean 冲突::候选对象不唯一",
+        "关闭上下文::销毁已创建 Bean"
+      ]
+    ],
+    [
+      "总结",
+      "按阶段定位问题",
+      "启动链路清楚后，慢启动和配置问题都能拆到具体环节。",
+      "flow",
+      [
+        "类型",
+        "环境",
+        "定义",
+        "刷新",
+        "就绪"
+      ]
+    ]
+  ]
+}

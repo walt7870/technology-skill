@@ -1,0 +1,1 @@
+对 UserApplication.class，加载器先判断它是否适合注册。然后调用注解定义读取器的 register 方法。读取器进入 doRegisterBean，创建 AnnotatedGenericBeanDefinition。这份定义保留了主类以及它的注解元数据。ConditionEvaluator 会判断条件是否要求跳过。随后解析作用域，生成 Bean 名称，并处理 Lazy、Primary 等通用注解。到这里仍然只有元数据和定义对象。构造方法没有被调用，UserApplication 实例也没有产生。

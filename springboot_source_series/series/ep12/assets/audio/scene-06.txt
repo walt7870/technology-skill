@@ -1,0 +1,1 @@
+用户可以从三个入口排除自动配置。第一个是 EnableAutoConfiguration 的 exclude 属性。第二个是 excludeName 属性。第三个是 spring.autoconfigure.exclude 配置项。Boot 会把它们合并成一个集合。四点一版本还会经过 AutoConfigurationReplacements。它把迁移前的旧类名映射到新的自动配置类名。这既兼容旧排除配置，也让后面的排序引用保持一致。如果某个排除类确实存在，却根本不在候选清单中，默认处理会报告无效排除。这样可以避免拼写或理解错误被悄悄忽略。

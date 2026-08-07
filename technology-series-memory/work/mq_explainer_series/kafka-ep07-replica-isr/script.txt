@@ -1,0 +1,1 @@
+Kafka 的可靠性靠副本机制。每个 Partition 有一个 Leader 和多个 Follower，客户端读写 Leader，Follower 从 Leader 拉取数据。ISR 是跟得上的副本集合，也就是 In Sync Replicas。acks 为 all 时，Leader 通常要等 ISR 中足够副本确认后才返回成功。高水位 High Watermark 表示已经被安全复制、消费者可以看到的位置。Leader 后面可能还有尚未复制完成的数据，不能随便暴露给消费者。理解 ISR 和高水位，就能理解 Kafka 为什么既能高吞吐，又能控制故障时的数据一致性边界。

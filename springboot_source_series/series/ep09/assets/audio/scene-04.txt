@@ -1,0 +1,1 @@
+接下来，prepareBeanFactory 直接加入 ApplicationContextAwareProcessor。它不等后面从 BeanDefinition 创建，而是作为现成的 BeanPostProcessor 进入处理器列表。每个 Bean 初始化前，处理器检查它是否实现 Aware。源码先回调 EnvironmentAware 和 EmbeddedValueResolverAware。随后处理资源、事件与消息接口。最后处理 ApplicationStartupAware 和 ApplicationContextAware。实现这些接口，表示对象主动声明需要容器基础设施，不是普通字段自动注入。

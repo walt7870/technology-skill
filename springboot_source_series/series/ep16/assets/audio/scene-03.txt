@@ -1,0 +1,1 @@
+PostProcessorRegistrationDelegate 先按类型取得所有处理器名称。实现 PriorityOrdered 的处理器先实例化、排序并注册。实现 Ordered 的排在下一批。没有顺序接口的处理器随后注册。内部处理器还会统一排序，并重新登记到链尾。这里的内部类型叫 MergedBeanDefinitionPostProcessor。ApplicationListenerDetector 最后加入。源码特意保留多轮扫描，避免提前实例化错误的一批处理器。直接向 BeanFactory 编程式添加时，只看注册次序，不重新解释这些排序接口。

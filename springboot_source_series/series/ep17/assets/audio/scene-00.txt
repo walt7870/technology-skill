@@ -1,0 +1,1 @@
+假设 UserService 的 save 方法需要日志或事务增强。Spring 不必把这些代码复制进 UserService。容器可以保留原始目标对象，再创建一个代理对象。其他 Bean 注入 UserService 时拿到代理。调用先进入代理，再由代理决定执行哪些增强，最后才进入目标方法。所以理解 AOP 的第一步，是区分负责业务的 target 和容器对外暴露的 proxy。

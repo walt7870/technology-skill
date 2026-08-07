@@ -1,0 +1,1 @@
+接下来把“Status、Conditions 与 observedGeneration”放进实验。Status 用 Conditions、Reason、Message 和 observedGeneration 表达当前观察，不能只给一个无法解释的 phase。 本集实验是：定义 AppRelease CRD，验证未知字段裁剪、CEL 规则、status 与 scale 子资源。实验必须包含正常基线、一次可控故障和恢复阶段，并固定组件版本。目标不是截图证明命令跑过，而是让每个状态变化都能对应到一个明确组件和一次明确决策。 验证这一段时，还要记录本层输入、输出和等待时间，避免只凭最终结果判断。

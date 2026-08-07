@@ -1,0 +1,1 @@
+三个项目都只有一段常见的 main 方法，也都调用 SpringApplication.run。第一个只做定时任务，不引入 Web 框架。第二个加入 Spring MVC 和 Tomcat。第三个使用 WebFlux 与 Reactor Netty。启动以后，第一个没有 WebServer，后两个却会创建不同的服务器和上下文。差别不在 main 方法，而在类路径、应用类型和上下文工厂。Spring Boot 必须先判断应用准备采用哪种运行模型，再创建能承载这套模型的 ApplicationContext。

@@ -1,0 +1,3 @@
+排查 GPU 推理时，同时看 GPU 利用率、显存、batch_size、queue_wait_ms 和 P95 延迟。
+如果利用率低但队列长，可能是 batcher 或 CPU 预处理卡住。
+如果显存接近满载，先降 batch 或减少模型副本。

@@ -1,0 +1,505 @@
+{
+  "episode": {
+    "id": "ep04",
+    "number": 4,
+    "title": "MTU、MSS、分片与路径 MTU",
+    "subtitle": "解释为什么小包正常，大包却可能卡住"
+  },
+  "scenes": [
+    {
+      "kicker": "尺寸边界",
+      "heading": "每段链路都对单个帧或数据包设有大小上限",
+      "summary": "最小路径 MTU 决定端到端无需分片的最大 IP 包",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "主机 MTU 1500",
+          "隧道 MTU 1450",
+          "公网 MTU 1500",
+          "路径上限 1450"
+        ],
+        "active": 1,
+        "note": ""
+      },
+      "text": "MTU 表示链路可以承载的最大网络层数据包。端到端路径由多段链路组成，真正有效的上限是其中最小值。隧道、VPN 和云网络会增加额外头部，常把可用 MTU 降低。小请求可以正常通过，而大响应卡住，往往就是尺寸边界没有被正确发现。",
+      "index": 0,
+      "start": 0,
+      "end": 26.808,
+      "duration": 26.808
+    },
+    {
+      "kicker": "以太网 MTU",
+      "heading": "常见 1500 指 IP 包大小，不包含完整 Ethernet 开销",
+      "summary": "帧头、FCS、前导码和帧间隙仍会消耗链路时间",
+      "visual": {
+        "type": "formula",
+        "label": "常见 Ethernet 路径",
+        "expression": "IP packet ≤ 1500 bytes",
+        "factors": [
+          [
+            "Ethernet payload",
+            "46-1500"
+          ],
+          [
+            "Ethernet header",
+            "14 bytes"
+          ],
+          [
+            "FCS",
+            "4 bytes"
+          ],
+          [
+            "VLAN tag",
+            "+4 bytes"
+          ]
+        ]
+      },
+      "text": "普通以太网接口常配置一千五百字节 MTU。这通常限制帧 Payload 中的 IP 包，不代表线上只发送一千五百字节。以太网头、可选 VLAN 标签、FCS、前导码和帧间隙都属于额外开销。计算吞吐时，需要区分应用载荷、IP 包大小和真实线路占用。",
+      "index": 1,
+      "start": 26.988,
+      "end": 54.132,
+      "duration": 27.144
+    },
+    {
+      "kicker": "TCP MSS",
+      "heading": "TCP 用 MSS 限制单个 Segment 中的字节流载荷",
+      "summary": "握手通告值根据本地 MTU 扣除 IP 与 TCP 基础头部",
+      "visual": {
+        "type": "packet",
+        "title": "TCP SYN Option",
+        "fields": [
+          [
+            "IPv4 MTU",
+            "1500"
+          ],
+          [
+            "IPv4 header",
+            "20"
+          ],
+          [
+            "TCP header",
+            "20"
+          ],
+          [
+            "Advertised MSS",
+            "1460"
+          ]
+        ],
+        "state": ""
+      },
+      "text": "MSS 只描述 TCP Payload，不包括 IP 与 TCP 头。双方在 SYN 中通告自己愿意接收的最大 Segment。IPv4 常见值是一千四百六十，IPv6 常见基础值是一千四百四十，但选项、隧道和实际接口会改变结果。MSS 约束对端发送，不等于本机每次 send 的大小。",
+      "index": 2,
+      "start": 54.312,
+      "end": 82.536,
+      "duration": 28.224
+    },
+    {
+      "kicker": "IPv4 分片",
+      "heading": "路由器可能把过大的 IPv4 包拆成多个 Fragment",
+      "summary": "目的端依据 Identification、Offset 和 MF 标志重组",
+      "visual": {
+        "type": "packet",
+        "title": "IPv4 Fragment",
+        "fields": [
+          [
+            "Identification",
+            "same for fragments"
+          ],
+          [
+            "Flags",
+            "DF / MF"
+          ],
+          [
+            "Fragment Offset",
+            "8-byte units"
+          ],
+          [
+            "Reassembly",
+            "destination host"
+          ]
+        ],
+        "state": ""
+      },
+      "text": "IPv4 包超过出口 MTU 且没有设置 DF 时，路由器可以分片。每个分片拥有自己的 IP 头，并共享 Identification。任何一个分片丢失，通常都会让整个原始包无法重组。分片增加处理成本，也让防火墙和负载均衡更难观察传输层字段，因此现代网络更依赖路径 MTU 发现。",
+      "index": 3,
+      "start": 82.716,
+      "end": 112.644,
+      "duration": 29.928
+    },
+    {
+      "kicker": "路径发现",
+      "heading": "PMTUD 通过不可分片包和 ICMP 反馈学习路径上限",
+      "summary": "发送端逐步降低包大小，避免中间路由器分片",
+      "visual": {
+        "type": "sequence",
+        "actors": [
+          "发送端",
+          "小 MTU 路由器",
+          "接收端"
+        ],
+        "messages": [
+          [
+            0,
+            1,
+            "DF=1 的大包"
+          ],
+          [
+            1,
+            0,
+            "ICMP Fragmentation Needed"
+          ],
+          [
+            0,
+            2,
+            "按更小尺寸重发"
+          ]
+        ],
+        "focus": 1
+      },
+      "text": "发送端设置不分片标志，若某台路由器发现包太大，就丢弃并返回 ICMP Fragmentation Needed，通常还会携带可接受 MTU。发送端据此调整路径 MTU。IPv6 路由器不会替主机分片，主机必须处理 Packet Too Big 消息并自行决定发送尺寸。",
+      "index": 4,
+      "start": 112.824,
+      "end": 136.584,
+      "duration": 23.76
+    },
+    {
+      "kicker": "PMTU 黑洞",
+      "heading": "屏蔽关键 ICMP 会让发送端无法获知包太大",
+      "summary": "握手和小数据成功，大数据却反复重传",
+      "visual": {
+        "type": "compare",
+        "left": [
+          "正常反馈：收到 Packet Too Big",
+          "发送端：降低 Segment 尺寸",
+          "结果：连接继续传输"
+        ],
+        "right": [
+          "ICMP 被屏蔽：大包静默丢弃",
+          "发送端：持续重传同类大包",
+          "结果：页面或 TLS 卡住"
+        ]
+      },
+      "text": "网络设备若无差别屏蔽 ICMP，路径 MTU 发现可能失效。TCP 三次握手报文很小，所以连接能够建立；开始传输证书或响应正文后，大 Segment 被静默丢弃，表现为卡顿和重传。解决方向是允许必要 ICMP、修正隧道 MTU，或在边界实施合理 MSS Clamping。",
+      "index": 5,
+      "start": 136.764,
+      "end": 163.932,
+      "duration": 27.168
+    },
+    {
+      "kicker": "巨型帧",
+      "heading": "Jumbo Frame 可以降低包率，但要求整条受控路径一致",
+      "summary": "局部启用九千 MTU 会制造难定位的不兼容",
+      "visual": {
+        "type": "cards",
+        "items": [
+          [
+            "优势",
+            "相同吞吐需要更少数据包"
+          ],
+          [
+            "成本",
+            "单包排队和丢失影响更大"
+          ],
+          [
+            "前提",
+            "网卡、交换机和主机一致"
+          ],
+          [
+            "场景",
+            "存储或数据中心受控网络"
+          ]
+        ],
+        "active": 0,
+        "note": ""
+      },
+      "text": "巨型帧常把 MTU 提升到约九千字节，能减少每字节头部和每秒包处理次数。但只在一部分设备启用，会导致无法转发或隐式分片。它更适合边界清晰、设备统一的数据中心网络。互联网应用不能假设公网支持巨型帧，应依赖标准路径发现。",
+      "index": 6,
+      "start": 164.112,
+      "end": 190.296,
+      "duration": 26.184
+    },
+    {
+      "kicker": "验证方法",
+      "heading": "用禁止分片的 Ping 和抓包定位真实路径上限",
+      "summary": "逐步调整载荷，并把 IP 与 ICMP 头部计入计算",
+      "visual": {
+        "type": "formula",
+        "label": "IPv4 ping 载荷",
+        "expression": "payload + 8 ICMP + 20 IPv4 = packet size",
+        "factors": [
+          [
+            "1472 payload",
+            "1500-byte IPv4 packet"
+          ],
+          [
+            "-D / DF",
+            "禁止分片"
+          ],
+          [
+            "tracepath",
+            "估算 path MTU"
+          ],
+          [
+            "tcpdump",
+            "观察 ICMP 与重传"
+          ]
+        ]
+      },
+      "text": "不同系统的 Ping 参数含义不同，测试时要确认指定的是 ICMP Payload 还是完整包。IPv4 下，一千四百七十二字节 Payload 加八字节 ICMP 和二十字节 IP 头，正好形成一千五百字节包。配合 tracepath 与抓包，可以确认在哪一跳收到尺寸反馈。",
+      "code": "ping -D -s 1472 203.0.113.20\ntracepath 203.0.113.20\nsudo tcpdump -nn 'icmp or icmp6'",
+      "index": 7,
+      "start": 190.476,
+      "end": 214.716,
+      "duration": 24.24
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 4.927,
+      "text": "MTU 表示链路可以承载的最大网络层数据包。",
+      "lines": [
+        "MTU 表示链路可以承载的最大网络层数据包。"
+      ]
+    },
+    {
+      "start": 4.927,
+      "end": 11.904,
+      "text": "端到端路径由多段链路组成，真正有效的上限是其中最小值。",
+      "lines": [
+        "端到端路径由多段链路组成，真正有效的上限是其中最小值。"
+      ]
+    },
+    {
+      "start": 11.904,
+      "end": 18.473,
+      "text": "隧道、VPN 和云网络会增加额外头部，常把可用 MTU 降低。",
+      "lines": [
+        "隧道、VPN 和云网络会增加额外头部，常把可用 MTU 降低。"
+      ]
+    },
+    {
+      "start": 18.473,
+      "end": 26.744,
+      "text": "小请求可以正常通过，而大响应卡住，往往就是尺寸边界没有被正确发现。",
+      "lines": [
+        "小请求可以正常通过，而大响应卡住，往往就是尺寸边界没有被正确发现。"
+      ]
+    },
+    {
+      "start": 27.038,
+      "end": 32.162,
+      "text": "普通以太网接口常配置一千五百字节 MTU。",
+      "lines": [
+        "普通以太网接口常配置一千五百字节 MTU。"
+      ]
+    },
+    {
+      "start": 32.162,
+      "end": 38.703,
+      "text": "这通常限制帧 Payload 中的 IP 包，不代表线上只发送一千五百字节。",
+      "lines": [
+        "这通常限制帧 Payload 中的 IP 包，",
+        "不代表线上只发送一千五百字节。"
+      ]
+    },
+    {
+      "start": 38.703,
+      "end": 46.566,
+      "text": "以太网头、可选 VLAN 标签、FCS、前导码和帧间隙都属于额外开销。",
+      "lines": [
+        "以太网头、可选 VLAN 标签、FCS、前导码和帧间隙都属于额外开销。"
+      ]
+    },
+    {
+      "start": 46.566,
+      "end": 54.066,
+      "text": "计算吞吐时，需要区分应用载荷、IP 包大小和真实线路占用。",
+      "lines": [
+        "计算吞吐时，需要区分应用载荷、IP 包大小和真实线路占用。"
+      ]
+    },
+    {
+      "start": 54.362,
+      "end": 59.907,
+      "text": "MSS 只描述 TCP Payload，不包括 IP 与 TCP 头。",
+      "lines": [
+        "MSS 只描述 TCP Payload，不包括 IP 与 TCP 头。"
+      ]
+    },
+    {
+      "start": 59.907,
+      "end": 65.14,
+      "text": "双方在 SYN 中通告自己愿意接收的最大 Segment。",
+      "lines": [
+        "双方在 SYN 中通告自己愿意接收的最大 Segment。"
+      ]
+    },
+    {
+      "start": 65.14,
+      "end": 76.942,
+      "text": "IPv4 常见值是一千四百六十，IPv6 常见基础值是一千四百四十，但选项、隧道和实际接口会改变结果。",
+      "lines": [
+        "IPv4 常见值是一千四百六十，IPv6 常见基础值是一千四百四十，",
+        "但选项、隧道和实际接口会改变结果。"
+      ]
+    },
+    {
+      "start": 76.942,
+      "end": 82.466,
+      "text": "MSS 约束对端发送，不等于本机每次 send 的大小。",
+      "lines": [
+        "MSS 约束对端发送，不等于本机每次 send 的大小。"
+      ]
+    },
+    {
+      "start": 82.766,
+      "end": 89.343,
+      "text": "IPv4 包超过出口 MTU 且没有设置 DF 时，路由器可以分片。",
+      "lines": [
+        "IPv4 包超过出口 MTU 且没有设置 DF 时，路由器可以分片。"
+      ]
+    },
+    {
+      "start": 89.343,
+      "end": 94.663,
+      "text": "每个分片拥有自己的 IP 头，并共享 Identification。",
+      "lines": [
+        "每个分片拥有自己的 IP 头，并共享 Identification。"
+      ]
+    },
+    {
+      "start": 94.663,
+      "end": 100.87,
+      "text": "任何一个分片丢失，通常都会让整个原始包无法重组。",
+      "lines": [
+        "任何一个分片丢失，通常都会让整个原始包无法重组。"
+      ]
+    },
+    {
+      "start": 100.87,
+      "end": 112.585,
+      "text": "分片增加处理成本，也让防火墙和负载均衡更难观察传输层字段，因此现代网络更依赖路径 MTU 发现。",
+      "lines": [
+        "分片增加处理成本，也让防火墙和负载均衡更难观察传输层字段，",
+        "因此现代网络更依赖路径 MTU 发现。"
+      ]
+    },
+    {
+      "start": 112.874,
+      "end": 124.51,
+      "text": "发送端设置不分片标志，若某台路由器发现包太大，就丢弃并返回 ICMP Fragmentation Needed，通常还会携带可接受 MTU。",
+      "lines": [
+        "发送端设置不分片标志，若某台路由器发现包太大，就丢弃并返回 ICMP",
+        "Fragmentation Needed，通常还会携带可接受 MTU。"
+      ]
+    },
+    {
+      "start": 124.51,
+      "end": 127.838,
+      "text": "发送端据此调整路径 MTU。",
+      "lines": [
+        "发送端据此调整路径 MTU。"
+      ]
+    },
+    {
+      "start": 127.838,
+      "end": 136.515,
+      "text": "IPv6 路由器不会替主机分片，主机必须处理 Packet Too Big 消息并自行决定发送尺寸。",
+      "lines": [
+        "IPv6 路由器不会替主机分片，主机必须处理 Packet Too",
+        "Big 消息并自行决定发送尺寸。"
+      ]
+    },
+    {
+      "start": 136.814,
+      "end": 142.839,
+      "text": "网络设备若无差别屏蔽 ICMP，路径 MTU 发现可能失效。",
+      "lines": [
+        "网络设备若无差别屏蔽 ICMP，路径 MTU 发现可能失效。"
+      ]
+    },
+    {
+      "start": 142.839,
+      "end": 155.136,
+      "text": "TCP 三次握手报文很小，所以连接能够建立；开始传输证书或响应正文后，大 Segment 被静默丢弃，表现为卡顿和重传。",
+      "lines": [
+        "TCP 三次握手报文很小，所以连接能够建立；开始传输证书或响应正文后，",
+        "大 Segment 被静默丢弃，表现为卡顿和重传。"
+      ]
+    },
+    {
+      "start": 155.136,
+      "end": 163.871,
+      "text": "解决方向是允许必要 ICMP、修正隧道 MTU，或在边界实施合理 MSS Clamping。",
+      "lines": [
+        "解决方向是允许必要 ICMP、修正隧道 MTU，或在边界实施合理",
+        "MSS Clamping。"
+      ]
+    },
+    {
+      "start": 164.162,
+      "end": 172.106,
+      "text": "巨型帧常把 MTU 提升到约九千字节，能减少每字节头部和每秒包处理次数。",
+      "lines": [
+        "巨型帧常把 MTU 提升到约九千字节，能减少每字节头部和每秒包处理次数。"
+      ]
+    },
+    {
+      "start": 172.106,
+      "end": 178.109,
+      "text": "但只在一部分设备启用，会导致无法转发或隐式分片。",
+      "lines": [
+        "但只在一部分设备启用，会导致无法转发或隐式分片。"
+      ]
+    },
+    {
+      "start": 178.109,
+      "end": 183.356,
+      "text": "它更适合边界清晰、设备统一的数据中心网络。",
+      "lines": [
+        "它更适合边界清晰、设备统一的数据中心网络。"
+      ]
+    },
+    {
+      "start": 183.356,
+      "end": 190.245,
+      "text": "互联网应用不能假设公网支持巨型帧，应依赖标准路径发现。",
+      "lines": [
+        "互联网应用不能假设公网支持巨型帧，应依赖标准路径发现。"
+      ]
+    },
+    {
+      "start": 190.526,
+      "end": 198.121,
+      "text": "不同系统的 Ping 参数含义不同，测试时要确认指定的是 ICMP Payload 还是完整包。",
+      "lines": [
+        "不同系统的 Ping 参数含义不同，测试时要确认指定的是 ICMP",
+        "Payload 还是完整包。"
+      ]
+    },
+    {
+      "start": 198.121,
+      "end": 208.179,
+      "text": "IPv4 下，一千四百七十二字节 Payload 加八字节 ICMP 和二十字节 IP 头，正好形成一千五百字节包。",
+      "lines": [
+        "IPv4 下，一千四百七十二字节 Payload 加八字节 ICMP",
+        "和二十字节 IP 头，正好形成一千五百字节包。"
+      ]
+    },
+    {
+      "start": 208.179,
+      "end": 214.662,
+      "text": "配合 tracepath 与抓包，可以确认在哪一跳收到尺寸反馈。",
+      "lines": [
+        "配合 tracepath 与抓包，可以确认在哪一跳收到尺寸反馈。"
+      ]
+    }
+  ],
+  "duration": 214.716,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

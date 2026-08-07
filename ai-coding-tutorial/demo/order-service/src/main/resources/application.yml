@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: spring-blog-examples
+
+orders:
+  currency: CNY
+  max-amount: 10000.00
+
+payment:
+  base-url: https://pay.example.com
+  connect-timeout: 1s
+  read-timeout: 3s
+  max-attempts: 2

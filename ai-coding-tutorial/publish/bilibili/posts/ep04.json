@@ -1,0 +1,24 @@
+{
+  "video": "/Users/niu/project/AI/技术科普/ai-coding-tutorial/video/ep04/output/vibe-agentic-spec-driven.mp4",
+  "cover": "/Users/niu/project/AI/技术科普/ai-coding-tutorial/video/ep04/output/covers/cover-01.png",
+  "title": "Vibe、Agentic 与 Spec-Driven：AI 编程到底该用哪种方法",
+  "description": "本视频含 AI 辅助生成内容，旁白为合成语音。\n\n三种方法不是互相淘汰，而是分别处理价值探索、已知目标执行和多人决策对齐。\n\n你会看到：\n• Vibe、Agentic、Spec-Driven 各自解决什么\n• 风险与歧义怎样决定流程强度\n• 原型进入生产必须补什么\n• 怎样为不同阶段重新定义完成\n\nAI 编程深度系列持续更新：不追逐神奇 Prompt，重点讨论任务契约、上下文、工具、权限、验证和工程责任。",
+  "dynamic": "Vibe、Agentic 与 Spec-Driven：AI 编程到底该用哪种方法\n用工程证据讨论 AI 编程，不把生成代码等同于完成。",
+  "tags": [
+    "AI编程",
+    "人工智能",
+    "软件工程",
+    "程序员",
+    "VibeCoding",
+    "SpecDriven",
+    "CodingAgent",
+    "产品开发",
+    "软件架构"
+  ],
+  "tid": 231,
+  "copyright": "original",
+  "source": "",
+  "no_reprint": 1,
+  "scheduled_at": "2026-07-24 13:18:00",
+  "dtime": 1784870280
+}

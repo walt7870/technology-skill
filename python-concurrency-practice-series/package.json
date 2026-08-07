@@ -1,0 +1,31 @@
+{
+  "name": "python-concurrency-practice-series",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:assets": "node tools/build-preview-assets.mjs",
+    "check:alignment": "node tools/check-narration-visual-alignment.mjs",
+    "check:tokens": "node tools/check-english-token-wrapping.mjs",
+    "dev": "npx --yes hyperframes@0.7.54 preview",
+    "check": "npx --yes hyperframes@0.7.54 check --json",
+    "inspect": "npx --yes hyperframes@0.7.54 inspect --json --samples 22",
+    "render:draft": "npm run build:assets && npx --yes hyperframes@0.7.54 render --quality draft --output output/python-concurrency-first-half-preview.mp4",
+    "build:ep10": "node tools/build-ep10-assets.mjs",
+    "check:ep10": "npm run build:ep10 && node tools/prepare-ep10-check-dir.mjs && npx --yes hyperframes@0.7.54 check .hf-ep10 --json",
+    "inspect:ep10": "node tools/prepare-ep10-check-dir.mjs && npx --yes hyperframes@0.7.54 inspect .hf-ep10 --json --samples 22",
+    "render:ep10:draft": "npm run build:ep10 && node tools/prepare-ep10-check-dir.mjs && npx --yes hyperframes@0.7.54 render .hf-ep10 --quality draft --output output/ep10-producer-consumer-task-queue.mp4",
+    "build:episode": "node tools/build-episode-assets.mjs",
+    "check:episode": "node tools/build-episode-assets.mjs $npm_config_ep && node tools/prepare-episode-check-dir.mjs $npm_config_ep && npx --yes hyperframes@0.7.54 check .hf-$npm_config_ep --json",
+    "inspect:episode": "node tools/prepare-episode-check-dir.mjs $npm_config_ep && npx --yes hyperframes@0.7.54 inspect .hf-$npm_config_ep --json --samples 22",
+    "render:episode:draft": "node tools/build-episode-assets.mjs $npm_config_ep && node tools/prepare-episode-check-dir.mjs $npm_config_ep && npx --yes hyperframes@0.7.54 render .hf-$npm_config_ep --quality draft --output output/$npm_config_ep.mp4",
+    "contact:episode": "node tools/make-episode-contact-sheet.mjs $npm_config_ep",
+    "check:ep00": "node tools/build-episode-assets.mjs ep00 && node tools/prepare-episode-check-dir.mjs ep00 && npx --yes hyperframes@0.7.54 check .hf-ep00 --json",
+    "inspect:ep00": "node tools/prepare-episode-check-dir.mjs ep00 && npx --yes hyperframes@0.7.54 inspect .hf-ep00 --json --samples 22",
+    "render:ep00:draft": "node tools/build-episode-assets.mjs ep00 && node tools/prepare-episode-check-dir.mjs ep00 && npx --yes hyperframes@0.7.54 render .hf-ep00 --quality draft --output output/ep00.mp4",
+    "contact:ep00": "node tools/make-episode-contact-sheet.mjs ep00",
+    "check:ep01": "node tools/build-episode-assets.mjs ep01 && node tools/prepare-episode-check-dir.mjs ep01 && npx --yes hyperframes@0.7.54 check .hf-ep01 --json",
+    "inspect:ep01": "node tools/prepare-episode-check-dir.mjs ep01 && npx --yes hyperframes@0.7.54 inspect .hf-ep01 --json --samples 22",
+    "render:ep01:draft": "node tools/build-episode-assets.mjs ep01 && node tools/prepare-episode-check-dir.mjs ep01 && npx --yes hyperframes@0.7.54 render .hf-ep01 --quality draft --output output/ep01.mp4",
+    "contact:ep01": "node tools/make-episode-contact-sheet.mjs ep01"
+  }
+}

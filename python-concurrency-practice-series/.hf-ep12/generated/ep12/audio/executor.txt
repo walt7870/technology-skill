@@ -1,0 +1,3 @@
+处理阶段可以用 ThreadPoolExecutor。
+注意不要一次提交几十万个 Future，而是按批次提交，配合 as_completed 逐个收敛结果。
+每个结果都写进状态表，批次完成后落盘。

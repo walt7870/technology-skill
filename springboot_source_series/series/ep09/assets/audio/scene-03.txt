@@ -1,0 +1,1 @@
+这里有两个常见误读。第一，StandardBeanExpressionResolver 主要处理井号大括号形式的 Spring EL。美元大括号占位符不是这一行独自解决。BeanFactory 会先用 embedded value resolver 解析占位符，再把结果交给表达式解析器。占位符解析链通常由后面的工厂后处理阶段补入。第二，ResourceEditorRegistrar 只负责资源相关类型。它不代表通用 ConversionService 已经接管。finishBeanFactoryInitialization 还会查找名为 conversionService 的 Bean。

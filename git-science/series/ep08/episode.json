@@ -1,0 +1,167 @@
+{
+  "number": 8,
+  "title": "Remote、Fetch、Pull、Push 与 Refspec",
+  "chapters": [
+    "远程模型",
+    "获取对象",
+    "整合历史",
+    "发送更新"
+  ],
+  "scenes": [
+    {
+      "kicker": "远程模型",
+      "title": "remote 是一组地址与引用规则",
+      "text": "一个仓库可以配置多个远程，每个远程通常包含 fetch 地址、push 地址和 refspec。origin 只是 clone 常用的默认名称。远程服务器不会直接修改本地工作区，本地也不会自动拥有服务器刚产生的提交。",
+      "kind": "stack",
+      "items": [
+        "remote name",
+        "fetch URL",
+        "push URL",
+        "refspec"
+      ],
+      "points": [
+        "远程名称不是服务器类型",
+        "本地状态需要显式同步"
+      ]
+    },
+    {
+      "kicker": "远程跟踪引用",
+      "title": "origin/main 是上次获取到的远端位置",
+      "text": "refs/remotes/origin/main 是本地只读式跟踪引用，表示最近一次 fetch 后观察到的远端 main。它不是远程服务器的实时指针，也不是本地 main。网络另一端变化后，本地要再次 fetch 才能更新。",
+      "kind": "compare",
+      "items": [
+        "main：本地分支",
+        "origin/main：本地记录",
+        "远端 main：服务器状态"
+      ],
+      "points": [
+        "三个引用可能位于不同提交",
+        "先 fetch 再判断差异"
+      ]
+    },
+    {
+      "kicker": "Fetch",
+      "title": "先下载对象，再更新跟踪引用",
+      "text": "git fetch 与远端协商缺失对象，下载提交、树和内容，再按 refspec 更新远程跟踪引用。它不会自动合并到当前分支，因此适合先观察远程变化，再决定 merge、rebase 或保持不动。",
+      "kind": "flow",
+      "items": [
+        "协商缺失对象",
+        "下载 Pack",
+        "更新 origin/*",
+        "工作区不变"
+      ],
+      "points": [
+        "获取与整合分离",
+        "fetch 后用 log 比较历史"
+      ]
+    },
+    {
+      "kicker": "Ahead 与 Behind",
+      "title": "同步状态来自提交图可达关系",
+      "text": "本地分支比上游多出的提交是 ahead，缺少的是 behind；两边都有独立提交则已经分叉。数字不是文件数量，而是提交图关系。先查看 log --graph，再选择快进、merge 或 rebase。",
+      "kind": "graph",
+      "items": [
+        "共同祖先",
+        "local ahead 2",
+        "remote ahead 1",
+        "diverged"
+      ],
+      "points": [
+        "计数描述提交关系",
+        "分叉后不能直接快进"
+      ]
+    },
+    {
+      "kicker": "Pull",
+      "title": "pull 等于 fetch 加一种整合策略",
+      "text": "git pull 先 fetch，再根据配置或参数执行 merge、rebase，或者只允许 fast-forward。因为它同时做两步，结果依赖当前分支和配置。需要精确理解历史时，可以分开执行 fetch 和整合命令。",
+      "kind": "flow",
+      "items": [
+        "fetch",
+        "merge / rebase / ff-only",
+        "更新当前分支"
+      ],
+      "points": [
+        "明确团队默认策略",
+        "不要把 pull 当成普通下载"
+      ]
+    },
+    {
+      "kicker": "上游分支",
+      "title": "Tracking 关系提供默认同步目标",
+      "text": "本地分支的 upstream 通常指向某个远程跟踪分支。它让 status 能显示 ahead 和 behind，也让 pull 和无参数 push 知道默认目标。git branch -vv 可以查看关系，push -u 可在首次推送时建立。",
+      "kind": "command",
+      "items": [
+        "branch -vv",
+        "push -u origin feature",
+        "@{upstream}"
+      ],
+      "points": [
+        "上游关系存储在本地配置",
+        "分支名相同也不代表已建立关系"
+      ]
+    },
+    {
+      "kicker": "Push",
+      "title": "发送对象后请求更新远端引用",
+      "text": "push 会把远端缺少的对象发送出去，再请求把目标引用从旧值更新为新值。服务器可以通过非快进检查、权限和 Hook 拒绝更新。上传对象成功不等于引用一定更新成功。",
+      "kind": "flow",
+      "items": [
+        "发送对象",
+        "校验旧引用",
+        "更新远端 ref",
+        "服务器策略"
+      ],
+      "points": [
+        "引用更新是独立步骤",
+        "失败后重新 fetch 判断远端变化"
+      ]
+    },
+    {
+      "kicker": "Refspec",
+      "title": "Refspec 描述源引用到目标引用的映射",
+      "text": "fetch refspec 常把 refs/heads 下的远端分支映射到 refs/remotes/origin；push refspec 指定本地哪个引用更新远端哪个引用。加号表示允许非快进，使用前必须理解覆盖风险。",
+      "kind": "compare",
+      "items": [
+        "fetch: remote heads → origin/*",
+        "push: local ref → remote ref"
+      ],
+      "points": [
+        "映射不只依赖同名分支",
+        "强制标记扩大覆盖范围"
+      ]
+    },
+    {
+      "kicker": "删除与强推",
+      "title": "删除远端分支也是更新引用",
+      "text": "push origin --delete feature 请求删除远端引用，并不会自动删除其他人的本地分支。改写远端功能分支时优先 force-with-lease，它会检查远端仍是预期旧值，但仍应在团队约定允许的范围内使用。",
+      "kind": "warning",
+      "items": [
+        "--delete",
+        "--force-with-lease",
+        "受保护分支"
+      ],
+      "points": [
+        "远端删除不会清理所有副本",
+        "强推前确认引用所有者"
+      ]
+    },
+    {
+      "kicker": "同步闭环",
+      "title": "获取、比较、整合、发送四步分开理解",
+      "text": "稳定协作流程是先 fetch，查看本地、上游和远程跟踪引用，再选择 merge 或 rebase，运行测试后 push。出现拒绝时不要立即 force，而应重新获取远端状态，确认是否有人已经提交。",
+      "kind": "cycle",
+      "items": [
+        "fetch",
+        "compare",
+        "integrate",
+        "test",
+        "push"
+      ],
+      "points": [
+        "先观察再更新",
+        "拒绝通常是在保护新历史"
+      ]
+    }
+  ]
+}

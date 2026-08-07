@@ -1,0 +1,913 @@
+{
+  "episode": {
+    "id": "ep05",
+    "number": 5,
+    "title": "application.yml 加载源码",
+    "subtitle": "看懂配置位置、Profile 与覆盖顺序如何共同决定最终结果",
+    "coverTitle": "Spring Boot 怎样找到配置文件",
+    "coverSubtitle": "application.yml 加载全流程"
+  },
+  "sourceBaseline": {
+    "springBoot": "4.1.0",
+    "springFramework": "7.0.8",
+    "java": "25"
+  },
+  "scenes": [
+    {
+      "kicker": "一个配置，三个答案",
+      "heading": "包内、外部目录和 prod 文件都写了端口，最后谁生效",
+      "summary": "先用一个能运行验证的问题，建立本集要解释的配置合并链路",
+      "visual": {
+        "type": "property",
+        "sources": [
+          "./config/application-prod.yml: 8088",
+          "./config/application.yml: 9090",
+          "classpath:/application.yml: 8080"
+        ],
+        "active": 0
+      },
+      "text": "一个已经打包的应用，包内 application.yml 把端口写成八零八零。部署时，外部 config 目录又放了一份 application.yml，端口是九零九零。启动参数还激活了 prod，外部 application-prod.yml 写着八零八八。最终应用会监听八零八八。这个结果不是碰巧读到了最后一个文件。Spring Boot 会先确定去哪里找，再把位置解析成资源，把资源读成配置来源，最后根据 Profile 和优先级合并。今天我们就把这条完整链路走一遍。",
+      "index": 0,
+      "start": 0,
+      "end": 43.296,
+      "duration": 43.296
+    },
+    {
+      "kicker": "先看全局模型",
+      "heading": "Config Data 不是一次读文件，而是一条四层转换管线",
+      "summary": "位置描述去哪里找，资源代表候选文件，文档带激活条件，最终才进入配置栈",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "Location",
+          "Resource",
+          "Document",
+          "PropertySource",
+          "Environment"
+        ],
+        "active": 0
+      },
+      "text": "先记住一个全局模型。Location 是位置描述，例如 classpath 根目录或当前目录下的 config。Resolver 可以理解为位置解析器，它把位置展开成具体 Resource，也就是候选配置资源。Loader 再读取资源。一个 YAML 文件还可能包含多个文档，每个文档都能带激活条件。只有当前条件成立的文档，才会成为有效 PropertySource，进入 Environment。于是，所谓加载 application.yml，实际是位置、资源、文档、配置来源四层连续转换。",
+      "index": 1,
+      "start": 43.516,
+      "end": 87.652,
+      "duration": 44.136
+    },
+    {
+      "kicker": "入口接回 EP04",
+      "heading": "ConfigDataEnvironmentPostProcessor 在容器创建前接管配置文件加载",
+      "summary": "environmentPrepared 阶段调用 processAndApply，完成后才继续创建 ApplicationContext",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "environmentPrepared",
+          "ConfigData EP",
+          "processAndApply",
+          "Environment updated",
+          "create context"
+        ],
+        "active": 2
+      },
+      "text": "上一集已经看到，environmentPrepared 事件会触发一组环境后处理器。其中，关键的 Config Data 后处理器专门负责配置文件。它创建 ConfigDataEnvironment，然后调用 processAndApply。这个方法结束时，application 配置和 Profile 已经写回 Environment。之后，SpringApplication 才会继续绑定 spring.main，并创建 ApplicationContext。这个时序很关键。配置文件之所以能影响日志、上下文类型和 Bean 创建，是因为它们在正式容器出现之前就已经加载完成。",
+      "index": 2,
+      "start": 87.872,
+      "end": 133.016,
+      "duration": 45.144
+    },
+    {
+      "kicker": "源码主链",
+      "heading": "processAndApply 分四段处理，Profile 在中途确定而不是预先写死",
+      "summary": "先处理初始导入，再建立激活上下文，随后补全 Profile 资源并统一应用",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "INITIAL",
+            "processInitial",
+            "initial imports"
+          ],
+          [
+            "ACTIVATION",
+            "createActivationContext",
+            "without profiles"
+          ],
+          [
+            "PROFILES",
+            "deduce active/include",
+            "profile imports"
+          ],
+          [
+            "APPLY",
+            "active contributors",
+            "set profiles"
+          ]
+        ],
+        "active": 2
+      },
+      "text": "Spring Boot 四点一的 processAndApply 可以压缩成四段。第一段处理初始导入，让基础配置先进入贡献者集合。第二段创建激活上下文，并在尚未确定完整 Profile 时处理普通资源。第三段从已有环境和配置文档中推导 active、include 等 Profile。然后带着这些 Profile 再处理一次导入，补上 application-prod 这类资源。第四段跳过未激活文档，把有效 PropertySource 应用到 Environment。最后再设置默认 Profile 和活动 Profile。Profile 是在加载过程中逐步确定的，不是进方法前就全部写死。",
+      "index": 3,
+      "start": 133.236,
+      "end": 183.924,
+      "duration": 50.688
+    },
+    {
+      "kicker": "默认搜索位置",
+      "heading": "默认位置先看包内，再看当前目录和 config 外部目录",
+      "summary": "后处理的外部位置拥有更高配置优先级，适合部署时覆盖包内默认值",
+      "visual": {
+        "type": "layers",
+        "layers": [
+          [
+            "PACKAGED",
+            "classpath:/ · classpath:/config/"
+          ],
+          [
+            "EXTERNAL",
+            "file:./ · file:./config/ · config 下的一级子目录"
+          ]
+        ],
+        "active": 1
+      },
+      "text": "如果没有显式指定位置，源码里的默认搜索位置分成两组。第一组是包内的 classpath 根目录和 classpath config 目录。第二组是应用当前目录、当前目录下的 config，以及 config 下面的一级子目录。后面的外部位置可以覆盖前面的包内位置，所以 jar 里可以保存通用默认值，部署机器再用外部文件修改。所有默认位置都带 optional，文件不存在时不会让应用直接失败。config 星号目录则方便把数据库、消息队列等配置分开放置。",
+      "index": 4,
+      "start": 184.144,
+      "end": 228.736,
+      "duration": 44.592
+    },
+    {
+      "kicker": "改名与改位置",
+      "heading": "name 改文件名，location 替换默认位置，additional-location 追加位置",
+      "summary": "三个早期参数职责不同，配错 location 可能让默认 application 文件完全退出搜索范围",
+      "visual": {
+        "type": "evidence",
+        "items": [
+          [
+            "spring.config.name",
+            "application → myapp"
+          ],
+          [
+            "spring.config.location",
+            "替换默认位置"
+          ],
+          [
+            "spring.config.additional-location",
+            "保留默认位置并追加"
+          ],
+          [
+            "optional:",
+            "允许目标不存在"
+          ]
+        ]
+      },
+      "text": "默认文件名是 application。spring.config.name 可以把它改成其他名字。spring.config.location 更激进，它会替换整套默认搜索位置。如果只想保留默认位置并补充一个运维目录，应使用 spring.config.additional-location。位置前加 optional 冒号，表示缺失时继续启动。还要注意，这三个参数非常早就参与定位，应该通过环境变量、系统属性或命令行提供。把 spring.config.location 写进它本来要寻找的 application.yml，逻辑上已经太晚。",
+      "index": 5,
+      "start": 228.956,
+      "end": 272.876,
+      "duration": 43.92
+    },
+    {
+      "kicker": "职责拆分",
+      "heading": "Resolver 负责找到候选资源，Loader 负责把资源读成 PropertySource",
+      "summary": "位置扩展和文件解析分离，才允许标准文件与远程配置使用同一套导入流程",
+      "visual": {
+        "type": "sequence",
+        "actors": [
+          "ConfigDataImporter",
+          "LocationResolver",
+          "ConfigDataLoader",
+          "Environment"
+        ],
+        "messages": [
+          [
+            0,
+            1,
+            "resolve location"
+          ],
+          [
+            1,
+            0,
+            "resources"
+          ],
+          [
+            0,
+            2,
+            "load resource"
+          ],
+          [
+            2,
+            0,
+            "property sources"
+          ],
+          [
+            0,
+            3,
+            "apply active data"
+          ]
+        ],
+        "focus": 2
+      },
+      "text": "具体工作由两类扩展分开完成。位置解析器负责判断位置类型，并把一个位置解析成候选资源。标准实现会根据 application 这个文件名、支持的扩展名和当前 Profile，寻找 properties、XML、YAML 等资源。数据加载器只接收已经确定的资源。它再调用对应的文件加载器，把内容读成 PropertySource。这样拆分以后，classpath 文件、文件系统目录，甚至自定义的远程配置中心，都可以复用同一套导入和激活流程。",
+      "index": 6,
+      "start": 273.096,
+      "end": 316.368,
+      "duration": 43.272
+    },
+    {
+      "kicker": "Profile 与文档激活",
+      "heading": "普通文件先提供基础值，Profile 文件和激活文档再做定向覆盖",
+      "summary": "application-prod 与 on-profile 文档都依赖激活上下文，后出现的高优先级值覆盖基础值",
+      "visual": {
+        "type": "layers",
+        "layers": [
+          [
+            "application.yml",
+            "server.port: 8080 · 基础值"
+          ],
+          [
+            "external application.yml",
+            "server.port: 9090 · 外部覆盖"
+          ],
+          [
+            "application-prod.yml",
+            "server.port: 8088 · Profile 覆盖"
+          ],
+          [
+            "YAML document",
+            "spring.config.activate.on-profile: prod"
+          ]
+        ],
+        "active": 2
+      },
+      "text": "Profile 参与两种常见选择。第一种是文件名约定。激活 prod 后，解析器会在同一批位置寻找 application-prod。第二种是一个 YAML 中用三条横线分开的多个文档。文档可以声明 on-profile 激活条件。条件匹配当前 Profile 时，文档才生效。普通 application 文件提供基础值，Profile 专用文件通常覆盖同位置的普通文件。如果同时激活多个 Profile，后列出的 Profile 对同名属性优先。这里不是把所有文件简单拼起来，而是先判断文档是否激活，再按配置顺序形成最终栈。",
+      "index": 7,
+      "start": 316.588,
+      "end": 368.116,
+      "duration": 51.528
+    },
+    {
+      "kicker": "把结果算出来",
+      "heading": "三份端口配置依次进入栈，prod 的八零八八成为第一个命中值",
+      "summary": "用位置顺序、Profile 激活和 Environment 查询三步还原最终结果",
+      "visual": {
+        "type": "property",
+        "sources": [
+          "external application-prod.yml · 8088",
+          "external application.yml · 9090",
+          "packaged application.yml · 8080"
+        ],
+        "active": 0
+      },
+      "text": "现在回到开头的例子。包内 application.yml 先提供八零八零。外部 config 目录的 application.yml 处在更高优先级，覆盖成九零九零。prod 激活后，同一外部位置又加载 application-prod.yml，它再覆盖成八零八八。最终这些有效文档作为有序 PropertySource 写回 Environment。后续查询 server.port 时，从高优先级向下查找，第一个命中值就是八零八八。注意，如果命令行还传了 server.port，它仍会在 Config Data 之上继续覆盖这个结果。",
+      "index": 8,
+      "start": 368.336,
+      "end": 413.024,
+      "duration": 44.688
+    },
+    {
+      "kicker": "验证与回收",
+      "heading": "启动日志、配置来源和监听端口可以共同验证 Config Data 链路",
+      "summary": "从 processAndApply 到运行结果形成闭环，下一步进入 ApplicationContext 创建",
+      "visual": {
+        "type": "evidence",
+        "items": [
+          [
+            "源码",
+            "processAndApply 四段主链"
+          ],
+          [
+            "启动参数",
+            "--spring.profiles.active=prod"
+          ],
+          [
+            "Actuator env",
+            "定位属性来源"
+          ],
+          [
+            "运行端口",
+            "8088 LISTENING"
+          ]
+        ]
+      },
+      "text": "验证时不要只看文件内容。先确认启动参数确实激活 prod，再用调试日志观察 Config Data 的位置解析和加载记录。应用启用 Actuator 后，还可以通过 env 端点定位属性来自哪一层，并与实际监听端口交叉检查。到这里，application.yml 的完整路径已经闭合。先解析位置和加载资源，再判断文档激活，最后按优先级应用到 Environment。下一集继续沿启动主链前进。我们会看应用上下文工厂怎样选择并创建真正的 ApplicationContext。",
+      "index": 9,
+      "start": 413.244,
+      "end": 459.684,
+      "duration": 46.44
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 6.991,
+      "text": "一个已经打包的应用，包内 application.yml 把端口写成八零八零。",
+      "lines": [
+        "一个已经打包的应用，包内 application.yml",
+        "把端口写成八零八零。"
+      ]
+    },
+    {
+      "start": 6.991,
+      "end": 14.811,
+      "text": "部署时，外部 config 目录又放了一份 application.yml，端口是九零九零。",
+      "lines": [
+        "部署时，外部 config 目录又放了一份",
+        "application.yml，端口是九零九零。"
+      ]
+    },
+    {
+      "start": 14.811,
+      "end": 21.322,
+      "text": "启动参数还激活了 prod，外部 application-prod.yml 写着八零八八。",
+      "lines": [
+        "启动参数还激活了 prod，外部",
+        "application-prod.yml 写着八零八八。"
+      ]
+    },
+    {
+      "start": 21.322,
+      "end": 24.418,
+      "text": "最终应用会监听八零八八。",
+      "lines": [
+        "最终应用会监听八零八八。"
+      ]
+    },
+    {
+      "start": 24.418,
+      "end": 28.706,
+      "text": "这个结果不是碰巧读到了最后一个文件。",
+      "lines": [
+        "这个结果不是碰巧读到了最后一个文件。"
+      ]
+    },
+    {
+      "start": 28.706,
+      "end": 39.2,
+      "text": "Spring Boot 会先确定去哪里找，再把位置解析成资源，把资源读成配置来源，最后根据 Profile 和优先级合并。",
+      "lines": [
+        "Spring Boot 会先确定去哪里找，再把位置解析成资源，",
+        "把资源读成配置来源，最后根据 Profile 和优先级合并。"
+      ]
+    },
+    {
+      "start": 39.2,
+      "end": 43.241,
+      "text": "今天我们就把这条完整链路走一遍。",
+      "lines": [
+        "今天我们就把这条完整链路走一遍。"
+      ]
+    },
+    {
+      "start": 43.566,
+      "end": 46.35,
+      "text": "先记住一个全局模型。",
+      "lines": [
+        "先记住一个全局模型。"
+      ]
+    },
+    {
+      "start": 46.35,
+      "end": 53.428,
+      "text": "Location 是位置描述，例如 classpath 根目录或当前目录下的 config。",
+      "lines": [
+        "Location 是位置描述，例如 classpath",
+        "根目录或当前目录下的 config。"
+      ]
+    },
+    {
+      "start": 53.428,
+      "end": 62.091,
+      "text": "Resolver 可以理解为位置解析器，它把位置展开成具体 Resource，也就是候选配置资源。",
+      "lines": [
+        "Resolver 可以理解为位置解析器，它把位置展开成具体",
+        "Resource，也就是候选配置资源。"
+      ]
+    },
+    {
+      "start": 62.091,
+      "end": 64.664,
+      "text": "Loader 再读取资源。",
+      "lines": [
+        "Loader 再读取资源。"
+      ]
+    },
+    {
+      "start": 64.664,
+      "end": 71.277,
+      "text": "一个 YAML 文件还可能包含多个文档，每个文档都能带激活条件。",
+      "lines": [
+        "一个 YAML 文件还可能包含多个文档，每个文档都能带激活条件。"
+      ]
+    },
+    {
+      "start": 71.277,
+      "end": 78.283,
+      "text": "只有当前条件成立的文档，才会成为有效 PropertySource，进入 Environment。",
+      "lines": [
+        "只有当前条件成立的文档，才会成为有效 PropertySource，",
+        "进入 Environment。"
+      ]
+    },
+    {
+      "start": 78.283,
+      "end": 87.6,
+      "text": "于是，所谓加载 application.yml，实际是位置、资源、文档、配置来源四层连续转换。",
+      "lines": [
+        "于是，所谓加载 application.yml，实际是位置、资源、文档、",
+        "配置来源四层连续转换。"
+      ]
+    },
+    {
+      "start": 87.922,
+      "end": 94.63,
+      "text": "上一集已经看到，environmentPrepared 事件会触发一组环境后处理器。",
+      "lines": [
+        "上一集已经看到，environmentPrepared",
+        "事件会触发一组环境后处理器。"
+      ]
+    },
+    {
+      "start": 94.63,
+      "end": 100.226,
+      "text": "其中，关键的 Config Data 后处理器专门负责配置文件。",
+      "lines": [
+        "其中，关键的 Config Data 后处理器专门负责配置文件。"
+      ]
+    },
+    {
+      "start": 100.226,
+      "end": 105.415,
+      "text": "它创建 ConfigDataEnvironment，然后调用 processAndApply。",
+      "lines": [
+        "它创建 ConfigDataEnvironment，然后调用",
+        "processAndApply。"
+      ]
+    },
+    {
+      "start": 105.415,
+      "end": 111.927,
+      "text": "这个方法结束时，application 配置和 Profile 已经写回 Environment。",
+      "lines": [
+        "这个方法结束时，application 配置和 Profile",
+        "已经写回 Environment。"
+      ]
+    },
+    {
+      "start": 111.927,
+      "end": 119.209,
+      "text": "之后，SpringApplication 才会继续绑定 spring.main，并创建 ApplicationContext。",
+      "lines": [
+        "之后，SpringApplication 才会继续绑定",
+        "spring.main，并创建 ApplicationContext。"
+      ]
+    },
+    {
+      "start": 119.209,
+      "end": 121.52,
+      "text": "这个时序很关键。",
+      "lines": [
+        "这个时序很关键。"
+      ]
+    },
+    {
+      "start": 121.52,
+      "end": 132.944,
+      "text": "配置文件之所以能影响日志、上下文类型和 Bean 创建，是因为它们在正式容器出现之前就已经加载完成。",
+      "lines": [
+        "配置文件之所以能影响日志、上下文类型和 Bean 创建，",
+        "是因为它们在正式容器出现之前就已经加载完成。"
+      ]
+    },
+    {
+      "start": 133.286,
+      "end": 137.858,
+      "text": "Spring Boot 四点一的 processAndApply 可以压缩成四段。",
+      "lines": [
+        "Spring Boot 四点一的",
+        "processAndApply可以压缩成四段。"
+      ]
+    },
+    {
+      "start": 137.858,
+      "end": 143.991,
+      "text": "第一段处理初始导入，让基础配置先进入贡献者集合。",
+      "lines": [
+        "第一段处理初始导入，让基础配置先进入贡献者集合。"
+      ]
+    },
+    {
+      "start": 143.991,
+      "end": 151.288,
+      "text": "第二段创建激活上下文，并在尚未确定完整 Profile 时处理普通资源。",
+      "lines": [
+        "第二段创建激活上下文，并在尚未确定完整 Profile 时处理普通资源。"
+      ]
+    },
+    {
+      "start": 151.288,
+      "end": 158.352,
+      "text": "第三段从已有环境和配置文档中推导 active、include 等 Profile。",
+      "lines": [
+        "第三段从已有环境和配置文档中推导 active、include",
+        "等Profile。"
+      ]
+    },
+    {
+      "start": 158.352,
+      "end": 165.314,
+      "text": "然后带着这些 Profile 再处理一次导入，补上 application-prod 这类资源。",
+      "lines": [
+        "然后带着这些 Profile 再处理一次导入，补上",
+        "application-prod 这类资源。"
+      ]
+    },
+    {
+      "start": 165.314,
+      "end": 171.913,
+      "text": "第四段跳过未激活文档，把有效 PropertySource 应用到 Environment。",
+      "lines": [
+        "第四段跳过未激活文档，把有效 PropertySource 应用到",
+        "Environment。"
+      ]
+    },
+    {
+      "start": 171.913,
+      "end": 176.535,
+      "text": "最后再设置默认 Profile 和活动 Profile。",
+      "lines": [
+        "最后再设置默认 Profile 和活动 Profile。"
+      ]
+    },
+    {
+      "start": 176.535,
+      "end": 183.875,
+      "text": "Profile 是在加载过程中逐步确定的，不是进方法前就全部写死。",
+      "lines": [
+        "Profile 是在加载过程中逐步确定的，不是进方法前就全部写死。"
+      ]
+    },
+    {
+      "start": 184.194,
+      "end": 190.684,
+      "text": "如果没有显式指定位置，源码里的默认搜索位置分成两组。",
+      "lines": [
+        "如果没有显式指定位置，源码里的默认搜索位置分成两组。"
+      ]
+    },
+    {
+      "start": 190.684,
+      "end": 195.83,
+      "text": "第一组是包内的 classpath 根目录和 classpath config 目录。",
+      "lines": [
+        "第一组是包内的 classpath 根目录和 classpath",
+        "config 目录。"
+      ]
+    },
+    {
+      "start": 195.83,
+      "end": 203.359,
+      "text": "第二组是应用当前目录、当前目录下的 config，以及 config 下面的一级子目录。",
+      "lines": [
+        "第二组是应用当前目录、当前目录下的 config，以及 config",
+        "下面的一级子目录。"
+      ]
+    },
+    {
+      "start": 203.359,
+      "end": 214.957,
+      "text": "后面的外部位置可以覆盖前面的包内位置，所以 jar 里可以保存通用默认值，部署机器再用外部文件修改。",
+      "lines": [
+        "后面的外部位置可以覆盖前面的包内位置，所以 jar",
+        "里可以保存通用默认值，部署机器再用外部文件修改。"
+      ]
+    },
+    {
+      "start": 214.957,
+      "end": 221.702,
+      "text": "所有默认位置都带 optional，文件不存在时不会让应用直接失败。",
+      "lines": [
+        "所有默认位置都带 optional，文件不存在时不会让应用直接失败。"
+      ]
+    },
+    {
+      "start": 221.702,
+      "end": 228.664,
+      "text": "config 星号目录则方便把数据库、消息队列等配置分开放置。",
+      "lines": [
+        "config 星号目录则方便把数据库、消息队列等配置分开放置。"
+      ]
+    },
+    {
+      "start": 229.006,
+      "end": 232.124,
+      "text": "默认文件名是 application。",
+      "lines": [
+        "默认文件名是 application。"
+      ]
+    },
+    {
+      "start": 232.124,
+      "end": 236.412,
+      "text": "spring.config.name 可以把它改成其他名字。",
+      "lines": [
+        "spring.config.name 可以把它改成其他名字。"
+      ]
+    },
+    {
+      "start": 236.412,
+      "end": 242.56,
+      "text": "spring.config.location 更激进，它会替换整套默认搜索位置。",
+      "lines": [
+        "spring.config.location 更激进，",
+        "它会替换整套默认搜索位置。"
+      ]
+    },
+    {
+      "start": 242.56,
+      "end": 250.453,
+      "text": "如果只想保留默认位置并补充一个运维目录，应使用 spring.config.additional-location。",
+      "lines": [
+        "如果只想保留默认位置并补充一个运维目录，应使用",
+        "spring.config.additional-location。"
+      ]
+    },
+    {
+      "start": 250.453,
+      "end": 255.205,
+      "text": "位置前加 optional 冒号，表示缺失时继续启动。",
+      "lines": [
+        "位置前加 optional 冒号，表示缺失时继续启动。"
+      ]
+    },
+    {
+      "start": 255.206,
+      "end": 264.493,
+      "text": "还要注意，这三个参数非常早就参与定位，应该通过环境变量、系统属性或命令行提供。",
+      "lines": [
+        "还要注意，这三个参数非常早就参与定位，应该通过环境变量、",
+        "系统属性或命令行提供。"
+      ]
+    },
+    {
+      "start": 264.493,
+      "end": 272.807,
+      "text": "把 spring.config.location 写进它本来要寻找的 application.yml，逻辑上已经太晚。",
+      "lines": [
+        "把 spring.config.location 写进它本来要寻找的",
+        "application.yml，逻辑上已经太晚。"
+      ]
+    },
+    {
+      "start": 273.146,
+      "end": 276.816,
+      "text": "具体工作由两类扩展分开完成。",
+      "lines": [
+        "具体工作由两类扩展分开完成。"
+      ]
+    },
+    {
+      "start": 276.816,
+      "end": 284.142,
+      "text": "位置解析器负责判断位置类型，并把一个位置解析成候选资源。",
+      "lines": [
+        "位置解析器负责判断位置类型，并把一个位置解析成候选资源。"
+      ]
+    },
+    {
+      "start": 284.142,
+      "end": 295.276,
+      "text": "标准实现会根据 application 这个文件名、支持的扩展名和当前 Profile，寻找 properties、XML、YAML 等资源。",
+      "lines": [
+        "标准实现会根据 application 这个文件名、支持的扩展名和当前",
+        "Profile，寻找 properties、XML、YAML 等资源。"
+      ]
+    },
+    {
+      "start": 295.276,
+      "end": 299.302,
+      "text": "数据加载器只接收已经确定的资源。",
+      "lines": [
+        "数据加载器只接收已经确定的资源。"
+      ]
+    },
+    {
+      "start": 299.302,
+      "end": 304.985,
+      "text": "它再调用对应的文件加载器，把内容读成 PropertySource。",
+      "lines": [
+        "它再调用对应的文件加载器，把内容读成 PropertySource。"
+      ]
+    },
+    {
+      "start": 304.985,
+      "end": 316.308,
+      "text": "这样拆分以后，classpath 文件、文件系统目录，甚至自定义的远程配置中心，都可以复用同一套导入和激活流程。",
+      "lines": [
+        "这样拆分以后，classpath 文件、文件系统目录，",
+        "甚至自定义的远程配置中心，都可以复用同一套导入和激活流程。"
+      ]
+    },
+    {
+      "start": 316.638,
+      "end": 320.207,
+      "text": "Profile 参与两种常见选择。",
+      "lines": [
+        "Profile 参与两种常见选择。"
+      ]
+    },
+    {
+      "start": 320.207,
+      "end": 322.794,
+      "text": "第一种是文件名约定。",
+      "lines": [
+        "第一种是文件名约定。"
+      ]
+    },
+    {
+      "start": 322.794,
+      "end": 328.884,
+      "text": "激活 prod 后，解析器会在同一批位置寻找 application-prod。",
+      "lines": [
+        "激活 prod 后，解析器会在同一批位置寻找",
+        "application-prod。"
+      ]
+    },
+    {
+      "start": 328.884,
+      "end": 334.829,
+      "text": "第二种是一个 YAML 中用三条横线分开的多个文档。",
+      "lines": [
+        "第二种是一个 YAML 中用三条横线分开的多个文档。"
+      ]
+    },
+    {
+      "start": 334.829,
+      "end": 338.593,
+      "text": "文档可以声明 on-profile 激活条件。",
+      "lines": [
+        "文档可以声明 on-profile 激活条件。"
+      ]
+    },
+    {
+      "start": 338.593,
+      "end": 343.274,
+      "text": "条件匹配当前 Profile 时，文档才生效。",
+      "lines": [
+        "条件匹配当前 Profile 时，文档才生效。"
+      ]
+    },
+    {
+      "start": 343.274,
+      "end": 351.515,
+      "text": "普通 application 文件提供基础值，Profile 专用文件通常覆盖同位置的普通文件。",
+      "lines": [
+        "普通 application 文件提供基础值，Profile",
+        "专用文件通常覆盖同位置的普通文件。"
+      ]
+    },
+    {
+      "start": 351.515,
+      "end": 358.274,
+      "text": "如果同时激活多个 Profile，后列出的 Profile 对同名属性优先。",
+      "lines": [
+        "如果同时激活多个 Profile，后列出的",
+        "Profile对同名属性优先。"
+      ]
+    },
+    {
+      "start": 358.274,
+      "end": 368.056,
+      "text": "这里不是把所有文件简单拼起来，而是先判断文档是否激活，再按配置顺序形成最终栈。",
+      "lines": [
+        "这里不是把所有文件简单拼起来，而是先判断文档是否激活，",
+        "再按配置顺序形成最终栈。"
+      ]
+    },
+    {
+      "start": 368.386,
+      "end": 371.097,
+      "text": "现在回到开头的例子。",
+      "lines": [
+        "现在回到开头的例子。"
+      ]
+    },
+    {
+      "start": 371.097,
+      "end": 375.458,
+      "text": "包内 application.yml 先提供八零八零。",
+      "lines": [
+        "包内 application.yml 先提供八零八零。"
+      ]
+    },
+    {
+      "start": 375.458,
+      "end": 382.478,
+      "text": "外部 config 目录的 application.yml 处在更高优先级，覆盖成九零九零。",
+      "lines": [
+        "外部 config 目录的 application.yml",
+        "处在更高优先级，覆盖成九零九零。"
+      ]
+    },
+    {
+      "start": 382.478,
+      "end": 390.385,
+      "text": "prod 激活后，同一外部位置又加载 application-prod.yml，它再覆盖成八零八八。",
+      "lines": [
+        "prod 激活后，同一外部位置又加载",
+        "application-prod.yml，它再覆盖成八零八八。"
+      ]
+    },
+    {
+      "start": 390.385,
+      "end": 396.213,
+      "text": "最终这些有效文档作为有序 PropertySource 写回 Environment。",
+      "lines": [
+        "最终这些有效文档作为有序 PropertySource 写回",
+        "Environment。"
+      ]
+    },
+    {
+      "start": 396.213,
+      "end": 404.542,
+      "text": "后续查询 server.port 时，从高优先级向下查找，第一个命中值就是八零八八。",
+      "lines": [
+        "后续查询 server.port 时，从高优先级向下查找，",
+        "第一个命中值就是八零八八。"
+      ]
+    },
+    {
+      "start": 404.542,
+      "end": 412.958,
+      "text": "注意，如果命令行还传了 server.port，它仍会在 Config Data 之上继续覆盖这个结果。",
+      "lines": [
+        "注意，如果命令行还传了 server.port，它仍会在 Config",
+        "Data 之上继续覆盖这个结果。"
+      ]
+    },
+    {
+      "start": 413.294,
+      "end": 416.485,
+      "text": "验证时不要只看文件内容。",
+      "lines": [
+        "验证时不要只看文件内容。"
+      ]
+    },
+    {
+      "start": 416.485,
+      "end": 425.453,
+      "text": "先确认启动参数确实激活 prod，再用调试日志观察 Config Data 的位置解析和加载记录。",
+      "lines": [
+        "先确认启动参数确实激活 prod，再用调试日志观察 Config",
+        "Data 的位置解析和加载记录。"
+      ]
+    },
+    {
+      "start": 425.453,
+      "end": 435.293,
+      "text": "应用启用 Actuator 后，还可以通过 env 端点定位属性来自哪一层，并与实际监听端口交叉检查。",
+      "lines": [
+        "应用启用 Actuator 后，还可以通过 env",
+        "端点定位属性来自哪一层，并与实际监听端口交叉检查。"
+      ]
+    },
+    {
+      "start": 435.293,
+      "end": 440.467,
+      "text": "到这里，application.yml 的完整路径已经闭合。",
+      "lines": [
+        "到这里，application.yml 的完整路径已经闭合。"
+      ]
+    },
+    {
+      "start": 440.467,
+      "end": 448.447,
+      "text": "先解析位置和加载资源，再判断文档激活，最后按优先级应用到 Environment。",
+      "lines": [
+        "先解析位置和加载资源，再判断文档激活，最后按优先级应用到",
+        "Environment。"
+      ]
+    },
+    {
+      "start": 448.447,
+      "end": 452.11,
+      "text": "下一集继续沿启动主链前进。",
+      "lines": [
+        "下一集继续沿启动主链前进。"
+      ]
+    },
+    {
+      "start": 452.11,
+      "end": 459.624,
+      "text": "我们会看应用上下文工厂怎样选择并创建真正的 ApplicationContext。",
+      "lines": [
+        "我们会看应用上下文工厂怎样选择并创建真正的",
+        "ApplicationContext。"
+      ]
+    }
+  ],
+  "duration": 461.584,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

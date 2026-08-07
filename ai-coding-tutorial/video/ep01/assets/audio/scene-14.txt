@@ -1,0 +1,3 @@
+最终的 Order.cancel 只有三段判断。状态已经是 CANCELLED，返回当前对象，表达重复取消的幂等结果。状态不是 CREATED，也就是当前示例里的 PAID，抛出 OrderCannotBeCancelledException。剩下的合法分支创建一个字段相同、状态变为 CANCELLED 的新 Order。整个方法不认识 HTTP、不访问 Repository，也不依赖 Spring。
+
+这段代码短，但它的可信度来自上下文：状态机先被任务契约定义，测试在实现前真实失败，Service 和 Domain 测试检查结果与保存，MockMvc 检查协议，Review 又把规则移动到正确责任。不要把最终九行代码孤立出来当作“最佳 Prompt 生成结果”。Brownfield 的质量不只在最终文本，更在它是怎样被事实、失败和审查逐步约束出来的。未来增加更多终态时，Domain 测试会直接暴露未处理分支。

@@ -1,0 +1,3481 @@
+{
+  "archives": {
+    "BV1esN96WEY4": {
+      "aid": 116917230704525,
+      "cid": 39937510314,
+      "bvid": "BV1esN96WEY4",
+      "title": "Git 从原理到协作 01｜Git 是什么：代码历史如何被保存与协作",
+      "cover": "http://i2.hdslb.com/bfs/archive/dd330473292161b705809934bb918874a0b4a235.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:52:42.424Z"
+    },
+    "BV1RpN96REGk": {
+      "aid": 116917247547622,
+      "cid": 39937706453,
+      "bvid": "BV1RpN96REGk",
+      "title": "Git 从原理到协作 02｜安装、配置与第一个仓库",
+      "cover": "http://i2.hdslb.com/bfs/archive/7274d3fbcd34f0f4da0791d8d654947d487009cc.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:52:43.286Z"
+    },
+    "BV1LEN96tE4c": {
+      "aid": 116917297744706,
+      "cid": 39938034534,
+      "bvid": "BV1LEN96tE4c",
+      "title": "Git 从原理到协作 03｜暂存区、差异与提交边界",
+      "cover": "http://i1.hdslb.com/bfs/archive/eef6914b6d5ea9e7006aefd379cd5dad78df36d4.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:52:44.051Z"
+    },
+    "BV1iEN96tE9h": {
+      "aid": 116917297813681,
+      "cid": 39938100675,
+      "bvid": "BV1iEN96tE9h",
+      "title": "Git 从原理到协作 04｜分支、切换、Stash 与 Worktree",
+      "cover": "http://i1.hdslb.com/bfs/archive/94c89ff22602238bc7d0e5da14e4021601df37a8.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:52:44.868Z"
+    },
+    "BV1jjN96fEKR": {
+      "aid": 116917314521634,
+      "cid": 39938228767,
+      "bvid": "BV1jjN96fEKR",
+      "title": "Git 从原理到协作 05｜Merge、三方合并与冲突处理",
+      "cover": "http://i2.hdslb.com/bfs/archive/958dde32baa59c7fe3bbced9b669566d021db28a.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:52:45.600Z"
+    },
+    "BV1BjN96fEM8": {
+      "aid": 116917314590610,
+      "cid": 39938294190,
+      "bvid": "BV1BjN96fEM8",
+      "title": "Git 从原理到协作 06｜Rebase、Cherry-pick 与历史整理",
+      "cover": "http://i2.hdslb.com/bfs/archive/8d79708665e9ac75cf79308b1b6386d2bf5a261e.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:52:46.465Z"
+    },
+    "BV1ayNX6DEe3": {
+      "aid": 116917331298050,
+      "cid": 39938359626,
+      "bvid": "BV1ayNX6DEe3",
+      "title": "Git 从原理到协作 07｜撤销、恢复与 Reflog",
+      "cover": "http://i0.hdslb.com/bfs/archive/a3c212a86fe59675f059b60ec4cc5d38bc66f8fa.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:52:47.301Z"
+    },
+    "BV1GyNX6QEh4": {
+      "aid": 116917331429229,
+      "cid": 39938424990,
+      "bvid": "BV1GyNX6QEh4",
+      "title": "Git 从原理到协作 08｜Remote、Fetch、Pull、Push 与 Refspec",
+      "cover": "http://i1.hdslb.com/bfs/archive/a2a78a246c506df135182d663ac3329f194cb087.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:52:48.108Z"
+    },
+    "BV1YyNX6DEBk": {
+      "aid": 116917331302104,
+      "cid": 39938428549,
+      "bvid": "BV1YyNX6DEBk",
+      "title": "Git 从原理到协作 09｜团队分支、评审与主干协作",
+      "cover": "http://i0.hdslb.com/bfs/archive/af8c161ef6f9777cf6e5e06b23f497d4f659b499.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:52:48.956Z"
+    },
+    "BV1eCNX6HELV": {
+      "aid": 116917348078660,
+      "cid": 39938493654,
+      "bvid": "BV1eCNX6HELV",
+      "title": "Git 从原理到协作 10｜Tag、语义版本与发布追踪",
+      "cover": "http://i0.hdslb.com/bfs/archive/84e48bd1b24ec7a82cc0f51b0928febd39108d56.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:52:49.723Z"
+    },
+    "BV1eCNX6HEWM": {
+      "aid": 116917348079281,
+      "cid": 39938558531,
+      "bvid": "BV1eCNX6HEWM",
+      "title": "Git 从原理到协作 11｜对象存储、Packfile 与仓库维护",
+      "cover": "http://i0.hdslb.com/bfs/archive/a3f6b24923dd668fbd48a26696563da462fe2b57.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:52:50.526Z"
+    },
+    "BV1amNX6SE2f": {
+      "aid": 116917365053212,
+      "cid": 39938623189,
+      "bvid": "BV1amNX6SE2f",
+      "title": "Git 从原理到协作 12｜大型仓库、Sparse、Partial Clone 与 LFS",
+      "cover": "http://i1.hdslb.com/bfs/archive/e8423ec81fc371f492daa28fc7e7c037f368104d.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:52:51.298Z"
+    },
+    "BV1QmNX6UEkQ": {
+      "aid": 116917364921991,
+      "cid": 39938688296,
+      "bvid": "BV1QmNX6UEkQ",
+      "title": "Git 从原理到协作 13｜Submodule、Subtree 与 Monorepo",
+      "cover": "http://i1.hdslb.com/bfs/archive/f43d7d44589562a6c969cd9679ebeeb24d7befa6.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:52:52.130Z"
+    },
+    "BV13mNX6SEo2": {
+      "aid": 116917364988916,
+      "cid": 39938753497,
+      "bvid": "BV13mNX6SEo2",
+      "title": "Git 从原理到协作 14｜Log、Blame、Bisect 与故障定位",
+      "cover": "http://i1.hdslb.com/bfs/archive/9dc7b04f640b47ec358c79a8df0d6aecda190a4c.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:52:52.899Z"
+    },
+    "BV1a2NX6JE1w": {
+      "aid": 116917381634917,
+      "cid": 39938818899,
+      "bvid": "BV1a2NX6JE1w",
+      "title": "Git 从原理到协作 15｜签名、凭据、Hooks 与仓库安全",
+      "cover": "http://i2.hdslb.com/bfs/archive/29c873a9f6c54ec73d8dfe1da9d82d5e67586a6b.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:52:53.708Z"
+    },
+    "BV1h2NX6JEmw": {
+      "aid": 116917381629909,
+      "cid": 39938884416,
+      "bvid": "BV1h2NX6JEmw",
+      "title": "Git 从原理到协作 16｜Git 与 CI/CD 自动化发布",
+      "cover": "http://i2.hdslb.com/bfs/archive/7a4741ace19c6583ab82090f62e61238c6308d31.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:52:54.457Z"
+    },
+    "BV1iBNX6REsg": {
+      "aid": 116917398410309,
+      "cid": 39938949659,
+      "bvid": "BV1iBNX6REsg",
+      "title": "Git 从原理到协作 17｜仓库损坏、误删与灾难恢复",
+      "cover": "http://i1.hdslb.com/bfs/archive/81db9fbd8c449ce25c1151cf90b3aba3f93ed0a8.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:52:55.253Z"
+    },
+    "BV1RBNX6RE8C": {
+      "aid": 116917398473395,
+      "cid": 39938953207,
+      "bvid": "BV1RBNX6RE8C",
+      "title": "Git 从原理到协作 18｜完整项目协作与故障恢复实战",
+      "cover": "http://i2.hdslb.com/bfs/archive/5b220e2a8668cf74a91bf16c9057246c9edcf17f.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:52:55.981Z"
+    },
+    "BV1A5Ku6jE6R": {
+      "aid": 116926558769580,
+      "cid": 39990659225,
+      "bvid": "BV1A5Ku6jE6R",
+      "title": "Spring Boot 源码全流程 01｜一个应用是怎样启动起来的",
+      "cover": "http://i1.hdslb.com/bfs/archive/f4a8e8925e008f12bf718bb846920a569c28610a.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:04.409Z"
+    },
+    "BV1AGKu6mEXo": {
+      "aid": 116926575548954,
+      "cid": 39990660485,
+      "bvid": "BV1AGKu6mEXo",
+      "title": "Spring Boot 源码全流程 02｜run 方法如何编排启动",
+      "cover": "http://i0.hdslb.com/bfs/archive/2bf70f2d543267839e2371ff10805d19d33c20f8.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:05.243Z"
+    },
+    "BV1AGKu6mEQA": {
+      "aid": 116926575549064,
+      "cid": 39990723152,
+      "bvid": "BV1AGKu6mEQA",
+      "title": "Spring Boot 源码全流程 03｜容器未创建，启动事件为何已发生",
+      "cover": "http://i0.hdslb.com/bfs/archive/971e452fcc9096f66bc76cf89e9cec545ded3104.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:05.980Z"
+    },
+    "BV1AGKu6mEDp": {
+      "aid": 116926575549175,
+      "cid": 39990724356,
+      "bvid": "BV1AGKu6mEDp",
+      "title": "Spring Boot 源码全流程 04｜同一配置写四遍，最终听谁的",
+      "cover": "http://i1.hdslb.com/bfs/archive/df386af32f54baa3074c1cd68f582554cedc4967.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:06.807Z"
+    },
+    "BV1d8Ku6NEMh": {
+      "aid": 116926592324709,
+      "cid": 39990725650,
+      "bvid": "BV1d8Ku6NEMh",
+      "title": "Spring Boot 源码全流程 05｜Spring Boot 怎样找到配置文件",
+      "cover": "http://i1.hdslb.com/bfs/archive/8ccf93e8f73c9c076a6e4aa987b01dbaa1193543.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:07.518Z"
+    },
+    "BV1R8Ku6NEKT": {
+      "aid": 116926592321492,
+      "cid": 39990788214,
+      "bvid": "BV1R8Ku6NEKT",
+      "title": "Spring Boot 源码全流程 06｜同一段 main 为何启动三种容器",
+      "cover": "http://i0.hdslb.com/bfs/archive/40205c68276f84671295dc4e5b2e22362a8b0f19.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:08.276Z"
+    },
+    "BV1RtKu6iEqZ": {
+      "aid": 116926609097799,
+      "cid": 39990789654,
+      "bvid": "BV1RtKu6iEqZ",
+      "title": "Spring Boot 源码全流程 07｜Bean 未创建，容器先登记了什么",
+      "cover": "http://i0.hdslb.com/bfs/archive/c20ed5bce8464bb0ce16aee3d02428a20d004558.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:09.100Z"
+    },
+    "BV1jtKu6qEEC": {
+      "aid": 116926609167541,
+      "cid": 39990790970,
+      "bvid": "BV1jtKu6qEEC",
+      "title": "Spring Boot 源码全流程 08｜refresh 怎样把定义变成可用容器",
+      "cover": "http://i1.hdslb.com/bfs/archive/471d0ea64ef626ac3b9516febefccef327cd4ea4.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:09.842Z"
+    },
+    "BV1GYKu6PE99": {
+      "aid": 116926625942327,
+      "cid": 39990853933,
+      "bvid": "BV1GYKu6PE99",
+      "title": "Spring Boot 源码全流程 09｜BeanFactory 创建 Bean 前的准备",
+      "cover": "http://i2.hdslb.com/bfs/archive/331f11e836e0c70ce8726f93cdbc8fa935400aa7.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:10.689Z"
+    },
+    "BV19YKu6AEFn": {
+      "aid": 116926625874855,
+      "cid": 39990855273,
+      "bvid": "BV19YKu6AEFn",
+      "title": "Spring Boot 源码全流程 10｜配置类怎样变成 BeanDefinition",
+      "cover": "http://i2.hdslb.com/bfs/archive/0514f80b124bf844a76fedc157ad029937aff1a1.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:11.513Z"
+    },
+    "BV19hKu6eEAr": {
+      "aid": 116926642653717,
+      "cid": 39990856743,
+      "bvid": "BV19hKu6eEAr",
+      "title": "Spring Boot 源码全流程 11｜一个配置类怎样递归展开",
+      "cover": "http://i0.hdslb.com/bfs/archive/eb7696d156e2c7fc4428d76a4efd2d8ab76332a7.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:12.258Z"
+    },
+    "BV1RhKu6eENY": {
+      "aid": 116926642657413,
+      "cid": 39990919383,
+      "bvid": "BV1RhKu6eENY",
+      "title": "Spring Boot 源码全流程 12｜自动配置从哪里来",
+      "cover": "http://i2.hdslb.com/bfs/archive/da53427583fd9672515df629ce4d38fdc2a30ad2.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:13.070Z"
+    },
+    "BV1RhKu6eE14": {
+      "aid": 116926642655733,
+      "cid": 39990920922,
+      "bvid": "BV1RhKu6eE14",
+      "title": "Spring Boot 源码全流程 13｜自动配置为何会退让",
+      "cover": "http://i0.hdslb.com/bfs/archive/813781f680325c0febc4305e8aee65dcf57f7f64.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:13.826Z"
+    },
+    "BV1fWKu6uE5W": {
+      "aid": 116926659434340,
+      "cid": 39990921939,
+      "bvid": "BV1fWKu6uE5W",
+      "title": "Spring Boot 源码全流程 14｜Bean 是怎样造出来的",
+      "cover": "http://i2.hdslb.com/bfs/archive/c9b8fafba3b3181e6a8b496ffb7991c8b7c8889d.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:14.654Z"
+    },
+    "BV1oWKu6uEyp": {
+      "aid": 116926659429587,
+      "cid": 39990923114,
+      "bvid": "BV1oWKu6uEyp",
+      "title": "Spring Boot 源码全流程 15｜Spring 怎样找到要注入的 Bean",
+      "cover": "http://i2.hdslb.com/bfs/archive/e49d60d7b929891077a7b1308b64f087eae301d1.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:15.390Z"
+    },
+    "BV1fHKu66EeJ": {
+      "aid": 116926676212290,
+      "cid": 39990985841,
+      "bvid": "BV1fHKu66EeJ",
+      "title": "Spring Boot 源码全流程 16｜Spring 怎样增强一个 Bean",
+      "cover": "http://i0.hdslb.com/bfs/archive/1ac2175f94fb5c89807d011d9c94fb1bd611741d.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:16.130Z"
+    },
+    "BV1EHKu6rE39": {
+      "aid": 116926676273073,
+      "cid": 39990987123,
+      "bvid": "BV1EHKu6rE39",
+      "title": "Spring Boot 源码全流程 17｜一个 Bean 怎样变成代理",
+      "cover": "http://i1.hdslb.com/bfs/archive/53834d16e617130438dfe3f71f37b911c823e9f1.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:17.036Z"
+    },
+    "BV1i4Ku6MEng": {
+      "aid": 116926693114917,
+      "cid": 39990988622,
+      "bvid": "BV1i4Ku6MEng",
+      "title": "Spring Boot 源码全流程 18｜Transactional 怎样生效",
+      "cover": "http://i1.hdslb.com/bfs/archive/bc9d33daa7236ed3028527b6dc6f939a7673317b.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:17.893Z"
+    },
+    "BV1o4Ku6TERf": {
+      "aid": 116926692987284,
+      "cid": 39991051087,
+      "bvid": "BV1o4Ku6TERf",
+      "title": "Spring Boot 源码全流程 19｜8080 是怎样监听起来的",
+      "cover": "http://i2.hdslb.com/bfs/archive/90e5fdbe4d42822fe6a4798a1aa44234ecc9a4e6.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:18.605Z"
+    },
+    "BV1osKu6BEqK": {
+      "aid": 116926709760777,
+      "cid": 39991052754,
+      "bvid": "BV1osKu6BEqK",
+      "title": "Spring Boot 源码全流程 20｜请求怎样进入 Controller",
+      "cover": "http://i2.hdslb.com/bfs/archive/c905ef7dd4dae7629846d31d367704764fbaa11a.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:19.391Z"
+    },
+    "BV1KoKV6PEQK": {
+      "aid": 116930182715321,
+      "cid": 40015562343,
+      "bvid": "BV1KoKV6PEQK",
+      "title": "Kubernetes 进阶 01｜为什么它是分布式控制系统",
+      "cover": "http://i2.hdslb.com/bfs/archive/50ae0d4833751cc25a26f751794c80c8b992dc40.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:27.838Z"
+    },
+    "BV11RKV6eEuJ": {
+      "aid": 116930199424318,
+      "cid": 40015627606,
+      "bvid": "BV11RKV6eEuJ",
+      "title": "Kubernetes 进阶 02｜一次 API 请求经历了什么",
+      "cover": "http://i1.hdslb.com/bfs/archive/dc5d63650db804b1f2c0f1e86c0b981f7aa36083.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:28.601Z"
+    },
+    "BV14RKV6vERc": {
+      "aid": 116930199557552,
+      "cid": 40015692273,
+      "bvid": "BV14RKV6vERc",
+      "title": "Kubernetes 进阶 03｜etcd 与 API 一致性",
+      "cover": "http://i1.hdslb.com/bfs/archive/8cb1c133515223eaf0da1d676c4f4932d6de5d1d.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:29.456Z"
+    },
+    "BV1cpKV64ErR": {
+      "aid": 116930216200994,
+      "cid": 40015695037,
+      "bvid": "BV1cpKV64ErR",
+      "title": "Kubernetes 进阶 04｜控制器如何持续发现变化",
+      "cover": "http://i2.hdslb.com/bfs/archive/7625042527838d34aa392a8498ffb2d9e03d8d41.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:30.293Z"
+    },
+    "BV1HpKV64EyK": {
+      "aid": 116930216264595,
+      "cid": 40015759528,
+      "bvid": "BV1HpKV64EyK",
+      "title": "Kubernetes 进阶 05｜Pod 从提交到运行",
+      "cover": "http://i1.hdslb.com/bfs/archive/e2c7bedd1259fbfd782ee99b06859e879b76fccf.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:31.220Z"
+    },
+    "BV1HnKV6ZERq": {
+      "aid": 116930233042145,
+      "cid": 40015891566,
+      "bvid": "BV1HnKV6ZERq",
+      "title": "Kubernetes 进阶 06｜网络数据面完整路径",
+      "cover": "http://i0.hdslb.com/bfs/archive/f3921d6e0c907f31327d02061d674503ef213260.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:32.044Z"
+    },
+    "BV1JxKV6sEmc": {
+      "aid": 116930249819218,
+      "cid": 40015955977,
+      "bvid": "BV1JxKV6sEmc",
+      "title": "Kubernetes 进阶 07｜存储数据面完整路径",
+      "cover": "http://i0.hdslb.com/bfs/archive/68c81fcb19c9468903b5ca6868775175f50197e9.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:32.908Z"
+    },
+    "BV1cxKV6sE3V": {
+      "aid": 116930249758916,
+      "cid": 40016020743,
+      "bvid": "BV1cxKV6sE3V",
+      "title": "Kubernetes 进阶 08｜高可用不只是增加副本",
+      "cover": "http://i2.hdslb.com/bfs/archive/bb4514da0c0cec730014cf540576ebdb953c95e1.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:33.723Z"
+    },
+    "BV1HWKV6dE1F": {
+      "aid": 116930266600503,
+      "cid": 40016085171,
+      "bvid": "BV1HWKV6dE1F",
+      "title": "Kubernetes 进阶 09｜弹性与容量规划",
+      "cover": "http://i1.hdslb.com/bfs/archive/04fcd1d3ced8106910bfa2cfae81eb27bde08357.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:34.480Z"
+    },
+    "BV1wWKV6dEVo": {
+      "aid": 116930266535082,
+      "cid": 40016088229,
+      "bvid": "BV1wWKV6dEVo",
+      "title": "Kubernetes 进阶 10｜Kubernetes 版本如何产生",
+      "cover": "http://i0.hdslb.com/bfs/archive/b3a3e010223335f3d85d7c6950bd565bd42a5d8f.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:35.264Z"
+    },
+    "BV1PjKV6hEKP": {
+      "aid": 116930283310363,
+      "cid": 40016152662,
+      "bvid": "BV1PjKV6hEKP",
+      "title": "Kubernetes 进阶 11｜生产集群如何安全升级",
+      "cover": "http://i1.hdslb.com/bfs/archive/c569f72fcec8bd9cf0f03a1128c132bd9e33bcf3.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:36.051Z"
+    },
+    "BV1NjKV6hE9u": {
+      "aid": 116930283312526,
+      "cid": 40016217421,
+      "bvid": "BV1NjKV6hE9u",
+      "title": "Kubernetes 进阶 12｜Kubernetes 扩展体系",
+      "cover": "http://i2.hdslb.com/bfs/archive/0036af46468ad3ac05b241d2a232b16c80cf6b6d.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:36.825Z"
+    },
+    "BV1PLKV6wES3": {
+      "aid": 116930300087552,
+      "cid": 40016282230,
+      "bvid": "BV1PLKV6wES3",
+      "title": "Kubernetes 进阶 13｜设计真正可用的 CRD",
+      "cover": "http://i2.hdslb.com/bfs/archive/741ccd061cec70d20f1ee168ad940e9d1574513e.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:37.627Z"
+    },
+    "BV1KLKV6wEb4": {
+      "aid": 116930300091249,
+      "cid": 40016284892,
+      "bvid": "BV1KLKV6wEb4",
+      "title": "Kubernetes 进阶 14｜CRD 版本演进与兼容",
+      "cover": "http://i0.hdslb.com/bfs/archive/f5e0762bc80088877e05d4c29a0c204ab46ccbf6.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:38.545Z"
+    },
+    "BV14LKV6wEpR": {
+      "aid": 116930300154338,
+      "cid": 40016349165,
+      "bvid": "BV14LKV6wEpR",
+      "title": "Kubernetes 进阶 15｜Operator 的运行模型",
+      "cover": "http://i0.hdslb.com/bfs/archive/5a73c5be241e3731c6927ea3df5019107ef066d9.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:39.309Z"
+    },
+    "BV1PJKV6bEYL": {
+      "aid": 116930316867156,
+      "cid": 40016413351,
+      "bvid": "BV1PJKV6bEYL",
+      "title": "Kubernetes 进阶 16｜生产级 Reconcile",
+      "cover": "http://i2.hdslb.com/bfs/archive/0dc1a4987f5c6388676d82c4d7ea6154dffd6fba.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:40.034Z"
+    },
+    "BV1PJKV6bEyE": {
+      "aid": 116930316865995,
+      "cid": 40016416681,
+      "bvid": "BV1PJKV6bEyE",
+      "title": "Kubernetes 进阶 17｜Operator 生命周期管理",
+      "cover": "http://i0.hdslb.com/bfs/archive/aa98a10355b4eca5c2c9ba06b258578d557c9180.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:40.845Z"
+    },
+    "BV1AEKV6FErC": {
+      "aid": 116930333641021,
+      "cid": 40016480905,
+      "bvid": "BV1AEKV6FErC",
+      "title": "Kubernetes 进阶 18｜Gateway API 下一代入口",
+      "cover": "http://i1.hdslb.com/bfs/archive/9557899fffee8faf1d96084aa6836572e00b3989.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:41.586Z"
+    },
+    "BV1PEKV6FET5": {
+      "aid": 116930333640623,
+      "cid": 40016545435,
+      "bvid": "BV1PEKV6FET5",
+      "title": "Kubernetes 进阶 19｜Cilium 与 eBPF 网络",
+      "cover": "http://i0.hdslb.com/bfs/archive/fb65e002d0cb1ea8b558551d6e015b776ff0d28d.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:42.344Z"
+    },
+    "BV1dvKV67Egd": {
+      "aid": 116930350417441,
+      "cid": 40016610081,
+      "bvid": "BV1dvKV67Egd",
+      "title": "Kubernetes 进阶 20｜Istio 服务网格深入",
+      "cover": "http://i0.hdslb.com/bfs/archive/de7149a03cef2963ba51917a56c9b37c0d2cb19e.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:43.140Z"
+    },
+    "BV1qvKV6EEFi": {
+      "aid": 116930350553752,
+      "cid": 40016675986,
+      "bvid": "BV1qvKV6EEFi",
+      "title": "Kubernetes 进阶 21｜GitOps 控制循环",
+      "cover": "http://i2.hdslb.com/bfs/archive/1abf974e294c39e9aaefecc65ee04aa5d80f3273.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:43.924Z"
+    },
+    "BV17YKV6SEUz": {
+      "aid": 116930367262987,
+      "cid": 40016740684,
+      "bvid": "BV17YKV6SEUz",
+      "title": "Kubernetes 进阶 22｜策略、安全与供应链",
+      "cover": "http://i2.hdslb.com/bfs/archive/1878d0ccc32244554c0ddcfd9d50bd86900183ea.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:44.742Z"
+    },
+    "BV1dYKV6UEgP": {
+      "aid": 116930367196547,
+      "cid": 40016806008,
+      "bvid": "BV1dYKV6UEgP",
+      "title": "Kubernetes 进阶 23｜Kubernetes 可观测体系",
+      "cover": "http://i0.hdslb.com/bfs/archive/dd48052f3cf6fb80c796450dfe3f4b235e4930bb.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:45.662Z"
+    },
+    "BV1ZYKV6UEMN": {
+      "aid": 116930367199222,
+      "cid": 40016809225,
+      "bvid": "BV1ZYKV6UEMN",
+      "title": "Kubernetes 进阶 24｜从集群到内部开发平台",
+      "cover": "http://i2.hdslb.com/bfs/archive/bcd548378783f596ea54677546825ad377564730.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:46.427Z"
+    },
+    "BV1sJKm64EVe": {
+      "aid": 116951875657384,
+      "cid": 40131428562,
+      "bvid": "BV1sJKm64EVe",
+      "title": "AI 编程实战：让 Codex 从需求走到可验证交付",
+      "cover": "http://i0.hdslb.com/bfs/archive/8b3745a90190530b68847beb0bef8161aa1358d7.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:56.410Z"
+    },
+    "BV1xLKm6FEe6": {
+      "aid": 116951925984014,
+      "cid": 40131756183,
+      "bvid": "BV1xLKm6FEe6",
+      "title": "Coding Agent 到底怎样工作：模型、工具与验证闭环",
+      "cover": "http://i0.hdslb.com/bfs/archive/083ba82caf0449f70fc8038866cbfc1bcf12c7b8.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:57.289Z"
+    },
+    "BV1TVKm6hEvR": {
+      "aid": 116951942700798,
+      "cid": 40131954967,
+      "bvid": "BV1TVKm6hEvR",
+      "title": "Context Engineering 实战：让 Agent 读到正确的信息",
+      "cover": "http://i0.hdslb.com/bfs/archive/21e4afa93a44f874364f4cd59aedc867331eb645.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:58.075Z"
+    },
+    "BV1bmKp6cEor": {
+      "aid": 116951959474317,
+      "cid": 40132020558,
+      "bvid": "BV1bmKp6cEor",
+      "title": "Vibe、Agentic 与 Spec-Driven：AI 编程到底该用哪种方法",
+      "cover": "http://i1.hdslb.com/bfs/archive/b5e8f97d20fd0a32aa3a0b676a6b67df3987a507.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:58.906Z"
+    },
+    "BV1U1Kp6aEHE": {
+      "aid": 116951976314899,
+      "cid": 40132086725,
+      "bvid": "BV1U1Kp6aEHE",
+      "title": "MCP 与工具工程：给 Agent 能力，也要给它边界",
+      "cover": "http://i0.hdslb.com/bfs/archive/75c2f6d6a04974ba9438f89aaa75b2f785ff1fb8.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:53:59.648Z"
+    },
+    "BV181Kp6aEhM": {
+      "aid": 116951976253083,
+      "cid": 40132152357,
+      "bvid": "BV181Kp6aEhM",
+      "title": "AI 编程进入 Agent 时代：从代码建议到可验证交付",
+      "cover": "http://i2.hdslb.com/bfs/archive/4ddb1d4343caeed141d2e660dff6c614ed7e4a86.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:00.443Z"
+    },
+    "BV1mSKp6fEy8": {
+      "aid": 116951993095200,
+      "cid": 40132218235,
+      "bvid": "BV1mSKp6fEy8",
+      "title": "2026 AI 编程工具生态：不要找最强，先找最合适",
+      "cover": "http://i0.hdslb.com/bfs/archive/3a9be763e538138c53c101ca6fc693cdebd99a38.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:01.220Z"
+    },
+    "BV14SKp6fE5A": {
+      "aid": 116951993026468,
+      "cid": 40132284211,
+      "bvid": "BV14SKp6fE5A",
+      "title": "Agent 可执行的任务契约：把需求写成可验证交付",
+      "cover": "http://i1.hdslb.com/bfs/archive/cf2459656ec741e3151255bab4eb4f58e57c3ff3.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:02.020Z"
+    },
+    "BV1TUKp6hEsB": {
+      "aid": 116952009934890,
+      "cid": 40132411459,
+      "bvid": "BV1TUKp6hEsB",
+      "title": "Cloud Agent、Worktree 与多 Agent：并行不是复制任务",
+      "cover": "http://i0.hdslb.com/bfs/archive/255c17945e2db10d8a8dd277bd319aab3d26aa4e.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:02.791Z"
+    },
+    "BV1TUKp6hEUM": {
+      "aid": 116952009934545,
+      "cid": 40132476959,
+      "bvid": "BV1TUKp6hEUM",
+      "title": "AI 编程安全与团队治理：从 Prompt 到真实副作用",
+      "cover": "http://i0.hdslb.com/bfs/archive/8e8d50d105b2a48285e1c5b4426089c653a05cef.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:03.664Z"
+    },
+    "BV1arKp6NEas": {
+      "aid": 116952026584153,
+      "cid": 40132543145,
+      "bvid": "BV1arKp6NEas",
+      "title": "AI 编程到底有没有提效：从研究数字到团队净收益",
+      "cover": "http://i1.hdslb.com/bfs/archive/be5418ccc5821c89fe3562989c9720b9646bb4c3.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:04.462Z"
+    },
+    "BV1gTMt6DEgN": {
+      "aid": 116877535741170,
+      "cid": 39727073023,
+      "bvid": "BV1gTMt6DEgN",
+      "title": "停止内耗的第一步：把人生从“审判模式”切回“施工模式”",
+      "cover": "http://i2.hdslb.com/bfs/archive/de092dbdeca46ff9e313b795a0a6bee996aa72be.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:12.949Z"
+    },
+    "BV1UuMt6JERU": {
+      "aid": 116877586206062,
+      "cid": 39727336376,
+      "bvid": "BV1UuMt6JERU",
+      "title": "人生不是找标准答案，而是校准自己的罗盘",
+      "cover": "http://i2.hdslb.com/bfs/archive/5a0504392ac711b560d9f932d34fdf16b12d4b4f.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:13.810Z"
+    },
+    "BV1MgMt6UEeN": {
+      "aid": 116877569296684,
+      "cid": 39727204447,
+      "bvid": "BV1MgMt6UEeN",
+      "title": "别把情绪当命令：在刺激和反应之间，先放一张椅子",
+      "cover": "http://i0.hdslb.com/bfs/archive/2c707fef67d1459a4e1bd38f6eedfa3ff2d8ff14.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:14.619Z"
+    },
+    "BV19WMb6ZE41": {
+      "aid": 116878911544651,
+      "cid": 39736708524,
+      "bvid": "BV19WMb6ZE41",
+      "title": "你不是没时间，是注意力的门一直开着",
+      "cover": "http://i0.hdslb.com/bfs/archive/05c94689be6eac3d1107b7c2af4b4ccbfbb181ad.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:15.487Z"
+    },
+    "BV1jwMa66Ejb": {
+      "aid": 116879062467791,
+      "cid": 39737755790,
+      "bvid": "BV1jwMa66Ejb",
+      "title": "真正的自律，是给懒惰留一条窄路",
+      "cover": "http://i2.hdslb.com/bfs/archive/b99ce658325eb372d543e54ea1d5deef88ee0e1b.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:16.279Z"
+    },
+    "BV1MEMa6fEoZ": {
+      "aid": 116879079244653,
+      "cid": 39737821501,
+      "bvid": "BV1MEMa6fEoZ",
+      "title": "不要和念头辩论，先把身体放回现场",
+      "cover": "http://i0.hdslb.com/bfs/archive/6fa2d649e9ffda3358682beb9ecdc52182c73526.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:17.065Z"
+    },
+    "BV187Ma68EkT": {
+      "aid": 116879096093190,
+      "cid": 39737886993,
+      "bvid": "BV187Ma68EkT",
+      "title": "关系变轻的第一步：把期待从合同改回邀请",
+      "cover": "http://i1.hdslb.com/bfs/archive/6dd99161588dc62363cc3a3e1f20fc163ec78c0f.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:17.910Z"
+    },
+    "BV1h7Ma68Ew1": {
+      "aid": 116879096092555,
+      "cid": 39737951821,
+      "bvid": "BV1h7Ma68Ew1",
+      "title": "别急着证明自己，先建立可重复的证据",
+      "cover": "http://i1.hdslb.com/bfs/archive/99c7d8afb5950893b27053fa7600bdee51820991.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:18.811Z"
+    },
+    "BV1THMa6oEyg": {
+      "aid": 116879112805975,
+      "cid": 39738018872,
+      "bvid": "BV1THMa6oEyg",
+      "title": "人生低谷不是深渊，是系统进入省电模式",
+      "cover": "http://i0.hdslb.com/bfs/archive/905b76fda4f87963ef0ee6872adaa93d94894d50.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:19.568Z"
+    },
+    "BV1tHMa6oEp6": {
+      "aid": 116879112869996,
+      "cid": 39738019406,
+      "bvid": "BV1tHMa6oEp6",
+      "title": "你不是不合群，是还没分清人群和共同体",
+      "cover": "http://i0.hdslb.com/bfs/archive/9bdc491fef982465587a043e9caa4f57530e6225.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:20.375Z"
+    },
+    "BV1TnMa6tErt": {
+      "aid": 116879129576612,
+      "cid": 39738212397,
+      "bvid": "BV1TnMa6tErt",
+      "title": "把欲望从主人位请下来",
+      "cover": "http://i1.hdslb.com/bfs/archive/c471bfe831d8a071d35b12a9c0ef5aae895b530e.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:21.146Z"
+    },
+    "BV13VMa6AEdW": {
+      "aid": 116879146360284,
+      "cid": 39738281918,
+      "bvid": "BV13VMa6AEdW",
+      "title": "真正成熟的人，会给问题留一个过夜的抽屉",
+      "cover": "http://i1.hdslb.com/bfs/archive/f1c59a751f6df765c55b95ae8c2045fc899161f8.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:21.964Z"
+    },
+    "BV1gjMa6cEYs": {
+      "aid": 116879179914515,
+      "cid": 39738412660,
+      "bvid": "BV1gjMa6cEYs",
+      "title": "别把人生过成别人的绩效表",
+      "cover": "http://i0.hdslb.com/bfs/archive/b852ffa1a5bcfd6b55ffea4b34513420ae4e0ee7.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:22.718Z"
+    },
+    "BV135Ma6aEKH": {
+      "aid": 116879196685134,
+      "cid": 39738543298,
+      "bvid": "BV135Ma6aEKH",
+      "title": "沟通不是赢辩论，是修共同的桥",
+      "cover": "http://i1.hdslb.com/bfs/archive/aa65b084934ea13922518971503465afd4cccae5.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:23.535Z"
+    },
+    "BV1DfMe6uECi": {
+      "aid": 116881360946296,
+      "cid": 39745619151,
+      "bvid": "BV1DfMe6uECi",
+      "title": "你的拖延，可能是在保护一个害怕失败的自己",
+      "cover": "http://i0.hdslb.com/bfs/archive/10a6f178b18d303fcfd965fcbba7b1bb982a2bf0.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:24.366Z"
+    },
+    "BV1GoMe6rE4N": {
+      "aid": 116881377788850,
+      "cid": 39745684027,
+      "bvid": "BV1GoMe6rE4N",
+      "title": "学习不是堆资料，是让一个问题反复撞你",
+      "cover": "http://i0.hdslb.com/bfs/archive/3ec85bb414459baff7f74d755033865471a56d4a.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:25.121Z"
+    },
+    "BV1DwMv6TEJT": {
+      "aid": 116881394506474,
+      "cid": 39745687269,
+      "bvid": "BV1DwMv6TEJT",
+      "title": "别把计划写成遗嘱，写成路线试验",
+      "cover": "http://i0.hdslb.com/bfs/archive/fc0aaa145036ff2d4bb150e08859846e1a959503.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:25.981Z"
+    },
+    "BV1RXMe6VERC": {
+      "aid": 116881428059427,
+      "cid": 39745752312,
+      "bvid": "BV1RXMe6VERC",
+      "title": "钱不是安全感本身，只是安全感的一种容器",
+      "cover": "http://i1.hdslb.com/bfs/archive/9a3036de4e112b94daf5b9fc1d08e0f554defcbc.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:26.730Z"
+    },
+    "BV1RDMe6yEFC": {
+      "aid": 116881444833373,
+      "cid": 39745817388,
+      "bvid": "BV1RDMe6yEFC",
+      "title": "真正的边界，不是冷漠，是把门装回自己家",
+      "cover": "http://i2.hdslb.com/bfs/archive/58991a308f78b54ebac12ae2b153e1829ed805ce.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:27.545Z"
+    },
+    "BV19dMe63EAW": {
+      "aid": 116881461614742,
+      "cid": 39745882803,
+      "bvid": "BV19dMe63EAW",
+      "title": "别急着找热爱，先找到不讨厌的重复",
+      "cover": "http://i0.hdslb.com/bfs/archive/3875d2205180416746dafaf89a51c4b44cac0b33.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:28.273Z"
+    },
+    "BV199Me6kEhQ": {
+      "aid": 116881478393293,
+      "cid": 39745948335,
+      "bvid": "BV199Me6kEhQ",
+      "title": "一个人变稳，是从不再追着每个念头解释开始",
+      "cover": "http://i0.hdslb.com/bfs/archive/67b2db7ec2f5920ccd244759362fe752125471a3.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:29.090Z"
+    },
+    "BV1KuMv6YECX": {
+      "aid": 116881512006404,
+      "cid": 39746014065,
+      "bvid": "BV1KuMv6YECX",
+      "title": "不要把一次失败升级成人生判词",
+      "cover": "http://i0.hdslb.com/bfs/archive/9e0f79d810eaafd5e4314d6f95bd384f59427448.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:29.846Z"
+    },
+    "BV1CVMv6fEmt": {
+      "aid": 116881528719164,
+      "cid": 39746079665,
+      "bvid": "BV1CVMv6fEmt",
+      "title": "真正的自由，是能选择不回应",
+      "cover": "http://i1.hdslb.com/bfs/archive/bf1b831fc2ecec0df47062098dda51874c67f26d.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:30.580Z"
+    },
+    "BV1PGMv6hE9Y": {
+      "aid": 116881545561715,
+      "cid": 39746145635,
+      "bvid": "BV1PGMv6hE9Y",
+      "title": "你需要的不是更多动力，是更少摩擦",
+      "cover": "http://i0.hdslb.com/bfs/archive/f0a5b66091035badc280c4f06ac3b0bd6475b1f6.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:31.391Z"
+    },
+    "BV1UNMv6NEyo": {
+      "aid": 116881562278066,
+      "cid": 39746211767,
+      "bvid": "BV1UNMv6NEyo",
+      "title": "人际关系里最贵的能力，是不急着解释自己",
+      "cover": "http://i1.hdslb.com/bfs/archive/94a9ec4373ebcc2af7ce30783f9a28b5dc700141.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:32.152Z"
+    },
+    "BV148Me6FEG6": {
+      "aid": 116881746892460,
+      "cid": 39746995944,
+      "bvid": "BV148Me6FEG6",
+      "title": "把人生从“求确定”改成“能承受不确定”",
+      "cover": "http://i2.hdslb.com/bfs/archive/1fb08f55f718cc99a68f6f7684495286edbf8a8c.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:32.995Z"
+    },
+    "BV1voKv6kEHs": {
+      "aid": 116943973523041,
+      "cid": 40086668389,
+      "bvid": "BV1voKv6kEHs",
+      "title": "复盘一旦开始找罪人，问题就会继续复发",
+      "cover": "http://i1.hdslb.com/bfs/archive/2b84c2f15426c2fc09751952aea9addc16bef16e.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:33.806Z"
+    },
+    "BV1XFKi66E7b": {
+      "aid": 116944007137473,
+      "cid": 40086801734,
+      "bvid": "BV1XFKi66E7b",
+      "title": "你害怕的不是独处，是没人替你证明你值得",
+      "cover": "http://i0.hdslb.com/bfs/archive/e2fa8d04c94e07b046b20da8e4eb6792aee0f9ae.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:34.781Z"
+    },
+    "BV1x5Ki6cEbR": {
+      "aid": 116944057403682,
+      "cid": 40086996851,
+      "bvid": "BV1x5Ki6cEbR",
+      "title": "真正拖慢你的，不是能力，是急着证明自己",
+      "cover": "http://i0.hdslb.com/bfs/archive/52bcca1bf1aa9aced7a7b7df613ae1618e9687e1.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:35.566Z"
+    },
+    "BV1sjKi6fERm": {
+      "aid": 116944090963331,
+      "cid": 40087192635,
+      "bvid": "BV1sjKi6fERm",
+      "title": "你不是没有方向，是把愿望误写成了目标",
+      "cover": "http://i1.hdslb.com/bfs/archive/48b5fc876368e56c8136859943aa814441eb0abd.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:36.346Z"
+    },
+    "BV1bMKi6NEif": {
+      "aid": 116944124511716,
+      "cid": 40087326640,
+      "bvid": "BV1bMKi6NEif",
+      "title": "你舍不得的未必是爱，也可能是不甘和习惯",
+      "cover": "http://i2.hdslb.com/bfs/archive/75c858467ace684f3d4445e708ba168646f24d36.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:37.153Z"
+    },
+    "BV1CBKv6REM5": {
+      "aid": 116944174844741,
+      "cid": 40087585327,
+      "bvid": "BV1CBKv6REM5",
+      "title": "你以为忙碌在证明价值，其实它在掩盖零产出",
+      "cover": "http://i2.hdslb.com/bfs/archive/c25229f1e42cb27ef4f721970e55f85948e4ca96.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:37.924Z"
+    },
+    "BV1bZK667EWL": {
+      "aid": 116947127698790,
+      "cid": 40106659783,
+      "bvid": "BV1bZK667EWL",
+      "title": "撞墙时继续用力，往往只是把自己撞得更痛",
+      "cover": "http://i1.hdslb.com/bfs/archive/6f818e17c640a3e9c3025bfddaed44e90bb2c95f.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:38.845Z"
+    },
+    "BV1TcKr6LETs": {
+      "aid": 116947161188809,
+      "cid": 40106921494,
+      "bvid": "BV1TcKr6LETs",
+      "title": "低谷期最危险的，不是慢，是逼自己满格运行",
+      "cover": "http://i2.hdslb.com/bfs/archive/471553688e4e302492a69f8d60f1e29dc20a9864.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:39.613Z"
+    },
+    "BV1JxKV6sEa6": {
+      "aid": 116930249820562,
+      "cid": 40015957969,
+      "bvid": "BV1JxKV6sEa6",
+      "title": "别让比较偷走你的时间感",
+      "cover": "http://i1.hdslb.com/bfs/archive/1c81cee85302d124b4ce03a4087d34fc33c7d61d.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:40.335Z"
+    },
+    "BV11jKV6hENK": {
+      "aid": 116930283439091,
+      "cid": 40016282017,
+      "bvid": "BV11jKV6hENK",
+      "title": "你要的不是被理解，是先理解自己在要什么",
+      "cover": "http://i0.hdslb.com/bfs/archive/0cf2eec3f77268f2b8f22a24ed5da68706c6ba30.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:41.162Z"
+    },
+    "BV1NEKV6FEw6": {
+      "aid": 116930333645652,
+      "cid": 40016481740,
+      "bvid": "BV1NEKV6FEw6",
+      "title": "把痛苦从敌人改成信号",
+      "cover": "http://i1.hdslb.com/bfs/archive/317254281a2598f2464bf4f807715db52339fb6c.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:42.115Z"
+    },
+    "BV1iYKV6SEhW": {
+      "aid": 116930367326900,
+      "cid": 40016807565,
+      "bvid": "BV1iYKV6SEhW",
+      "title": "真正可靠的人，不靠誓言，靠系统",
+      "cover": "http://i1.hdslb.com/bfs/archive/77072071d79b8cb311bbc5dbc9e93cc4b9ec3a4f.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:42.947Z"
+    },
+    "BV1EbKV6pEHR": {
+      "aid": 116930417591316,
+      "cid": 40017071372,
+      "bvid": "BV1EbKV6pEHR",
+      "title": "别把起点低，当成命运低",
+      "cover": "http://i1.hdslb.com/bfs/archive/87b0ab25627fe801cccf8056a76cbd62bb3e6693.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:43.776Z"
+    },
+    "BV1ZaKV6JE8R": {
+      "aid": 116930451085940,
+      "cid": 40017332570,
+      "bvid": "BV1ZaKV6JE8R",
+      "title": "人生不是一直加法，有时要先做减法",
+      "cover": "http://i2.hdslb.com/bfs/archive/1dadff51539ff319fb9c33b5e32bb1c7fa753311.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:44.540Z"
+    },
+    "BV1z5Kj6bEgQ": {
+      "aid": 116930484639957,
+      "cid": 40017592518,
+      "bvid": "BV1z5Kj6bEgQ",
+      "title": "把自己从观众席带回场上",
+      "cover": "http://i2.hdslb.com/bfs/archive/782852a4a6096a2abb7470b2447bc7bff9860f3c.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:45.478Z"
+    },
+    "BV1oLKj6ZEQm": {
+      "aid": 116930535033141,
+      "cid": 40017790430,
+      "bvid": "BV1oLKj6ZEQm",
+      "title": "你不是输给了懒，是输给了模糊",
+      "cover": "http://i1.hdslb.com/bfs/archive/03ad19c799b95734ae571fd057bb2c5da9e76b57.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:46.405Z"
+    },
+    "BV1kTKj6PEsu": {
+      "aid": 116930568520598,
+      "cid": 40018051225,
+      "bvid": "BV1kTKj6PEsu",
+      "title": "别把关系经营成情绪借贷",
+      "cover": "http://i1.hdslb.com/bfs/archive/1d3862439b219cb2521cbc85848a873cd53f8335.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:47.164Z"
+    },
+    "BV1wgKj6AEGp": {
+      "aid": 116930602145269,
+      "cid": 40018248811,
+      "bvid": "BV1wgKj6AEGp",
+      "title": "真正的耐心，是知道哪些事不能催熟",
+      "cover": "http://i1.hdslb.com/bfs/archive/79e6303008adda00393e7fc23ddc32635916a1e7.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:47.988Z"
+    },
+    "BV1a8Kj6EEL1": {
+      "aid": 116930652412757,
+      "cid": 40018445524,
+      "bvid": "BV1a8Kj6EEL1",
+      "title": "当你不知道怎么选，先问代价能不能承受",
+      "cover": "http://i0.hdslb.com/bfs/archive/e0518bd4de411a964edd03ec48f70d4db3867f37.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:48.840Z"
+    },
+    "BV1inKj6sEJX": {
+      "aid": 116930685966518,
+      "cid": 40018641130,
+      "bvid": "BV1inKj6sEJX",
+      "title": "别把自我提升变成新的枷锁",
+      "cover": "http://i1.hdslb.com/bfs/archive/3a88342a24125977d4c681d277c91d26321ba67d.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:49.665Z"
+    },
+    "BV1dHKj69Ev7": {
+      "aid": 116930736363030,
+      "cid": 40018774262,
+      "bvid": "BV1dHKj69Ev7",
+      "title": "把人生从“等我准备好”改成“边走边校准”",
+      "cover": "http://i0.hdslb.com/bfs/archive/04e0bb935409deef9b3369436c693381fd8807ac.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:50.395Z"
+    },
+    "BV1DUKL6jEh2": {
+      "aid": 116930769847414,
+      "cid": 40018969554,
+      "bvid": "BV1DUKL6jEh2",
+      "title": "你真正要守住的，是内在的解释权",
+      "cover": "http://i1.hdslb.com/bfs/archive/4530a9283aebae620a03afc3e82ca9f2b56d4ef9.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:51.183Z"
+    },
+    "BV1gQKL6LEzS": {
+      "aid": 116930803473367,
+      "cid": 40019101946,
+      "bvid": "BV1gQKL6LEzS",
+      "title": "真正会生活的人，懂得给心留一间杂物房",
+      "cover": "http://i1.hdslb.com/bfs/archive/935e20c57625223440a34bb6cec9d7b69c86ecb6.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:51.898Z"
+    },
+    "BV1X2KL6mEQG": {
+      "aid": 116930853736759,
+      "cid": 40019233813,
+      "bvid": "BV1X2KL6mEQG",
+      "title": "最后你会发现，变好不是变成别人，而是回到自己能行动的位置",
+      "cover": "http://i0.hdslb.com/bfs/archive/b6fc979bbb223f46db65710866c13ccae9bdc3bf.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:54:52.739Z"
+    },
+    "BV1oLGM67E7S": {
+      "aid": 117016887301637,
+      "cid": 40485850269,
+      "bvid": "BV1oLGM67E7S",
+      "title": "事情还没发生，你已经在脑子里输了一遍",
+      "cover": "http://i1.hdslb.com/bfs/archive/c5a44d8e8e474b7db3b1e85808704195c01033ce.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:54:53.560Z"
+    },
+    "BV1dLGM67Eyi": {
+      "aid": 117016887304010,
+      "cid": 40485850810,
+      "bvid": "BV1dLGM67Eyi",
+      "title": "你不是怕见人，是一直站在旁边审视自己",
+      "cover": "http://i2.hdslb.com/bfs/archive/670fd217c7055d7920f2fd9207f577181c5331a2.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:54:54.354Z"
+    },
+    "BV1oLGM67EKq": {
+      "aid": 117016887301263,
+      "cid": 40485912727,
+      "bvid": "BV1oLGM67EKq",
+      "title": "你怕的不是被讨厌，是别人一皱眉你就开始改自己",
+      "cover": "http://i1.hdslb.com/bfs/archive/c36e1e6b46d011978e81b0266740a40e042b88eb.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:54:55.072Z"
+    },
+    "BV1oLGM67ENE": {
+      "aid": 117016887301331,
+      "cid": 40485913111,
+      "bvid": "BV1oLGM67ENE",
+      "title": "反复确认不会让你安心，只会让大脑更不敢确定",
+      "cover": "http://i0.hdslb.com/bfs/archive/2e40523f27c541c90602aefa051aad6c32df0678.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:54:55.861Z"
+    },
+    "BV1dVGM6UEeu": {
+      "aid": 117016904076056,
+      "cid": 40485913681,
+      "bvid": "BV1dVGM6UEeu",
+      "title": "越想马上摆脱焦虑，身体越会把它当成危险",
+      "cover": "http://i2.hdslb.com/bfs/archive/9863dc4f2078f419e53f534164a17cdbfe802725.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:54:56.583Z"
+    },
+    "BV1oVGM6UEa8": {
+      "aid": 117016904079452,
+      "cid": 40485914214,
+      "bvid": "BV1oVGM6UEa8",
+      "title": "总想把每件事想通，才敢让今天结束",
+      "cover": "http://i0.hdslb.com/bfs/archive/6f6284c05735120ff4155ca76ff86c7e3716da7f.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:54:57.425Z"
+    },
+    "BV1oVGM6UEuG": {
+      "aid": 117016904074145,
+      "cid": 40485914634,
+      "bvid": "BV1oVGM6UEuG",
+      "title": "脑子里同时挂着十件事，最先丢掉的是现在",
+      "cover": "http://i2.hdslb.com/bfs/archive/2a81f2857b97bc787378070fcecd357e5b7bc6ed.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:54:58.174Z"
+    },
+    "BV1oVGM6UE6P": {
+      "aid": 117016904080101,
+      "cid": 40485915222,
+      "bvid": "BV1oVGM6UE6P",
+      "title": "关系沉默时，别急着把空白填成拒绝",
+      "cover": "http://i1.hdslb.com/bfs/archive/52c7b580a71e982a7d0acc1d7ef883700cd6a8b3.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:54:59.058Z"
+    },
+    "BV1GrGT6rEUc": {
+      "aid": 117016920857132,
+      "cid": 40485915609,
+      "bvid": "BV1GrGT6rEUc",
+      "title": "任务一多就僵住，是排序系统先坏了",
+      "cover": "http://i1.hdslb.com/bfs/archive/27154cd526d7d33b64d86a318e7ffe33737dc4a0.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:54:59.793Z"
+    },
+    "BV1arGT6rExN": {
+      "aid": 117016920917872,
+      "cid": 40485916076,
+      "bvid": "BV1arGT6rExN",
+      "title": "别人脸色一变，你就开始替他负责",
+      "cover": "http://i1.hdslb.com/bfs/archive/d44d23bfd92a7f2137af697ae523439e9eca931e.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:00.584Z"
+    },
+    "BV1GrGT6rEf9": {
+      "aid": 117016920855989,
+      "cid": 40485916597,
+      "bvid": "BV1GrGT6rEf9",
+      "title": "你总在等完整时间，所以重要的事一直没开始",
+      "cover": "http://i2.hdslb.com/bfs/archive/f2f99e0553d09cc317d3ab7bc04a66ab7ec9dd5f.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:01.422Z"
+    },
+    "BV1QrGT6rEBW": {
+      "aid": 117016920982778,
+      "cid": 40485978782,
+      "bvid": "BV1QrGT6rEBW",
+      "title": "好意不是债，你不必拿自己偿还",
+      "cover": "http://i0.hdslb.com/bfs/archive/104ff60ac7322ff9efdd36a86d463850a1d9654c.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:02.234Z"
+    },
+    "BV1V6GT6GESF": {
+      "aid": 117016937633343,
+      "cid": 40485979136,
+      "bvid": "BV1V6GT6GESF",
+      "title": "准备太久，可能是在逃避第一次真实反馈",
+      "cover": "http://i2.hdslb.com/bfs/archive/4b9facc39f232a5efdbd759279c6d75a89e40b32.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:02.957Z"
+    },
+    "BV1a6GT6GEy5": {
+      "aid": 117016937695875,
+      "cid": 40485979796,
+      "bvid": "BV1a6GT6GEy5",
+      "title": "情绪上来时，先别急着解决关系",
+      "cover": "http://i1.hdslb.com/bfs/archive/77625ae432245d238ea6ac98ac1e27e5e3486bdf.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:03.769Z"
+    },
+    "BV1a6GT6GEmq": {
+      "aid": 117016937696199,
+      "cid": 40485980295,
+      "bvid": "BV1a6GT6GEmq",
+      "title": "一天被切得太碎，再自律也很难进入状态",
+      "cover": "http://i1.hdslb.com/bfs/archive/3a6d37c9210bfdb49ec27e20de5e23173f7e52db.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:04.505Z"
+    },
+    "BV13yGT6zET9": {
+      "aid": 117016954412813,
+      "cid": 40485980462,
+      "bvid": "BV13yGT6zET9",
+      "title": "一句话解释十遍，关系反而越来越远",
+      "cover": "http://i2.hdslb.com/bfs/archive/49f3319e33f639c8859a31ed14c1f8bdff5fc5f3.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:05.371Z"
+    },
+    "BV1gyGT6zE3i": {
+      "aid": 117016954407762,
+      "cid": 40485981176,
+      "bvid": "BV1gyGT6zE3i",
+      "title": "开会沉默不是没观点，是你先在心里否定了自己",
+      "cover": "http://i0.hdslb.com/bfs/archive/4a97b605566fff664d739882b866d838c1ab3a67.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:06.239Z"
+    },
+    "BV13yGT6zENa": {
+      "aid": 117016954412950,
+      "cid": 40485981901,
+      "bvid": "BV13yGT6zENa",
+      "title": "越怕冲突，越容易用冷漠制造更大的冲突",
+      "cover": "http://i1.hdslb.com/bfs/archive/4d4c4616a145aea2020c9127c9adb0f463781b83.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:07.055Z"
+    },
+    "BV13yGT6zEiK": {
+      "aid": 117016954410715,
+      "cid": 40486043895,
+      "bvid": "BV13yGT6zEiK",
+      "title": "你不是效率低，是每天都在替别人决定优先级",
+      "cover": "http://i0.hdslb.com/bfs/archive/f841f53b7f34fa5ff7f128abaee0e54015321708.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:07.878Z"
+    },
+    "BV1GCGT6gEVE": {
+      "aid": 117016971187231,
+      "cid": 40486044195,
+      "bvid": "BV1GCGT6gEVE",
+      "title": "真正的道歉，不是继续贬低自己",
+      "cover": "http://i0.hdslb.com/bfs/archive/f05b659a174fe07708825b03bedd41bdfdfcc218.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:08.646Z"
+    },
+    "BV13CGT6gERe": {
+      "aid": 117016971188324,
+      "cid": 40486044980,
+      "bvid": "BV13CGT6gERe",
+      "title": "羡慕别人，常常是只看见选择，没看见代价",
+      "cover": "http://i2.hdslb.com/bfs/archive/51f57db2f17576e56d4332edfb4f642b5701db8b.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:09.458Z"
+    },
+    "BV1gCGT6gE1w": {
+      "aid": 117016971184553,
+      "cid": 40486045530,
+      "bvid": "BV1gCGT6gE1w",
+      "title": "你不是需要更多建议，是需要停止把选择外包",
+      "cover": "http://i1.hdslb.com/bfs/archive/e54cf9a91199d389308f8fabbe29f56cc7a47d21.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:10.201Z"
+    },
+    "BV13CGT6gEn7": {
+      "aid": 117016971182574,
+      "cid": 40486045948,
+      "bvid": "BV13CGT6gEn7",
+      "title": "只承认别人看得见的优势，会把自己活得很窄",
+      "cover": "http://i1.hdslb.com/bfs/archive/6ddeb87be067a1140b71a1b9af470d058e542e4d.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:10.954Z"
+    },
+    "BV1jvGT61EGj": {
+      "aid": 117016987963699,
+      "cid": 40486046356,
+      "bvid": "BV1jvGT61EGj",
+      "title": "把兴趣变成身份，反而会让尝试变成考试",
+      "cover": "http://i0.hdslb.com/bfs/archive/f6d12b940c214b34435dfcfc68cf675fb13c3f45.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:11.753Z"
+    },
+    "BV1ivGT61Ehn": {
+      "aid": 117016988030839,
+      "cid": 40486046878,
+      "bvid": "BV1ivGT61Ehn",
+      "title": "自信不是相信会赢，是知道输了也能处理",
+      "cover": "http://i1.hdslb.com/bfs/archive/5334e5c5a50c99bb01c09143af064d8dd86a0164.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:12.523Z"
+    },
+    "BV1jvGT61EcV": {
+      "aid": 117016987965372,
+      "cid": 40486047539,
+      "bvid": "BV1jvGT61EcV",
+      "title": "周末越想休息好，星期天晚上越容易焦虑",
+      "cover": "http://i1.hdslb.com/bfs/archive/72dd370bac307aa7132cc8e96a3970ce9d365ae3.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:13.319Z"
+    },
+    "BV1veGT6jEo2": {
+      "aid": 117017004803584,
+      "cid": 40486109479,
+      "bvid": "BV1veGT6jEo2",
+      "title": "最适合的路，常常是走深以后才出现",
+      "cover": "http://i0.hdslb.com/bfs/archive/d0502b38e657325f15e13ef1d8d3c1f6d86b5a7a.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:14.098Z"
+    },
+    "BV1LeGT6jEPC": {
+      "aid": 117017004738885,
+      "cid": 40486110082,
+      "bvid": "BV1LeGT6jEPC",
+      "title": "舍不得扔掉的，也许是那个没活成的计划",
+      "cover": "http://i2.hdslb.com/bfs/archive/339660d8bdc5c809c69a9efbb80836ab2a05b34d.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:14.897Z"
+    },
+    "BV1LeGT6jEG5": {
+      "aid": 117017004739465,
+      "cid": 40486110422,
+      "bvid": "BV1LeGT6jEG5",
+      "title": "输入越多越迷茫，是因为问题一直没有说清",
+      "cover": "http://i1.hdslb.com/bfs/archive/b1353372c1994a4df8609d08bb364e5eb6fde979.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:15.671Z"
+    },
+    "BV1LeGT6jEwH": {
+      "aid": 117017004739022,
+      "cid": 40486111013,
+      "bvid": "BV1LeGT6jEwH",
+      "title": "生活失控时，先守住一个固定时刻",
+      "cover": "http://i1.hdslb.com/bfs/archive/0a568446e406fe1fd12ac0635f2f3c34f9106d9b.png",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-07-31T23:55:16.720Z"
+    },
+    "BV1DnJ76nEe6": {
+      "aid": 116740147118366,
+      "cid": 39077021145,
+      "bvid": "BV1DnJ76nEe6",
+      "title": "《道德经》01：不可命名的泉｜道可道，非常道",
+      "cover": "http://i0.hdslb.com/bfs/archive/27a7019b299d90aec00dbf5ddb788db3163e65d8.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:55:35.453Z"
+    },
+    "BV1DnJ76nEN7": {
+      "aid": 116740147121036,
+      "cid": 39077023313,
+      "bvid": "BV1DnJ76nEN7",
+      "title": "《道德经》02：相生的画｜有无相生，难易相成",
+      "cover": "http://i0.hdslb.com/bfs/archive/32cf27e584eedd961c71b51254a5b3aa5e9d716e.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:55:36.226Z"
+    },
+    "BV1DnJ76nEie": {
+      "aid": 116740147118824,
+      "cid": 39077086437,
+      "bvid": "BV1DnJ76nEie",
+      "title": "《道德经》03：空碗能盛月｜有之以为利，无之以为用",
+      "cover": "http://i0.hdslb.com/bfs/archive/b36bc03f74c49dcf6863586e0cdb25e379dc79d3.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:55:36.951Z"
+    },
+    "BV1KUJj6VE35": {
+      "aid": 116740163898183,
+      "cid": 39077088468,
+      "bvid": "BV1KUJj6VE35",
+      "title": "《道德经》04：不争的船夫｜上善若水的真正含义",
+      "cover": "http://i1.hdslb.com/bfs/archive/fb9eeb6e783ed95967d0d030df0af8686324b362.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:55:37.692Z"
+    },
+    "BV1ccJ76NEZF": {
+      "aid": 116740298118999,
+      "cid": 39077677828,
+      "bvid": "BV1ccJ76NEZF",
+      "title": "《道德经》05：竹林知道风的路｜道法自然不是随便",
+      "cover": "http://i2.hdslb.com/bfs/archive/5d3a63aeb9620067c572924046f8c4b35dbc802d.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:55:38.494Z"
+    },
+    "BV1CrJJ6yE4G": {
+      "aid": 116740482668267,
+      "cid": 39078593547,
+      "bvid": "BV1CrJJ6yE4G",
+      "title": "《道德经》06：退一步的棋王｜曲则全的真正含义",
+      "cover": "http://i2.hdslb.com/bfs/archive/2e4d73d298ab97397ea6115032ae5edea98696e3.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:55:39.264Z"
+    },
+    "BV11qJJ67ErQ": {
+      "aid": 116740533000097,
+      "cid": 39078791465,
+      "bvid": "BV11qJJ67ErQ",
+      "title": "《道德经》07：沉默的钟匠｜不言之教的力量",
+      "cover": "http://i0.hdslb.com/bfs/archive/a69e32ce2f4eadc0747249bb27cb50646b88326f.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:55:40.214Z"
+    },
+    "BV1oXJJ6TEUz": {
+      "aid": 116740566615851,
+      "cid": 39078921087,
+      "bvid": "BV1oXJJ6TEUz",
+      "title": "《道德经》08：不敢为天下先｜慢半步看见风险",
+      "cover": "http://i1.hdslb.com/bfs/archive/6bc331ee70bde27cac29ad7bae33d9ec58daff6f.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:55:41.129Z"
+    },
+    "BV1idJJ6NEHM": {
+      "aid": 116740600110373,
+      "cid": 39079117942,
+      "bvid": "BV1idJJ6NEHM",
+      "title": "《道德经》09：柔绳断铁｜柔弱胜刚强的真正力量",
+      "cover": "http://i1.hdslb.com/bfs/archive/c016ee27d3c6a6ce89f6f2d0c30bede8191801bd.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:55:41.980Z"
+    },
+    "BV1vLJJ6YE84": {
+      "aid": 116740700899167,
+      "cid": 39079643674,
+      "bvid": "BV1vLJJ6YE84",
+      "title": "《道德经》10：不喊第一的伞商｜自见者不明",
+      "cover": "http://i1.hdslb.com/bfs/archive/5c43bd63e610e8e50a91a67206c5e70372c0ce68.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:55:42.806Z"
+    },
+    "BV1kHJE6zEAC": {
+      "aid": 116741355150215,
+      "cid": 39082921116,
+      "bvid": "BV1kHJE6zEAC",
+      "title": "《道德经》11：窗边的朴玉｜复归于朴不是粗糙",
+      "cover": "http://i0.hdslb.com/bfs/archive/d86c6fec9deab0901a78002ee040457d63162cdb.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:55:43.750Z"
+    },
+    "BV1eBJE6ZE7a": {
+      "aid": 116741371926006,
+      "cid": 39083052062,
+      "bvid": "BV1eBJE6ZE7a",
+      "title": "《道德经》12：慢溪镇的慢集市｜小国寡民的富足",
+      "cover": "http://i1.hdslb.com/bfs/archive/43c72191d593dc2e30f11c56362dc3eb9854ac74.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:55:44.508Z"
+    },
+    "BV1AxKS6cEyf": {
+      "aid": 116832052714944,
+      "cid": 39500449629,
+      "bvid": "BV1AxKS6cEyf",
+      "title": "真正厉害的人，先把自己稳住｜素书01",
+      "cover": "http://i2.hdslb.com/bfs/archive/fedb05fe6e60ed017dc2eafad3bc77bfe470c245.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:55:52.895Z"
+    },
+    "BV1AxKS6cEGo": {
+      "aid": 116832052709064,
+      "cid": 39500449908,
+      "bvid": "BV1AxKS6cEGo",
+      "title": "识人别听他说什么，要看他怎么取舍｜素书02",
+      "cover": "http://i1.hdslb.com/bfs/archive/2d91bb9b4647e0ea1b5ffa1dc548893b0bc24558.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:55:53.703Z"
+    },
+    "BV1WxKS6cEPf": {
+      "aid": 116832052773838,
+      "cid": 39500449829,
+      "bvid": "BV1WxKS6cEPf",
+      "title": "你不是不努力，可能是用力的时间错了｜素书03",
+      "cover": "http://i1.hdslb.com/bfs/archive/bf8f57461d3929008c582b7af3aeddfd697f28d5.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:55:54.468Z"
+    },
+    "BV1kxKS6cEm6": {
+      "aid": 116832052840916,
+      "cid": 39500450063,
+      "bvid": "BV1kxKS6cEm6",
+      "title": "关系再近，也要有分寸｜素书04",
+      "cover": "http://i1.hdslb.com/bfs/archive/3188df3a6c432238711eac67388b526cc2760b15.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:55:55.516Z"
+    },
+    "BV1pxKS6cEaC": {
+      "aid": 116832052774107,
+      "cid": 39500450193,
+      "bvid": "BV1pxKS6cEaC",
+      "title": "很多失败，都是从“就这一次”开始的｜素书05",
+      "cover": "http://i2.hdslb.com/bfs/archive/dfafcf6be45cd8ac699f127ac1d1785bf31dd2ff.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:55:56.326Z"
+    },
+    "BV1dBTd6uEyv": {
+      "aid": 116873660205547,
+      "cid": 39710557530,
+      "bvid": "BV1dBTd6uEyv",
+      "title": "把别人的目光还给别人｜被讨厌的勇气",
+      "cover": "http://i1.hdslb.com/bfs/archive/f185023f9518f22b0c2aa8391ac9aeb3722f82ba.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:56:03.055Z"
+    },
+    "BV1fMTX6AEqj": {
+      "aid": 116871730896527,
+      "cid": 39697318241,
+      "bvid": "BV1fMTX6AEqj",
+      "title": "你不需要把一生都扛到今天｜当下的力量",
+      "cover": "http://i1.hdslb.com/bfs/archive/b85046ea9d57855a70942017677ee54f2697d38a.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:56:03.910Z"
+    },
+    "BV1FxT966E6e": {
+      "aid": 116873291107204,
+      "cid": 39708331180,
+      "bvid": "BV1FxT966E6e",
+      "title": "你不是不努力，只是还没看清自己｜认知觉醒",
+      "cover": "http://i1.hdslb.com/bfs/archive/5b099fe785f00382f0b7b76cf2062c6ff0ff3d6a.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:56:04.719Z"
+    },
+    "BV1wxT966EnM": {
+      "aid": 116873291108763,
+      "cid": 39708331703,
+      "bvid": "BV1wxT966EnM",
+      "title": "真正让你变强的，是做成一件有用的事｜认知驱动",
+      "cover": "http://i1.hdslb.com/bfs/archive/7205682551901898eea14f82a87bca2de9cb6add.png",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:56:05.475Z"
+    },
+    "BV1kbMu6XEG9": {
+      "aid": 116865288375635,
+      "cid": 39665994642,
+      "bvid": "BV1kbMu6XEG9",
+      "title": "真正高效的人，不是更忙，而是更清楚｜7个习惯",
+      "cover": "http://i1.hdslb.com/bfs/archive/b6dc4dd30213c9d112e416ebb96292c02389010f.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-07-31T23:56:06.291Z"
+    },
+    "BV1uEK96HEyw": {
+      "aid": 116834065975607,
+      "cid": 39512638931,
+      "bvid": "BV1uEK96HEyw",
+      "title": "Maven 深入教程：从 POM 到依赖治理与发布部署",
+      "cover": "http://i1.hdslb.com/bfs/archive/dda01508bde2e6c17e52aebb3bf8fff77ea21a0b.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:04:15.444Z"
+    },
+    "BV1d2K96wE4L": {
+      "aid": 116835978579440,
+      "cid": 39513491568,
+      "bvid": "BV1d2K96wE4L",
+      "title": "Gradle 深入教程：从构建模型到缓存、插件与 CI 优化",
+      "cover": "http://i0.hdslb.com/bfs/archive/fca665aecd341bd67ab68b4d7cdfd2a1b1482c98.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:04:22.114Z"
+    },
+    "BV1fA7N64EiL": {
+      "aid": 116792139713274,
+      "cid": 39306202129,
+      "bvid": "BV1fA7N64EiL",
+      "title": "Kafka 核心原理科普 01：Kafka 到底是什么",
+      "cover": "http://i2.hdslb.com/bfs/archive/3de6b6c2cb28a29f4d981aa5958cb483e9b0eee5.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:12:52.446Z"
+    },
+    "BV1Fc7N6fEnf": {
+      "aid": 116792156490306,
+      "cid": 39306264884,
+      "bvid": "BV1Fc7N6fEnf",
+      "title": "Kafka 核心原理科普 02：Topic 是业务事件入口",
+      "cover": "http://i0.hdslb.com/bfs/archive/7f141aec4910ad6ad060a6403a787888ab4caf09.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:12:53.253Z"
+    },
+    "BV1Jc7N6fESQ": {
+      "aid": 116792156555853,
+      "cid": 39306265965,
+      "bvid": "BV1Jc7N6fESQ",
+      "title": "Kafka 核心原理科普 03：Partition 才是真正的落盘骨架",
+      "cover": "http://i1.hdslb.com/bfs/archive/7fbadc52f37c16ece08ca8d4059175f86de456ae.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:12:54.003Z"
+    },
+    "BV1FA7N6bExo": {
+      "aid": 116792139909002,
+      "cid": 39306265973,
+      "bvid": "BV1FA7N6bExo",
+      "title": "Kafka 核心原理科普 04：Key、Offset 与顺序边界",
+      "cover": "http://i1.hdslb.com/bfs/archive/79afc800bdbfc06ea3df89ca462e8ea27f93bdd9.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:12:54.829Z"
+    },
+    "BV1Fc7N6fEY3": {
+      "aid": 116792156489208,
+      "cid": 39306265980,
+      "bvid": "BV1Fc7N6fEY3",
+      "title": "Kafka 核心原理科普 05：Broker、Cluster 与 Controller",
+      "cover": "http://i1.hdslb.com/bfs/archive/709a278e4639551c315fb5bb2f5b0c64b0589ea1.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:12:55.594Z"
+    },
+    "BV1P97P6eEwv": {
+      "aid": 116792173267733,
+      "cid": 39306265984,
+      "bvid": "BV1P97P6eEwv",
+      "title": "Kafka 核心原理科普 06：Producer 写入路径",
+      "cover": "http://i0.hdslb.com/bfs/archive/701c8106cbba63fd2b5774fad2f10ff98bfb98cb.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:12:56.395Z"
+    },
+    "BV1W97P6eE4Y": {
+      "aid": 116792173333043,
+      "cid": 39306265991,
+      "bvid": "BV1W97P6eE4Y",
+      "title": "Kafka 核心原理科普 07：副本、ISR 与高水位",
+      "cover": "http://i0.hdslb.com/bfs/archive/d90561103c704bddca6eb7fc8e197b2e267a54da.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:12:57.120Z"
+    },
+    "BV1W97P6eETj": {
+      "aid": 116792173334097,
+      "cid": 39306265806,
+      "bvid": "BV1W97P6eETj",
+      "title": "Kafka 核心原理科普 08：Consumer Group 与 Rebalance",
+      "cover": "http://i0.hdslb.com/bfs/archive/20e007516f4efeff831599a6fbf29eddb0a1d29b.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:12:57.861Z"
+    },
+    "BV1fA7N64EV7": {
+      "aid": 116792139714044,
+      "cid": 39306265817,
+      "bvid": "BV1fA7N64EV7",
+      "title": "Kafka 核心原理科普 09：投递语义与幂等 Producer",
+      "cover": "http://i0.hdslb.com/bfs/archive/97a79a750f641baff93dc05e23eacce52de8012b.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:12:58.680Z"
+    },
+    "BV1A97P6eEow": {
+      "aid": 116792173267543,
+      "cid": 39306396029,
+      "bvid": "BV1A97P6eEow",
+      "title": "Kafka 核心原理科普 10：Kafka 事务机制",
+      "cover": "http://i1.hdslb.com/bfs/archive/dd169954077fe154e84a3c148cdf632a4886a72e.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:12:59.433Z"
+    },
+    "BV1JA7N6tEJH": {
+      "aid": 116792139777420,
+      "cid": 39306396133,
+      "bvid": "BV1JA7N6tEJH",
+      "title": "Kafka 核心原理科普 11：Segment、Index 与 Retention",
+      "cover": "http://i1.hdslb.com/bfs/archive/7557a737a49f357b428be9240626c7675f2449d4.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:00.263Z"
+    },
+    "BV1C97P6eEfD": {
+      "aid": 116792173398896,
+      "cid": 39306396144,
+      "bvid": "BV1C97P6eEfD",
+      "title": "Kafka 核心原理科普 12：高吞吐从哪里来",
+      "cover": "http://i1.hdslb.com/bfs/archive/f76eff64a60a48f5fe934688a3249f5a3e7bcbff.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:01.005Z"
+    },
+    "BV1P97P6eEgQ": {
+      "aid": 116792173266293,
+      "cid": 39306396077,
+      "bvid": "BV1P97P6eEgQ",
+      "title": "Kafka 核心原理科普 13：Topic 与容量规划",
+      "cover": "http://i0.hdslb.com/bfs/archive/29188a2d392229bbf29cb08d82e1e017effa5e35.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:01.786Z"
+    },
+    "BV1Fc7N6fEx8": {
+      "aid": 116792156490564,
+      "cid": 39306396184,
+      "bvid": "BV1Fc7N6fEx8",
+      "title": "Kafka 核心原理科普 14：安全、治理与运维观测",
+      "cover": "http://i1.hdslb.com/bfs/archive/411a8109c36d1821791ab17c21c93c854cbf9c58.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:02.584Z"
+    },
+    "BV1W97P6eEbG": {
+      "aid": 116792173333395,
+      "cid": 39306396101,
+      "bvid": "BV1W97P6eEbG",
+      "title": "Kafka 核心原理科普 15：Streams、Connect 与生态",
+      "cover": "http://i0.hdslb.com/bfs/archive/73860670aac0f19b5997e4edc9f629eaed2e5d78.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:03.387Z"
+    },
+    "BV1W97P6eEbT": {
+      "aid": 116792173333400,
+      "cid": 39306396258,
+      "bvid": "BV1W97P6eEbT",
+      "title": "Kafka 核心原理科普 16：Kafka 适合什么场景",
+      "cover": "http://i2.hdslb.com/bfs/archive/85e3ccd0b6d395f60260140e0532c429711c23d9.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:04.156Z"
+    },
+    "BV1DH7N65EF3": {
+      "aid": 116794085870228,
+      "cid": 39319962363,
+      "bvid": "BV1DH7N65EF3",
+      "title": "RocketMQ 核心原理科普 01：RocketMQ 是什么",
+      "cover": "http://i0.hdslb.com/bfs/archive/a927cfccf3efd833afe65f73ee9d5e0ce63b8b7d.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:12.452Z"
+    },
+    "BV1DJ7N61EUW": {
+      "aid": 116794102647626,
+      "cid": 39320030414,
+      "bvid": "BV1DJ7N61EUW",
+      "title": "RocketMQ 核心原理科普 02：NameServer、Broker 与路由",
+      "cover": "http://i2.hdslb.com/bfs/archive/f590dd2be74d38933e4ac5c655a13958f4d72f09.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:13.275Z"
+    },
+    "BV1DJ7N61EeW": {
+      "aid": 116794102646974,
+      "cid": 39320096296,
+      "bvid": "BV1DJ7N61EeW",
+      "title": "RocketMQ 核心原理科普 03：Topic 与 MessageQueue",
+      "cover": "http://i0.hdslb.com/bfs/archive/f976238f5b013e11a77110a1f16b77d09a49369e.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:14.024Z"
+    },
+    "BV1hP7M6WEZF": {
+      "aid": 116794119424859,
+      "cid": 39320161588,
+      "bvid": "BV1hP7M6WEZF",
+      "title": "RocketMQ 核心原理科普 04：Producer 发送路径",
+      "cover": "http://i2.hdslb.com/bfs/archive/6803577a3b726f8e65e1bf25f48c8c954b7a901a.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:14.854Z"
+    },
+    "BV1Xw7M6REJZ": {
+      "aid": 116794136265985,
+      "cid": 39320226222,
+      "bvid": "BV1Xw7M6REJZ",
+      "title": "RocketMQ 核心原理科普 05：Consumer Group 与消费模式",
+      "cover": "http://i1.hdslb.com/bfs/archive/3f831e681a2909868b7ae4b2514e6371ad3e6916.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:15.582Z"
+    },
+    "BV1ST7M6HEzj": {
+      "aid": 116794153045567,
+      "cid": 39320292105,
+      "bvid": "BV1ST7M6HEzj",
+      "title": "RocketMQ 核心原理科普 06：顺序消息",
+      "cover": "http://i0.hdslb.com/bfs/archive/32dc7eb827fecf9f1e492447dec63f77aba71ef6.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:16.457Z"
+    },
+    "BV18T7M6HEou": {
+      "aid": 116794152976848,
+      "cid": 39320422568,
+      "bvid": "BV18T7M6HEou",
+      "title": "RocketMQ 核心原理科普 07：事务消息",
+      "cover": "http://i2.hdslb.com/bfs/archive/2cbc7f35293511b7da75d282074b5fb939cbb666.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:17.262Z"
+    },
+    "BV1hN7M6XE5D": {
+      "aid": 116794169756486,
+      "cid": 39320487664,
+      "bvid": "BV1hN7M6XE5D",
+      "title": "RocketMQ 核心原理科普 08：延迟消息与定时消息",
+      "cover": "http://i0.hdslb.com/bfs/archive/b9701043075cca678b44e9c4045356085752c15c.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:18.054Z"
+    },
+    "BV1DN7M6XEJk": {
+      "aid": 116794169822904,
+      "cid": 39320551624,
+      "bvid": "BV1DN7M6XEJk",
+      "title": "RocketMQ 核心原理科普 09：重试与死信队列",
+      "cover": "http://i1.hdslb.com/bfs/archive/db043e90a0f0bd56dd470e7519cdf5bfa175fd61.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:18.834Z"
+    },
+    "BV1eZ7T6bEQc": {
+      "aid": 116794186730786,
+      "cid": 39320554035,
+      "bvid": "BV1eZ7T6bEQc",
+      "title": "RocketMQ 核心原理科普 10：存储结构：CommitLog、ConsumeQueue、IndexFile",
+      "cover": "http://i2.hdslb.com/bfs/archive/a38e500f6c2c94f510c8269391e0f860aadcbdcf.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:19.665Z"
+    },
+    "BV1RZ7T6tE1P": {
+      "aid": 116794186596755,
+      "cid": 39320618164,
+      "bvid": "BV1RZ7T6tE1P",
+      "title": "RocketMQ 核心原理科普 11：高可用与主从复制",
+      "cover": "http://i2.hdslb.com/bfs/archive/9b27c8799606dbbb721bb6448b11b28c8c44f06d.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:20.491Z"
+    },
+    "BV1vd7T6fEn8": {
+      "aid": 116794203310094,
+      "cid": 39320682717,
+      "bvid": "BV1vd7T6fEn8",
+      "title": "RocketMQ 核心原理科普 12：RocketMQ 5.x 消息类型视角",
+      "cover": "http://i2.hdslb.com/bfs/archive/eb0acc4de275192dbc44ad68d2b0de5cf83ef65b.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:21.260Z"
+    },
+    "BV1vd7T6fEEW": {
+      "aid": 116794203310208,
+      "cid": 39320685569,
+      "bvid": "BV1vd7T6fEEW",
+      "title": "RocketMQ 核心原理科普 13：RocketMQ 运维与排查",
+      "cover": "http://i2.hdslb.com/bfs/archive/c45f6c372966839308b45efadc20175eb1eda8bf.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:22.088Z"
+    },
+    "BV1Rd7T6fE2E": {
+      "aid": 116794203375867,
+      "cid": 39320749874,
+      "bvid": "BV1Rd7T6fE2E",
+      "title": "RocketMQ 核心原理科普 14：Kafka 与 RocketMQ 怎么选",
+      "cover": "http://i0.hdslb.com/bfs/archive/37724d243395a9e6cff90e5f846cb4c4e388a676.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:22.821Z"
+    },
+    "BV1SSj16WENQ": {
+      "aid": 116797390980983,
+      "cid": 39332481228,
+      "bvid": "BV1SSj16WENQ",
+      "title": "rocketmq-ep15-commitlog-flush",
+      "cover": "http://i0.hdslb.com/bfs/archive/b6e5a7141f61ac543092ca118f39cadf69f241b0.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:23.636Z"
+    },
+    "BV1MSj16sEQ3": {
+      "aid": 116797391048420,
+      "cid": 39332611697,
+      "bvid": "BV1MSj16sEQ3",
+      "title": "rocketmq-ep16-consumequeue-index",
+      "cover": "http://i0.hdslb.com/bfs/archive/95b938de8d040dd1e27f38cccb906cb5755f5753.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:24.413Z"
+    },
+    "BV1Gkj16FEQo": {
+      "aid": 116797407824656,
+      "cid": 39332613964,
+      "bvid": "BV1Gkj16FEQo",
+      "title": "rocketmq-ep17-pull-offset",
+      "cover": "http://i2.hdslb.com/bfs/archive/6dc8e3d97b48e4065c5b7aec852d52e923466d32.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:25.224Z"
+    },
+    "BV1Xrj16fEJ8": {
+      "aid": 116797407758884,
+      "cid": 39332675919,
+      "bvid": "BV1Xrj16fEJ8",
+      "title": "rocketmq-ep18-rebalance-lock",
+      "cover": "http://i0.hdslb.com/bfs/archive/c407c2b7d05962bde0b6fcf0345eddfbaa46a375.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:25.982Z"
+    },
+    "BV1arj16ZEW7": {
+      "aid": 116797408021048,
+      "cid": 39332676609,
+      "bvid": "BV1arj16ZEW7",
+      "title": "rocketmq-ep19-ha-replication",
+      "cover": "http://i1.hdslb.com/bfs/archive/74bce196882c0f033876bd2a3cf717aae894a221.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:26.790Z"
+    },
+    "BV1Xrj16fEhH": {
+      "aid": 116797407757742,
+      "cid": 39332679502,
+      "bvid": "BV1Xrj16fEhH",
+      "title": "rocketmq-ep20-transaction-timer-deep",
+      "cover": "http://i2.hdslb.com/bfs/archive/4c0029c6734979a6588baa3cd958505a18f9c765.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:27.541Z"
+    },
+    "BV1Xkj16FEks": {
+      "aid": 116797407955653,
+      "cid": 39332741455,
+      "bvid": "BV1Xkj16FEks",
+      "title": "rocketmq-ep21-deep-roadmap",
+      "cover": "http://i0.hdslb.com/bfs/archive/40792991598f22bbc87e031992db7d3cbc790b90.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:28.358Z"
+    },
+    "BV1YzKo6eEKd": {
+      "aid": 116836230235937,
+      "cid": 39518670043,
+      "bvid": "BV1YzKo6eEKd",
+      "title": "Spring Boot 深入原理教程：从容器启动到自动配置与工程边界",
+      "cover": "http://i1.hdslb.com/bfs/archive/0a9d3ce0265ecf0bf89ed02366f803c648c551a2.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:38.554Z"
+    },
+    "BV1UaM76XExd": {
+      "aid": 116887920839519,
+      "cid": 39779173236,
+      "bvid": "BV1UaM76XExd",
+      "title": "JVM 深入教程：从运行入口到内存、类加载与 GC 原理",
+      "cover": "http://i0.hdslb.com/bfs/archive/f2e1aa578bbe226360862ebb553ec01a6dcaf3b3.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:45.316Z"
+    },
+    "BV1tbNK6LEgq": {
+      "aid": 116904429619991,
+      "cid": 39868173234,
+      "bvid": "BV1tbNK6LEgq",
+      "title": "容器与容器管理系统课：从 Docker 到 Kubernetes 生产实践",
+      "cover": "http://i0.hdslb.com/bfs/archive/36251fbb24bbbcaaa4797d0faf6d1e9efbb1a749.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:52.130Z"
+    },
+    "BV1nNNM66Esi": {
+      "aid": 116905453161808,
+      "cid": 39728254917,
+      "bvid": "BV1nNNM66Esi",
+      "title": "Flutter 从新手到高手：从 Dart、Widget 到工程化发布",
+      "cover": "http://i0.hdslb.com/bfs/archive/838638efcd779c37015aad647ed4348ff44cad8e.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:13:58.896Z"
+    },
+    "BV1dnKD6pEfW": {
+      "aid": 116833596278578,
+      "cid": 39546521663,
+      "bvid": "BV1dnKD6pEfW",
+      "title": "TOGAF 企业架构系统课：从 ADM 到 4A 架构落地",
+      "cover": "http://i2.hdslb.com/bfs/archive/5d5ed430a1dbc69ea88b232a3bca01eb57b0ee82.jpg",
+      "state": 0,
+      "stateDesc": "开放浏览",
+      "checkedAt": "2026-08-01T00:14:05.790Z"
+    }
+  },
+  "seasons": {
+    "git": {
+      "id": 8719301,
+      "title": "Git 从原理到协作",
+      "sectionId": 9717015,
+      "episodeCount": 18,
+      "verifiedCount": 18,
+      "status": "verified",
+      "checkedAt": "2026-08-01T06:40:58.472Z"
+    },
+    "springboot-source": {
+      "id": 8719302,
+      "title": "Spring Boot 源码全流程",
+      "sectionId": 9717016,
+      "episodeCount": 20,
+      "verifiedCount": 20,
+      "status": "verified",
+      "checkedAt": "2026-08-01T06:41:00.551Z"
+    },
+    "kubernetes-advanced": {
+      "id": 8719303,
+      "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+      "sectionId": 9717017,
+      "episodeCount": 24,
+      "verifiedCount": 24,
+      "status": "verified",
+      "checkedAt": "2026-08-01T06:41:02.572Z"
+    },
+    "ai-coding": {
+      "id": 8719304,
+      "title": "AI 编程深度系列",
+      "sectionId": 9717018,
+      "episodeCount": 11,
+      "verifiedCount": 11,
+      "status": "verified",
+      "checkedAt": "2026-08-01T06:41:04.655Z"
+    },
+    "independent-cognition": {
+      "id": 8719307,
+      "title": "独立认知心法",
+      "sectionId": 9717022,
+      "episodeCount": 80,
+      "verifiedCount": 80,
+      "status": "verified",
+      "checkedAt": "2026-08-01T06:41:25.420Z"
+    },
+    "dao-de-jing": {
+      "id": 8719309,
+      "title": "道德经现实启发",
+      "sectionId": 9717024,
+      "episodeCount": 12,
+      "verifiedCount": 12,
+      "status": "verified",
+      "checkedAt": "2026-08-01T06:41:27.536Z"
+    },
+    "su-shu": {
+      "id": 8719310,
+      "title": "素书处世心法",
+      "sectionId": 9717025,
+      "episodeCount": 5,
+      "verifiedCount": 5,
+      "status": "verified",
+      "checkedAt": "2026-08-01T06:41:29.623Z"
+    },
+    "psychology-books": {
+      "id": 8719311,
+      "title": "心理成长书单拆解",
+      "sectionId": 9717026,
+      "episodeCount": 5,
+      "verifiedCount": 5,
+      "status": "verified",
+      "checkedAt": "2026-08-01T06:41:31.713Z"
+    },
+    "maven-deep": {
+      "id": 8719342,
+      "title": "Maven 深入教程（12P）",
+      "sectionId": 9717065,
+      "episodeCount": 1,
+      "verifiedCount": 1,
+      "status": "verified",
+      "checkedAt": "2026-08-01T06:41:06.722Z"
+    },
+    "gradle-deep": {
+      "id": 8719346,
+      "title": "Gradle 深入教程（12P）",
+      "sectionId": 9717069,
+      "episodeCount": 1,
+      "verifiedCount": 1,
+      "status": "verified",
+      "checkedAt": "2026-08-01T06:41:08.733Z"
+    },
+    "kafka-core": {
+      "id": 8719379,
+      "title": "Kafka 核心原理科普",
+      "sectionId": 9717105,
+      "episodeCount": 16,
+      "verifiedCount": 16,
+      "status": "verified",
+      "checkedAt": "2026-08-01T06:41:10.761Z"
+    },
+    "rocketmq-core": {
+      "id": 8719380,
+      "title": "RocketMQ 核心原理科普",
+      "sectionId": 9717107,
+      "episodeCount": 21,
+      "verifiedCount": 21,
+      "status": "verified",
+      "checkedAt": "2026-08-01T06:41:12.848Z"
+    },
+    "springboot-deep": {
+      "id": 8719381,
+      "title": "Spring Boot 深入原理教程（12P）",
+      "sectionId": 9717108,
+      "episodeCount": 1,
+      "verifiedCount": 1,
+      "status": "verified",
+      "checkedAt": "2026-08-01T06:41:14.952Z"
+    },
+    "jvm-deep": {
+      "id": 8719384,
+      "title": "JVM 深入教程（12P）",
+      "sectionId": 9717111,
+      "episodeCount": 1,
+      "verifiedCount": 1,
+      "status": "verified",
+      "checkedAt": "2026-08-01T06:41:17.039Z"
+    },
+    "container-management": {
+      "id": 8719385,
+      "title": "容器与容器管理系统课（14P）",
+      "sectionId": 9717112,
+      "episodeCount": 1,
+      "verifiedCount": 1,
+      "status": "verified",
+      "checkedAt": "2026-08-01T06:41:19.133Z"
+    },
+    "flutter-deep": {
+      "id": 8719387,
+      "title": "Flutter 从新手到高手（18P）",
+      "sectionId": 9717114,
+      "episodeCount": 1,
+      "verifiedCount": 1,
+      "status": "verified",
+      "checkedAt": "2026-08-01T06:41:21.257Z"
+    },
+    "togaf-enterprise-architecture": {
+      "id": 8719389,
+      "title": "TOGAF 企业架构系统课（11P）",
+      "sectionId": 9717116,
+      "episodeCount": 1,
+      "verifiedCount": 1,
+      "status": "verified",
+      "checkedAt": "2026-08-01T06:41:23.317Z"
+    }
+  },
+  "runs": [
+    {
+      "mode": "dry-run",
+      "updatedAt": "2026-07-31T23:51:06.702Z",
+      "results": [
+        {
+          "key": "git",
+          "title": "Git 从原理到协作",
+          "matchedCount": 18,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "springboot-source",
+          "title": "Spring Boot 源码全流程",
+          "matchedCount": 20,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "kubernetes-advanced",
+          "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+          "matchedCount": 24,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "independent-cognition",
+          "title": "独立认知心法",
+          "matchedCount": 80,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "dao-de-jing",
+          "title": "道德经现实启发",
+          "matchedCount": 12,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "su-shu",
+          "title": "素书处世心法",
+          "matchedCount": 5,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "psychology-books",
+          "title": "心理成长书单拆解",
+          "matchedCount": 5,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        }
+      ]
+    },
+    {
+      "mode": "dry-run",
+      "updatedAt": "2026-07-31T23:51:52.668Z",
+      "results": [
+        {
+          "key": "git",
+          "title": "Git 从原理到协作",
+          "matchedCount": 18,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "springboot-source",
+          "title": "Spring Boot 源码全流程",
+          "matchedCount": 20,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "kubernetes-advanced",
+          "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+          "matchedCount": 24,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "ai-coding",
+          "title": "AI 编程深度系列",
+          "matchedCount": 11,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "independent-cognition",
+          "title": "独立认知心法",
+          "matchedCount": 80,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "dao-de-jing",
+          "title": "道德经现实启发",
+          "matchedCount": 12,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "su-shu",
+          "title": "素书处世心法",
+          "matchedCount": 5,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "psychology-books",
+          "title": "心理成长书单拆解",
+          "matchedCount": 5,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        }
+      ]
+    },
+    {
+      "mode": "apply",
+      "updatedAt": "2026-07-31T23:52:20.424Z",
+      "results": [
+        {
+          "key": "git",
+          "title": "Git 从原理到协作",
+          "matchedCount": 18,
+          "verifiedCount": 4,
+          "status": "created_or_updated_with_missing",
+          "seasonId": 8719301
+        },
+        {
+          "key": "springboot-source",
+          "title": "Spring Boot 源码全流程",
+          "matchedCount": 20,
+          "verifiedCount": 4,
+          "status": "created_or_updated_with_missing",
+          "seasonId": 8719302
+        },
+        {
+          "key": "kubernetes-advanced",
+          "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+          "matchedCount": 24,
+          "verifiedCount": 4,
+          "status": "created_or_updated_with_missing",
+          "seasonId": 8719303
+        },
+        {
+          "key": "ai-coding",
+          "title": "AI 编程深度系列",
+          "matchedCount": 11,
+          "verifiedCount": 4,
+          "status": "created_or_updated_with_missing",
+          "seasonId": 8719304
+        },
+        {
+          "key": "independent-cognition",
+          "title": "独立认知心法",
+          "matchedCount": 80,
+          "verifiedCount": 4,
+          "status": "created_or_updated_with_missing",
+          "seasonId": 8719307
+        },
+        {
+          "key": "dao-de-jing",
+          "title": "道德经现实启发",
+          "matchedCount": 12,
+          "verifiedCount": 4,
+          "status": "created_or_updated_with_missing",
+          "seasonId": 8719309
+        },
+        {
+          "key": "su-shu",
+          "title": "素书处世心法",
+          "matchedCount": 5,
+          "verifiedCount": 4,
+          "status": "created_or_updated_with_missing",
+          "seasonId": 8719310
+        },
+        {
+          "key": "psychology-books",
+          "title": "心理成长书单拆解",
+          "matchedCount": 5,
+          "verifiedCount": 4,
+          "status": "created_or_updated_with_missing",
+          "seasonId": 8719311
+        }
+      ]
+    },
+    {
+      "mode": "apply",
+      "updatedAt": "2026-07-31T23:57:06.417Z",
+      "results": [
+        {
+          "key": "git",
+          "title": "Git 从原理到协作",
+          "matchedCount": 18,
+          "verifiedCount": 18,
+          "status": "verified",
+          "seasonId": 8719301
+        },
+        {
+          "key": "springboot-source",
+          "title": "Spring Boot 源码全流程",
+          "matchedCount": 20,
+          "verifiedCount": 20,
+          "status": "verified",
+          "seasonId": 8719302
+        },
+        {
+          "key": "kubernetes-advanced",
+          "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+          "matchedCount": 24,
+          "verifiedCount": 24,
+          "status": "verified",
+          "seasonId": 8719303
+        },
+        {
+          "key": "ai-coding",
+          "title": "AI 编程深度系列",
+          "matchedCount": 11,
+          "verifiedCount": 11,
+          "status": "verified",
+          "seasonId": 8719304
+        },
+        {
+          "key": "independent-cognition",
+          "title": "独立认知心法",
+          "matchedCount": 80,
+          "verifiedCount": 80,
+          "status": "verified",
+          "seasonId": 8719307
+        },
+        {
+          "key": "dao-de-jing",
+          "title": "道德经现实启发",
+          "matchedCount": 12,
+          "verifiedCount": 12,
+          "status": "verified",
+          "seasonId": 8719309
+        },
+        {
+          "key": "su-shu",
+          "title": "素书处世心法",
+          "matchedCount": 5,
+          "verifiedCount": 5,
+          "status": "verified",
+          "seasonId": 8719310
+        },
+        {
+          "key": "psychology-books",
+          "title": "心理成长书单拆解",
+          "matchedCount": 5,
+          "verifiedCount": 5,
+          "status": "verified",
+          "seasonId": 8719311
+        }
+      ]
+    },
+    {
+      "mode": "dry-run",
+      "updatedAt": "2026-08-01T00:03:15.281Z",
+      "results": [
+        {
+          "key": "git",
+          "title": "Git 从原理到协作",
+          "matchedCount": 18,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719301
+        },
+        {
+          "key": "springboot-source",
+          "title": "Spring Boot 源码全流程",
+          "matchedCount": 20,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719302
+        },
+        {
+          "key": "kubernetes-advanced",
+          "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+          "matchedCount": 24,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719303
+        },
+        {
+          "key": "ai-coding",
+          "title": "AI 编程深度系列",
+          "matchedCount": 11,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719304
+        },
+        {
+          "key": "maven-deep",
+          "title": "Maven 深入教程",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "gradle-deep",
+          "title": "Gradle 深入教程",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "independent-cognition",
+          "title": "独立认知心法",
+          "matchedCount": 80,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719307
+        },
+        {
+          "key": "dao-de-jing",
+          "title": "道德经现实启发",
+          "matchedCount": 12,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719309
+        },
+        {
+          "key": "su-shu",
+          "title": "素书处世心法",
+          "matchedCount": 5,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719310
+        },
+        {
+          "key": "psychology-books",
+          "title": "心理成长书单拆解",
+          "matchedCount": 5,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719311
+        }
+      ]
+    },
+    {
+      "mode": "apply",
+      "updatedAt": "2026-08-01T00:03:45.431Z",
+      "results": [
+        {
+          "key": "git",
+          "title": "Git 从原理到协作",
+          "matchedCount": 18,
+          "verifiedCount": 18,
+          "status": "verified",
+          "seasonId": 8719301
+        },
+        {
+          "key": "springboot-source",
+          "title": "Spring Boot 源码全流程",
+          "matchedCount": 20,
+          "verifiedCount": 20,
+          "status": "verified",
+          "seasonId": 8719302
+        },
+        {
+          "key": "kubernetes-advanced",
+          "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+          "matchedCount": 24,
+          "verifiedCount": 24,
+          "status": "verified",
+          "seasonId": 8719303
+        },
+        {
+          "key": "ai-coding",
+          "title": "AI 编程深度系列",
+          "matchedCount": 11,
+          "verifiedCount": 11,
+          "status": "verified",
+          "seasonId": 8719304
+        },
+        {
+          "key": "maven-deep",
+          "title": "Maven 深入教程",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719342
+        },
+        {
+          "key": "gradle-deep",
+          "title": "Gradle 深入教程",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719346
+        },
+        {
+          "key": "independent-cognition",
+          "title": "独立认知心法",
+          "matchedCount": 80,
+          "verifiedCount": 80,
+          "status": "verified",
+          "seasonId": 8719307
+        },
+        {
+          "key": "dao-de-jing",
+          "title": "道德经现实启发",
+          "matchedCount": 12,
+          "verifiedCount": 12,
+          "status": "verified",
+          "seasonId": 8719309
+        },
+        {
+          "key": "su-shu",
+          "title": "素书处世心法",
+          "matchedCount": 5,
+          "verifiedCount": 5,
+          "status": "verified",
+          "seasonId": 8719310
+        },
+        {
+          "key": "psychology-books",
+          "title": "心理成长书单拆解",
+          "matchedCount": 5,
+          "verifiedCount": 5,
+          "status": "verified",
+          "seasonId": 8719311
+        }
+      ]
+    },
+    {
+      "mode": "dry-run",
+      "updatedAt": "2026-08-01T00:11:50.023Z",
+      "results": [
+        {
+          "key": "git",
+          "title": "Git 从原理到协作",
+          "matchedCount": 18,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719301
+        },
+        {
+          "key": "springboot-source",
+          "title": "Spring Boot 源码全流程",
+          "matchedCount": 20,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719302
+        },
+        {
+          "key": "kubernetes-advanced",
+          "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+          "matchedCount": 24,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719303
+        },
+        {
+          "key": "ai-coding",
+          "title": "AI 编程深度系列",
+          "matchedCount": 11,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719304
+        },
+        {
+          "key": "maven-deep",
+          "title": "Maven 深入教程",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719342
+        },
+        {
+          "key": "gradle-deep",
+          "title": "Gradle 深入教程",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719346
+        },
+        {
+          "key": "kafka-core",
+          "title": "Kafka 核心原理科普",
+          "matchedCount": 16,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "rocketmq-core",
+          "title": "RocketMQ 核心原理科普",
+          "matchedCount": 21,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "springboot-deep",
+          "title": "Spring Boot 深入原理教程",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "jvm-deep",
+          "title": "JVM 深入教程",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "container-management",
+          "title": "容器与容器管理系统课",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "flutter-deep",
+          "title": "Flutter 从新手到高手",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "togaf-enterprise-architecture",
+          "title": "TOGAF 企业架构系统课",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        },
+        {
+          "key": "independent-cognition",
+          "title": "独立认知心法",
+          "matchedCount": 80,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719307
+        },
+        {
+          "key": "dao-de-jing",
+          "title": "道德经现实启发",
+          "matchedCount": 12,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719309
+        },
+        {
+          "key": "su-shu",
+          "title": "素书处世心法",
+          "matchedCount": 5,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719310
+        },
+        {
+          "key": "psychology-books",
+          "title": "心理成长书单拆解",
+          "matchedCount": 5,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719311
+        }
+      ]
+    },
+    {
+      "mode": "apply",
+      "updatedAt": "2026-08-01T00:12:17.926Z",
+      "results": [
+        {
+          "key": "git",
+          "title": "Git 从原理到协作",
+          "matchedCount": 18,
+          "verifiedCount": 18,
+          "status": "verified",
+          "seasonId": 8719301
+        },
+        {
+          "key": "springboot-source",
+          "title": "Spring Boot 源码全流程",
+          "matchedCount": 20,
+          "verifiedCount": 20,
+          "status": "verified",
+          "seasonId": 8719302
+        },
+        {
+          "key": "kubernetes-advanced",
+          "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+          "matchedCount": 24,
+          "verifiedCount": 24,
+          "status": "verified",
+          "seasonId": 8719303
+        },
+        {
+          "key": "ai-coding",
+          "title": "AI 编程深度系列",
+          "matchedCount": 11,
+          "verifiedCount": 11,
+          "status": "verified",
+          "seasonId": 8719304
+        },
+        {
+          "key": "maven-deep",
+          "title": "Maven 深入教程",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719342
+        },
+        {
+          "key": "gradle-deep",
+          "title": "Gradle 深入教程",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719346
+        },
+        {
+          "key": "kafka-core",
+          "title": "Kafka 核心原理科普",
+          "matchedCount": 16,
+          "verifiedCount": 16,
+          "status": "verified",
+          "seasonId": 8719379
+        },
+        {
+          "key": "rocketmq-core",
+          "title": "RocketMQ 核心原理科普",
+          "matchedCount": 21,
+          "verifiedCount": 21,
+          "status": "verified",
+          "seasonId": 8719380
+        },
+        {
+          "key": "springboot-deep",
+          "title": "Spring Boot 深入原理教程",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719381
+        },
+        {
+          "key": "jvm-deep",
+          "title": "JVM 深入教程",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719384
+        },
+        {
+          "key": "container-management",
+          "title": "容器与容器管理系统课",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719385
+        },
+        {
+          "key": "flutter-deep",
+          "title": "Flutter 从新手到高手",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719387
+        },
+        {
+          "key": "togaf-enterprise-architecture",
+          "title": "TOGAF 企业架构系统课",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719389
+        },
+        {
+          "key": "independent-cognition",
+          "title": "独立认知心法",
+          "matchedCount": 80,
+          "verifiedCount": 80,
+          "status": "verified",
+          "seasonId": 8719307
+        },
+        {
+          "key": "dao-de-jing",
+          "title": "道德经现实启发",
+          "matchedCount": 12,
+          "verifiedCount": 12,
+          "status": "verified",
+          "seasonId": 8719309
+        },
+        {
+          "key": "su-shu",
+          "title": "素书处世心法",
+          "matchedCount": 5,
+          "verifiedCount": 5,
+          "status": "verified",
+          "seasonId": 8719310
+        },
+        {
+          "key": "psychology-books",
+          "title": "心理成长书单拆解",
+          "matchedCount": 5,
+          "verifiedCount": 5,
+          "status": "verified",
+          "seasonId": 8719311
+        }
+      ]
+    },
+    {
+      "mode": "apply",
+      "updatedAt": "2026-08-01T00:14:51.006Z",
+      "results": [
+        {
+          "key": "git",
+          "title": "Git 从原理到协作",
+          "matchedCount": 18,
+          "verifiedCount": 18,
+          "status": "verified",
+          "seasonId": 8719301
+        },
+        {
+          "key": "springboot-source",
+          "title": "Spring Boot 源码全流程",
+          "matchedCount": 20,
+          "verifiedCount": 20,
+          "status": "verified",
+          "seasonId": 8719302
+        },
+        {
+          "key": "kubernetes-advanced",
+          "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+          "matchedCount": 24,
+          "verifiedCount": 24,
+          "status": "verified",
+          "seasonId": 8719303
+        },
+        {
+          "key": "ai-coding",
+          "title": "AI 编程深度系列",
+          "matchedCount": 11,
+          "verifiedCount": 11,
+          "status": "verified",
+          "seasonId": 8719304
+        },
+        {
+          "key": "maven-deep",
+          "title": "Maven 深入教程",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719342
+        },
+        {
+          "key": "gradle-deep",
+          "title": "Gradle 深入教程",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719346
+        },
+        {
+          "key": "kafka-core",
+          "title": "Kafka 核心原理科普",
+          "matchedCount": 16,
+          "verifiedCount": 16,
+          "status": "verified",
+          "seasonId": 8719379
+        },
+        {
+          "key": "rocketmq-core",
+          "title": "RocketMQ 核心原理科普",
+          "matchedCount": 21,
+          "verifiedCount": 21,
+          "status": "verified",
+          "seasonId": 8719380
+        },
+        {
+          "key": "springboot-deep",
+          "title": "Spring Boot 深入原理教程",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719381
+        },
+        {
+          "key": "jvm-deep",
+          "title": "JVM 深入教程",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719384
+        },
+        {
+          "key": "container-management",
+          "title": "容器与容器管理系统课",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719385
+        },
+        {
+          "key": "flutter-deep",
+          "title": "Flutter 从新手到高手",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719387
+        },
+        {
+          "key": "togaf-enterprise-architecture",
+          "title": "TOGAF 企业架构系统课",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719389
+        },
+        {
+          "key": "independent-cognition",
+          "title": "独立认知心法",
+          "matchedCount": 80,
+          "verifiedCount": 80,
+          "status": "verified",
+          "seasonId": 8719307
+        },
+        {
+          "key": "dao-de-jing",
+          "title": "道德经现实启发",
+          "matchedCount": 12,
+          "verifiedCount": 12,
+          "status": "verified",
+          "seasonId": 8719309
+        },
+        {
+          "key": "su-shu",
+          "title": "素书处世心法",
+          "matchedCount": 5,
+          "verifiedCount": 5,
+          "status": "verified",
+          "seasonId": 8719310
+        },
+        {
+          "key": "psychology-books",
+          "title": "心理成长书单拆解",
+          "matchedCount": 5,
+          "verifiedCount": 5,
+          "status": "verified",
+          "seasonId": 8719311
+        }
+      ]
+    },
+    {
+      "mode": "apply",
+      "updatedAt": "2026-08-01T00:26:47.118Z",
+      "results": [
+        {
+          "key": "git",
+          "title": "Git 从原理到协作",
+          "matchedCount": 18,
+          "verifiedCount": 18,
+          "status": "verified",
+          "seasonId": 8719301
+        },
+        {
+          "key": "springboot-source",
+          "title": "Spring Boot 源码全流程",
+          "matchedCount": 20,
+          "verifiedCount": 20,
+          "status": "verified",
+          "seasonId": 8719302
+        },
+        {
+          "key": "kubernetes-advanced",
+          "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+          "matchedCount": 24,
+          "verifiedCount": 24,
+          "status": "verified",
+          "seasonId": 8719303
+        },
+        {
+          "key": "ai-coding",
+          "title": "AI 编程深度系列",
+          "matchedCount": 11,
+          "verifiedCount": 11,
+          "status": "verified",
+          "seasonId": 8719304
+        },
+        {
+          "key": "maven-deep",
+          "title": "Maven 深入教程",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719342
+        },
+        {
+          "key": "gradle-deep",
+          "title": "Gradle 深入教程",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719346
+        },
+        {
+          "key": "kafka-core",
+          "title": "Kafka 核心原理科普",
+          "matchedCount": 16,
+          "verifiedCount": 16,
+          "status": "verified",
+          "seasonId": 8719379
+        },
+        {
+          "key": "rocketmq-core",
+          "title": "RocketMQ 核心原理科普",
+          "matchedCount": 21,
+          "verifiedCount": 21,
+          "status": "verified",
+          "seasonId": 8719380
+        },
+        {
+          "key": "springboot-deep",
+          "title": "Spring Boot 深入原理教程",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719381
+        },
+        {
+          "key": "jvm-deep",
+          "title": "JVM 深入教程",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719384
+        },
+        {
+          "key": "container-management",
+          "title": "容器与容器管理系统课",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719385
+        },
+        {
+          "key": "flutter-deep",
+          "title": "Flutter 从新手到高手",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719387
+        },
+        {
+          "key": "togaf-enterprise-architecture",
+          "title": "TOGAF 企业架构系统课",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719389
+        },
+        {
+          "key": "independent-cognition",
+          "title": "独立认知心法",
+          "matchedCount": 80,
+          "verifiedCount": 80,
+          "status": "verified",
+          "seasonId": 8719307
+        },
+        {
+          "key": "dao-de-jing",
+          "title": "道德经现实启发",
+          "matchedCount": 12,
+          "verifiedCount": 12,
+          "status": "verified",
+          "seasonId": 8719309
+        },
+        {
+          "key": "su-shu",
+          "title": "素书处世心法",
+          "matchedCount": 5,
+          "verifiedCount": 5,
+          "status": "verified",
+          "seasonId": 8719310
+        },
+        {
+          "key": "psychology-books",
+          "title": "心理成长书单拆解",
+          "matchedCount": 5,
+          "verifiedCount": 5,
+          "status": "verified",
+          "seasonId": 8719311
+        }
+      ]
+    },
+    {
+      "mode": "apply",
+      "updatedAt": "2026-08-01T06:40:36.447Z",
+      "results": [
+        {
+          "key": "git",
+          "title": "Git 从原理到协作",
+          "matchedCount": 18,
+          "verifiedCount": 18,
+          "status": "verified",
+          "seasonId": 8719301
+        },
+        {
+          "key": "springboot-source",
+          "title": "Spring Boot 源码全流程",
+          "matchedCount": 20,
+          "verifiedCount": 20,
+          "status": "verified",
+          "seasonId": 8719302
+        },
+        {
+          "key": "kubernetes-advanced",
+          "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+          "matchedCount": 24,
+          "verifiedCount": 24,
+          "status": "verified",
+          "seasonId": 8719303
+        },
+        {
+          "key": "ai-coding",
+          "title": "AI 编程深度系列",
+          "matchedCount": 11,
+          "verifiedCount": 11,
+          "status": "verified",
+          "seasonId": 8719304
+        },
+        {
+          "key": "maven-deep",
+          "title": "Maven 深入教程（12P）",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719342
+        },
+        {
+          "key": "gradle-deep",
+          "title": "Gradle 深入教程（12P）",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719346
+        },
+        {
+          "key": "kafka-core",
+          "title": "Kafka 核心原理科普",
+          "matchedCount": 16,
+          "verifiedCount": 16,
+          "status": "verified",
+          "seasonId": 8719379
+        },
+        {
+          "key": "rocketmq-core",
+          "title": "RocketMQ 核心原理科普",
+          "matchedCount": 21,
+          "verifiedCount": 21,
+          "status": "verified",
+          "seasonId": 8719380
+        },
+        {
+          "key": "springboot-deep",
+          "title": "Spring Boot 深入原理教程（12P）",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719381
+        },
+        {
+          "key": "jvm-deep",
+          "title": "JVM 深入教程（12P）",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719384
+        },
+        {
+          "key": "container-management",
+          "title": "容器与容器管理系统课（14P）",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719385
+        },
+        {
+          "key": "flutter-deep",
+          "title": "Flutter 从新手到高手（18P）",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719387
+        },
+        {
+          "key": "togaf-enterprise-architecture",
+          "title": "TOGAF 企业架构系统课（11P）",
+          "matchedCount": 1,
+          "verifiedCount": 1,
+          "status": "verified",
+          "seasonId": 8719389
+        },
+        {
+          "key": "independent-cognition",
+          "title": "独立认知心法",
+          "matchedCount": 80,
+          "verifiedCount": 80,
+          "status": "verified",
+          "seasonId": 8719307
+        },
+        {
+          "key": "dao-de-jing",
+          "title": "道德经现实启发",
+          "matchedCount": 12,
+          "verifiedCount": 12,
+          "status": "verified",
+          "seasonId": 8719309
+        },
+        {
+          "key": "su-shu",
+          "title": "素书处世心法",
+          "matchedCount": 5,
+          "verifiedCount": 5,
+          "status": "verified",
+          "seasonId": 8719310
+        },
+        {
+          "key": "psychology-books",
+          "title": "心理成长书单拆解",
+          "matchedCount": 5,
+          "verifiedCount": 5,
+          "status": "verified",
+          "seasonId": 8719311
+        }
+      ]
+    }
+  ]
+}

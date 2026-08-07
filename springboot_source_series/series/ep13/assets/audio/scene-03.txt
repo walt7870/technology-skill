@@ -1,0 +1,1 @@
+条件判断分成两个关键阶段。ConfigurationClassParser 处理配置类时，使用 PARSE_CONFIGURATION。此时可以根据注解和类路径决定是否值得继续展开一个配置类。配置类定义读取器写回定义时，使用 REGISTER_BEAN。Bean 方法和依赖注册表状态的条件会在这里判断。OnBeanCondition 明确要求注册阶段，因为它需要查看 BeanFactory 中已经处理的定义。两个阶段避免为了判断一个早期条件，就提前依赖尚未准备完整的容器信息。

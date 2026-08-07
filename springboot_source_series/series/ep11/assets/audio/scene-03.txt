@@ -1,0 +1,1 @@
+遇到 ComponentScan 后，Parser 先读取注解参数。随后交给 ComponentScanAnnotationParser。它先创建 ClassPathBeanDefinitionScanner。然后设置 Bean 名称生成器、作用域策略和资源模式。包含与排除过滤器，以及可选的懒加载标记，也在这里配置。扫描根包可以来自 basePackages，也可以由 basePackageClasses 提供标记类。如果两者都没写，默认使用声明这个扫描的类所在包。这也解释了为什么主启动类通常放在项目顶层包。

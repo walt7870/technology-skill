@@ -1,0 +1,2 @@
+duration=564.309333
+video=/Users/niu/project/AI/技术科普/kubernetes-advanced-series/series/ep20/output/kubernetes-advanced-ep20.mp4

@@ -1,0 +1,886 @@
+{
+  "episode": {
+    "id": "ep04",
+    "number": 4,
+    "title": "Environment 与配置源准备",
+    "subtitle": "看懂配置值在 Bean 创建前如何汇入并决定优先级",
+    "coverTitle": "同一个配置写了四遍，到底听谁的",
+    "coverSubtitle": "Environment 与配置源准备"
+  },
+  "sourceBaseline": {
+    "springBoot": "4.1.0",
+    "springFramework": "7.0.8",
+    "java": "25"
+  },
+  "scenes": [
+    {
+      "kicker": "配置冲突",
+      "heading": "server.port 同时出现在四个地方，最终会监听哪个端口",
+      "summary": "启动不是只读 application.yml，而是在多个配置来源中做有顺序的选择",
+      "visual": {
+        "type": "property",
+        "sources": [
+          "--server.port=9090",
+          "-Dserver.port=8082",
+          "SERVER_PORT=8081",
+          "application.yml: 8080",
+          "defaultProperties: 7070"
+        ],
+        "active": 0
+      },
+      "text": "application.yml 里写着 server.port 等于八零八零。部署机器又设置了 SERVER_PORT 等于八零八一。启动命令还带着 JVM 系统属性和命令行参数，它们给出的端口也不一样。应用不能同时监听四个结果。它必须先把这些配置来源组织起来，再按明确顺序查找。这次启动最终会选中命令行里的九零九零。要理解为什么，需要先看清 Environment 内部的有序配置视图。",
+      "index": 0,
+      "start": 0,
+      "end": 38.28,
+      "duration": 38.28
+    },
+    {
+      "kicker": "基本模型",
+      "heading": "Environment 是配置查询视图，PropertySource 是其中一层来源",
+      "summary": "同名属性从高优先级向下查找，第一个命中值就成为结果",
+      "visual": {
+        "type": "layers",
+        "layers": [
+          [
+            "Environment · 有序查询视图",
+            "getProperty(server.port) → 从高优先级向下查找"
+          ],
+          [
+            "PropertySource · 一层配置来源",
+            "commandLineArgs · systemProperties · systemEnvironment · ConfigData"
+          ]
+        ],
+        "active": 0
+      },
+      "text": "Environment 不是操作系统环境变量的另一种叫法。它是 Spring 对当前应用配置的统一查询视图。Environment 里面排列着多个 PropertySource。这个词可以直接理解为一层配置来源。命令行参数是一层，JVM 系统属性是一层，操作系统环境变量也是一层。当代码查询 server.port 时，解析器会按顺序查找这些来源。找到第一个有值的来源后，查询就得到结果。",
+      "index": 1,
+      "start": 38.5,
+      "end": 76.588,
+      "duration": 38.088
+    },
+    {
+      "kicker": "源码主链",
+      "heading": "prepareEnvironment 先组装配置源，再让扩展处理 Environment",
+      "summary": "创建、初步配置、发布事件、绑定启动参数，每步都有明确边界",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "create env",
+          "configure",
+          "attach",
+          "publish event",
+          "move defaults",
+          "bind main",
+          "convert",
+          "attach again"
+        ],
+        "active": 3
+      },
+      "text": "Spring Boot 四点一的 prepareEnvironment 有一条清楚主链。它先获取或创建 ConfigurableEnvironment。然后调用 configureEnvironment，配置转换服务、初始配置源和 Profile。紧接着附加配置绑定视图，再通知 environmentPrepared。后续处理器会在这个事件中加入 Config Data 等新来源。事件返回后，Boot 把默认属性移到最后，再绑定 spring.main 配置。如果环境类型需要转换，还会完成转换并再次附加绑定视图。",
+      "index": 2,
+      "start": 76.808,
+      "end": 117.128,
+      "duration": 40.32
+    },
+    {
+      "kicker": "初始来源",
+      "heading": "系统属性和环境变量已在底层，Boot 再加入默认值与命令行",
+      "summary": "ApplicationEnvironment 继承 StandardEnvironment，配置源不是从一张空表开始",
+      "visual": {
+        "type": "property",
+        "sources": [
+          "commandLineArgs · addFirst",
+          "systemProperties",
+          "systemEnvironment",
+          "defaultProperties · addLast",
+          "applicationInfo · addLast"
+        ],
+        "active": 0
+      },
+      "text": "创建出来的 ApplicationEnvironment 继承 StandardEnvironment。因此，JVM 系统属性和操作系统环境变量已经是初始配置源。SpringApplication 随后执行 configurePropertySources。通过 setDefaultProperties 传入的默认值，会被加到队尾。它们是最后的兜底。如果允许命令行属性，并且参数不为空，命令行来源就会被加到队首。源码中使用的是 addFirst。这就是命令行能覆盖已有配置的直接证据。",
+      "index": 3,
+      "start": 117.348,
+      "end": 157.428,
+      "duration": 40.08
+    },
+    {
+      "kicker": "绑定视图",
+      "heading": "ConfigurationPropertySources.attach 不是再复制一份配置",
+      "summary": "它把现有 PropertySource 适配为支持规范名和宽松绑定的动态视图",
+      "visual": {
+        "type": "layers",
+        "layers": [
+          [
+            "MutablePropertySources",
+            "commandLineArgs → systemProperties → systemEnvironment → ConfigData"
+          ],
+          [
+            "ConfigurationPropertySources",
+            "server.port · SERVER_PORT · 配置绑定的统一命名视图"
+          ]
+        ],
+        "active": 1
+      },
+      "text": "prepareEnvironment 会两次调用 ConfigurationPropertySources.attach。这个方法不是把配置再复制一份。它会在 Environment 前面附加一个适配器，把各层 PropertySource 转成配置绑定可用的视图。这层视图会动态跟踪底层来源的增加和删除。它也让 server.port 和 SERVER_PORT 这类不同写法，能按配置名规则参与绑定。第二次 attach 发生在可能的环境类型转换之后，确保返回的 Environment 仍然拥有正确适配视图。",
+      "index": 4,
+      "start": 157.648,
+      "end": 196.936,
+      "duration": 39.288
+    },
+    {
+      "kicker": "扩展触发",
+      "heading": "environmentPrepared 事件会启动一组 EnvironmentPostProcessor",
+      "summary": "监听器负责接住事件，后处理器负责真正修改配置环境",
+      "visual": {
+        "type": "sequence",
+        "actors": [
+          "SpringApplication",
+          "EnvironmentPostProcessorApplicationListener",
+          "EnvironmentPostProcessor"
+        ],
+        "messages": [
+          [
+            0,
+            1,
+            "ApplicationEnvironmentPreparedEvent"
+          ],
+          [
+            1,
+            2,
+            "load from spring.factories"
+          ],
+          [
+            2,
+            0,
+            "postProcessEnvironment"
+          ]
+        ],
+        "focus": 1
+      },
+      "text": "environmentPrepared 不是一个空通知。EventPublishingRunListener 会把它转成 ApplicationEnvironmentPreparedEvent。一个专门的监听器接到事件后，会从 spring.factories 加载环境后处理器。然后它按顺序调用每个 postProcessEnvironment。这里要分清两个职责。监听器负责把启动事件转成后处理时机。EnvironmentPostProcessor 才负责检查和修改 Environment。这个机制使日志、JSON、随机值和 Config Data 都能在正式容器创建前介入。",
+      "index": 5,
+      "start": 197.156,
+      "end": 238.028,
+      "duration": 40.872
+    },
+    {
+      "kicker": "Config Data",
+      "heading": "application.yml 由 ConfigDataEnvironmentPostProcessor 加入现有配置栈",
+      "summary": "配置文件不是 Environment 的全部，而是 environmentPrepared 阶段加入的一组来源",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "environmentPrepared",
+          "load processors",
+          "ConfigData EP",
+          "processAndApply",
+          "PropertySources updated"
+        ],
+        "active": 2
+      },
+      "text": "ConfigDataEnvironmentPostProcessor 是这组后处理器中的关键成员。它创建 ConfigDataEnvironment，并调用 processAndApply。这个过程根据配置位置、文件名和 Profile 找到配置数据。随后，它把这些数据作为 PropertySource 加回现有 Environment。因此，application.yml 不是 Environment 的代名词。它只是配置栈中的一类来源。命令行、系统属性和环境变量早已存在，Config Data 是在这个基础上继续完成配置文件和 Profile 合并。",
+      "index": 6,
+      "start": 238.248,
+      "end": 280.872,
+      "duration": 42.624
+    },
+    {
+      "kicker": "常用优先级",
+      "heading": "常见运行配置从上往下查找，命令行优先级高于配置文件",
+      "summary": "这是常用来源的简化栈，测试属性和 Servlet 参数等特殊来源另有位置",
+      "visual": {
+        "type": "property",
+        "sources": [
+          "commandLineArgs",
+          "SPRING_APPLICATION_JSON",
+          "systemProperties",
+          "systemEnvironment",
+          "ConfigData: application.*",
+          "defaultProperties"
+        ],
+        "active": 0
+      },
+      "text": "把常用运行来源简化成一个从高到低的栈，最上面是命令行参数。其下是 SPRING_APPLICATION_JSON、JVM 系统属性和操作系统环境变量。再向下是 application 配置等 Config Data。最底部是 SpringApplication 的 defaultProperties。官方完整顺序还包括 Servlet 参数、JNDI、测试属性和 Devtools 设置。它们不是这个普通启动例子的重点。另外，配置类上的 PropertySource 要到 refresh 时才会加入，对日志和 spring.main 这些早期配置来说已经太晚。",
+      "index": 7,
+      "start": 281.092,
+      "end": 328.252,
+      "duration": 47.16
+    },
+    {
+      "kicker": "反向影响启动",
+      "heading": "Environment 准备完后，spring.main 会绑定回 SpringApplication",
+      "summary": "配置不只给业务 Bean 使用，它也会提前改变后续启动行为",
+      "visual": {
+        "type": "code",
+        "title": "SpringApplication.prepareEnvironment",
+        "lines": [
+          "listeners.environmentPrepared(...);",
+          "DefaultPropertiesPropertySource.moveToEnd(...);",
+          "bindToSpringApplication(environment);",
+          "environment = converter.convertEnvironmentIfNecessary(...);",
+          "ConfigurationPropertySources.attach(environment);",
+          "return environment;"
+        ],
+        "active": 2
+      },
+      "text": "Environment 加工完成后，Boot 还会调用 bindToSpringApplication。Binder 会从当前 Environment 读取 spring.main 配置。然后，它把这些值绑定到 ApplicationProperties。这些值会影响后续启动行为，例如是否允许 BeanDefinition 覆盖、是否懒加载，以及 Web 应用类型等。这说明配置不只在 Bean 创建之后被业务代码读取。它会在 ApplicationContext 创建之前，反过来决定 SpringApplication 将怎样继续启动。",
+      "index": 8,
+      "start": 328.472,
+      "end": 367.52,
+      "duration": 39.048
+    },
+    {
+      "kicker": "运行证据",
+      "heading": "一次端口覆盖实验，可以把配置栈和真实运行结果对齐",
+      "summary": "查配置源、看启动日志、检查端口，三组证据共同确认最终命中值",
+      "visual": {
+        "type": "evidence",
+        "items": [
+          [
+            "application.yml",
+            "server.port = 8080"
+          ],
+          [
+            "system property",
+            "-Dserver.port=8082"
+          ],
+          [
+            "command line",
+            "--server.port=9090"
+          ],
+          [
+            "runtime",
+            "9090 LISTENING"
+          ]
+        ]
+      },
+      "text": "回到开头的端口冲突。application.yml 给出八零八零，JVM 系统属性给出八零八二，命令行参数给出九零九零。commandLineArgs 位于更高优先级。Environment 查询 server.port 时，会先命中九零九零。启动日志和端口检查会给出相同结果。Actuator 的 env 端点还能帮助定位属性来源。现在我们已经知道 Config Data 在整个配置栈中的位置。下一步继续追踪 processAndApply。看看 application.yml 和外部配置怎样被找到。再看 Profile 文件如何加载和合并。",
+      "index": 9,
+      "start": 367.74,
+      "end": 417.036,
+      "duration": 49.296
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 5.159,
+      "text": "application.yml 里写着 server.port 等于八零八零。",
+      "lines": [
+        "application.yml 里写着",
+        "server.port等于八零八零。"
+      ]
+    },
+    {
+      "start": 5.159,
+      "end": 10.319,
+      "text": "部署机器又设置了 SERVER_PORT 等于八零八一。",
+      "lines": [
+        "部署机器又设置了 SERVER_PORT 等于八零八一。"
+      ]
+    },
+    {
+      "start": 10.319,
+      "end": 17.776,
+      "text": "启动命令还带着 JVM 系统属性和命令行参数，它们给出的端口也不一样。",
+      "lines": [
+        "启动命令还带着 JVM 系统属性和命令行参数，它们给出的端口也不一样。"
+      ]
+    },
+    {
+      "start": 17.776,
+      "end": 21.061,
+      "text": "应用不能同时监听四个结果。",
+      "lines": [
+        "应用不能同时监听四个结果。"
+      ]
+    },
+    {
+      "start": 21.061,
+      "end": 26.889,
+      "text": "它必须先把这些配置来源组织起来，再按明确顺序查找。",
+      "lines": [
+        "它必须先把这些配置来源组织起来，再按明确顺序查找。"
+      ]
+    },
+    {
+      "start": 26.889,
+      "end": 31.744,
+      "text": "这次启动最终会选中命令行里的九零九零。",
+      "lines": [
+        "这次启动最终会选中命令行里的九零九零。"
+      ]
+    },
+    {
+      "start": 31.744,
+      "end": 38.226,
+      "text": "要理解为什么，需要先看清 Environment 内部的有序配置视图。",
+      "lines": [
+        "要理解为什么，需要先看清 Environment 内部的有序配置视图。"
+      ]
+    },
+    {
+      "start": 38.55,
+      "end": 43.369,
+      "text": "Environment 不是操作系统环境变量的另一种叫法。",
+      "lines": [
+        "Environment 不是操作系统环境变量的另一种叫法。"
+      ]
+    },
+    {
+      "start": 43.369,
+      "end": 48.238,
+      "text": "它是 Spring 对当前应用配置的统一查询视图。",
+      "lines": [
+        "它是 Spring 对当前应用配置的统一查询视图。"
+      ]
+    },
+    {
+      "start": 48.238,
+      "end": 52.453,
+      "text": "Environment 里面排列着多个 PropertySource。",
+      "lines": [
+        "Environment 里面排列着多个 PropertySource。"
+      ]
+    },
+    {
+      "start": 52.453,
+      "end": 56.857,
+      "text": "这个词可以直接理解为一层配置来源。",
+      "lines": [
+        "这个词可以直接理解为一层配置来源。"
+      ]
+    },
+    {
+      "start": 56.857,
+      "end": 64.706,
+      "text": "命令行参数是一层，JVM 系统属性是一层，操作系统环境变量也是一层。",
+      "lines": [
+        "命令行参数是一层，JVM 系统属性是一层，操作系统环境变量也是一层。"
+      ]
+    },
+    {
+      "start": 64.706,
+      "end": 71.305,
+      "text": "当代码查询 server.port 时，解析器会按顺序查找这些来源。",
+      "lines": [
+        "当代码查询 server.port 时，解析器会按顺序查找这些来源。"
+      ]
+    },
+    {
+      "start": 71.305,
+      "end": 76.523,
+      "text": "找到第一个有值的来源后，查询就得到结果。",
+      "lines": [
+        "找到第一个有值的来源后，查询就得到结果。"
+      ]
+    },
+    {
+      "start": 76.858,
+      "end": 81.648,
+      "text": "Spring Boot 四点一的 prepareEnvironment 有一条清楚主链。",
+      "lines": [
+        "Spring Boot 四点一的",
+        "prepareEnvironment有一条清楚主链。"
+      ]
+    },
+    {
+      "start": 81.648,
+      "end": 85.601,
+      "text": "它先获取或创建 ConfigurableEnvironment。",
+      "lines": [
+        "它先获取或创建 ConfigurableEnvironment。"
+      ]
+    },
+    {
+      "start": 85.601,
+      "end": 92.36,
+      "text": "然后调用 configureEnvironment，配置转换服务、初始配置源和 Profile。",
+      "lines": [
+        "然后调用 configureEnvironment，配置转换服务、",
+        "初始配置源和 Profile。"
+      ]
+    },
+    {
+      "start": 92.36,
+      "end": 97.694,
+      "text": "紧接着附加配置绑定视图，再通知 environmentPrepared。",
+      "lines": [
+        "紧接着附加配置绑定视图，再通知 environmentPrepared。"
+      ]
+    },
+    {
+      "start": 97.694,
+      "end": 103.464,
+      "text": "后续处理器会在这个事件中加入 Config Data 等新来源。",
+      "lines": [
+        "后续处理器会在这个事件中加入 Config Data 等新来源。"
+      ]
+    },
+    {
+      "start": 103.464,
+      "end": 109.758,
+      "text": "事件返回后，Boot 把默认属性移到最后，再绑定 spring.main 配置。",
+      "lines": [
+        "事件返回后，Boot 把默认属性移到最后，再绑定",
+        "spring.main 配置。"
+      ]
+    },
+    {
+      "start": 109.758,
+      "end": 117.069,
+      "text": "如果环境类型需要转换，还会完成转换并再次附加绑定视图。",
+      "lines": [
+        "如果环境类型需要转换，还会完成转换并再次附加绑定视图。"
+      ]
+    },
+    {
+      "start": 117.398,
+      "end": 122.784,
+      "text": "创建出来的 ApplicationEnvironment 继承 StandardEnvironment。",
+      "lines": [
+        "创建出来的 ApplicationEnvironment 继承",
+        "StandardEnvironment。"
+      ]
+    },
+    {
+      "start": 122.784,
+      "end": 129.528,
+      "text": "因此，JVM 系统属性和操作系统环境变量已经是初始配置源。",
+      "lines": [
+        "因此，JVM 系统属性和操作系统环境变量已经是初始配置源。"
+      ]
+    },
+    {
+      "start": 129.528,
+      "end": 133.961,
+      "text": "SpringApplication 随后执行 configurePropertySources。",
+      "lines": [
+        "SpringApplication 随后执行",
+        "configurePropertySources。"
+      ]
+    },
+    {
+      "start": 133.961,
+      "end": 139.397,
+      "text": "通过 setDefaultProperties 传入的默认值，会被加到队尾。",
+      "lines": [
+        "通过 setDefaultProperties 传入的默",
+        "认值，会被加到队尾。"
+      ]
+    },
+    {
+      "start": 139.397,
+      "end": 141.897,
+      "text": "它们是最后的兜底。",
+      "lines": [
+        "它们是最后的兜底。"
+      ]
+    },
+    {
+      "start": 141.897,
+      "end": 149.368,
+      "text": "如果允许命令行属性，并且参数不为空，命令行来源就会被加到队首。",
+      "lines": [
+        "如果允许命令行属性，并且参数不为空，命令行来源就会被加到队首。"
+      ]
+    },
+    {
+      "start": 149.368,
+      "end": 152.289,
+      "text": "源码中使用的是 addFirst。",
+      "lines": [
+        "源码中使用的是 addFirst。"
+      ]
+    },
+    {
+      "start": 152.289,
+      "end": 157.362,
+      "text": "这就是命令行能覆盖已有配置的直接证据。",
+      "lines": [
+        "这就是命令行能覆盖已有配置的直接证据。"
+      ]
+    },
+    {
+      "start": 157.698,
+      "end": 162.807,
+      "text": "prepareEnvironment 会两次调用 ConfigurationPropertySources.attach。",
+      "lines": [
+        "prepareEnvironment 会两次调用",
+        "ConfigurationPropertySources.attach。"
+      ]
+    },
+    {
+      "start": 162.807,
+      "end": 166.238,
+      "text": "这个方法不是把配置再复制一份。",
+      "lines": [
+        "这个方法不是把配置再复制一份。"
+      ]
+    },
+    {
+      "start": 166.238,
+      "end": 174.319,
+      "text": "它会在 Environment 前面附加一个适配器，把各层 PropertySource 转成配置绑定可用的视图。",
+      "lines": [
+        "它会在 Environment 前面附加一个适配器，把各层",
+        "PropertySource 转成配置绑定可用的视图。"
+      ]
+    },
+    {
+      "start": 174.319,
+      "end": 179.406,
+      "text": "这层视图会动态跟踪底层来源的增加和删除。",
+      "lines": [
+        "这层视图会动态跟踪底层来源的增加和删除。"
+      ]
+    },
+    {
+      "start": 179.406,
+      "end": 187.284,
+      "text": "它也让 server.port 和 SERVER_PORT 这类不同写法，能按配置名规则参与绑定。",
+      "lines": [
+        "它也让 server.port 和 SERVER_PORT",
+        "这类不同写法，能按配置名规则参与绑定。"
+      ]
+    },
+    {
+      "start": 187.284,
+      "end": 196.863,
+      "text": "第二次 attach 发生在可能的环境类型转换之后，确保返回的 Environment 仍然拥有正确适配视图。",
+      "lines": [
+        "第二次 attach 发生在可能的环境类型转换之后，确保返回的",
+        "Environment 仍然拥有正确适配视图。"
+      ]
+    },
+    {
+      "start": 197.206,
+      "end": 200.586,
+      "text": "environmentPrepared 不是一个空通知。",
+      "lines": [
+        "environmentPrepared 不是一个空通知。"
+      ]
+    },
+    {
+      "start": 200.586,
+      "end": 205.673,
+      "text": "EventPublishingRunListener 会把它转成 ApplicationEnvironmentPreparedEvent。",
+      "lines": [
+        "EventPublishingRunListener 会把它转成",
+        "ApplicationEnvironmentPreparedEvent。"
+      ]
+    },
+    {
+      "start": 205.673,
+      "end": 212.824,
+      "text": "一个专门的监听器接到事件后，会从 spring.factories 加载环境后处理器。",
+      "lines": [
+        "一个专门的监听器接到事件后，会从 spring.factories",
+        "加载环境后处理器。"
+      ]
+    },
+    {
+      "start": 212.824,
+      "end": 217.097,
+      "text": "然后它按顺序调用每个 postProcessEnvironment。",
+      "lines": [
+        "然后它按顺序调用每个 postProcessEnvironment。"
+      ]
+    },
+    {
+      "start": 217.097,
+      "end": 219.757,
+      "text": "这里要分清两个职责。",
+      "lines": [
+        "这里要分清两个职责。"
+      ]
+    },
+    {
+      "start": 219.757,
+      "end": 224.118,
+      "text": "监听器负责把启动事件转成后处理时机。",
+      "lines": [
+        "监听器负责把启动事件转成后处理时机。"
+      ]
+    },
+    {
+      "start": 224.118,
+      "end": 229.219,
+      "text": "EnvironmentPostProcessor 才负责检查和修改 Environment。",
+      "lines": [
+        "EnvironmentPostProcessor 才负责检查和修改",
+        "Environment。"
+      ]
+    },
+    {
+      "start": 229.219,
+      "end": 237.969,
+      "text": "这个机制使日志、JSON、随机值和 Config Data 都能在正式容器创建前介入。",
+      "lines": [
+        "这个机制使日志、JSON、随机值和 Config Data",
+        "都能在正式容器创建前介入。"
+      ]
+    },
+    {
+      "start": 238.298,
+      "end": 243.873,
+      "text": "ConfigDataEnvironmentPostProcessor 是这组后处理器中的关键成员。",
+      "lines": [
+        "ConfigDataEnvironmentPostProcessor",
+        "是这组后处理器中的关键成员。"
+      ]
+    },
+    {
+      "start": 243.873,
+      "end": 248.771,
+      "text": "它创建 ConfigDataEnvironment，并调用 processAndApply。",
+      "lines": [
+        "它创建 ConfigDataEnvironment，并调用",
+        "processAndApply。"
+      ]
+    },
+    {
+      "start": 248.771,
+      "end": 255.21,
+      "text": "这个过程根据配置位置、文件名和 Profile 找到配置数据。",
+      "lines": [
+        "这个过程根据配置位置、文件名和 Profile 找到配置数据。"
+      ]
+    },
+    {
+      "start": 255.21,
+      "end": 261.489,
+      "text": "随后，它把这些数据作为 PropertySource 加回现有 Environment。",
+      "lines": [
+        "随后，它把这些数据作为 PropertySource 加回现有",
+        "Environment。"
+      ]
+    },
+    {
+      "start": 261.489,
+      "end": 266.474,
+      "text": "因此，application.yml 不是 Environment 的代名词。",
+      "lines": [
+        "因此，application.yml 不是",
+        "Environment的代名词。"
+      ]
+    },
+    {
+      "start": 266.474,
+      "end": 269.759,
+      "text": "它只是配置栈中的一类来源。",
+      "lines": [
+        "它只是配置栈中的一类来源。"
+      ]
+    },
+    {
+      "start": 269.759,
+      "end": 280.806,
+      "text": "命令行、系统属性和环境变量早已存在，Config Data 是在这个基础上继续完成配置文件和 Profile 合并。",
+      "lines": [
+        "命令行、系统属性和环境变量早已存在，Config Data",
+        "是在这个基础上继续完成配置文件和 Profile 合并。"
+      ]
+    },
+    {
+      "start": 281.142,
+      "end": 288.243,
+      "text": "把常用运行来源简化成一个从高到低的栈，最上面是命令行参数。",
+      "lines": [
+        "把常用运行来源简化成一个从高到低的栈，最上面是命令行参数。"
+      ]
+    },
+    {
+      "start": 288.243,
+      "end": 297.298,
+      "text": "其下是 SPRING_APPLICATION_JSON、JVM 系统属性和操作系统环境变量。",
+      "lines": [
+        "其下是 SPRING_APPLICATION_JSON、JVM",
+        "系统属性和操作系统环境变量。"
+      ]
+    },
+    {
+      "start": 297.298,
+      "end": 301.673,
+      "text": "再向下是 application 配置等 Config Data。",
+      "lines": [
+        "再向下是 application 配置等 Config Data。"
+      ]
+    },
+    {
+      "start": 301.673,
+      "end": 306.019,
+      "text": "最底部是 SpringApplication 的 defaultProperties。",
+      "lines": [
+        "最底部是 SpringApplication 的",
+        "defaultProperties。"
+      ]
+    },
+    {
+      "start": 306.019,
+      "end": 313.708,
+      "text": "官方完整顺序还包括 Servlet 参数、JNDI、测试属性和 Devtools 设置。",
+      "lines": [
+        "官方完整顺序还包括 Servlet 参数、JNDI、测试属性和",
+        "Devtools 设置。"
+      ]
+    },
+    {
+      "start": 313.708,
+      "end": 317.574,
+      "text": "它们不是这个普通启动例子的重点。",
+      "lines": [
+        "它们不是这个普通启动例子的重点。"
+      ]
+    },
+    {
+      "start": 317.574,
+      "end": 328.185,
+      "text": "另外，配置类上的 PropertySource 要到 refresh 时才会加入，对日志和 spring.main 这些早期配置来说已经太晚。",
+      "lines": [
+        "另外，配置类上的 PropertySource 要到 refresh",
+        "时才会加入，对日志和 spring.main 这些早期配置来说已经太晚。"
+      ]
+    },
+    {
+      "start": 328.522,
+      "end": 333.937,
+      "text": "Environment 加工完成后，Boot 还会调用 bindToSpringApplication。",
+      "lines": [
+        "Environment 加工完成后，Boot 还会调用",
+        "bindToSpringApplication。"
+      ]
+    },
+    {
+      "start": 333.937,
+      "end": 338.922,
+      "text": "Binder 会从当前 Environment 读取 spring.main 配置。",
+      "lines": [
+        "Binder 会从当前 Environment 读取",
+        "spring.main 配置。"
+      ]
+    },
+    {
+      "start": 338.922,
+      "end": 343.501,
+      "text": "然后，它把这些值绑定到 ApplicationProperties。",
+      "lines": [
+        "然后，它把这些值绑定到 ApplicationProperties。"
+      ]
+    },
+    {
+      "start": 343.501,
+      "end": 353.472,
+      "text": "这些值会影响后续启动行为，例如是否允许 BeanDefinition 覆盖、是否懒加载，以及 Web 应用类型等。",
+      "lines": [
+        "这些值会影响后续启动行为，例如是否允许 BeanDefinition",
+        "覆盖、是否懒加载，以及 Web 应用类型等。"
+      ]
+    },
+    {
+      "start": 353.472,
+      "end": 358.951,
+      "text": "这说明配置不只在 Bean 创建之后被业务代码读取。",
+      "lines": [
+        "这说明配置不只在 Bean 创建之后被业务代码读取。"
+      ]
+    },
+    {
+      "start": 358.951,
+      "end": 367.454,
+      "text": "它会在 ApplicationContext 创建之前，反过来决定 SpringApplication 将怎样继续启动。",
+      "lines": [
+        "它会在 ApplicationContext 创建之前，反过来决定",
+        "SpringApplication 将怎样继续启动。"
+      ]
+    },
+    {
+      "start": 367.79,
+      "end": 370.763,
+      "text": "回到开头的端口冲突。",
+      "lines": [
+        "回到开头的端口冲突。"
+      ]
+    },
+    {
+      "start": 370.763,
+      "end": 380.283,
+      "text": "application.yml 给出八零八零，JVM 系统属性给出八零八二，命令行参数给出九零九零。",
+      "lines": [
+        "application.yml 给出八零八零，JVM",
+        "系统属性给出八零八二，命令行参数给出九零九零。"
+      ]
+    },
+    {
+      "start": 380.283,
+      "end": 383.51,
+      "text": "commandLineArgs 位于更高优先级。",
+      "lines": [
+        "commandLineArgs 位于更高优先级。"
+      ]
+    },
+    {
+      "start": 383.51,
+      "end": 388.859,
+      "text": "Environment 查询 server.port 时，会先命中九零九零。",
+      "lines": [
+        "Environment 查询 server.port 时，",
+        "会先命中九零九零。"
+      ]
+    },
+    {
+      "start": 388.859,
+      "end": 393.568,
+      "text": "启动日志和端口检查会给出相同结果。",
+      "lines": [
+        "启动日志和端口检查会给出相同结果。"
+      ]
+    },
+    {
+      "start": 393.568,
+      "end": 398.553,
+      "text": "Actuator 的 env 端点还能帮助定位属性来源。",
+      "lines": [
+        "Actuator 的 env 端点还能帮助定位属性来源。"
+      ]
+    },
+    {
+      "start": 398.553,
+      "end": 403.946,
+      "text": "现在我们已经知道 Config Data 在整个配置栈中的位置。",
+      "lines": [
+        "现在我们已经知道 Config Data 在整个配置栈中的位置。"
+      ]
+    },
+    {
+      "start": 403.946,
+      "end": 407.376,
+      "text": "下一步继续追踪 processAndApply。",
+      "lines": [
+        "下一步继续追踪 processAndApply。"
+      ]
+    },
+    {
+      "start": 407.376,
+      "end": 412.652,
+      "text": "看看 application.yml 和外部配置怎样被找到。",
+      "lines": [
+        "看看 application.yml 和外部配置怎样被找到。"
+      ]
+    },
+    {
+      "start": 412.652,
+      "end": 416.969,
+      "text": "再看 Profile 文件如何加载和合并。",
+      "lines": [
+        "再看 Profile 文件如何加载和合并。"
+      ]
+    }
+  ],
+  "duration": 418.936,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

@@ -1,0 +1,233 @@
+[
+  {
+    "dir": "kafka-ep05-cluster-controller",
+    "code": "K05",
+    "label": "Kafka 科普 / 第05集",
+    "title": "Broker、Cluster 与 Controller",
+    "theme": "主题：谁在管理整个集群"
+  },
+  {
+    "dir": "kafka-ep06-producer-write-path",
+    "code": "K06",
+    "label": "Kafka 科普 / 第06集",
+    "title": "Producer 写入路径",
+    "theme": "主题：消息怎样进入分区"
+  },
+  {
+    "dir": "kafka-ep07-replica-isr",
+    "code": "K07",
+    "label": "Kafka 科普 / 第07集",
+    "title": "副本、ISR 与高水位",
+    "theme": "主题：Kafka 怎样避免读到不安全数据"
+  },
+  {
+    "dir": "kafka-ep08-consumer-group",
+    "code": "K08",
+    "label": "Kafka 科普 / 第08集",
+    "title": "Consumer Group 与 Rebalance",
+    "theme": "主题：消费并行是怎样分配的"
+  },
+  {
+    "dir": "kafka-ep09-delivery-semantics",
+    "code": "K09",
+    "label": "Kafka 科普 / 第09集",
+    "title": "投递语义与幂等 Producer",
+    "theme": "主题：至少一次、最多一次、精确一次"
+  },
+  {
+    "dir": "kafka-ep10-transactions",
+    "code": "K10",
+    "label": "Kafka 科普 / 第10集",
+    "title": "Kafka 事务机制",
+    "theme": "主题：读处理写怎样成为一个原子过程"
+  },
+  {
+    "dir": "kafka-ep11-storage-log",
+    "code": "K11",
+    "label": "Kafka 科普 / 第11集",
+    "title": "存储结构：Segment、Index、Retention",
+    "theme": "主题：日志怎样在磁盘上组织"
+  },
+  {
+    "dir": "kafka-ep12-performance",
+    "code": "K12",
+    "label": "Kafka 科普 / 第12集",
+    "title": "高吞吐从哪里来",
+    "theme": "主题：顺序写、批量、页缓存和零拷贝"
+  },
+  {
+    "dir": "kafka-ep13-topic-planning",
+    "code": "K13",
+    "label": "Kafka 科普 / 第13集",
+    "title": "Topic 与容量规划",
+    "theme": "主题：分区数量不是越多越好"
+  },
+  {
+    "dir": "kafka-ep14-security-ops",
+    "code": "K14",
+    "label": "Kafka 科普 / 第14集",
+    "title": "安全、治理与运维观测",
+    "theme": "主题：线上 Kafka 看什么"
+  },
+  {
+    "dir": "kafka-ep15-stream-ecosystem",
+    "code": "K15",
+    "label": "Kafka 科普 / 第15集",
+    "title": "Kafka Streams、Connect 与生态",
+    "theme": "主题：Kafka 不只是消息队列"
+  },
+  {
+    "dir": "kafka-ep16-scenarios",
+    "code": "K16",
+    "label": "Kafka 科普 / 第16集",
+    "title": "Kafka 适合什么场景",
+    "theme": "主题：强项和边界"
+  },
+  {
+    "dir": "rocketmq-ep01-overview",
+    "code": "R01",
+    "label": "RocketMQ 科普 / 第01集",
+    "title": "RocketMQ 是什么",
+    "theme": "主题：面向业务消息的分布式消息系统"
+  },
+  {
+    "dir": "rocketmq-ep02-architecture",
+    "code": "R02",
+    "label": "RocketMQ 科普 / 第02集",
+    "title": "NameServer、Broker 与路由",
+    "theme": "主题：RocketMQ 怎样找到消息存储节点"
+  },
+  {
+    "dir": "rocketmq-ep03-topic-queue",
+    "code": "R03",
+    "label": "RocketMQ 科普 / 第03集",
+    "title": "Topic 与 MessageQueue",
+    "theme": "主题：RocketMQ 的并行单位"
+  },
+  {
+    "dir": "rocketmq-ep04-producer-send",
+    "code": "R04",
+    "label": "RocketMQ 科普 / 第04集",
+    "title": "Producer 发送路径",
+    "theme": "主题：同步、异步、单向与队列选择"
+  },
+  {
+    "dir": "rocketmq-ep05-consumer-model",
+    "code": "R05",
+    "label": "RocketMQ 科普 / 第05集",
+    "title": "Consumer Group 与消费模式",
+    "theme": "主题：集群消费和广播消费"
+  },
+  {
+    "dir": "rocketmq-ep06-order-message",
+    "code": "R06",
+    "label": "RocketMQ 科普 / 第06集",
+    "title": "顺序消息",
+    "theme": "主题：局部顺序怎样落到队列上"
+  },
+  {
+    "dir": "rocketmq-ep07-transaction",
+    "code": "R07",
+    "label": "RocketMQ 科普 / 第07集",
+    "title": "事务消息",
+    "theme": "主题：半消息、提交、回查"
+  },
+  {
+    "dir": "rocketmq-ep08-delay-timer",
+    "code": "R08",
+    "label": "RocketMQ 科普 / 第08集",
+    "title": "延迟消息与定时消息",
+    "theme": "主题：为什么 RocketMQ 常用于业务定时触发"
+  },
+  {
+    "dir": "rocketmq-ep09-retry-dlq",
+    "code": "R09",
+    "label": "RocketMQ 科普 / 第09集",
+    "title": "重试与死信队列",
+    "theme": "主题：消费失败以后怎么办"
+  },
+  {
+    "dir": "rocketmq-ep10-storage",
+    "code": "R10",
+    "label": "RocketMQ 科普 / 第10集",
+    "title": "存储结构：CommitLog、ConsumeQueue、IndexFile",
+    "theme": "主题：RocketMQ 怎样把消息放到磁盘上"
+  },
+  {
+    "dir": "rocketmq-ep11-ha",
+    "code": "R11",
+    "label": "RocketMQ 科普 / 第11集",
+    "title": "高可用与主从复制",
+    "theme": "主题：Broker 挂了以后怎么办"
+  },
+  {
+    "dir": "rocketmq-ep12-message-types",
+    "code": "R12",
+    "label": "RocketMQ 科普 / 第12集",
+    "title": "RocketMQ 5.x 消息类型视角",
+    "theme": "主题：普通、顺序、延迟、事务"
+  },
+  {
+    "dir": "rocketmq-ep13-ops",
+    "code": "R13",
+    "label": "RocketMQ 科普 / 第13集",
+    "title": "RocketMQ 运维与排查",
+    "theme": "主题：线上重点看哪些信号"
+  },
+  {
+    "dir": "rocketmq-ep14-kafka-comparison",
+    "code": "R14",
+    "label": "RocketMQ 科普 / 第14集",
+    "title": "Kafka 与 RocketMQ 怎么选",
+    "theme": "主题：核心差异和典型场景"
+  },
+  {
+    "dir": "rocketmq-ep15-commitlog-flush",
+    "code": "R15",
+    "label": "RocketMQ 深入 / 第15集",
+    "title": "CommitLog 写入与刷盘",
+    "theme": "主题：消息先进入内存还是磁盘"
+  },
+  {
+    "dir": "rocketmq-ep16-consumequeue-index",
+    "code": "R16",
+    "label": "RocketMQ 深入 / 第16集",
+    "title": "ConsumeQueue 与索引",
+    "theme": "主题：为什么统一日志还可以按队列消费"
+  },
+  {
+    "dir": "rocketmq-ep17-pull-offset",
+    "code": "R17",
+    "label": "RocketMQ 深入 / 第17集",
+    "title": "拉取、长轮询与位点",
+    "theme": "主题：PushConsumer 为什么仍然离不开拉取"
+  },
+  {
+    "dir": "rocketmq-ep18-rebalance-lock",
+    "code": "R18",
+    "label": "RocketMQ 深入 / 第18集",
+    "title": "重平衡与队列锁",
+    "theme": "主题：消费者扩缩容时发生了什么"
+  },
+  {
+    "dir": "rocketmq-ep19-ha-replication",
+    "code": "R19",
+    "label": "RocketMQ 深入 / 第19集",
+    "title": "主从复制与故障切换",
+    "theme": "主题：发送成功和多副本确认的距离"
+  },
+  {
+    "dir": "rocketmq-ep20-transaction-timer-deep",
+    "code": "R20",
+    "label": "RocketMQ 深入 / 第20集",
+    "title": "事务回查与定时投递",
+    "theme": "主题：业务消息能力背后的代价"
+  },
+  {
+    "dir": "rocketmq-ep21-deep-roadmap",
+    "code": "R21",
+    "label": "RocketMQ 深入 / 第21集",
+    "title": "深入学习路线总览",
+    "theme": "主题：从会用到理解内核"
+  }
+]

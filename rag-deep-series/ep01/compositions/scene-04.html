@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-composition-variables='[{"id":"sceneIndex","type":"number","label":"Scene","default":4},{"id":"sceneDuration","type":"number","label":"Duration","default":180},{"id":"cuesJson","type":"string","label":"Cues","default":"[]"}]'>
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="compositions/shared.css">
+  <style>
+    .query-box{position:absolute;left:0;top:120px;width:520px;padding:26px;border:3px solid var(--ink);font-size:25px;font-weight:700}
+    .encoder{position:absolute;left:600px;top:120px;width:330px;height:110px;padding:24px;border:3px solid var(--structure);text-align:center;font-size:24px;font-weight:700}
+    .candidates{position:absolute;left:0;top:300px;width:930px}.candidate{height:96px;margin-bottom:14px;padding:20px 24px;border:3px solid var(--structure);display:flex;align-items:center;gap:20px;font-size:22px}.candidate .rank{font:700 28px "SF Mono","Menlo",monospace}.candidate.active{border-color:var(--evidence-text)}
+    .filter-panel{position:absolute;right:0;top:118px;width:560px;height:500px;padding:34px;border:3px solid var(--ink)}.filter-panel h2{margin:0 0 26px;font-size:38px}.filter{display:flex;justify-content:space-between;padding:18px 0;border-bottom:2px solid var(--structure);font-size:23px}.pass{color:var(--evidence-text);font-weight:800}.reject{color:var(--ink-secondary)}
+    .selected{position:absolute;right:0;bottom:18px;width:560px;padding:18px 22px;border-left:7px solid var(--evidence);font-size:22px;color:var(--ink-secondary)}
+  </style>
+</head>
+<body>
+  <div data-hf-id="hf-mdvk" id="scene-04" data-composition-id="scene-04" data-start="0" data-duration="180" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-cn5c" class="scene-content">
+      <div data-hf-id="hf-46f0" class="trace-rail"><div data-hf-id="hf-5jpg" class="trace-id">TRACE-RAG-001 / RETRIEVE</div><div data-hf-id="hf-a4oe" class="scene-index">04 / TOP-K + FILTER</div></div>
+      <div data-hf-id="hf-31a5" class="camera-frame">
+        <div data-hf-id="hf-mjv8" class="ghost-label finite-ambient" data-layout-allow-overlap="" data-layout-allow-occlusion="" style="position:absolute;left:0;top:20px">RETRIEVE</div>
+        <div data-hf-id="hf-44ko" class="query-box" data-animate="" data-cue-action="start-online-query">Q-001 → 查询向量</div>
+        <div data-hf-id="hf-pwij" class="encoder mono" data-animate="" data-cue-action="introduce-dpr-dual-encoder">QUESTION ENCODER · DPR</div>
+        <div data-hf-id="hf-b79k" class="candidates" data-animate="" data-cue-action="reveal-top-k-stack populate-candidates-and-open-filter">
+          <div data-hf-id="hf-agvv" class="candidate active"><span data-hf-id="hf-2jgc" class="rank">01</span><span data-hf-id="hf-4j3d" class="evidence-chip">DOC-2026-TRAVEL §3.2</span><span data-hf-id="hf-1e2m">800 元</span></div>
+          <div data-hf-id="hf-1tpr" class="candidate"><span data-hf-id="hf-1cj9" class="rank">02</span><span data-hf-id="hf-68bf" class="evidence-chip rejected">DOC-2024-TRAVEL §3.2</span><span data-hf-id="hf-5zos">600 元</span></div>
+          <div data-hf-id="hf-rqvj" class="candidate"><span data-hf-id="hf-1qua" class="rank">03</span><span data-hf-id="hf-yfqj">华南区住宿标准</span></div>
+        </div>
+        <section data-hf-id="hf-ogr3" class="filter-panel" data-animate="" data-cue-action="filter-region-date bound-filter-and-select-current-policy"><div data-hf-id="hf-9fom" class="eyebrow">METADATA FILTER</div><h2 data-hf-id="hf-6l0m">适用条件</h2><div data-hf-id="hf-0k2e" class="filter"><span data-hf-id="hf-dvok">地区 / 华东</span><span data-hf-id="hf-913b" class="pass">PASS</span></div><div data-hf-id="hf-y2re" class="filter"><span data-hf-id="hf-7uxa">日期 / 2026</span><span data-hf-id="hf-0ulj" class="pass">PASS</span></div><div data-hf-id="hf-yh2f" class="filter"><span data-hf-id="hf-gby9">旧版 / 2024</span><span data-hf-id="hf-gqxr" class="reject">REJECT</span></div></section>
+        <div data-hf-id="hf-ug50" class="selected" data-animate="" data-cue-action="preserve-retrieval-trace">保留候选、淘汰原因与最终选择，才能回放 800 元如何被找到。</div>
+      </div>
+    </div>
+  </div>
+  <script src="compositions/scene-runtime.js"></script>
+</body>
+</html>

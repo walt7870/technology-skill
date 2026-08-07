@@ -1,0 +1,816 @@
+{
+  "mode": "apply",
+  "updatedAt": "2026-08-01T00:12:17.926Z",
+  "updatedAtAsiaShanghai": "2026/8/1 08:12:17",
+  "mid": "181407346",
+  "source": {
+    "cookiePath": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/cookies.json",
+    "archivesEndpoint": "https://member.bilibili.com/x/web/archives",
+    "seasonsEndpoint": "https://member.bilibili.com/x2/creative/web/seasons"
+  },
+  "results": [
+    {
+      "key": "git",
+      "title": "Git 从原理到协作",
+      "desiredCount": 18,
+      "matchedCount": 18,
+      "missing": [],
+      "titleMismatches": [
+        {
+          "order": 1,
+          "bvid": "BV1esN96WEY4",
+          "expectedTitle": "Git 是什么：代码历史如何被保存与协作",
+          "actualTitle": "Git 从原理到协作 01｜Git 是什么：代码历史如何被保存与协作"
+        },
+        {
+          "order": 2,
+          "bvid": "BV1RpN96REGk",
+          "expectedTitle": "安装、配置与第一个仓库",
+          "actualTitle": "Git 从原理到协作 02｜安装、配置与第一个仓库"
+        },
+        {
+          "order": 3,
+          "bvid": "BV1LEN96tE4c",
+          "expectedTitle": "暂存区、差异与提交边界",
+          "actualTitle": "Git 从原理到协作 03｜暂存区、差异与提交边界"
+        },
+        {
+          "order": 4,
+          "bvid": "BV1iEN96tE9h",
+          "expectedTitle": "分支、切换、Stash 与 Worktree",
+          "actualTitle": "Git 从原理到协作 04｜分支、切换、Stash 与 Worktree"
+        },
+        {
+          "order": 5,
+          "bvid": "BV1jjN96fEKR",
+          "expectedTitle": "Merge、三方合并与冲突处理",
+          "actualTitle": "Git 从原理到协作 05｜Merge、三方合并与冲突处理"
+        },
+        {
+          "order": 6,
+          "bvid": "BV1BjN96fEM8",
+          "expectedTitle": "Rebase、Cherry-pick 与历史整理",
+          "actualTitle": "Git 从原理到协作 06｜Rebase、Cherry-pick 与历史整理"
+        },
+        {
+          "order": 7,
+          "bvid": "BV1ayNX6DEe3",
+          "expectedTitle": "撤销、恢复与 Reflog",
+          "actualTitle": "Git 从原理到协作 07｜撤销、恢复与 Reflog"
+        },
+        {
+          "order": 8,
+          "bvid": "BV1GyNX6QEh4",
+          "expectedTitle": "Remote、Fetch、Pull、Push 与 Refspec",
+          "actualTitle": "Git 从原理到协作 08｜Remote、Fetch、Pull、Push 与 Refspec"
+        },
+        {
+          "order": 9,
+          "bvid": "BV1YyNX6DEBk",
+          "expectedTitle": "团队分支、评审与主干协作",
+          "actualTitle": "Git 从原理到协作 09｜团队分支、评审与主干协作"
+        },
+        {
+          "order": 10,
+          "bvid": "BV1eCNX6HELV",
+          "expectedTitle": "Tag、语义版本与发布追踪",
+          "actualTitle": "Git 从原理到协作 10｜Tag、语义版本与发布追踪"
+        },
+        {
+          "order": 11,
+          "bvid": "BV1eCNX6HEWM",
+          "expectedTitle": "对象存储、Packfile 与仓库维护",
+          "actualTitle": "Git 从原理到协作 11｜对象存储、Packfile 与仓库维护"
+        },
+        {
+          "order": 12,
+          "bvid": "BV1amNX6SE2f",
+          "expectedTitle": "大型仓库、Sparse、Partial Clone 与 LFS",
+          "actualTitle": "Git 从原理到协作 12｜大型仓库、Sparse、Partial Clone 与 LFS"
+        },
+        {
+          "order": 13,
+          "bvid": "BV1QmNX6UEkQ",
+          "expectedTitle": "Submodule、Subtree 与 Monorepo",
+          "actualTitle": "Git 从原理到协作 13｜Submodule、Subtree 与 Monorepo"
+        },
+        {
+          "order": 14,
+          "bvid": "BV13mNX6SEo2",
+          "expectedTitle": "Log、Blame、Bisect 与故障定位",
+          "actualTitle": "Git 从原理到协作 14｜Log、Blame、Bisect 与故障定位"
+        },
+        {
+          "order": 15,
+          "bvid": "BV1a2NX6JE1w",
+          "expectedTitle": "签名、凭据、Hooks 与仓库安全",
+          "actualTitle": "Git 从原理到协作 15｜签名、凭据、Hooks 与仓库安全"
+        },
+        {
+          "order": 16,
+          "bvid": "BV1h2NX6JEmw",
+          "expectedTitle": "Git 与 CI/CD 自动化发布",
+          "actualTitle": "Git 从原理到协作 16｜Git 与 CI/CD 自动化发布"
+        },
+        {
+          "order": 17,
+          "bvid": "BV1iBNX6REsg",
+          "expectedTitle": "仓库损坏、误删与灾难恢复",
+          "actualTitle": "Git 从原理到协作 17｜仓库损坏、误删与灾难恢复"
+        },
+        {
+          "order": 18,
+          "bvid": "BV1RBNX6RE8C",
+          "expectedTitle": "完整项目协作与故障恢复实战",
+          "actualTitle": "Git 从原理到协作 18｜完整项目协作与故障恢复实战"
+        }
+      ],
+      "season": {
+        "id": 8719301,
+        "title": "Git 从原理到协作",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 18
+      },
+      "addedCount": 0,
+      "verifiedCount": 18,
+      "status": "verified",
+      "missingAfterApply": []
+    },
+    {
+      "key": "springboot-source",
+      "title": "Spring Boot 源码全流程",
+      "desiredCount": 20,
+      "matchedCount": 20,
+      "missing": [],
+      "titleMismatches": [
+        {
+          "order": 1,
+          "bvid": "BV1A5Ku6jE6R",
+          "expectedTitle": "一个应用是怎样启动起来的",
+          "actualTitle": "Spring Boot 源码全流程 01｜一个应用是怎样启动起来的"
+        },
+        {
+          "order": 2,
+          "bvid": "BV1AGKu6mEXo",
+          "expectedTitle": "run 方法如何编排启动",
+          "actualTitle": "Spring Boot 源码全流程 02｜run 方法如何编排启动"
+        },
+        {
+          "order": 3,
+          "bvid": "BV1AGKu6mEQA",
+          "expectedTitle": "容器未创建，启动事件为何已发生",
+          "actualTitle": "Spring Boot 源码全流程 03｜容器未创建，启动事件为何已发生"
+        },
+        {
+          "order": 4,
+          "bvid": "BV1AGKu6mEDp",
+          "expectedTitle": "同一配置写四遍，最终听谁的",
+          "actualTitle": "Spring Boot 源码全流程 04｜同一配置写四遍，最终听谁的"
+        },
+        {
+          "order": 5,
+          "bvid": "BV1d8Ku6NEMh",
+          "expectedTitle": "Spring Boot 怎样找到配置文件",
+          "actualTitle": "Spring Boot 源码全流程 05｜Spring Boot 怎样找到配置文件"
+        },
+        {
+          "order": 6,
+          "bvid": "BV1R8Ku6NEKT",
+          "expectedTitle": "同一段 main 为何启动三种容器",
+          "actualTitle": "Spring Boot 源码全流程 06｜同一段 main 为何启动三种容器"
+        },
+        {
+          "order": 7,
+          "bvid": "BV1RtKu6iEqZ",
+          "expectedTitle": "Bean 未创建，容器先登记了什么",
+          "actualTitle": "Spring Boot 源码全流程 07｜Bean 未创建，容器先登记了什么"
+        },
+        {
+          "order": 8,
+          "bvid": "BV1jtKu6qEEC",
+          "expectedTitle": "refresh 怎样把定义变成可用容器",
+          "actualTitle": "Spring Boot 源码全流程 08｜refresh 怎样把定义变成可用容器"
+        },
+        {
+          "order": 9,
+          "bvid": "BV1GYKu6PE99",
+          "expectedTitle": "BeanFactory 创建 Bean 前的准备",
+          "actualTitle": "Spring Boot 源码全流程 09｜BeanFactory 创建 Bean 前的准备"
+        },
+        {
+          "order": 10,
+          "bvid": "BV19YKu6AEFn",
+          "expectedTitle": "配置类怎样变成 BeanDefinition",
+          "actualTitle": "Spring Boot 源码全流程 10｜配置类怎样变成 BeanDefinition"
+        },
+        {
+          "order": 11,
+          "bvid": "BV19hKu6eEAr",
+          "expectedTitle": "一个配置类怎样递归展开",
+          "actualTitle": "Spring Boot 源码全流程 11｜一个配置类怎样递归展开"
+        },
+        {
+          "order": 12,
+          "bvid": "BV1RhKu6eENY",
+          "expectedTitle": "自动配置从哪里来",
+          "actualTitle": "Spring Boot 源码全流程 12｜自动配置从哪里来"
+        },
+        {
+          "order": 13,
+          "bvid": "BV1RhKu6eE14",
+          "expectedTitle": "自动配置为何会退让",
+          "actualTitle": "Spring Boot 源码全流程 13｜自动配置为何会退让"
+        },
+        {
+          "order": 14,
+          "bvid": "BV1fWKu6uE5W",
+          "expectedTitle": "Bean 是怎样造出来的",
+          "actualTitle": "Spring Boot 源码全流程 14｜Bean 是怎样造出来的"
+        },
+        {
+          "order": 15,
+          "bvid": "BV1oWKu6uEyp",
+          "expectedTitle": "Spring 怎样找到要注入的 Bean",
+          "actualTitle": "Spring Boot 源码全流程 15｜Spring 怎样找到要注入的 Bean"
+        },
+        {
+          "order": 16,
+          "bvid": "BV1fHKu66EeJ",
+          "expectedTitle": "Spring 怎样增强一个 Bean",
+          "actualTitle": "Spring Boot 源码全流程 16｜Spring 怎样增强一个 Bean"
+        },
+        {
+          "order": 17,
+          "bvid": "BV1EHKu6rE39",
+          "expectedTitle": "一个 Bean 怎样变成代理",
+          "actualTitle": "Spring Boot 源码全流程 17｜一个 Bean 怎样变成代理"
+        },
+        {
+          "order": 18,
+          "bvid": "BV1i4Ku6MEng",
+          "expectedTitle": "Transactional 怎样生效",
+          "actualTitle": "Spring Boot 源码全流程 18｜Transactional 怎样生效"
+        },
+        {
+          "order": 19,
+          "bvid": "BV1o4Ku6TERf",
+          "expectedTitle": "8080 是怎样监听起来的",
+          "actualTitle": "Spring Boot 源码全流程 19｜8080 是怎样监听起来的"
+        },
+        {
+          "order": 20,
+          "bvid": "BV1osKu6BEqK",
+          "expectedTitle": "请求怎样进入 Controller",
+          "actualTitle": "Spring Boot 源码全流程 20｜请求怎样进入 Controller"
+        }
+      ],
+      "season": {
+        "id": 8719302,
+        "title": "Spring Boot 源码全流程",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 20
+      },
+      "addedCount": 0,
+      "verifiedCount": 20,
+      "status": "verified",
+      "missingAfterApply": []
+    },
+    {
+      "key": "kubernetes-advanced",
+      "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+      "desiredCount": 24,
+      "matchedCount": 24,
+      "missing": [],
+      "titleMismatches": [
+        {
+          "order": 1,
+          "bvid": "BV1KoKV6PEQK",
+          "expectedTitle": "为什么它是分布式控制系统",
+          "actualTitle": "Kubernetes 进阶 01｜为什么它是分布式控制系统"
+        },
+        {
+          "order": 2,
+          "bvid": "BV11RKV6eEuJ",
+          "expectedTitle": "一次 API 请求经历了什么",
+          "actualTitle": "Kubernetes 进阶 02｜一次 API 请求经历了什么"
+        },
+        {
+          "order": 3,
+          "bvid": "BV14RKV6vERc",
+          "expectedTitle": "etcd 与 API 一致性",
+          "actualTitle": "Kubernetes 进阶 03｜etcd 与 API 一致性"
+        },
+        {
+          "order": 4,
+          "bvid": "BV1cpKV64ErR",
+          "expectedTitle": "控制器如何持续发现变化",
+          "actualTitle": "Kubernetes 进阶 04｜控制器如何持续发现变化"
+        },
+        {
+          "order": 5,
+          "bvid": "BV1HpKV64EyK",
+          "expectedTitle": "Pod 从提交到运行",
+          "actualTitle": "Kubernetes 进阶 05｜Pod 从提交到运行"
+        },
+        {
+          "order": 6,
+          "bvid": "BV1HnKV6ZERq",
+          "expectedTitle": "网络数据面完整路径",
+          "actualTitle": "Kubernetes 进阶 06｜网络数据面完整路径"
+        },
+        {
+          "order": 7,
+          "bvid": "BV1JxKV6sEmc",
+          "expectedTitle": "存储数据面完整路径",
+          "actualTitle": "Kubernetes 进阶 07｜存储数据面完整路径"
+        },
+        {
+          "order": 8,
+          "bvid": "BV1cxKV6sE3V",
+          "expectedTitle": "高可用不只是增加副本",
+          "actualTitle": "Kubernetes 进阶 08｜高可用不只是增加副本"
+        },
+        {
+          "order": 9,
+          "bvid": "BV1HWKV6dE1F",
+          "expectedTitle": "弹性与容量规划",
+          "actualTitle": "Kubernetes 进阶 09｜弹性与容量规划"
+        },
+        {
+          "order": 10,
+          "bvid": "BV1wWKV6dEVo",
+          "expectedTitle": "Kubernetes 版本如何产生",
+          "actualTitle": "Kubernetes 进阶 10｜Kubernetes 版本如何产生"
+        },
+        {
+          "order": 11,
+          "bvid": "BV1PjKV6hEKP",
+          "expectedTitle": "生产集群如何安全升级",
+          "actualTitle": "Kubernetes 进阶 11｜生产集群如何安全升级"
+        },
+        {
+          "order": 12,
+          "bvid": "BV1NjKV6hE9u",
+          "expectedTitle": "Kubernetes 扩展体系",
+          "actualTitle": "Kubernetes 进阶 12｜Kubernetes 扩展体系"
+        },
+        {
+          "order": 13,
+          "bvid": "BV1PLKV6wES3",
+          "expectedTitle": "设计真正可用的 CRD",
+          "actualTitle": "Kubernetes 进阶 13｜设计真正可用的 CRD"
+        },
+        {
+          "order": 14,
+          "bvid": "BV1KLKV6wEb4",
+          "expectedTitle": "CRD 版本演进与兼容",
+          "actualTitle": "Kubernetes 进阶 14｜CRD 版本演进与兼容"
+        },
+        {
+          "order": 15,
+          "bvid": "BV14LKV6wEpR",
+          "expectedTitle": "Operator 的运行模型",
+          "actualTitle": "Kubernetes 进阶 15｜Operator 的运行模型"
+        },
+        {
+          "order": 16,
+          "bvid": "BV1PJKV6bEYL",
+          "expectedTitle": "生产级 Reconcile",
+          "actualTitle": "Kubernetes 进阶 16｜生产级 Reconcile"
+        },
+        {
+          "order": 17,
+          "bvid": "BV1PJKV6bEyE",
+          "expectedTitle": "Operator 生命周期管理",
+          "actualTitle": "Kubernetes 进阶 17｜Operator 生命周期管理"
+        },
+        {
+          "order": 18,
+          "bvid": "BV1AEKV6FErC",
+          "expectedTitle": "Gateway API 下一代入口",
+          "actualTitle": "Kubernetes 进阶 18｜Gateway API 下一代入口"
+        },
+        {
+          "order": 19,
+          "bvid": "BV1PEKV6FET5",
+          "expectedTitle": "Cilium 与 eBPF 网络",
+          "actualTitle": "Kubernetes 进阶 19｜Cilium 与 eBPF 网络"
+        },
+        {
+          "order": 20,
+          "bvid": "BV1dvKV67Egd",
+          "expectedTitle": "Istio 服务网格深入",
+          "actualTitle": "Kubernetes 进阶 20｜Istio 服务网格深入"
+        },
+        {
+          "order": 21,
+          "bvid": "BV1qvKV6EEFi",
+          "expectedTitle": "GitOps 控制循环",
+          "actualTitle": "Kubernetes 进阶 21｜GitOps 控制循环"
+        },
+        {
+          "order": 22,
+          "bvid": "BV17YKV6SEUz",
+          "expectedTitle": "策略、安全与供应链",
+          "actualTitle": "Kubernetes 进阶 22｜策略、安全与供应链"
+        },
+        {
+          "order": 23,
+          "bvid": "BV1dYKV6UEgP",
+          "expectedTitle": "Kubernetes 可观测体系",
+          "actualTitle": "Kubernetes 进阶 23｜Kubernetes 可观测体系"
+        },
+        {
+          "order": 24,
+          "bvid": "BV1ZYKV6UEMN",
+          "expectedTitle": "从集群到内部开发平台",
+          "actualTitle": "Kubernetes 进阶 24｜从集群到内部开发平台"
+        }
+      ],
+      "season": {
+        "id": 8719303,
+        "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 24
+      },
+      "addedCount": 0,
+      "verifiedCount": 24,
+      "status": "verified",
+      "missingAfterApply": []
+    },
+    {
+      "key": "ai-coding",
+      "title": "AI 编程深度系列",
+      "desiredCount": 11,
+      "matchedCount": 11,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719304,
+        "title": "AI 编程深度系列",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 11
+      },
+      "addedCount": 0,
+      "verifiedCount": 11,
+      "status": "verified",
+      "missingAfterApply": []
+    },
+    {
+      "key": "maven-deep",
+      "title": "Maven 深入教程",
+      "desiredCount": 1,
+      "matchedCount": 1,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719342,
+        "title": "Maven 深入教程",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 1
+      },
+      "addedCount": 0,
+      "verifiedCount": 1,
+      "status": "verified",
+      "missingAfterApply": []
+    },
+    {
+      "key": "gradle-deep",
+      "title": "Gradle 深入教程",
+      "desiredCount": 1,
+      "matchedCount": 1,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719346,
+        "title": "Gradle 深入教程",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 1
+      },
+      "addedCount": 0,
+      "verifiedCount": 1,
+      "status": "verified",
+      "missingAfterApply": []
+    },
+    {
+      "key": "kafka-core",
+      "title": "Kafka 核心原理科普",
+      "desiredCount": 16,
+      "matchedCount": 16,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719379,
+        "title": "Kafka 核心原理科普",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 16
+      },
+      "addedCount": 16,
+      "verifiedCount": 16,
+      "status": "verified",
+      "missingAfterApply": []
+    },
+    {
+      "key": "rocketmq-core",
+      "title": "RocketMQ 核心原理科普",
+      "desiredCount": 21,
+      "matchedCount": 21,
+      "missing": [],
+      "titleMismatches": [
+        {
+          "order": 15,
+          "bvid": "BV1SSj16WENQ",
+          "expectedTitle": "RocketMQ 核心原理科普 15：CommitLog 写入与刷盘",
+          "actualTitle": "rocketmq-ep15-commitlog-flush"
+        },
+        {
+          "order": 16,
+          "bvid": "BV1MSj16sEQ3",
+          "expectedTitle": "RocketMQ 核心原理科普 16：ConsumeQueue 与索引",
+          "actualTitle": "rocketmq-ep16-consumequeue-index"
+        },
+        {
+          "order": 17,
+          "bvid": "BV1Gkj16FEQo",
+          "expectedTitle": "RocketMQ 核心原理科普 17：拉取、长轮询与位点",
+          "actualTitle": "rocketmq-ep17-pull-offset"
+        },
+        {
+          "order": 18,
+          "bvid": "BV1Xrj16fEJ8",
+          "expectedTitle": "RocketMQ 核心原理科普 18：重平衡与队列锁",
+          "actualTitle": "rocketmq-ep18-rebalance-lock"
+        },
+        {
+          "order": 19,
+          "bvid": "BV1arj16ZEW7",
+          "expectedTitle": "RocketMQ 核心原理科普 19：主从复制与故障切换",
+          "actualTitle": "rocketmq-ep19-ha-replication"
+        },
+        {
+          "order": 20,
+          "bvid": "BV1Xrj16fEhH",
+          "expectedTitle": "RocketMQ 核心原理科普 20：事务回查与定时投递",
+          "actualTitle": "rocketmq-ep20-transaction-timer-deep"
+        },
+        {
+          "order": 21,
+          "bvid": "BV1Xkj16FEks",
+          "expectedTitle": "RocketMQ 核心原理科普 21：深入学习路线总览",
+          "actualTitle": "rocketmq-ep21-deep-roadmap"
+        }
+      ],
+      "season": {
+        "id": 8719380,
+        "title": "RocketMQ 核心原理科普",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 21
+      },
+      "addedCount": 21,
+      "verifiedCount": 21,
+      "status": "verified",
+      "missingAfterApply": []
+    },
+    {
+      "key": "springboot-deep",
+      "title": "Spring Boot 深入原理教程",
+      "desiredCount": 1,
+      "matchedCount": 1,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719381,
+        "title": "Spring Boot 深入原理教程",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 1
+      },
+      "addedCount": 1,
+      "verifiedCount": 1,
+      "status": "verified",
+      "missingAfterApply": []
+    },
+    {
+      "key": "jvm-deep",
+      "title": "JVM 深入教程",
+      "desiredCount": 1,
+      "matchedCount": 1,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719384,
+        "title": "JVM 深入教程",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 1
+      },
+      "addedCount": 1,
+      "verifiedCount": 1,
+      "status": "verified",
+      "missingAfterApply": []
+    },
+    {
+      "key": "container-management",
+      "title": "容器与容器管理系统课",
+      "desiredCount": 1,
+      "matchedCount": 1,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719385,
+        "title": "容器与容器管理系统课",
+        "state": 0,
+        "reviewStatus": 0,
+        "episodeCount": 1
+      },
+      "addedCount": 1,
+      "verifiedCount": 1,
+      "status": "verified",
+      "missingAfterApply": []
+    },
+    {
+      "key": "flutter-deep",
+      "title": "Flutter 从新手到高手",
+      "desiredCount": 1,
+      "matchedCount": 1,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719387,
+        "title": "Flutter 从新手到高手",
+        "state": -1,
+        "reviewStatus": 0,
+        "episodeCount": 1
+      },
+      "addedCount": 1,
+      "verifiedCount": 1,
+      "status": "verified",
+      "missingAfterApply": []
+    },
+    {
+      "key": "togaf-enterprise-architecture",
+      "title": "TOGAF 企业架构系统课",
+      "desiredCount": 1,
+      "matchedCount": 1,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719389,
+        "title": "TOGAF 企业架构系统课",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 1
+      },
+      "addedCount": 1,
+      "verifiedCount": 1,
+      "status": "verified",
+      "missingAfterApply": []
+    },
+    {
+      "key": "independent-cognition",
+      "title": "独立认知心法",
+      "desiredCount": 84,
+      "matchedCount": 80,
+      "missing": [
+        {
+          "order": 51,
+          "title": "不会休息的人，不是真的上进，而是不敢停下来",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/independent-cognition-51-rest-without-guilt.json"
+        },
+        {
+          "order": 52,
+          "title": "不会独处的人，不是害怕孤独，而是害怕听见自己",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/independent-cognition-52-alone-with-yourself.json"
+        },
+        {
+          "order": 53,
+          "title": "你不是缺自律，是奖励节奏被训练坏了",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/independent-cognition-53-reward-system-reset.json"
+        },
+        {
+          "order": 53,
+          "title": "你以为你在忍，其实是在把人生系统交给别人",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/independent-cognition-53-attention-still-yours.json"
+        }
+      ],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719307,
+        "title": "独立认知心法",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 80
+      },
+      "addedCount": 0,
+      "verifiedCount": 80,
+      "status": "verified",
+      "missingAfterApply": []
+    },
+    {
+      "key": "dao-de-jing",
+      "title": "道德经现实启发",
+      "desiredCount": 20,
+      "matchedCount": 12,
+      "missing": [
+        {
+          "order": 13,
+          "title": "《道德经》13：失而复得的影子｜宠辱若惊的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep13-shi-er-fu-de-ying-zi.json"
+        },
+        {
+          "order": 14,
+          "title": "《道德经》14：无声的乐师｜大音希声的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep14-wu-sheng-de-yue-shi.json"
+        },
+        {
+          "order": 15,
+          "title": "《道德经》15：草鞋皇榜｜以无事取天下的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep15-cao-xie-huang-bang.json"
+        },
+        {
+          "order": 16,
+          "title": "《道德经》16：抱着石头过河｜知足不辱，知止不殆的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep16-bao-zhe-shi-tou-guo-he.json"
+        },
+        {
+          "order": 17,
+          "title": "《道德经》17：最好的城门｜太上，下知有之的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep17-zui-hao-de-cheng-men.json"
+        },
+        {
+          "order": 18,
+          "title": "《道德经》18：小碗的过度关心｜大道废，有仁义的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep18-xiao-wan-de-guo-du-guan-xin.json"
+        },
+        {
+          "order": 19,
+          "title": "《道德经》19：小碗的慢慢指南｜见素抱朴，少私寡欲的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep19-xiao-wan-de-man-man-zhi-nan.json"
+        },
+        {
+          "order": 20,
+          "title": "《道德经》20：凌晨三点的KPI｜绝学无忧的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep20-ling-chen-san-dian-de-kpi.json"
+        }
+      ],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719309,
+        "title": "道德经现实启发",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 12
+      },
+      "addedCount": 0,
+      "verifiedCount": 12,
+      "status": "verified",
+      "missingAfterApply": []
+    },
+    {
+      "key": "su-shu",
+      "title": "素书处世心法",
+      "desiredCount": 5,
+      "matchedCount": 5,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719310,
+        "title": "素书处世心法",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 5
+      },
+      "addedCount": 0,
+      "verifiedCount": 5,
+      "status": "verified",
+      "missingAfterApply": []
+    },
+    {
+      "key": "psychology-books",
+      "title": "心理成长书单拆解",
+      "desiredCount": 5,
+      "matchedCount": 5,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719311,
+        "title": "心理成长书单拆解",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 5
+      },
+      "addedCount": 0,
+      "verifiedCount": 5,
+      "status": "verified",
+      "missingAfterApply": []
+    }
+  ]
+}

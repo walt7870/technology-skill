@@ -1,0 +1,4 @@
+实战里，优先用 ThreadPoolExecutor，而不是手动创建一堆 Thread。
+线程池帮你控制线程数量，submit 负责提交任务，返回的 Future 代表任务的结果。
+as_completed 适合谁先完成就先处理谁，特别适合批量接口请求和批量文件处理。
+最关键的一点是：future.result 必须被读取，因为 worker 里的异常会在这里重新抛出来。

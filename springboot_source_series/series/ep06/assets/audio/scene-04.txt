@@ -1,0 +1,1 @@
+如果 MVC 和 WebFlux 同时在类路径上，两套条件都可能成立。但 MVC 判定器的顺序是十，WebFlux 是二十，所以先得到 SERVLET，后面的判定不再执行。这也是一个项目同时引入两套 Starter 时，默认仍按 MVC 启动的原因。自动判定只是默认值。代码可以调用 setWebApplicationType。这个值也能由 spring.main.web-application-type 提供。需要命令行任务而不希望启动服务器时，可以显式设成 none。

@@ -1,0 +1,207 @@
+{
+  "title": "Context Engineering 实战：让 Agent 读到正确的信息",
+  "outputFile": "output/context-engineering-for-agents.mp4",
+  "compositionId": "ai-coding-context-engineering",
+  "brand": "AI 编程 / 上下文工程",
+  "subbrand": "CONTEXT · RULES · SKILLS · HOOKS",
+  "registerLeft": "CONTEXT ENGINEERING",
+  "registerRight": "INFORMATION CONTROL · 2026-07-20",
+  "chapters": ["上下文工作集", "检索与压缩", "规则与流程", "调试与治理"],
+  "scenes": [
+    {
+      "chapter": 0,
+      "kicker": "错误直觉",
+      "title": "把所有资料塞给 Agent，不会自动得到完整理解",
+      "type": "prompt",
+      "promptLabel": "CONTEXT INPUT",
+      "prompt": "架构文档 + 全仓源码 + 全量日志 + 所有工具",
+      "promptNote": "信息数量持续增加",
+      "responseLabel": "DECISION SIGNAL",
+      "response": "Low",
+      "questions": ["旧文档与代码冲突", "关键约束被日志淹没", "相似工具增加误选"],
+      "responseNote": "更多上下文也可能更差",
+      "stamp": "更多 ≠ 更相关",
+      "points": ["目标是最小充分，不是最大装载", "上下文质量决定 Agent 依据什么事实行动"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "五层结构",
+      "title": "任务、仓库、代码、工具和反馈共同组成决策环境",
+      "type": "figure",
+      "asset": "ep06/fig-01.png",
+      "points": ["五层信息拥有不同生命周期", "不能把所有内容当成永久 Prompt"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "Prompt 边界",
+      "title": "Prompt 只定义当前表达，上下文决定可用事实与动作",
+      "type": "figure",
+      "asset": "ep06/fig-02.png",
+      "points": ["规则、检索和工具结果都会改变决策", "先校准事实来源，再优化措辞"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "预算消耗",
+      "title": "固定指令、规则、代码、日志和历史共同竞争窗口",
+      "type": "figure",
+      "asset": "ep06/fig-03.png",
+      "points": ["Token 数量不等于有效信号", "成功日志和重复代码应及时退出"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "检索管线",
+      "title": "从任务实体出发，沿定义、引用和测试逐步缩小",
+      "type": "figure",
+      "asset": "ep06/fig-04.png",
+      "points": ["搜索命中是线索，不是事实终点", "代码、测试和版本状态要交叉确认"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "渐进披露",
+      "title": "稳定规则常驻，局部知识和低频流程按需加载",
+      "type": "figure",
+      "asset": "ep06/fig-05.png",
+      "points": ["信息越接近使用时机，越少干扰", "Skill 暴露入口，细节触发后再读取"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "最小工作集",
+      "title": "一次订单取消任务，只需要与当前决策相关的证据",
+      "type": "terminal",
+      "label": "WORKING SET / ORDER CANCELLATION",
+      "lines": [
+        "task: docs/task-contract.md",
+        "entry: OrderController.cancel(UUID)",
+        "use-case: OrderService.cancel(UUID)",
+        "domain: Order.cancel(), OrderStatus",
+        "port: OrderRepository.findById(UUID)",
+        "tests: OrderTest, OrderServiceTest, MockMvc",
+        "excluded: payment config, deployment, database migration"
+      ],
+      "points": ["工作集随决策变化，不随仓库大小线性增长", "明确排除项也能节省搜索与误判"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "上下文污染",
+      "title": "错误假设进入计划后，会形成一条自洽但错误的轨迹",
+      "type": "figure",
+      "asset": "ep06/fig-06.png",
+      "points": ["发现污染应定位首次错误输入", "删除、回退和补权威证据优于继续追加"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "压缩风险",
+      "title": "摘要最容易丢失否定条件、例外和证据边界",
+      "type": "figure",
+      "asset": "ep06/fig-07.png",
+      "points": ["目标容易保留，非目标容易消失", "关键约束要写入可重新读取的载体"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "会话交接",
+      "title": "Handoff 是新会话的启动索引，不是聊天记录摘要",
+      "type": "code",
+      "label": "HANDOFF.MD",
+      "code": [
+        "goal / non-goals",
+        "authoritative files already checked",
+        "confirmed decisions and reasons",
+        "changed files and current git status",
+        "commands passed / failed with exit codes",
+        "unresolved risks and false leads",
+        "next single recommended action",
+        "verification to repeat before trusting this handoff"
+      ],
+      "focus": [1, 3, 4, 5, 6, 7, 8],
+      "points": ["保留决策与证据，不复制全部聊天", "接手者先验证环境，再信任交接结论"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "四类配置",
+      "title": "Instructions、Rules、Skills 与 Hooks 解决不同问题",
+      "type": "figure",
+      "asset": "ep07/fig-01.png",
+      "points": ["语义知识、路径作用域、流程和门禁不能混为一谈", "载体选错会制造噪声或安全空洞"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "优先级",
+      "title": "组织、团队、仓库、路径和任务要有明确覆盖关系",
+      "type": "figure",
+      "asset": "ep07/fig-02.png",
+      "points": ["上层安全策略不能被仓库文件覆盖", "冲突应由责任人消解，不让模型临场调解"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "AGENTS.md",
+      "title": "根规则只记录长期、高频、难以从代码推断的信息",
+      "type": "figure",
+      "asset": "ep07/fig-03.png",
+      "points": ["目录职责、关键命令与已知陷阱值得常驻", "格式偏好优先交给代码和工具表达"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "路径规则",
+      "title": "让后端、前端和迁移规则只在相关路径进入上下文",
+      "type": "figure",
+      "asset": "ep07/fig-04.png",
+      "points": ["作用域能显著降低无关规则成本", "跨模块原则仍应留在根层"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "Skills",
+      "title": "低频、高步骤、可复用流程适合按需封装为 Skill",
+      "type": "figure",
+      "asset": "ep07/fig-05.png",
+      "points": ["先暴露何时使用，触发后再加载完整步骤", "Skill 不会自动扩大用户授权"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "Hooks",
+      "title": "机器能够确定判断的要求，应交给程序门禁执行",
+      "type": "figure",
+      "asset": "ep07/fig-06.png",
+      "points": ["格式、测试、安全和审计适合确定性检查", "Hook 自身也需要测试、超时和清晰错误"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "规则冲突",
+      "title": "重复、作用域重叠和过期命令会产生不一致行为",
+      "type": "figure",
+      "asset": "ep07/fig-07.png",
+      "points": ["规则要有所有者、来源和到期机制", "不要用更强措辞掩盖真实冲突"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "知识沉淀",
+      "title": "错误是否进入规则，要看频率、影响和可程序化程度",
+      "type": "figure",
+      "asset": "ep07/fig-08.png",
+      "points": ["确定性错误优先交给测试或 Linter", "只有可复用语义知识才值得成为规则"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "软硬边界",
+      "title": "自然语言帮助做出好选择，系统控制限制最坏结果",
+      "type": "figure",
+      "asset": "ep07/fig-09.png",
+      "points": ["业务语义适合软约束，敏感动作必须硬控制", "审美偏好不应机械升级为安全门禁"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "Context Debugging",
+      "title": "从第一次偏离开始，重建 Agent 当时看到的信息",
+      "type": "figure",
+      "asset": "ep06/fig-08.png",
+      "points": ["调试对象是决策环境，不只是最终回答", "用缩小后的任务验证修正是否有效"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "生命周期",
+      "title": "健康上下文会创建、选择、使用、验证、沉淀并退出",
+      "type": "figure",
+      "asset": "ep06/fig-09.png",
+      "points": ["稳定知识回写仓库，临时噪声及时清理", "让正确的信息在正确时机参与正确决策"]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "title": "AI 编程到底有没有提效：从研究数字到团队净收益",
+  "outputFile": "output/ai-coding-productivity-evidence.mp4",
+  "compositionId": "ai-coding-productivity-evidence",
+  "brand": "AI 编程 / 提效证据",
+  "subbrand": "EVIDENCE · QUALITY · COST · EXPERIENCE",
+  "registerLeft": "PRODUCTIVITY WITHOUT HYPE",
+  "registerRight": "DORA · SO · METR · VERIFIED 2026-07-20",
+  "chapters": ["研究与范围", "净收益模型", "团队试点", "成熟度与趋势"],
+  "scenes": [
+    {
+      "chapter": 0,
+      "kicker": "全章地图",
+      "title": "提效结论必须同时回答证据范围、净收益、试点设计和组织条件",
+      "type": "prompt",
+      "promptLabel": "SINGLE NUMBER / WRONG QUESTION",
+      "prompt": "AI 编程到底快多少？给我一个百分比",
+      "promptNote": "任务、样本、年代、质量和成本全部被压平",
+      "responseLabel": "EVIDENCE MODEL",
+      "response": "4 Views",
+      "questions": ["测了什么", "谁在什么任务上", "质量成本是否改善"],
+      "responseNote": "最终答案来自团队自己的净交付数据",
+      "stamp": "生成速度 ≠ 交付效率",
+      "points": ["先把 GitHub、METR、DORA 与调查放回各自场景", "再建立净收益、指标、试点与成熟度方法"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "研究时间线",
+      "title": "不同年代、任务和测量方式得到的结论不能直接相加",
+      "type": "figure",
+      "asset": "ep14/fig-01.png",
+      "points": ["早期固定任务、真实仓库 RCT、组织研究和态度调查回答不同问题", "2025 的工具结果不能无条件代表 2026"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "早期实验",
+      "title": "GitHub 早期研究说明特定任务可加速，但不等于所有工程活动",
+      "type": "terminal",
+      "label": "GITHUB COPILOT / EARLY EVIDENCE",
+      "lines": [
+        "source: GitHub research",
+        "period: early Copilot era",
+        "method: surveys + controlled task experiment",
+        "reported task completion: up to 55% faster",
+        "scope: bounded programming task",
+        "does not measure: large brownfield delivery",
+        "does not include: 2026 agent orchestration",
+        "use as: historical evidence, not guarantee"
+      ],
+      "points": ["固定任务能观察局部因果效果", "外推前必须检查任务、工具年代和质量成本"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "METR 2025",
+      "title": "熟悉大型仓库的开发者在早期 2025 工具下反而用时增加",
+      "type": "terminal",
+      "label": "METR 2025 / RANDOMIZED CONTROLLED TRIAL",
+      "lines": [
+        "participants: 16 experienced open-source developers",
+        "tasks: 246 real issues in their own repositories",
+        "measured result: 19% longer with AI allowed",
+        "prior expectation: 24% faster",
+        "setting: early-2025 tools",
+        "strength: within-developer randomized design",
+        "limit: not novices, unfamiliar repos or later tools",
+        "lesson: perceived speed can differ from measured time"
+      ],
+      "points": ["研究场景接近复杂 Brownfield，但范围仍然有限", "结果提醒团队同时测实际时间和主观感受"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "METR 2026",
+      "title": "更新数据提示工具进步，却被选择效应和测时问题严重干扰",
+      "type": "terminal",
+      "label": "METR 2026 / WEAK MAGNITUDE EVIDENCE",
+      "lines": [
+        "researcher view: likely more speedup than early 2025",
+        "selection: high-benefit developers avoid no-AI condition",
+        "measurement: parallel agent time is difficult to attribute",
+        "original subset center estimate: about 18% speedup",
+        "new participant center estimate: about 4% speedup",
+        "both confidence intervals cross no effect",
+        "study design is being revised",
+        "do not publish center estimates as proven gains"
+      ],
+      "points": ["能力变化和研究可测性正在同时变化", "不确定性必须留在结论里，而不是藏在脚注"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "证据层级",
+      "title": "基准、固定实验、真实任务和自我报告各自回答不同问题",
+      "type": "figure",
+      "asset": "ep14/fig-02.png",
+      "points": ["证据越接近真实系统，控制变量通常越困难", "调查能解释采用与态度，不能直接证明交付速度"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "读研究方法",
+      "title": "先读样本、任务、对照、指标和不确定性，再读百分比",
+      "type": "code",
+      "label": "EVIDENCE INTERPRETATION CHECKLIST",
+      "code": [
+        "who: novice, general professional, or repo expert?",
+        "what: toy task, issue, PR, or system delivery?",
+        "when: model and tool generation?",
+        "control: randomized, matched, observational, survey?",
+        "measure: elapsed, active time, quality, self-report?",
+        "selection: who and which tasks dropped out?",
+        "uncertainty: confidence interval and sensitivity?",
+        "generalize only to a defensible adjacent setting"
+      ],
+      "focus": [1, 2, 3, 4, 5, 6, 7, 8],
+      "points": ["研究数字没有脱离设计的独立含义", "外推距离越远，团队越需要自己的试点数据"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "净收益",
+      "title": "实现节省要减去等待、审查、返工和新增质量成本",
+      "type": "figure",
+      "asset": "ep14/fig-03.png",
+      "points": ["生成快只影响局部，交付还包含理解、验证和维护", "Cloud Agent 会改变主动时间与墙钟时间的分布"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "收益公式",
+      "title": "速度、质量、成本和体验同时改善，才叫工程提效",
+      "type": "metric",
+      "label": "NET DELIVERY VALUE",
+      "metrics": [["Ts", "TIME SAVED"], ["Qr", "QUALITY RISK"], ["Cr", "REVIEW COST"], ["Cm", "MAINTENANCE"]],
+      "lines": ["net = Ts - Qr - Cr - Cm", "track active and elapsed time", "include failed tasks"],
+      "points": ["公式不是精确财务模型，而是防止漏算成本", "新增能力和开发者体验也要单独记录"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "指标体系",
+      "title": "任务与团队指标要覆盖速度、质量、成本和体验",
+      "type": "figure",
+      "asset": "ep14/fig-04.png",
+      "points": ["任务级指标支持快速学习，团队级指标防止局部优化", "DORA 结果指标要结合足够周期和样本解释"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "虚假指标",
+      "title": "代码行数、接受率和 PR 数容易把更多产出误认为更多价值",
+      "type": "figure",
+      "asset": "ep14/fig-05.png",
+      "points": ["更多代码可能增加维护和缺陷", "目标应是可验证价值、质量和更短交付路径"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "可信试点",
+      "title": "任务分类、人工基线、工具培训、全成本和质量共同决定试点可信度",
+      "type": "figure",
+      "asset": "ep14/fig-06.png",
+      "points": ["不能只挑成功案例，也不能让对照组不熟悉流程", "先做小范围可逆试点，再按证据扩大"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "试点协议",
+      "title": "同一仓库、同类任务和完整记录让团队结论可解释",
+      "type": "code",
+      "label": "TEAM PILOT / MEASUREMENT PROTOCOL",
+      "code": [
+        "stratify: bug, migration, feature, test, documentation",
+        "baseline: comparable human-only historical tasks",
+        "training: equal onboarding before measurement",
+        "record: tool, model, version, entry, date",
+        "time: elapsed + active human + review",
+        "quality: tests, corrections, defects, maintainability",
+        "cost: seats + tokens + cloud + governance",
+        "decision: expand, constrain, retrain, or stop"
+      ],
+      "focus": [1, 2, 3, 4, 5, 6, 7, 8],
+      "points": ["任务分层避免平均数隐藏巨大差异", "版本与日期让结论可以随工具变化重新检验"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "调查信号",
+      "title": "高采用与低信任可以同时成立，并不互相矛盾",
+      "type": "terminal",
+      "label": "STACK OVERFLOW 2025 / ADOPTION VS TRUST",
+      "lines": [
+        "using or planning to use AI tools .......... 84%",
+        "professional developers using daily ....... 51%",
+        "actively distrust output accuracy .......... 46%",
+        "trust output accuracy ...................... 33%",
+        "high adoption does not prove high accuracy",
+        "low trust does not mean zero usefulness",
+        "human verification remains part of workflow"
+      ],
+      "points": ["调查回答行为和态度，不直接测交付生产率", "职业开发者可以频繁使用，同时坚持验证"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "组织放大器",
+      "title": "DORA 2025 把 AI 描述为放大器：基础越强，收益越容易兑现",
+      "type": "figure",
+      "asset": "ep14/fig-07.png",
+      "points": ["清晰架构、快速测试和反馈能放大 Agent 收益", "弱流程也会被更快生成的变更放大"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "成熟度",
+      "title": "从辅助、闭环、委托到平台化，升级依据是反馈能力",
+      "type": "figure",
+      "asset": "ep14/fig-08.png",
+      "points": ["成熟度不等于席位数量或自治等级", "规则、环境、评估、权限和观测决定可持续扩张"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "前沿趋势",
+      "title": "竞争点从生成更多代码转向长任务、工具、自验证与组织控制面",
+      "type": "figure",
+      "asset": "ep14/fig-09.png",
+      "points": ["开放协议和多入口让工作流逐步跨产品迁移", "人的价值继续上移到目标、架构、验证和责任"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "失败模式",
+      "title": "挑一个喜欢的数字、忽略失败任务和只测编码都会误导决策",
+      "type": "terminal",
+      "label": "PRODUCTIVITY MEASUREMENT ANTI-PATTERNS",
+      "tone": "danger",
+      "lines": [
+        "select one supportive study ................ CHERRY-PICK",
+        "exclude failed agent tasks ................. SURVIVORSHIP",
+        "self-reported speed only .................... PERCEPTION",
+        "measure coding, not review ................. PARTIAL",
+        "optimize lines or PR count .................. GAMED",
+        "roll out to everyone at once ............... NO CONTROL",
+        "2025 result treated as permanent ........... STALE"
+      ],
+      "points": ["任何平均数都要保留分布、失败和任务分类", "工具和流程持续变化，需要定期复测"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "决策仪表盘",
+      "title": "团队扩张决策由速度、质量、成本和体验四组证据共同触发",
+      "type": "metric",
+      "label": "EXPAND / CONSTRAIN / STOP",
+      "metrics": [["S", "SPEED"], ["Q", "QUALITY"], ["C", "COST"], ["X", "EXPERIENCE"]],
+      "lines": ["all improve -> expand", "quality drops -> constrain", "no net gain -> stop or redesign"],
+      "points": ["单项改善不能掩盖另一项恶化", "决策按任务类型分层，而不是全团队一刀切"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "本章总结",
+      "title": "不要争夺一个平均百分比，建立自己的净交付证据系统",
+      "type": "figure",
+      "asset": "ep14/fig-03.png",
+      "points": ["把研究放回样本、任务、年代和不确定性，再决定能否外推", "用真实试点同时测速度、质量、成本和体验并持续复核"]
+    }
+  ]
+}

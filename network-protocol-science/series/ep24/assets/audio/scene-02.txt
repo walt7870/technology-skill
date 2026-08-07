@@ -1,0 +1,1 @@
+HTTP/2 帧头固定九字节。Length 描述 Payload，Type 决定解析方式，Flags 表示结束头部块或结束流等状态，Stream ID 决定归属。连接级 Frame 使用零号 Stream。帧可以跨 TCP Segment，也可能多个帧位于同一 Segment，不能按数据包边界解析。

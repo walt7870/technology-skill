@@ -1,0 +1,1 @@
+AutoConfigurationImportSelector 还提供 AutoConfigurationGroup。组的 process 会对每个 Selector 调用 getAutoConfigurationEntry，并保存来源元数据。统一选择时，它先合并所有排除项和配置项，再次移除排除项。随后 AutoConfigurationSorter 读取 before、after 和 order 等元数据。它还会结合替换映射，计算最终顺序。最后，每个类名和它的导入来源被包装成 Group Entry，交回 Spring Framework。这里的排序结果才是后续解析使用的导入次序。

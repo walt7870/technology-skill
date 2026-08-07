@@ -1,0 +1,1 @@
+客户端发起的 Stream 通常使用奇数编号。HEADERS 开启请求，DATA 承载正文，END_STREAM 表示本方向结束。多个 Stream 的 Frame 可以交错传输，不要求一个响应完整结束后才发送另一个。接收端根据 Stream ID 恢复每组消息。

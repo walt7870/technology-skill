@@ -1,0 +1,1 @@
+ConfigDataEnvironmentPostProcessor 是这组后处理器中的关键成员。它创建 ConfigDataEnvironment，并调用 processAndApply。这个过程根据配置位置、文件名和 Profile 找到配置数据。随后，它把这些数据作为 PropertySource 加回现有 Environment。因此，application.yml 不是 Environment 的代名词。它只是配置栈中的一类来源。命令行、系统属性和环境变量早已存在，Config Data 是在这个基础上继续完成配置文件和 Profile 合并。

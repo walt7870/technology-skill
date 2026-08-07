@@ -1,0 +1,1 @@
+environmentPrepared 不是一个空通知。EventPublishingRunListener 会把它转成 ApplicationEnvironmentPreparedEvent。一个专门的监听器接到事件后，会从 spring.factories 加载环境后处理器。然后它按顺序调用每个 postProcessEnvironment。这里要分清两个职责。监听器负责把启动事件转成后处理时机。EnvironmentPostProcessor 才负责检查和修改 Environment。这个机制使日志、JSON、随机值和 Config Data 都能在正式容器创建前介入。

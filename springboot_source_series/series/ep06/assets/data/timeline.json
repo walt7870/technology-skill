@@ -1,0 +1,953 @@
+{
+  "episode": {
+    "id": "ep06",
+    "number": 6,
+    "title": "ApplicationContext 如何选择和创建",
+    "subtitle": "看懂普通任务、Spring MVC 与 WebFlux 为什么使用不同容器",
+    "coverTitle": "同一段 main，为何启动出三种容器",
+    "coverSubtitle": "ApplicationContext 选择与创建"
+  },
+  "sourceBaseline": {
+    "springBoot": "4.1.0",
+    "springFramework": "7.0.8",
+    "java": "25"
+  },
+  "scenes": [
+    {
+      "kicker": "依赖改变，容器也改变",
+      "heading": "同样调用 SpringApplication.run，为什么会得到三种 ApplicationContext",
+      "summary": "普通任务、MVC 和 WebFlux 的启动入口相同，但运行模型与容器职责并不相同",
+      "visual": {
+        "type": "choice",
+        "options": [
+          [
+            "NONE",
+            "AnnotationConfigApplicationContext"
+          ],
+          [
+            "SERVLET",
+            "Servlet WebServer Context"
+          ],
+          [
+            "REACTIVE",
+            "Reactive WebServer Context"
+          ]
+        ],
+        "active": 1
+      },
+      "text": "三个项目都只有一段常见的 main 方法，也都调用 SpringApplication.run。第一个只做定时任务，不引入 Web 框架。第二个加入 Spring MVC 和 Tomcat。第三个使用 WebFlux 与 Reactor Netty。启动以后，第一个没有 WebServer，后两个却会创建不同的服务器和上下文。差别不在 main 方法，而在类路径、应用类型和上下文工厂。Spring Boot 必须先判断应用准备采用哪种运行模型，再创建能承载这套模型的 ApplicationContext。",
+      "index": 0,
+      "start": 0,
+      "end": 41.88,
+      "duration": 41.88
+    },
+    {
+      "kicker": "先理解容器外壳",
+      "heading": "ApplicationContext 是管理 Bean 与生命周期的容器，此刻还没有 refresh",
+      "summary": "创建上下文只是得到一副空的运行骨架，BeanDefinition、单例和服务器尚未完整就位",
+      "visual": {
+        "type": "container",
+        "inputs": [
+          "Environment",
+          "Initializers",
+          "Primary Sources"
+        ],
+        "shell": "ConfigurableApplicationContext"
+      },
+      "text": "ApplicationContext 可以先理解成 Spring 应用的容器。它持有 BeanFactory，也负责环境、资源、事件和生命周期。不同上下文会增加不同能力。Servlet Web 上下文知道怎样管理 ServletWebServer。Reactive 上下文则面向响应式 WebServer。但 createApplicationContext 返回时，容器还没有 refresh。此刻更像拿到一副空的运行骨架。配置来源还要装进去，主配置类还要转成 BeanDefinition，单例 Bean 和服务器也都没有完成创建。",
+      "index": 1,
+      "start": 42.1,
+      "end": 84.892,
+      "duration": 42.792
+    },
+    {
+      "kicker": "先看全局顺序",
+      "heading": "应用类型在前，上下文工厂居中，prepareContext 再填充容器",
+      "summary": "把选择和准备分开，才能看懂为什么创建出来的 Context 还不能直接处理请求",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "deduce type",
+          "prepare env",
+          "bind spring.main",
+          "select factory",
+          "create context",
+          "prepare context",
+          "refresh"
+        ],
+        "active": 3
+      },
+      "text": "把全局顺序连起来就清楚了。构造 SpringApplication 时，Boot 先根据类路径推导 WebApplicationType。run 开始后，它准备 Environment，并把 spring.main 配置绑定回来，所以显式设置仍有机会改变应用类型。接着 createApplicationContext 把最终类型交给上下文工厂。工厂只负责选择并创建合适的空容器。SpringApplication 随后执行 prepareContext。Environment、Initializer 和主配置来源会在这里放进容器。真正创建 Bean 和启动服务器，要等后面的 refresh。",
+      "index": 2,
+      "start": 85.112,
+      "end": 130.76,
+      "duration": 45.648
+    },
+    {
+      "kicker": "应用类型怎样判定",
+      "heading": "Spring Boot 4.1 按顺序询问 Deducer，用类路径证据决定 WebApplicationType",
+      "summary": "MVC 先判断，WebFlux 后判断，都无法确认时再回退到 Servlet 基础检测或 NONE",
+      "visual": {
+        "type": "sequence",
+        "actors": [
+          "SpringApplication",
+          "MVC Deducer",
+          "WebFlux Deducer",
+          "fallback"
+        ],
+        "messages": [
+          [
+            0,
+            1,
+            "DispatcherServlet present?"
+          ],
+          [
+            1,
+            0,
+            "SERVLET or null"
+          ],
+          [
+            0,
+            2,
+            "Mono + DispatcherHandler?"
+          ],
+          [
+            2,
+            0,
+            "REACTIVE or null"
+          ],
+          [
+            0,
+            3,
+            "Servlet indicators / NONE"
+          ]
+        ],
+        "focus": 0
+      },
+      "text": "Spring Boot 四点一把应用类型判断拆成有顺序的 Deducer，也就是类型判定器。MVC 判定器先检查 Servlet 和 DispatcherServlet 等关键类。条件齐全就返回 SERVLET。WebFlux 判定器排在后面。它检查 Reactor 的 Mono 和 DispatcherHandler，成立时返回 REACTIVE。如果这些扩展都不能判定，核心逻辑再检查基础 Servlet 指示类。仍不成立，就得到 NONE。这里检查的是类是否存在，不是去扫描 Controller。",
+      "index": 3,
+      "start": 130.98,
+      "end": 171.924,
+      "duration": 40.944
+    },
+    {
+      "kicker": "冲突与显式覆盖",
+      "heading": "MVC 与 WebFlux 同时存在时选择 Servlet，显式配置可以改写结果",
+      "summary": "自动判定提供默认值，setter 与 spring.main.web-application-type 提供确定性控制",
+      "visual": {
+        "type": "evidence",
+        "items": [
+          [
+            "MVC only",
+            "SERVLET"
+          ],
+          [
+            "WebFlux only",
+            "REACTIVE"
+          ],
+          [
+            "MVC + WebFlux",
+            "SERVLET · order 10 first"
+          ],
+          [
+            "spring.main",
+            "web-application-type=none"
+          ]
+        ]
+      },
+      "text": "如果 MVC 和 WebFlux 同时在类路径上，两套条件都可能成立。但 MVC 判定器的顺序是十，WebFlux 是二十，所以先得到 SERVLET，后面的判定不再执行。这也是一个项目同时引入两套 Starter 时，默认仍按 MVC 启动的原因。自动判定只是默认值。代码可以调用 setWebApplicationType。这个值也能由 spring.main.web-application-type 提供。需要命令行任务而不希望启动服务器时，可以显式设成 none。",
+      "index": 4,
+      "start": 172.144,
+      "end": 213.472,
+      "duration": 41.328
+    },
+    {
+      "kicker": "三种类型，三种容器",
+      "heading": "WebApplicationType 决定上下文能力，而不只是决定一个类名",
+      "summary": "普通容器不管服务器，Servlet 与 Reactive 容器分别接入两套 WebServer 生命周期",
+      "visual": {
+        "type": "choice",
+        "options": [
+          [
+            "NONE",
+            "AnnotationConfigApplicationContext"
+          ],
+          [
+            "SERVLET",
+            "AnnotationConfigServletWebServerApplicationContext"
+          ],
+          [
+            "REACTIVE",
+            "AnnotationConfigReactiveWebServerApplicationContext"
+          ]
+        ],
+        "active": 1
+      },
+      "text": "在普通 JVM 启动模式下，三种类型会对应三种主要上下文。NONE 使用普通的注解配置上下文。它提供常规 Bean 容器能力，不负责内嵌服务器。SERVLET 使用 Servlet WebServer 上下文。后续 refresh 会寻找服务器工厂，并创建 Servlet WebServer。REACTIVE 则使用 Reactive WebServer 上下文，面向响应式服务器。画面给出了三个上下文的完整类名。选择不同容器，是为了让后续生命周期拥有正确的 Web 能力。",
+      "index": 5,
+      "start": 213.692,
+      "end": 255.596,
+      "duration": 41.904
+    },
+    {
+      "kicker": "工厂怎样找到实现",
+      "heading": "DefaultApplicationContextFactory 依次询问扩展，第一个非空结果胜出",
+      "summary": "Servlet 与 Reactive 工厂注册在 spring.factories，不能处理当前类型时返回 null",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "create(type)",
+          "load factories",
+          "Reactive factory",
+          "Servlet factory",
+          "first non-null",
+          "default context"
+        ],
+        "active": 4
+      },
+      "text": "SpringApplication 默认持有 DefaultApplicationContextFactory。它会通过 SpringFactoriesLoader 找到 ApplicationContextFactory 扩展。WebServer 模块登记了 Reactive 和 Servlet 两个工厂。每个工厂先检查传入类型。类型不匹配就返回 null，匹配才创建自己的上下文。默认工厂依次调用候选者，拿到第一个非空结果就停止。如果所有扩展都不处理，例如应用类型是 NONE，它才回退到普通 AnnotationConfigApplicationContext。这种设计让核心启动流程不必直接依赖具体 Web 模块。",
+      "index": 6,
+      "start": 255.816,
+      "end": 301.872,
+      "duration": 46.056
+    },
+    {
+      "kicker": "普通启动与 AOT",
+      "heading": "生成产物模式会使用更基础的上下文，初始化代码由 AOT 产物提供",
+      "summary": "上下文能力保持对应，但注解扫描工作会被提前生成的初始化器替代",
+      "visual": {
+        "type": "layers",
+        "layers": [
+          [
+            "JVM mode",
+            "AnnotationConfig context · 运行时读取注解配置"
+          ],
+          [
+            "AOT generated",
+            "Generic / WebServer context · generated initializer"
+          ]
+        ],
+        "active": 1
+      },
+      "text": "源码中还存在一条 AOT 分支。普通 JVM 模式会创建 AnnotationConfig 开头的上下文，继续在运行时处理注解配置。使用生成产物时，非 Web 场景回退为 GenericApplicationContext。Servlet 和 Reactive 工厂也会改用基础 WebServer 上下文。它们的类名不再带 AnnotationConfig 前缀。随后，SpringApplication 加入构建阶段生成的 ApplicationContextInitializer。容器需要的注册工作已经提前变成代码，运行时不再重复同样的注解解析路径。",
+      "index": 7,
+      "start": 302.092,
+      "end": 346.348,
+      "duration": 44.256
+    },
+    {
+      "kicker": "创建不等于可用",
+      "heading": "createApplicationContext 只返回未刷新的 Context，prepareContext 才开始填充",
+      "summary": "设置 Environment、执行 Initializer、登记启动对象和加载来源都发生在 refresh 之前",
+      "visual": {
+        "type": "code",
+        "title": "SpringApplication.run",
+        "lines": [
+          "context = createApplicationContext();",
+          "context.setApplicationStartup(...);",
+          "prepareContext(...);",
+          "refreshContext(context);",
+          "listeners.started(...);"
+        ],
+        "active": 0
+      },
+      "text": "回到 run 主链。createApplicationContext 只把最终 WebApplicationType 交给工厂，并确认返回值不为空。接着，Boot 设置 ApplicationStartup。prepareContext 再把上一集准备好的 Environment 放进上下文。然后应用 Initializer，并发送 contextPrepared。早期 BootstrapContext 会在这里关闭，启动参数和 Banner 也会完成登记。普通 JVM 模式还会加载主配置来源。完成这些准备后才调用 refreshContext。因此，看到上下文对象已经 new 出来，不能误以为 Bean 和服务器已经就绪。",
+      "index": 8,
+      "start": 346.568,
+      "end": 393.512,
+      "duration": 46.944
+    },
+    {
+      "kicker": "运行证据与下一步",
+      "heading": "打印上下文真实类名，就能把依赖、应用类型和运行结果对齐",
+      "summary": "三组依赖得到三类 Context，下一步继续追踪主配置如何变成 BeanDefinition",
+      "visual": {
+        "type": "evidence",
+        "items": [
+          [
+            "plain task",
+            "AnnotationConfigApplicationContext"
+          ],
+          [
+            "spring-boot-webmvc",
+            "Servlet WebServer Context"
+          ],
+          [
+            "spring-boot-webflux",
+            "Reactive WebServer Context"
+          ],
+          [
+            "explicit NONE",
+            "no embedded server"
+          ]
+        ]
+      },
+      "text": "验证这条链路最直接的方法，是在 run 返回后打印 context.getClass。普通任务会看到 AnnotationConfigApplicationContext。MVC 项目会看到 Servlet WebServer 上下文。只使用 WebFlux 的项目则得到 Reactive WebServer 上下文。再对照依赖树和应用类型配置，就能判断结果来自自动推导还是显式覆盖。现在，正确的容器外壳已经创建并准备好。下一集继续进入 prepareContext 的 load，看看主配置类怎样一步步变成 BeanDefinition。",
+      "index": 9,
+      "start": 393.732,
+      "end": 437.076,
+      "duration": 43.344
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 6.627,
+      "text": "三个项目都只有一段常见的 main 方法，也都调用 SpringApplication.run。",
+      "lines": [
+        "三个项目都只有一段常见的 main 方法，也都调用",
+        "SpringApplication.run。"
+      ]
+    },
+    {
+      "start": 6.627,
+      "end": 10.915,
+      "text": "第一个只做定时任务，不引入 Web 框架。",
+      "lines": [
+        "第一个只做定时任务，不引入 Web 框架。"
+      ]
+    },
+    {
+      "start": 10.915,
+      "end": 14.375,
+      "text": "第二个加入 Spring MVC 和 Tomcat。",
+      "lines": [
+        "第二个加入 Spring MVC 和 Tomcat。"
+      ]
+    },
+    {
+      "start": 14.375,
+      "end": 18.037,
+      "text": "第三个使用 WebFlux 与 Reactor Netty。",
+      "lines": [
+        "第三个使用 WebFlux 与 Reactor Netty。"
+      ]
+    },
+    {
+      "start": 18.037,
+      "end": 25.377,
+      "text": "启动以后，第一个没有 WebServer，后两个却会创建不同的服务器和上下文。",
+      "lines": [
+        "启动以后，第一个没有 WebServer，",
+        "后两个却会创建不同的服务器和上下文。"
+      ]
+    },
+    {
+      "start": 25.377,
+      "end": 31.802,
+      "text": "差别不在 main 方法，而在类路径、应用类型和上下文工厂。",
+      "lines": [
+        "差别不在 main 方法，而在类路径、应用类型和上下文工厂。"
+      ]
+    },
+    {
+      "start": 31.802,
+      "end": 41.816,
+      "text": "Spring Boot 必须先判断应用准备采用哪种运行模型，再创建能承载这套模型的 ApplicationContext。",
+      "lines": [
+        "Spring Boot 必须先判断应用准备采用哪种运行模型，",
+        "再创建能承载这套模型的 ApplicationContext。"
+      ]
+    },
+    {
+      "start": 42.15,
+      "end": 46.911,
+      "text": "ApplicationContext 可以先理解成 Spring 应用的容器。",
+      "lines": [
+        "ApplicationContext 可以先理解成",
+        "Spring应用的容器。"
+      ]
+    },
+    {
+      "start": 46.911,
+      "end": 53.03,
+      "text": "它持有 BeanFactory，也负责环境、资源、事件和生命周期。",
+      "lines": [
+        "它持有 BeanFactory，也负责环境、资源、事件和生命周期。"
+      ]
+    },
+    {
+      "start": 53.03,
+      "end": 56.533,
+      "text": "不同上下文会增加不同能力。",
+      "lines": [
+        "不同上下文会增加不同能力。"
+      ]
+    },
+    {
+      "start": 56.533,
+      "end": 61.562,
+      "text": "Servlet Web 上下文知道怎样管理 ServletWebServer。",
+      "lines": [
+        "Servlet Web 上下文知道怎样管理",
+        "ServletWebServer。"
+      ]
+    },
+    {
+      "start": 61.562,
+      "end": 65.98,
+      "text": "Reactive 上下文则面向响应式 WebServer。",
+      "lines": [
+        "Reactive 上下文则面向响应式 WebServer。"
+      ]
+    },
+    {
+      "start": 65.98,
+      "end": 71.184,
+      "text": "但 createApplicationContext 返回时，容器还没有 refresh。",
+      "lines": [
+        "但 createApplicationContext 返回时，",
+        "容器还没有 refresh。"
+      ]
+    },
+    {
+      "start": 71.184,
+      "end": 75.166,
+      "text": "此刻更像拿到一副空的运行骨架。",
+      "lines": [
+        "此刻更像拿到一副空的运行骨架。"
+      ]
+    },
+    {
+      "start": 75.166,
+      "end": 84.832,
+      "text": "配置来源还要装进去，主配置类还要转成 BeanDefinition，单例 Bean 和服务器也都没有完成创建。",
+      "lines": [
+        "配置来源还要装进去，主配置类还要转成 BeanDefinition，",
+        "单例 Bean 和服务器也都没有完成创建。"
+      ]
+    },
+    {
+      "start": 85.162,
+      "end": 88.353,
+      "text": "把全局顺序连起来就清楚了。",
+      "lines": [
+        "把全局顺序连起来就清楚了。"
+      ]
+    },
+    {
+      "start": 88.353,
+      "end": 94.675,
+      "text": "构造 SpringApplication 时，Boot 先根据类路径推导 WebApplicationType。",
+      "lines": [
+        "构造 SpringApplication 时，Boot",
+        "先根据类路径推导 WebApplicationType。"
+      ]
+    },
+    {
+      "start": 94.675,
+      "end": 104.603,
+      "text": "run 开始后，它准备 Environment，并把 spring.main 配置绑定回来，所以显式设置仍有机会改变应用类型。",
+      "lines": [
+        "run 开始后，它准备 Environment，并把",
+        "spring.main 配置绑定回来，所以显式设置仍有机会改变应用类型。"
+      ]
+    },
+    {
+      "start": 104.603,
+      "end": 110.78,
+      "text": "接着 createApplicationContext 把最终类型交给上下文工厂。",
+      "lines": [
+        "接着 createApplicationContext",
+        "把最终类型交给上下文工厂。"
+      ]
+    },
+    {
+      "start": 110.78,
+      "end": 115.271,
+      "text": "工厂只负责选择并创建合适的空容器。",
+      "lines": [
+        "工厂只负责选择并创建合适的空容器。"
+      ]
+    },
+    {
+      "start": 115.271,
+      "end": 119.341,
+      "text": "SpringApplication 随后执行 prepareContext。",
+      "lines": [
+        "SpringApplication 随后执行",
+        "prepareContext。"
+      ]
+    },
+    {
+      "start": 119.341,
+      "end": 125.111,
+      "text": "Environment、Initializer 和主配置来源会在这里放进容器。",
+      "lines": [
+        "Environment、Initializer",
+        "和主配置来源会在这里放进容器。"
+      ]
+    },
+    {
+      "start": 125.111,
+      "end": 130.693,
+      "text": "真正创建 Bean 和启动服务器，要等后面的 refresh。",
+      "lines": [
+        "真正创建 Bean 和启动服务器，要等后面的 refresh。"
+      ]
+    },
+    {
+      "start": 131.03,
+      "end": 138.712,
+      "text": "Spring Boot 四点一把应用类型判断拆成有顺序的 Deducer，也就是类型判定器。",
+      "lines": [
+        "Spring Boot 四点一把应用类型判断拆成有顺序的",
+        "Deducer，也就是类型判定器。"
+      ]
+    },
+    {
+      "start": 138.712,
+      "end": 144.293,
+      "text": "MVC 判定器先检查 Servlet 和 DispatcherServlet 等关键类。",
+      "lines": [
+        "MVC 判定器先检查 Servlet 和",
+        "DispatcherServlet 等关键类。"
+      ]
+    },
+    {
+      "start": 144.293,
+      "end": 147.302,
+      "text": "条件齐全就返回 SERVLET。",
+      "lines": [
+        "条件齐全就返回 SERVLET。"
+      ]
+    },
+    {
+      "start": 147.302,
+      "end": 150.471,
+      "text": "WebFlux 判定器排在后面。",
+      "lines": [
+        "WebFlux 判定器排在后面。"
+      ]
+    },
+    {
+      "start": 150.471,
+      "end": 156.503,
+      "text": "它检查 Reactor 的 Mono 和 DispatcherHandler，成立时返回 REACTIVE。",
+      "lines": [
+        "它检查 Reactor 的 Mono 和",
+        "DispatcherHandler，成立时返回 REACTIVE。"
+      ]
+    },
+    {
+      "start": 156.503,
+      "end": 163.145,
+      "text": "如果这些扩展都不能判定，核心逻辑再检查基础 Servlet 指示类。",
+      "lines": [
+        "如果这些扩展都不能判定，核心逻辑再检查基础 Servlet 指示类。"
+      ]
+    },
+    {
+      "start": 163.145,
+      "end": 166.023,
+      "text": "仍不成立，就得到 NONE。",
+      "lines": [
+        "仍不成立，就得到 NONE。"
+      ]
+    },
+    {
+      "start": 166.023,
+      "end": 171.852,
+      "text": "这里检查的是类是否存在，不是去扫描 Controller。",
+      "lines": [
+        "这里检查的是类是否存在，不是去扫描 Controller。"
+      ]
+    },
+    {
+      "start": 172.194,
+      "end": 178.83,
+      "text": "如果 MVC 和 WebFlux 同时在类路径上，两套条件都可能成立。",
+      "lines": [
+        "如果 MVC 和 WebFlux 同时在类路径上，两套条件都可能成立。"
+      ]
+    },
+    {
+      "start": 178.83,
+      "end": 188.117,
+      "text": "但 MVC 判定器的顺序是十，WebFlux 是二十，所以先得到 SERVLET，后面的判定不再执行。",
+      "lines": [
+        "但 MVC 判定器的顺序是十，WebFlux 是二十，所以先得到",
+        "SERVLET，后面的判定不再执行。"
+      ]
+    },
+    {
+      "start": 188.117,
+      "end": 195.821,
+      "text": "这也是一个项目同时引入两套 Starter 时，默认仍按 MVC 启动的原因。",
+      "lines": [
+        "这也是一个项目同时引入两套 Starter 时，默认仍按",
+        "MVC启动的原因。"
+      ]
+    },
+    {
+      "start": 195.821,
+      "end": 199.004,
+      "text": "自动判定只是默认值。",
+      "lines": [
+        "自动判定只是默认值。"
+      ]
+    },
+    {
+      "start": 199.004,
+      "end": 202.638,
+      "text": "代码可以调用 setWebApplicationType。",
+      "lines": [
+        "代码可以调用 setWebApplicationType。"
+      ]
+    },
+    {
+      "start": 202.638,
+      "end": 206.998,
+      "text": "这个值也能由 spring.main.web-application-type 提供。",
+      "lines": [
+        "这个值也能由",
+        "spring.main.web-application-type 提供。"
+      ]
+    },
+    {
+      "start": 206.998,
+      "end": 213.408,
+      "text": "需要命令行任务而不希望启动服务器时，可以显式设成 none。",
+      "lines": [
+        "需要命令行任务而不希望启动服务器时，可以显式设成 none。"
+      ]
+    },
+    {
+      "start": 213.742,
+      "end": 220.857,
+      "text": "在普通 JVM 启动模式下，三种类型会对应三种主要上下文。",
+      "lines": [
+        "在普通 JVM 启动模式下，三种类型会对应三种主要上下文。"
+      ]
+    },
+    {
+      "start": 220.857,
+      "end": 224.622,
+      "text": "NONE 使用普通的注解配置上下文。",
+      "lines": [
+        "NONE 使用普通的注解配置上下文。"
+      ]
+    },
+    {
+      "start": 224.622,
+      "end": 229.52,
+      "text": "它提供常规 Bean 容器能力，不负责内嵌服务器。",
+      "lines": [
+        "它提供常规 Bean 容器能力，不负责内嵌服务器。"
+      ]
+    },
+    {
+      "start": 229.52,
+      "end": 233.11,
+      "text": "SERVLET 使用 Servlet WebServer 上下文。",
+      "lines": [
+        "SERVLET 使用 Servlet WebServer 上下文。"
+      ]
+    },
+    {
+      "start": 233.11,
+      "end": 238.88,
+      "text": "后续 refresh 会寻找服务器工厂，并创建 Servlet WebServer。",
+      "lines": [
+        "后续 refresh 会寻找服务器工厂，并创建 Servlet",
+        "WebServer。"
+      ]
+    },
+    {
+      "start": 238.88,
+      "end": 244.476,
+      "text": "REACTIVE 则使用 Reactive WebServer 上下文，面向响应式服务器。",
+      "lines": [
+        "REACTIVE 则使用 Reactive WebServer 上下文，",
+        "面向响应式服务器。"
+      ]
+    },
+    {
+      "start": 244.476,
+      "end": 248.851,
+      "text": "画面给出了三个上下文的完整类名。",
+      "lines": [
+        "画面给出了三个上下文的完整类名。"
+      ]
+    },
+    {
+      "start": 248.851,
+      "end": 255.537,
+      "text": "选择不同容器，是为了让后续生命周期拥有正确的 Web 能力。",
+      "lines": [
+        "选择不同容器，是为了让后续生命周期拥有正确的 Web 能力。"
+      ]
+    },
+    {
+      "start": 255.866,
+      "end": 260.772,
+      "text": "SpringApplication 默认持有 DefaultApplicationContextFactory。",
+      "lines": [
+        "SpringApplication 默认持有",
+        "DefaultApplicationContextFactory。"
+      ]
+    },
+    {
+      "start": 260.772,
+      "end": 266.76,
+      "text": "它会通过 SpringFactoriesLoader 找到 ApplicationContextFactory 扩展。",
+      "lines": [
+        "它会通过 SpringFactoriesLoader 找到",
+        "ApplicationContextFactory 扩展。"
+      ]
+    },
+    {
+      "start": 266.76,
+      "end": 271.789,
+      "text": "WebServer 模块登记了 Reactive 和 Servlet 两个工厂。",
+      "lines": [
+        "WebServer 模块登记了 Reactive 和",
+        "Servlet两个工厂。"
+      ]
+    },
+    {
+      "start": 271.789,
+      "end": 275.031,
+      "text": "每个工厂先检查传入类型。",
+      "lines": [
+        "每个工厂先检查传入类型。"
+      ]
+    },
+    {
+      "start": 275.031,
+      "end": 280.539,
+      "text": "类型不匹配就返回 null，匹配才创建自己的上下文。",
+      "lines": [
+        "类型不匹配就返回 null，匹配才创建自己的上下文。"
+      ]
+    },
+    {
+      "start": 280.539,
+      "end": 286.542,
+      "text": "默认工厂依次调用候选者，拿到第一个非空结果就停止。",
+      "lines": [
+        "默认工厂依次调用候选者，拿到第一个非空结果就停止。"
+      ]
+    },
+    {
+      "start": 286.542,
+      "end": 295.496,
+      "text": "如果所有扩展都不处理，例如应用类型是 NONE，它才回退到普通 AnnotationConfigApplicationContext。",
+      "lines": [
+        "如果所有扩展都不处理，例如应用类型是 NONE，它才回退到普通",
+        "AnnotationConfigApplicationContext。"
+      ]
+    },
+    {
+      "start": 295.496,
+      "end": 301.804,
+      "text": "这种设计让核心启动流程不必直接依赖具体 Web 模块。",
+      "lines": [
+        "这种设计让核心启动流程不必直接依赖具体 Web 模块。"
+      ]
+    },
+    {
+      "start": 302.142,
+      "end": 305.74,
+      "text": "源码中还存在一条 AOT 分支。",
+      "lines": [
+        "源码中还存在一条 AOT 分支。"
+      ]
+    },
+    {
+      "start": 305.74,
+      "end": 314.461,
+      "text": "普通 JVM 模式会创建 AnnotationConfig 开头的上下文，继续在运行时处理注解配置。",
+      "lines": [
+        "普通 JVM 模式会创建 AnnotationConfig",
+        "开头的上下文，继续在运行时处理注解配置。"
+      ]
+    },
+    {
+      "start": 314.461,
+      "end": 320.871,
+      "text": "使用生成产物时，非 Web 场景回退为 GenericApplicationContext。",
+      "lines": [
+        "使用生成产物时，非 Web 场景回退为",
+        "GenericApplicationContext。"
+      ]
+    },
+    {
+      "start": 320.871,
+      "end": 326.554,
+      "text": "Servlet 和 Reactive 工厂也会改用基础 WebServer 上下文。",
+      "lines": [
+        "Servlet 和 Reactive 工厂也会改用基础",
+        "WebServer 上下文。"
+      ]
+    },
+    {
+      "start": 326.554,
+      "end": 330.682,
+      "text": "它们的类名不再带 AnnotationConfig 前缀。",
+      "lines": [
+        "它们的类名不再带 AnnotationConfig 前缀。"
+      ]
+    },
+    {
+      "start": 330.682,
+      "end": 337.978,
+      "text": "随后，SpringApplication 加入构建阶段生成的 ApplicationContextInitializer。",
+      "lines": [
+        "随后，SpringApplication 加入构建阶段生成的",
+        "ApplicationContextInitializer。"
+      ]
+    },
+    {
+      "start": 337.978,
+      "end": 346.278,
+      "text": "容器需要的注册工作已经提前变成代码，运行时不再重复同样的注解解析路径。",
+      "lines": [
+        "容器需要的注册工作已经提前变成代码，运行时不再重复同样的注解解析路径。"
+      ]
+    },
+    {
+      "start": 346.618,
+      "end": 348.573,
+      "text": "回到 run 主链。",
+      "lines": [
+        "回到 run 主链。"
+      ]
+    },
+    {
+      "start": 348.573,
+      "end": 356.335,
+      "text": "createApplicationContext 只把最终 WebApplicationType 交给工厂，并确认返回值不为空。",
+      "lines": [
+        "createApplicationContext 只把最终",
+        "WebApplicationType 交给工厂，并确认返回值不为空。"
+      ]
+    },
+    {
+      "start": 356.335,
+      "end": 360.099,
+      "text": "接着，Boot 设置 ApplicationStartup。",
+      "lines": [
+        "接着，Boot 设置 ApplicationStartup。"
+      ]
+    },
+    {
+      "start": 360.099,
+      "end": 366.073,
+      "text": "prepareContext 再把上一集准备好的 Environment 放进上下文。",
+      "lines": [
+        "prepareContext 再把上一集准备好的",
+        "Environment 放进上下文。"
+      ]
+    },
+    {
+      "start": 366.073,
+      "end": 370.754,
+      "text": "然后应用 Initializer，并发送 contextPrepared。",
+      "lines": [
+        "然后应用 Initializer，并发送",
+        "contextPrepared。"
+      ]
+    },
+    {
+      "start": 370.754,
+      "end": 377.629,
+      "text": "早期 BootstrapContext 会在这里关闭，启动参数和 Banner 也会完成登记。",
+      "lines": [
+        "早期 BootstrapContext 会在这里关闭，启动参数和",
+        "Banner 也会完成登记。"
+      ]
+    },
+    {
+      "start": 377.629,
+      "end": 381.989,
+      "text": "普通 JVM 模式还会加载主配置来源。",
+      "lines": [
+        "普通 JVM 模式还会加载主配置来源。"
+      ]
+    },
+    {
+      "start": 381.989,
+      "end": 385.913,
+      "text": "完成这些准备后才调用 refreshContext。",
+      "lines": [
+        "完成这些准备后才调用 refreshContext。"
+      ]
+    },
+    {
+      "start": 385.913,
+      "end": 393.457,
+      "text": "因此，看到上下文对象已经 new 出来，不能误以为 Bean 和服务器已经就绪。",
+      "lines": [
+        "因此，看到上下文对象已经 new 出来，不能误以为 Bean",
+        "和服务器已经就绪。"
+      ]
+    },
+    {
+      "start": 393.782,
+      "end": 400.374,
+      "text": "验证这条链路最直接的方法，是在 run 返回后打印 context.getClass。",
+      "lines": [
+        "验证这条链路最直接的方法，是在 run 返回后打印",
+        "context.getClass。"
+      ]
+    },
+    {
+      "start": 400.374,
+      "end": 405.243,
+      "text": "普通任务会看到 AnnotationConfigApplicationContext。",
+      "lines": [
+        "普通任务会看到",
+        "AnnotationConfigApplicationContext。"
+      ]
+    },
+    {
+      "start": 405.243,
+      "end": 409.923,
+      "text": "MVC 项目会看到 Servlet WebServer 上下文。",
+      "lines": [
+        "MVC 项目会看到 Servlet WebServer 上下文。"
+      ]
+    },
+    {
+      "start": 409.923,
+      "end": 415.345,
+      "text": "只使用 WebFlux 的项目则得到 Reactive WebServer 上下文。",
+      "lines": [
+        "只使用 WebFlux 的项目则得到 Reactive",
+        "WebServer 上下文。"
+      ]
+    },
+    {
+      "start": 415.345,
+      "end": 423.47,
+      "text": "再对照依赖树和应用类型配置，就能判断结果来自自动推导还是显式覆盖。",
+      "lines": [
+        "再对照依赖树和应用类型配置，就能判断结果来自自动推导还是显式覆盖。"
+      ]
+    },
+    {
+      "start": 423.47,
+      "end": 428.412,
+      "text": "现在，正确的容器外壳已经创建并准备好。",
+      "lines": [
+        "现在，正确的容器外壳已经创建并准备好。"
+      ]
+    },
+    {
+      "start": 428.412,
+      "end": 437.016,
+      "text": "下一集继续进入 prepareContext 的 load，看看主配置类怎样一步步变成 BeanDefinition。",
+      "lines": [
+        "下一集继续进入 prepareContext 的 load，",
+        "看看主配置类怎样一步步变成 BeanDefinition。"
+      ]
+    }
+  ],
+  "duration": 438.976,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

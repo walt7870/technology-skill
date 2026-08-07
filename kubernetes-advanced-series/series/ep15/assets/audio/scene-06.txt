@@ -1,0 +1,1 @@
+Reconcile 是业务核心，但它的输入通常只有 namespace 和 name。第一步重新 Get 主资源；NotFound 往往表示对象已删除，可以结束。随后检查 deletionTimestamp 和 Finalizer，计算当前阶段；再构造 Deployment、Service 等期望对象，比较实际并使用 Create、Patch 或 Update 修正差异。所有步骤都应可重入：已经存在就更新，已经删除就不重复删除，外部资源要使用稳定幂等键。最后更新 Status 和 Conditions，让用户知道本次处理的是哪个 generation、失败在哪里。

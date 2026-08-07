@@ -1,0 +1,1 @@
+先看完整流程。Connector 把请求交给 Servlet 容器。请求依次经过注册的 Filter，进入 DispatcherServlet。doDispatch 用 HandlerMapping 找到 HandlerExecutionChain。链里的拦截器先执行 preHandle。随后框架选择支持该 Handler 的 HandlerAdapter。适配器准备数据绑定、参数解析和返回值处理，调用 Controller。最后结果被渲染成页面，或通过消息转换器写成 JSON 等响应体。

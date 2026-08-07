@@ -1,0 +1,86 @@
+[
+  {
+    "dir": "springboot-deep-ep01-why-spring",
+    "label": "Spring Boot 深入原理 / 第01集",
+    "title": "Spring 到底解决了什么",
+    "theme": "从对象协作到可运行应用",
+    "duration": 351
+  },
+  {
+    "dir": "springboot-deep-ep02-applicationcontext-startup",
+    "label": "Spring Boot 深入原理 / 第02集",
+    "title": "ApplicationContext 启动全链路",
+    "theme": "从 run 到 ready 的启动过程",
+    "duration": 337
+  },
+  {
+    "dir": "springboot-deep-ep03-autoconfiguration",
+    "label": "Spring Boot 深入原理 / 第03集",
+    "title": "自动配置为什么能少写配置",
+    "theme": "Starter、条件注解与用户优先",
+    "duration": 303
+  },
+  {
+    "dir": "springboot-deep-ep04-bean-lifecycle-extension",
+    "label": "Spring Boot 深入原理 / 第04集",
+    "title": "Bean 生命周期与扩展点",
+    "theme": "从蓝图修改到代理增强",
+    "duration": 288
+  },
+  {
+    "dir": "springboot-deep-ep05-aop-proxy-declarative",
+    "label": "Spring Boot 深入原理 / 第05集",
+    "title": "AOP、代理与声明式能力",
+    "theme": "事务缓存如何贴在方法外",
+    "duration": 284
+  },
+  {
+    "dir": "springboot-deep-ep06-springmvc-request-chain",
+    "label": "Spring Boot 深入原理 / 第06集",
+    "title": "Spring MVC 请求处理链路",
+    "theme": "HTTP 进入 Java 方法的路径",
+    "duration": 299
+  },
+  {
+    "dir": "springboot-deep-ep07-transaction-resource-binding",
+    "label": "Spring Boot 深入原理 / 第07集",
+    "title": "数据访问与事务底层逻辑",
+    "theme": "代理、连接与线程资源绑定",
+    "duration": 295
+  },
+  {
+    "dir": "springboot-deep-ep08-configuration-profile",
+    "label": "Spring Boot 深入原理 / 第08集",
+    "title": "配置体系、Profile 与外部化配置",
+    "theme": "同一代码适配多环境",
+    "duration": 292
+  },
+  {
+    "dir": "springboot-deep-ep09-actuator-observability",
+    "label": "Spring Boot 深入原理 / 第09集",
+    "title": "运行期观测、健康检查与诊断",
+    "theme": "从启动成功到运行健康",
+    "duration": 273
+  },
+  {
+    "dir": "springboot-deep-ep10-performance-graceful-shutdown",
+    "label": "Spring Boot 深入原理 / 第10集",
+    "title": "启动优化、运行性能与优雅停机",
+    "theme": "生命周期里的成本控制",
+    "duration": 276
+  },
+  {
+    "dir": "springboot-deep-ep11-spring-security-chain",
+    "label": "Spring Boot 深入原理 / 第11集",
+    "title": "Spring Security 的过滤器链设计",
+    "theme": "认证授权如何贯穿请求",
+    "duration": 283
+  },
+  {
+    "dir": "springboot-deep-ep12-architecture-boundaries",
+    "label": "Spring Boot 深入原理 / 第12集",
+    "title": "Spring 体系的工程边界与架构取舍",
+    "theme": "把框架能力放回业务设计",
+    "duration": 298
+  }
+]

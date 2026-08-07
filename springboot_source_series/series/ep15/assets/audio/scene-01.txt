@@ -1,0 +1,1 @@
+先看完整流程。注入处理器发现构造器、字段和方法上的注解。每个位置都会变成 DependencyDescriptor。BeanFactory 先处理 Optional、ObjectProvider 和懒代理等特殊需求，再按类型找候选。如果多个 Bean 都符合，就继续裁决。选定后通过 getBean 获取实例，写入目标，并记录 Bean 之间的依赖关系。循环依赖正是这个 getBean 再次进入创建链时出现的时序问题。

@@ -1,0 +1,1 @@
+prepareContext 加载主类等 BeanDefinition 后，会调用 contextLoaded。此时，事件发布器遍历 SpringApplication 持有的监听器。然后，它把这些监听器加入正式 ApplicationContext。如果监听器实现了 ApplicationContextAware，还会先注入当前上下文。随后，早期广播器发布 ApplicationPreparedEvent。它表示 BeanDefinition 已经装入，但 refresh 还没有开始。这个边界非常重要：准备完成不等于 Bean 已经创建。

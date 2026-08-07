@@ -1,0 +1,1 @@
+createProxy 会新建 ProxyFactory，并复制自动代理创建器的通用配置。它把目标对象包装成 TargetSource，确定需要暴露的接口，再加入已经筛选和排序的 Advisor。ProxyFactory 保存的是一份 advised 配置。真正调用 getProxy 时，它把配置交给 AopProxyFactory。这个分工很重要：前半段决定代理里装什么，后半段才决定用哪一种 Java 机制生成代理。

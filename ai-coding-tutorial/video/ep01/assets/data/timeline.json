@@ -1,0 +1,2463 @@
+{
+  "title": "AI 编程实战：让 Codex 从需求走到可验证交付",
+  "scenes": [
+    {
+      "index": 0,
+      "heading": "一句 Prompt 的完成假象",
+      "narration": "“帮我增加一个取消订单接口。”这句话交给 Codex，几分钟后你可能就能看到 Controller、Service 和几段测试。代码甚至可以编译。但这不等于任务完成。订单不存在怎么办？已经支付能不能取消？重复请求是报错，还是保持成功？要不要改数据库？原来的创建接口有没有被破坏？如果这些问题没有答案，Agent 只能用训练数据里的常见模式替你猜。\n\nAI 编程真正的风险，不是模型完全不会写，而是它很快写出一份看上去合理的答案。于是人最容易跳过理解和验证，直接把“有代码”误认为“可交付”。这期视频不做一次神奇生成。我们用一个真实的 Spring Boot 订单服务，从八个测试的基线开始，保留失败测试、初次实现、Review 修正和最终版本五个 Git 节点。你会看到，完成不是一句自我声明，而是一条可以复现的证据链。",
+      "chapter": 0,
+      "kicker": "错误起点",
+      "title": "一句模糊 Prompt，可以生成代码，却不能定义完成",
+      "type": "prompt",
+      "points": [
+        "能运行不是可交付",
+        "完成必须绑定证据"
+      ],
+      "start": 0,
+      "end": 62.136,
+      "duration": 62.136
+    },
+    {
+      "index": 1,
+      "heading": "先看完整工程闭环",
+      "narration": "把 AI 编程理解成 Prompt 到代码，中间会漏掉最重要的部分。一个可靠任务从任务契约开始：目标是什么，范围在哪里，什么明确不做，怎样验收。接着 Agent 只读探索真实仓库，形成调用链和实施计划；然后小步修改，通过编译器、测试和运行结果不断校正；最后审查 Diff、风险和证据，才决定能不能交付。\n\n模型只是这个闭环里的决策组件。搜索、Git、Maven、HTTP 请求这些工具提供环境事实；规则和权限限制动作范围；测试给出确定性反馈；工程师负责业务取舍和最终责任。Codex 能承担搜索、编辑和执行，但它不能替你决定一项资金规则是否合理，也不能在没有运行远程环境时声称部署成功。自治越高，任务契约和验证门禁越不能省。接下来我们把“取消订单”从一句愿望，改写成 Agent 真正能执行的合同。",
+      "chapter": 0,
+      "kicker": "工程闭环",
+      "title": "生成代码只是任务契约到交付之间的一个环节",
+      "type": "figure",
+      "asset": "ep01/fig-05.png",
+      "points": [
+        "先定义，再探索和实施",
+        "验证与审查决定能否交付"
+      ],
+      "assetFile": "assets/figures/scene-02.png",
+      "start": 62.656,
+      "end": 126.832,
+      "duration": 64.176
+    },
+    {
+      "index": 2,
+      "heading": "把需求写成任务契约",
+      "narration": "这次任务的目标很窄：在保留原创建订单接口的前提下，增加一个按标识取消订单的 HTTP 能力。范围包括订单状态、按 UUID 查询、应用用例、取消路由、异常映射和测试。非目标同样明确：不增加数据库，不实现支付接口和认证，不改变创建请求与响应，也不创建远程仓库和部署。\n\n验收标准必须能观察。CREATED 订单第一次取消，返回二百和 CANCELLED，并保存新状态；CANCELLED 再次取消，仍返回二百，但不重复保存；PAID 拒绝取消，映射为四百零九；未知订单返回四百零四；原来八个测试继续通过。验证不仅写“充分测试”，而是明确运行 Maven 全量测试，再启动本地进程，通过真实 HTTP 走创建、首次取消、重复取消和不存在。任务契约具体，不是因为字多，而是因为 Agent 不再需要替我们做业务决定。",
+      "chapter": 0,
+      "kicker": "任务契约",
+      "title": "把愿望拆成范围、非目标、验收和验证",
+      "type": "figure",
+      "asset": "ep05/fig-01.png",
+      "points": [
+        "目标不是字数多，而是决策完整",
+        "非目标控制 Agent 的破坏半径"
+      ],
+      "assetFile": "assets/figures/scene-03.png",
+      "start": 127.352,
+      "end": 188.888,
+      "duration": 61.536
+    },
+    {
+      "index": 3,
+      "heading": "建立一个可信基线",
+      "narration": "现在进入演示仓库。第一步不是编辑，而是确认工作目录、Git 状态和构建入口。当前工作树没有未提交文件，基线标签指向 e 零八零一一三七。这个版本只有创建订单，没有取消。我们在同一目录运行 Maven 测试，实际观察到八个测试通过，零失败、零错误、零跳过，构建成功。\n\n基线不能证明系统没有缺陷，它证明的是：当前提交在当前环境可以运行，后面的失败能更合理地归因于我们的改动；同时，已有创建、金额校验、配置绑定和 Spring 对象图成为回归边界。如果一开始测试就红，Agent 应先报告环境或已有问题，而不是把它和新功能混在一起修。若工作树里有用户改动，也不能擅自清理。把起点保存成标签，是为了让文章、视频和任何读者都能回到完全相同的状态，而不是依赖一张无法核对的“修改前截图”。",
+      "chapter": 0,
+      "kicker": "真实基线",
+      "title": "先证明当前仓库可信，再让 Agent 修改",
+      "type": "terminal",
+      "label": "ORDER-SERVICE / BASELINE",
+      "lines": [
+        "$ git status --short",
+        "",
+        "$ git log -1 --oneline --decorate",
+        "e081137 (tag: baseline) chore: establish order service baseline",
+        "$ mvn test",
+        "Tests run: 8, Failures: 0, Errors: 0, Skipped: 0",
+        "BUILD SUCCESS"
+      ],
+      "points": [
+        "工作树干净，起点可复现",
+        "8 个原有测试成为回归边界"
+      ],
+      "start": 189.408,
+      "end": 252.048,
+      "duration": 62.64
+    },
+    {
+      "index": 4,
+      "heading": "只读探索任务相关子图",
+      "narration": "仓库不大，但我们仍然不把整个源码一股脑塞进上下文。先看构建文件和目录，再沿 Order、OrderStatus、OrderRepository、OrderService、路由和测试搜索。结果得到一张六层地图：Web 层接收协议，Application 编排用例，Domain 保存订单与状态，Port 定义存储契约，Infrastructure 提供内存实现，测试分别覆盖单元和 MockMvc。\n\n这里最重要的不是目录名字，而是实际调用和测试证明的职责。Agent 需要回答：入口在哪里，业务在哪里，状态由谁拥有，Repository 缺什么能力，异常怎样变成 HTTP，测试替身怎样构造。答案显示，现有 Repository 只有 save，没有 findById；Order 是不可变 record，状态枚举只有 CREATED；已有异常由统一 Advice 映射。探索到这里已经足以支持取消任务。理解 Brownfield 不等于读完整个仓库，而是找到能改变当前计划的最小相关子图。",
+      "chapter": 0,
+      "kicker": "只读探索",
+      "title": "先找到入口、用例、领域、存储和测试的职责",
+      "type": "figure",
+      "asset": "ep09/fig-01.png",
+      "points": [
+        "目录名只是线索，调用关系才是事实",
+        "理解任务相关子图，不读取整个仓库"
+      ],
+      "assetFile": "assets/figures/scene-05.png",
+      "start": 252.568,
+      "end": 319.216,
+      "duration": 66.648
+    },
+    {
+      "index": 5,
+      "heading": "沿用现有请求方向",
+      "narration": "现有创建请求给出了最可信的架构样本。POST 请求进入 OrderController，转换成 CreateOrderCommand；OrderService 检查金额上限并创建 Order；Repository 保存；Controller 返回二零一和 Location。这个链路说明项目已经选择了一个方向：Web 只适配协议，Service 编排用例，领域对象表达业务数据，Port 隔离存储。\n\n取消订单应该沿用相同方向，但不能机械复制，因为它必须先读取当前状态。Controller 解析 UUID，Service 通过 Port 查询聚合，Domain 判断能否转换，Service 决定是否保存，Exception Handler 把不存在和冲突映射为四百零四与四百零九。若 Agent 直接在 Controller 访问内存 Map，接口也许能工作，却绕过了既有边界。所谓“先理解再修改”，就是先从仓库本身学习它已经做出的选择，再识别新需求真正需要扩展的那一部分。",
+      "chapter": 1,
+      "kicker": "现有调用链",
+      "title": "取消订单必须沿用已有创建流程的分层方向",
+      "type": "figure",
+      "asset": "ep09/fig-02.png",
+      "points": [
+        "Web 适配协议，Service 编排用例",
+        "状态不变量属于 Domain"
+      ],
+      "assetFile": "assets/figures/scene-06.png",
+      "start": 319.736,
+      "end": 381.2,
+      "duration": 61.464
+    },
+    {
+      "index": 6,
+      "heading": "计划要能解释每个文件",
+      "narration": "实施计划不是“修改代码，然后测试”。它先把行为分配到责任：Domain 增加 PAID、CANCELLED 和取消不变量；Port 增加按 UUID 查询；内存实现补查询；Application 处理不存在并编排保存；Web 增加路由与错误协议；Tests 固定状态、幂等、保存和 HTTP；Docs 记录命令、节点和限制。\n\n顺序也有含义。先写测试，确认新行为真实缺失；再补最小生产实现；先跑聚焦测试获得快速反馈，再跑全量回归；绿色以后再做一次独立 Review，专门检查状态规则放在哪一层；最后启动真实进程，记录观察结果。计划还提前列出风险：重复取消会不会重复保存，原创建是否仍为 CREATED，四百零四和四百零九是否被五百吞掉，所有 Repository 实现者是否同步更新，以及内存存储不能代表生产并发。计划不是预测所有代码，而是让方向和风险在编辑之前可以被审查。",
+      "chapter": 1,
+      "kicker": "实施计划",
+      "title": "计划把每项行为放进正确的文件责任",
+      "type": "figure",
+      "asset": "ep09/fig-08.png",
+      "points": [
+        "文件清单必须对应架构职责",
+        "测试先行，Review 预留修正空间"
+      ],
+      "assetFile": "assets/figures/scene-07.png",
+      "start": 381.72,
+      "end": 447.744,
+      "duration": 66.024
+    },
+    {
+      "index": 7,
+      "heading": "让新测试先真实失败",
+      "narration": "现在我们只提交测试，节点是四三二八 c 一 f。Service 测试新增四种行为，MockMvc 测试创建订单后连续取消两次；测试替身也增加 seed、findById 和保存计数。生产代码仍保持基线。运行 Maven 测试后，构建在 test compile 阶段失败，实际出现十个编译错误：找不到 cancel 方法，找不到 CANCELLED 和 PAID，新的 Repository 方法也还不存在。\n\n这个红灯是有价值的，因为失败符号与任务契约逐项对应。若错误只是把 CANCELLED 拼错，或者测试本身无法启动，就不能证明需求缺失。我们保存独立失败节点，是为了证明测试确实有能力发现“生产代码还没实现”。如果测试和实现同时生成，最后只看一次绿色，你无法知道测试是不是照着实现复述。红到绿的变化，比最终目录里有多少测试更有说服力。现在编译器已经明确告诉 Agent 下一步需要补哪些公开契约。",
+      "chapter": 1,
+      "kicker": "真实红灯",
+      "title": "失败测试先证明新行为在生产代码中确实缺失",
+      "type": "terminal",
+      "label": "4328c1f / FAILING-TESTS",
+      "tone": "danger",
+      "lines": [
+        "$ mvn test",
+        "[ERROR] COMPILATION ERROR",
+        "cannot find symbol: method cancel(java.util.UUID)",
+        "cannot find symbol: variable CANCELLED",
+        "cannot find symbol: variable PAID",
+        "method does not override or implement a method from a supertype",
+        "10 errors",
+        "BUILD FAILURE"
+      ],
+      "points": [
+        "红灯原因与任务契约逐项对应",
+        "测试和实现必须保留独立时间点"
+      ],
+      "start": 448.264,
+      "end": 512.968,
+      "duration": 64.704
+    },
+    {
+      "index": 8,
+      "heading": "先把状态机说清楚",
+      "narration": "取消不是把 status 字段写成 CANCELLED。它有四种不同结果。CREATED 收到 cancel，产生 CANCELLED；CANCELLED 再次收到 cancel，保持原状态并返回成功；PAID 收到 cancel，抛出不能取消的业务冲突；未知 UUID 在查询阶段直接得到不存在。这个状态机同时决定 Domain、Service 和 Web 三层测试。\n\n幂等也必须精确定义。这里不仅要求第二次请求仍然返回二百和 CANCELLED，还要求不发生额外保存。因为 Order 是不可变 record，第一次转换返回新对象，第二次返回 this，Service 可以据此短路保存。真实生产也可以使用显式 Transition Result，不必照抄对象身份；关键是把可观察结果和副作用都写进契约。四百零九只是 PAID 冲突的 HTTP 表达，四百零四只是查询失败的协议表达，领域对象不应该依赖 Spring 的状态码。",
+      "chapter": 1,
+      "kicker": "状态模型",
+      "title": "取消订单不是字段赋值，而是四种业务结果",
+      "type": "figure",
+      "asset": "ep10/fig-01.png",
+      "points": [
+        "CREATED 转为 CANCELLED",
+        "重复幂等、PAID 冲突、未知 404"
+      ],
+      "assetFile": "assets/figures/scene-09.png",
+      "start": 513.488,
+      "end": 575.072,
+      "duration": 61.584
+    },
+    {
+      "index": 9,
+      "heading": "把 Agent 放进红绿重构循环",
+      "narration": "有了状态机，Agent 的执行循环就不再是“一次生成完整答案”。先写能表达一个行为的失败测试，运行并确认失败原因；补满足当前缺口的最小实现；再次运行；所有行为变绿以后，再重构职责，同时保持测试通过。每个动作由上一轮确定性反馈驱动，模型不需要在一个长 Prompt 里猜完所有细节。\n\n聚焦测试和全量测试承担不同任务。开发过程中，Domain 和 Service 测试反馈快，适合反复运行；准备交付时，Maven 全量测试还会启动 Spring 对象图和 MockMvc，保护旧创建路径。绿色也有边界：它只证明当前测试编码的性质，没有证明并发、数据库和生产安全。测试驱动不是一种仪式，更不是让 Agent 为了绿灯放宽断言。只要任务契约没有改变，失败首先要求修正实现，而不是删除测试或降低期望。",
+      "chapter": 1,
+      "kicker": "控制循环",
+      "title": "红灯、最小实现、验证与重构逐轮收敛",
+      "type": "figure",
+      "asset": "ep10/fig-02.png",
+      "points": [
+        "每个动作由上一轮反馈驱动",
+        "绿色只证明当前测试覆盖的行为"
+      ],
+      "assetFile": "assets/figures/scene-10.png",
+      "start": 575.592,
+      "end": 635.832,
+      "duration": 60.24
+    },
+    {
+      "index": 10,
+      "heading": "查询、转换和保存分开",
+      "narration": "取消用例只有一个 UUID，所以 Repository 必须增加 Optional Order 的 findById。Optional 明确表达不存在，不让 null 语义散落。Service 查询不到时抛应用异常；查询成功后调用 Order.cancel；如果 Domain 返回同一对象，说明已经取消，直接返回；如果返回新对象，再交给 Repository 保存。Controller 只把 Service 结果变成二百响应。\n\n这个流程让每层只有一种变化原因：Port 负责存取契约，Application 负责查询和编排，Domain 负责状态不变量，Web 负责协议。接口增加方法以后，编译器会迫使内存实现和测试替身一起更新，反而帮助发现遗漏。这里仍然有一个明确限制：查询和保存不是数据库事务，两个并发请求可能同时读取 CREATED。任务要求不增加数据库，所以我们记录限制，不用一把本地锁假装已经解决生产一致性。",
+      "chapter": 1,
+      "kicker": "用例编排",
+      "title": "查询当前聚合，执行状态转换，再决定是否保存",
+      "type": "figure",
+      "asset": "ep10/fig-04.png",
+      "points": [
+        "Optional 明确表达不存在",
+        "状态转换与持久化编排分开"
+      ],
+      "assetFile": "assets/figures/scene-11.png",
+      "start": 636.352,
+      "end": 697.984,
+      "duration": 61.632
+    },
+    {
+      "index": 11,
+      "heading": "第一次实现通过，但还不够好",
+      "narration": "初次实现节点是九 e 四 a 三七九。Agent 把查询、不存在、CANCELLED 短路、PAID 冲突、构造新订单和保存全部放在 OrderService。运行测试，十三个测试通过。从行为上看，它满足当前契约。如果工作到这里就停止，我们很容易宣布完成。\n\n但 Review 要问另一个问题：取消条件究竟属于这个用例，还是属于订单自身？未来如果增加批处理、消息消费者或者另一个 Service，它们能不能绕过这段状态判断，直接把 PAID 订单改掉？答案是可以。测试通过只能说明行为成立，不能说明责任分配已经合理。这里不需要为了“领域驱动”引入复杂框架，只需要把仅依赖订单自身状态的规则放回 Order。跨聚合协调、权限和持久化仍留在应用层。这个例子展示了为什么绿色以后仍需要一个尝试反驳方案的 Review。",
+      "chapter": 2,
+      "kicker": "第一版实现",
+      "title": "13 个测试通过，但状态规则仍然放错了层",
+      "type": "code",
+      "label": "9e4a379 / INITIAL-IMPLEMENTATION",
+      "code": [
+        "public Order cancel(UUID id) {",
+        "  Order order = repository.findById(id)",
+        "      .orElseThrow(() -> new OrderNotFoundException(id));",
+        "  if (order.status() == OrderStatus.CANCELLED) return order;",
+        "  if (order.status() != OrderStatus.CREATED) {",
+        "    throw new OrderCannotBeCancelledException(order.status());",
+        "  }",
+        "  return repository.save(copyAsCancelled(order));",
+        "}"
+      ],
+      "focus": [
+        4,
+        5,
+        6,
+        8
+      ],
+      "points": [
+        "行为通过不代表职责合理",
+        "其他用例仍可能绕过状态不变量"
+      ],
+      "start": 698.504,
+      "end": 758.96,
+      "duration": 60.456
+    },
+    {
+      "index": 12,
+      "heading": "Review 不是复述实现",
+      "narration": "在新的审查上下文里，我们只给任务契约、基线和 Diff，让 Reviewer 重新构建问题。它关注状态是否由所有调用者共享、幂等是否检查副作用、异常层次是否反向依赖、接口演进是否漏掉实现者，而不是先挑变量名。审查结果把状态规则从 Service 移到 Order.cancel，并新增三个直接领域测试。\n\n修正节点是零 d 三 a 零一九。此时 Service 只查询、调用和保存，Order 统一表达 CREATED、CANCELLED 与 PAID。全量测试从十三个增加到十六个，仍然全部通过。第二意见也不是自动正确，最终仍由代码所有者根据范围和风险决定是否接受。独立 Review 的目标，是主动寻找能推翻当前结论的反例，而不是生成一段“代码结构清晰、测试充分”的礼貌摘要。",
+      "chapter": 2,
+      "kicker": "Review 修正",
+      "title": "把取消不变量从 Service 移回 Order",
+      "type": "figure",
+      "asset": "ep10/fig-05.png",
+      "points": [
+        "Review 尝试反驳，而不是复述实现",
+        "领域规则由所有调用者共享"
+      ],
+      "assetFile": "assets/figures/scene-13.png",
+      "start": 759.48,
+      "end": 815.88,
+      "duration": 56.4
+    },
+    {
+      "index": 13,
+      "heading": "最终状态不变量长什么样",
+      "narration": "最终的 Order.cancel 只有三段判断。状态已经是 CANCELLED，返回当前对象，表达重复取消的幂等结果。状态不是 CREATED，也就是当前示例里的 PAID，抛出 OrderCannotBeCancelledException。剩下的合法分支创建一个字段相同、状态变为 CANCELLED 的新 Order。整个方法不认识 HTTP、不访问 Repository，也不依赖 Spring。\n\n这段代码短，但它的可信度来自上下文：状态机先被任务契约定义，测试在实现前真实失败，Service 和 Domain 测试检查结果与保存，MockMvc 检查协议，Review 又把规则移动到正确责任。不要把最终九行代码孤立出来当作“最佳 Prompt 生成结果”。Brownfield 的质量不只在最终文本，更在它是怎样被事实、失败和审查逐步约束出来的。未来增加更多终态时，Domain 测试会直接暴露未处理分支。",
+      "chapter": 2,
+      "kicker": "最终领域代码",
+      "title": "Order.cancel() 集中表达成功、幂等与冲突",
+      "type": "code",
+      "label": "0d3a019 / REVIEW-CORRECTION",
+      "code": [
+        "public Order cancel() {",
+        "  if (status == OrderStatus.CANCELLED) {",
+        "    return this;",
+        "  }",
+        "  if (status != OrderStatus.CREATED) {",
+        "    throw new OrderCannotBeCancelledException(status);",
+        "  }",
+        "  return new Order(id, customerId, totalAmount, currency,",
+        "      OrderStatus.CANCELLED, createdAt);",
+        "}"
+      ],
+      "focus": [
+        2,
+        3,
+        5,
+        6,
+        8,
+        9
+      ],
+      "points": [
+        "Domain 不依赖 HTTP 与 Repository",
+        "Service 只保留查询、调用和保存"
+      ],
+      "start": 816.4,
+      "end": 876.184,
+      "duration": 59.784
+    },
+    {
+      "index": 14,
+      "heading": "全量测试给出哪一级证据",
+      "narration": "在 review correction 和 final 节点运行 Maven 全量测试，实际结果是十六个测试，零失败、零错误、零跳过，BUILD SUCCESS。这里包含原来的八个回归测试，也包含 Domain、Application 和 MockMvc 的取消行为。工作树最终保持干净，代码和证据文档都进入 Git 节点。\n\n我们只能按这个结果声称：当前本地代码在当前测试环境满足已经编码的行为。不能因为十六个测试通过，就说线上可用、并发安全或者所有客户端兼容。测试数量也不是价值本身。真正重要的是它们能否在错误实现下失败：把 PAID 改成可取消，领域和 Service 测试会红；重复请求再次保存，计数断言会红；路由返回错误 JSON，MockMvc 会红。验证证据有层级，结论必须止于实际观察到的最高一层。",
+      "chapter": 2,
+      "kicker": "全量验证",
+      "title": "最终测试同时覆盖新行为与原有回归",
+      "type": "metric",
+      "label": "mvn test / 2026-07-20",
+      "metrics": [
+        [
+          "16",
+          "TESTS"
+        ],
+        [
+          "0",
+          "FAILURES"
+        ],
+        [
+          "0",
+          "ERRORS"
+        ],
+        [
+          "0",
+          "SKIPPED"
+        ]
+      ],
+      "lines": [
+        "BUILD SUCCESS",
+        "Total time: local verification",
+        "Tag: review-correction / final"
+      ],
+      "points": [
+        "聚焦测试用于循环，全量测试用于交付",
+        "通过范围仍然限于本地测试环境"
+      ],
+      "start": 876.704,
+      "end": 934.304,
+      "duration": 57.6
+    },
+    {
+      "index": 15,
+      "heading": "再走一次真实 HTTP 路径",
+      "narration": "MockMvc 通过之后，我们把应用真实启动在本地一八零八一端口，用网络请求走完整路径。创建订单实际返回二零一，Location 指向新 UUID，状态是 CREATED。第一次调用 cancel 返回二百和 CANCELLED；对同一地址再次调用，仍然返回二百和 CANCELLED；对随机不存在 UUID 请求，返回四百零四和稳定代码 ORDER NOT FOUND。完成后进程被正常停止。\n\n这比 MockMvc 多证明了一层：应用能够启动，真实网络栈、路由、序列化和内存 Repository 组合成立。它仍然不是部署验证，没有 TLS、网关、认证、数据库和并发流量。因为公开 API 没有把订单变成 PAID 的入口，PAID 拒绝由 Domain 和 Service 测试覆盖，但没有真实 PAID HTTP 端到端观察。把这项差异写出来，不是在削弱演示，而是在保持证据与声明一致。",
+      "chapter": 2,
+      "kicker": "真实 HTTP",
+      "title": "启动进程后，用实际请求验证用户路径",
+      "type": "http",
+      "label": "localhost:18081 / OBSERVED",
+      "requests": [
+        [
+          "POST /api/orders",
+          "201",
+          "CREATED"
+        ],
+        [
+          "POST /{id}/cancel",
+          "200",
+          "CANCELLED"
+        ],
+        [
+          "POST /{id}/cancel",
+          "200",
+          "CANCELLED"
+        ],
+        [
+          "POST /{missing}/cancel",
+          "404",
+          "ORDER_NOT_FOUND"
+        ]
+      ],
+      "points": [
+        "MockMvc 之外再验证真实进程和网络栈",
+        "没有支付入口，所以 PAID HTTP 未端到端观察"
+      ],
+      "start": 934.824,
+      "end": 995.592,
+      "duration": 60.768
+    },
+    {
+      "index": 16,
+      "heading": "按风险顺序审查 Diff",
+      "narration": "最终 Review 从任务契约开始，先确认目标和非目标；再看 Diff 统计，寻找异常扩大；然后按状态机审核心业务和失败分支；接着检查测试有没有真实检测能力；最后才看安全、性能和风格。本例从 baseline 到 final 涉及十九个文件，新增内容大部分是测试和文档，生产修改仍然局部。\n\n统计不会自动判断设计，但它会提出问题：为什么需要两个异常？Repository 新方法影响了哪些实现？Controller 有没有越过 Service？是否真的没有新增依赖和数据库？Reviewer 还要检查不存在是否变成四百零四，PAID 是否变成四百零九，重复取消是否无额外保存。若先花时间讨论变量名和空行，有限注意力就会被低风险问题消耗。AI Review 的优势是扩大搜索范围，它的评论仍然只是候选证据，不能自动批准自己的实现。",
+      "chapter": 2,
+      "kicker": "风险优先 Review",
+      "title": "先审任务、范围与业务分支，最后才是风格",
+      "type": "figure",
+      "asset": "ep11/fig-02.png",
+      "points": [
+        "Diff 统计只提示异常，不代替语义判断",
+        "测试要有能力推翻错误实现"
+      ],
+      "assetFile": "assets/figures/scene-17.png",
+      "start": 996.112,
+      "end": 1056.784,
+      "duration": 60.672
+    },
+    {
+      "index": 17,
+      "heading": "五个节点组成可信交付",
+      "narration": "现在把过程连起来。baseline，e 零八零一一三七，八个测试通过，证明起点稳定。failing tests，四三二八 c 一 f，测试编译出现十个缺失符号，证明新行为尚未实现。initial implementation，九 e 四 a 三七九，十三个测试通过，证明第一版行为成立。review correction，零 d 三 a 零一九，规则移动到 Domain，十六个测试通过。final，四八五八二 b b，记录真实 HTTP、风险和本地状态。\n\n这条链回答了“为什么可以相信”：测试曾经发现缺失，代码改变后同一行为变绿，旧行为仍受保护，结构问题被独立 Review 修正，用户路径又被真实进程观察。单个最终提交只能展示结果，不能证明测试不是事后装饰。团队在正式合并时可以压缩提交，但仍应保留 CI Run、测试报告或可追溯记录，让第三方能复查关键转折。",
+      "chapter": 3,
+      "kicker": "可追溯证据",
+      "title": "五个 Git 节点记录了为什么可以相信这次交付",
+      "type": "figure",
+      "asset": "ep11/fig-05.png",
+      "points": [
+        "红到绿比单次绿色更有说服力",
+        "Review 修正与真实路径都可复现"
+      ],
+      "assetFile": "assets/figures/scene-18.png",
+      "start": 1057.304,
+      "end": 1119.488,
+      "duration": 62.184
+    },
+    {
+      "index": 18,
+      "heading": "本地完成与远程事实的边界",
+      "narration": "到这里，我们完成的是本地交付。已验证的包括源码 Diff、十六个测试、真实 HTTP 主要路径和五个 Git 节点。没有发生的包括创建远程仓库、提交 Pull Request、运行远程 CI、部署测试环境和处理生产流量。所以文档只能写“本地 PR 草稿”，不能写“PR 已创建”，更不能写“生产可用”。\n\n外部副作用需要独立授权。一个代码任务不会自动授权 Agent 推送仓库、发消息、部署或删除资源。即使用户未来授权发布，也要增加远程 CI、身份与 Secret、数据库并发、可观测、灰度和回滚证据。Agent 的能力可以委托，责任不会转移。工具产生确定性记录，Reviewer 检查业务与风险，Owner 批准交付，组织定义权限和审计。状态写清楚，是 Agentic Engineering 最容易被忽略、也最重要的诚实边界。",
+      "chapter": 3,
+      "kicker": "声明边界",
+      "title": "本地验证成立，不等于远程 PR、部署或生产可用",
+      "type": "figure",
+      "asset": "ep11/fig-09.png",
+      "points": [
+        "只声称实际观察到的最高证据等级",
+        "外部副作用需要独立授权"
+      ],
+      "assetFile": "assets/figures/scene-19.png",
+      "start": 1120.008,
+      "end": 1181.136,
+      "duration": 61.128
+    },
+    {
+      "index": 19,
+      "heading": "证据决定完成",
+      "narration": "最后回看这项任务的完成定义。行为上，首次取消、重复幂等、PAID 冲突和不存在都被表达；范围上，没有数据库、支付和无关依赖；测试上，红灯真实存在，新旧十六个测试全部通过；安全与风险上，并发、认证和持久化限制没有被隐藏；文档上，任务、计划、PR 草稿和验证记录一致；状态上，明确写着 local only。\n\n这就是 Codex 从需求走到可验证交付的完整路径：先把任务写成可执行合同，再用最小上下文理解真实仓库；先让测试证明行为缺失，再让 Agent 小步实现；绿色以后仍用独立 Review 质疑责任；最后用测试、HTTP、Diff 和 Git 建立证据链，并把没有验证的事情留在边界之外。最值得学习的不是哪一句 Prompt，而是这套控制循环。Agent 停止生成只是一个事件，证据满足、风险可接受、责任人批准，工程任务才真正完成。",
+      "chapter": 3,
+      "kicker": "完成定义",
+      "title": "Agent 停止生成，不等于工程任务完成",
+      "type": "figure",
+      "asset": "ep11/fig-11.png",
+      "points": [
+        "行为、范围、测试、安全、文档与状态",
+        "证据决定完成，责任人决定交付"
+      ],
+      "assetFile": "assets/figures/scene-20.png",
+      "start": 1181.656,
+      "end": 1247.128,
+      "duration": 65.472
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 2.769,
+      "text": "帮我增加一个取消订单接口。"
+    },
+    {
+      "start": 2.769,
+      "end": 4.462,
+      "text": "这句话交给 Codex，"
+    },
+    {
+      "start": 4.462,
+      "end": 8.411,
+      "text": "几分钟后你可能就能看到 Controller、Servi"
+    },
+    {
+      "start": 8.411,
+      "end": 9.681,
+      "text": "ce 和几段测试。"
+    },
+    {
+      "start": 9.681,
+      "end": 11.593,
+      "text": "代码甚至可以编译。"
+    },
+    {
+      "start": 11.593,
+      "end": 13.713,
+      "text": "但这不等于任务完成。"
+    },
+    {
+      "start": 13.713,
+      "end": 15.625,
+      "text": "订单不存在怎么办？"
+    },
+    {
+      "start": 15.625,
+      "end": 17.806,
+      "text": "已经支付能不能取消？"
+    },
+    {
+      "start": 17.806,
+      "end": 20.857,
+      "text": "重复请求是报错，还是保持成功？"
+    },
+    {
+      "start": 20.857,
+      "end": 22.561,
+      "text": "要不要改数据库？"
+    },
+    {
+      "start": 22.561,
+      "end": 25.453,
+      "text": "原来的创建接口有没有被破坏？"
+    },
+    {
+      "start": 25.453,
+      "end": 27.293,
+      "text": "如果这些问题没有答案，"
+    },
+    {
+      "start": 27.293,
+      "end": 31.139,
+      "text": "Agent 只能用训练数据里的常见模式替你猜。"
+    },
+    {
+      "start": 31.139,
+      "end": 34.828,
+      "text": "AI 编程真正的风险，不是模型完全不会写，"
+    },
+    {
+      "start": 34.828,
+      "end": 37.99,
+      "text": "而是它很快写出一份看上去合理的答案。"
+    },
+    {
+      "start": 37.99,
+      "end": 40.453,
+      "text": "于是人最容易跳过理解和验证，"
+    },
+    {
+      "start": 40.453,
+      "end": 43.443,
+      "text": "直接把“有代码”误认为“可交付”。"
+    },
+    {
+      "start": 43.443,
+      "end": 46.348,
+      "text": "这期视频不做一次神奇生成。"
+    },
+    {
+      "start": 46.348,
+      "end": 50.075,
+      "text": "我们用一个真实的 Spring Boot 订单服务，"
+    },
+    {
+      "start": 50.075,
+      "end": 51.652,
+      "text": "从八个测试的基线开始，"
+    },
+    {
+      "start": 51.652,
+      "end": 55.666,
+      "text": "保留失败测试、初次实现、Review 修正和最终版本五个"
+    },
+    {
+      "start": 55.666,
+      "end": 56.813,
+      "text": " Git 节点。"
+    },
+    {
+      "start": 56.813,
+      "end": 59.734,
+      "text": "你会看到，完成不是一句自我声明，"
+    },
+    {
+      "start": 59.734,
+      "end": 62.107,
+      "text": "而是一条可以复现的证据链。"
+    },
+    {
+      "start": 62.706,
+      "end": 66.154,
+      "text": "把 AI 编程理解成 Prompt 到代码，"
+    },
+    {
+      "start": 66.154,
+      "end": 68.035,
+      "text": "中间会漏掉最重要的部分。"
+    },
+    {
+      "start": 68.035,
+      "end": 72.739,
+      "text": "一个可靠任务从任务契约开始：目标是什么，范围在哪里，"
+    },
+    {
+      "start": 72.739,
+      "end": 74.91,
+      "text": "什么明确不做，怎样验收。"
+    },
+    {
+      "start": 74.91,
+      "end": 78.174,
+      "text": "接着 Agent 只读探索真实仓库，"
+    },
+    {
+      "start": 78.174,
+      "end": 81.438,
+      "text": "形成调用链和实施计划；然后小步修改，"
+    },
+    {
+      "start": 81.438,
+      "end": 84.702,
+      "text": "通过编译器、测试和运行结果不断校正；"
+    },
+    {
+      "start": 84.702,
+      "end": 89.236,
+      "text": "最后审查 Diff、风险和证据，才决定能不能交付。"
+    },
+    {
+      "start": 89.236,
+      "end": 92.251,
+      "text": "模型只是这个闭环里的决策组件。"
+    },
+    {
+      "start": 92.251,
+      "end": 97.837,
+      "text": "搜索、Git、Maven、HTTP 请求这些工具提供环境"
+    },
+    {
+      "start": 97.837,
+      "end": 102.825,
+      "text": "事实；规则和权限限制动作范围；测试给出确定性反馈；"
+    },
+    {
+      "start": 102.825,
+      "end": 105.817,
+      "text": "工程师负责业务取舍和最终责任。"
+    },
+    {
+      "start": 105.817,
+      "end": 109.223,
+      "text": "Codex 能承担搜索、编辑和执行，"
+    },
+    {
+      "start": 109.223,
+      "end": 112.818,
+      "text": "但它不能替你决定一项资金规则是否合理，"
+    },
+    {
+      "start": 112.818,
+      "end": 116.602,
+      "text": "也不能在没有运行远程环境时声称部署成功。"
+    },
+    {
+      "start": 116.602,
+      "end": 120.646,
+      "text": "自治越高，任务契约和验证门禁越不能省。"
+    },
+    {
+      "start": 120.646,
+      "end": 123.633,
+      "text": "接下来我们把“取消订单”从一句愿望，"
+    },
+    {
+      "start": 123.633,
+      "end": 126.785,
+      "text": "改写成 Agent 真正能执行的合同。"
+    },
+    {
+      "start": 127.402,
+      "end": 131.85,
+      "text": "这次任务的目标很窄：在保留原创建订单接口的前提下，"
+    },
+    {
+      "start": 131.85,
+      "end": 135.587,
+      "text": "增加一个按标识取消订单的 HTTP 能力。"
+    },
+    {
+      "start": 135.587,
+      "end": 140.855,
+      "text": "范围包括订单状态、按 UUID 查询、应用用例、取消路由"
+    },
+    {
+      "start": 140.855,
+      "end": 142.548,
+      "text": "、异常映射和测试。"
+    },
+    {
+      "start": 142.548,
+      "end": 147.561,
+      "text": "非目标同样明确：不增加数据库，不实现支付接口和认证，"
+    },
+    {
+      "start": 147.561,
+      "end": 151.996,
+      "text": "不改变创建请求与响应，也不创建远程仓库和部署。"
+    },
+    {
+      "start": 151.996,
+      "end": 154.312,
+      "text": "验收标准必须能观察。"
+    },
+    {
+      "start": 154.312,
+      "end": 156.759,
+      "text": "CREATED 订单第一次取消，"
+    },
+    {
+      "start": 156.759,
+      "end": 160.276,
+      "text": "返回二百和 CANCELLED，并保存新状态；"
+    },
+    {
+      "start": 160.276,
+      "end": 164.558,
+      "text": "CANCELLED 再次取消，仍返回二百，但不重复保存；"
+    },
+    {
+      "start": 164.558,
+      "end": 167.311,
+      "text": "PAID 拒绝取消，映射为四百零九；"
+    },
+    {
+      "start": 167.311,
+      "end": 170.675,
+      "text": "未知订单返回四百零四；原来八个测试继续通过。"
+    },
+    {
+      "start": 170.675,
+      "end": 172.914,
+      "text": "验证不仅写“充分测试”，"
+    },
+    {
+      "start": 172.914,
+      "end": 177.766,
+      "text": "而是明确运行 Maven 全量测试，再启动本地进程，"
+    },
+    {
+      "start": 177.766,
+      "end": 182.991,
+      "text": "通过真实 HTTP 走创建、首次取消、重复取消和不存在。"
+    },
+    {
+      "start": 182.991,
+      "end": 185.154,
+      "text": "任务契约具体，不是因为字多，"
+    },
+    {
+      "start": 185.154,
+      "end": 188.861,
+      "text": "而是因为 Agent 不再需要替我们做业务决定。"
+    },
+    {
+      "start": 189.458,
+      "end": 191.503,
+      "text": "现在进入演示仓库。"
+    },
+    {
+      "start": 191.503,
+      "end": 192.947,
+      "text": "第一步不是编辑，"
+    },
+    {
+      "start": 192.947,
+      "end": 196.736,
+      "text": "而是确认工作目录、Git 状态和构建入口。"
+    },
+    {
+      "start": 196.736,
+      "end": 199.226,
+      "text": "当前工作树没有未提交文件，"
+    },
+    {
+      "start": 199.226,
+      "end": 202.483,
+      "text": "基线标签指向 e 零八零一一三七。"
+    },
+    {
+      "start": 202.483,
+      "end": 205.67,
+      "text": "这个版本只有创建订单，没有取消。"
+    },
+    {
+      "start": 205.67,
+      "end": 209.031,
+      "text": "我们在同一目录运行 Maven 测试，"
+    },
+    {
+      "start": 209.031,
+      "end": 213.277,
+      "text": "实际观察到八个测试通过，零失败、零错误、零跳过，"
+    },
+    {
+      "start": 213.277,
+      "end": 214.162,
+      "text": "构建成功。"
+    },
+    {
+      "start": 214.162,
+      "end": 217.578,
+      "text": "基线不能证明系统没有缺陷，它证明的是："
+    },
+    {
+      "start": 217.578,
+      "end": 220.096,
+      "text": "当前提交在当前环境可以运行，"
+    },
+    {
+      "start": 220.096,
+      "end": 224.051,
+      "text": "后面的失败能更合理地归因于我们的改动；同时，"
+    },
+    {
+      "start": 224.051,
+      "end": 229.086,
+      "text": "已有创建、金额校验、配置绑定和 Spring 对象图成为"
+    },
+    {
+      "start": 229.086,
+      "end": 229.985,
+      "text": "回归边界。"
+    },
+    {
+      "start": 229.985,
+      "end": 234.853,
+      "text": "如果一开始测试就红，Agent 应先报告环境或已有问题，"
+    },
+    {
+      "start": 234.853,
+      "end": 237.461,
+      "text": "而不是把它和新功能混在一起修。"
+    },
+    {
+      "start": 237.461,
+      "end": 241.53,
+      "text": "若工作树里有用户改动，也不能擅自清理。"
+    },
+    {
+      "start": 241.53,
+      "end": 243.247,
+      "text": "把起点保存成标签，"
+    },
+    {
+      "start": 243.247,
+      "end": 248.205,
+      "text": "是为了让文章、视频和任何读者都能回到完全相同的状态，"
+    },
+    {
+      "start": 248.205,
+      "end": 252.02,
+      "text": "而不是依赖一张无法核对的“修改前截图”。"
+    },
+    {
+      "start": 252.618,
+      "end": 257.886,
+      "text": "仓库不大，但我们仍然不把整个源码一股脑塞进上下文。"
+    },
+    {
+      "start": 257.886,
+      "end": 259.146,
+      "text": "先看构建文件和目录，"
+    },
+    {
+      "start": 259.146,
+      "end": 262.673,
+      "text": "再沿 Order、OrderStatus、OrderRe"
+    },
+    {
+      "start": 262.673,
+      "end": 266.2,
+      "text": "pository、OrderService、路由和测试搜"
+    },
+    {
+      "start": 266.2,
+      "end": 266.452,
+      "text": "索。"
+    },
+    {
+      "start": 266.452,
+      "end": 269.339,
+      "text": "结果得到一张六层地图：Web 层接收协议，"
+    },
+    {
+      "start": 269.339,
+      "end": 271.677,
+      "text": "Application 编排用例，"
+    },
+    {
+      "start": 271.677,
+      "end": 275.389,
+      "text": "Domain 保存订单与状态，Port 定义存储契约，"
+    },
+    {
+      "start": 275.389,
+      "end": 278.414,
+      "text": "Infrastructure 提供内存实现，"
+    },
+    {
+      "start": 278.414,
+      "end": 280.889,
+      "text": "测试分别覆盖单元和 MockMvc。"
+    },
+    {
+      "start": 280.889,
+      "end": 286.44,
+      "text": "这里最重要的不是目录名字，而是实际调用和测试证明的职责。"
+    },
+    {
+      "start": 286.44,
+      "end": 290.199,
+      "text": "Agent 需要回答：入口在哪里，业务在哪里，"
+    },
+    {
+      "start": 290.199,
+      "end": 294.122,
+      "text": "状态由谁拥有，Repository 缺什么能力，"
+    },
+    {
+      "start": 294.122,
+      "end": 297.555,
+      "text": "异常怎样变成 HTTP，测试替身怎样构造。"
+    },
+    {
+      "start": 297.555,
+      "end": 300.971,
+      "text": "答案显示，现有 Repository 只有 save，"
+    },
+    {
+      "start": 300.971,
+      "end": 302.489,
+      "text": "没有 findById；"
+    },
+    {
+      "start": 302.489,
+      "end": 304.766,
+      "text": "Order 是不可变 record，"
+    },
+    {
+      "start": 304.766,
+      "end": 306.663,
+      "text": "状态枚举只有 CREATED；"
+    },
+    {
+      "start": 306.663,
+      "end": 308.94,
+      "text": "已有异常由统一 Advice 映射。"
+    },
+    {
+      "start": 308.94,
+      "end": 312.457,
+      "text": "探索到这里已经足以支持取消任务。"
+    },
+    {
+      "start": 312.457,
+      "end": 316.205,
+      "text": "理解 Brownfield 不等于读完整个仓库，"
+    },
+    {
+      "start": 316.205,
+      "end": 319.173,
+      "text": "而是找到能改变当前计划的最小相关子图。"
+    },
+    {
+      "start": 319.786,
+      "end": 323.498,
+      "text": "现有创建请求给出了最可信的架构样本。"
+    },
+    {
+      "start": 323.498,
+      "end": 326.183,
+      "text": "POST 请求进入 OrderController，"
+    },
+    {
+      "start": 326.183,
+      "end": 328.559,
+      "text": "转换成 CreateOrderCommand；"
+    },
+    {
+      "start": 328.559,
+      "end": 331.451,
+      "text": "OrderService 检查金额上限并创建 Order"
+    },
+    {
+      "start": 331.451,
+      "end": 333,
+      "text": "；Repository 保存；"
+    },
+    {
+      "start": 333,
+      "end": 335.789,
+      "text": "Controller 返回二零一和 Location。"
+    },
+    {
+      "start": 335.789,
+      "end": 340.095,
+      "text": "这个链路说明项目已经选择了一个方向：Web 只适配协议，"
+    },
+    {
+      "start": 340.095,
+      "end": 343.786,
+      "text": "Service 编排用例，领域对象表达业务数据，"
+    },
+    {
+      "start": 343.786,
+      "end": 345.324,
+      "text": "Port 隔离存储。"
+    },
+    {
+      "start": 345.324,
+      "end": 349.615,
+      "text": "取消订单应该沿用相同方向，但不能机械复制，"
+    },
+    {
+      "start": 349.615,
+      "end": 352.272,
+      "text": "因为它必须先读取当前状态。"
+    },
+    {
+      "start": 352.272,
+      "end": 354.681,
+      "text": "Controller 解析 UUID，"
+    },
+    {
+      "start": 354.681,
+      "end": 357.343,
+      "text": "Service 通过 Port 查询聚合，"
+    },
+    {
+      "start": 357.343,
+      "end": 359.118,
+      "text": "Domain 判断能否转换，"
+    },
+    {
+      "start": 359.118,
+      "end": 361.02,
+      "text": "Service 决定是否保存，"
+    },
+    {
+      "start": 361.02,
+      "end": 364.57,
+      "text": "Exception Handler 把不存在和冲突映射为"
+    },
+    {
+      "start": 364.57,
+      "end": 365.838,
+      "text": "四百零四与四百零九。"
+    },
+    {
+      "start": 365.838,
+      "end": 369.437,
+      "text": "若 Agent 直接在 Controller 访问内存 "
+    },
+    {
+      "start": 369.437,
+      "end": 372.137,
+      "text": "Map，接口也许能工作，却绕过了既有边界。"
+    },
+    {
+      "start": 372.137,
+      "end": 374.207,
+      "text": "所谓“先理解再修改”，"
+    },
+    {
+      "start": 374.207,
+      "end": 377.782,
+      "text": "就是先从仓库本身学习它已经做出的选择，"
+    },
+    {
+      "start": 377.782,
+      "end": 381.169,
+      "text": "再识别新需求真正需要扩展的那一部分。"
+    },
+    {
+      "start": 381.77,
+      "end": 385.065,
+      "text": "实施计划不是“修改代码，然后测试”。"
+    },
+    {
+      "start": 385.065,
+      "end": 386.674,
+      "text": "它先把行为分配到责任："
+    },
+    {
+      "start": 386.674,
+      "end": 390.771,
+      "text": "Domain 增加 PAID、CANCELLED 和取消"
+    },
+    {
+      "start": 390.771,
+      "end": 393.843,
+      "text": "不变量；Port 增加按 UUID 查询；"
+    },
+    {
+      "start": 393.843,
+      "end": 395.014,
+      "text": "内存实现补查询；"
+    },
+    {
+      "start": 395.014,
+      "end": 398.379,
+      "text": "Application 处理不存在并编排保存；"
+    },
+    {
+      "start": 398.379,
+      "end": 400.427,
+      "text": "Web 增加路由与错误协议；"
+    },
+    {
+      "start": 400.427,
+      "end": 403.792,
+      "text": "Tests 固定状态、幂等、保存和 HTTP；"
+    },
+    {
+      "start": 403.792,
+      "end": 406.133,
+      "text": "Docs 记录命令、节点和限制。"
+    },
+    {
+      "start": 406.133,
+      "end": 407.824,
+      "text": "顺序也有含义。"
+    },
+    {
+      "start": 407.824,
+      "end": 412.38,
+      "text": "先写测试，确认新行为真实缺失；再补最小生产实现；"
+    },
+    {
+      "start": 412.38,
+      "end": 416.177,
+      "text": "先跑聚焦测试获得快速反馈，再跑全量回归；"
+    },
+    {
+      "start": 416.177,
+      "end": 419.595,
+      "text": "绿色以后再做一次独立 Review，"
+    },
+    {
+      "start": 419.595,
+      "end": 423.961,
+      "text": "专门检查状态规则放在哪一层；最后启动真实进程，"
+    },
+    {
+      "start": 423.961,
+      "end": 425.29,
+      "text": "记录观察结果。"
+    },
+    {
+      "start": 425.29,
+      "end": 429.122,
+      "text": "计划还提前列出风险：重复取消会不会重复保存，"
+    },
+    {
+      "start": 429.122,
+      "end": 431.909,
+      "text": "原创建是否仍为 CREATED，"
+    },
+    {
+      "start": 431.909,
+      "end": 434.871,
+      "text": "四百零四和四百零九是否被五百吞掉，"
+    },
+    {
+      "start": 434.871,
+      "end": 439.051,
+      "text": "所有 Repository 实现者是否同步更新，"
+    },
+    {
+      "start": 439.051,
+      "end": 441.664,
+      "text": "以及内存存储不能代表生产并发。"
+    },
+    {
+      "start": 441.664,
+      "end": 443.884,
+      "text": "计划不是预测所有代码，"
+    },
+    {
+      "start": 443.884,
+      "end": 447.718,
+      "text": "而是让方向和风险在编辑之前可以被审查。"
+    },
+    {
+      "start": 448.314,
+      "end": 452.884,
+      "text": "现在我们只提交测试，节点是四三二八 c 一 f。"
+    },
+    {
+      "start": 452.884,
+      "end": 455.58,
+      "text": "Service 测试新增四种行为，"
+    },
+    {
+      "start": 455.58,
+      "end": 459.069,
+      "text": "MockMvc 测试创建订单后连续取消两次；"
+    },
+    {
+      "start": 459.069,
+      "end": 463.509,
+      "text": "测试替身也增加 seed、findById 和保存计数。"
+    },
+    {
+      "start": 463.509,
+      "end": 465.972,
+      "text": "生产代码仍保持基线。"
+    },
+    {
+      "start": 465.972,
+      "end": 467.509,
+      "text": "运行 Maven 测试后，"
+    },
+    {
+      "start": 467.509,
+      "end": 470.111,
+      "text": "构建在 test compile 阶段失败，"
+    },
+    {
+      "start": 470.111,
+      "end": 473.068,
+      "text": "实际出现十个编译错误：找不到 cancel 方法，"
+    },
+    {
+      "start": 473.068,
+      "end": 475.551,
+      "text": "找不到 CANCELLED 和 PAID，"
+    },
+    {
+      "start": 475.551,
+      "end": 478.153,
+      "text": "新的 Repository 方法也还不存在。"
+    },
+    {
+      "start": 478.153,
+      "end": 482.859,
+      "text": "这个红灯是有价值的，因为失败符号与任务契约逐项对应。"
+    },
+    {
+      "start": 482.859,
+      "end": 486.021,
+      "text": "若错误只是把 CANCELLED 拼错，"
+    },
+    {
+      "start": 486.021,
+      "end": 489.342,
+      "text": "或者测试本身无法启动，就不能证明需求缺失。"
+    },
+    {
+      "start": 489.342,
+      "end": 491.274,
+      "text": "我们保存独立失败节点，"
+    },
+    {
+      "start": 491.274,
+      "end": 495.665,
+      "text": "是为了证明测试确实有能力发现“生产代码还没实现”。"
+    },
+    {
+      "start": 495.665,
+      "end": 499.769,
+      "text": "如果测试和实现同时生成，最后只看一次绿色，"
+    },
+    {
+      "start": 499.769,
+      "end": 503.092,
+      "text": "你无法知道测试是不是照着实现复述。"
+    },
+    {
+      "start": 503.092,
+      "end": 507.859,
+      "text": "红到绿的变化，比最终目录里有多少测试更有说服力。"
+    },
+    {
+      "start": 507.859,
+      "end": 512.43,
+      "text": "现在编译器已经明确告诉 Agent 下一步需要补哪些公开"
+    },
+    {
+      "start": 512.43,
+      "end": 512.92,
+      "text": "契约。"
+    },
+    {
+      "start": 513.538,
+      "end": 517.139,
+      "text": "取消不是把 status 字段写成 CANCELLED。"
+    },
+    {
+      "start": 517.139,
+      "end": 519.186,
+      "text": "它有四种不同结果。"
+    },
+    {
+      "start": 519.186,
+      "end": 521.636,
+      "text": "CREATED 收到 cancel，"
+    },
+    {
+      "start": 521.636,
+      "end": 523.406,
+      "text": "产生 CANCELLED；"
+    },
+    {
+      "start": 523.406,
+      "end": 526.4,
+      "text": "CANCELLED 再次收到 cancel，"
+    },
+    {
+      "start": 526.4,
+      "end": 529.939,
+      "text": "保持原状态并返回成功；PAID 收到 cancel，"
+    },
+    {
+      "start": 529.939,
+      "end": 531.573,
+      "text": "抛出不能取消的业务冲突；"
+    },
+    {
+      "start": 531.573,
+      "end": 534.431,
+      "text": "未知 UUID 在查询阶段直接得到不存在。"
+    },
+    {
+      "start": 534.431,
+      "end": 538.272,
+      "text": "这个状态机同时决定 Domain、Service 和 W"
+    },
+    {
+      "start": 538.272,
+      "end": 539.37,
+      "text": "eb 三层测试。"
+    },
+    {
+      "start": 539.37,
+      "end": 541.674,
+      "text": "幂等也必须精确定义。"
+    },
+    {
+      "start": 541.674,
+      "end": 546.297,
+      "text": "这里不仅要求第二次请求仍然返回二百和 CANCELLED"
+    },
+    {
+      "start": 546.297,
+      "end": 548.279,
+      "text": "，还要求不发生额外保存。"
+    },
+    {
+      "start": 548.279,
+      "end": 551.247,
+      "text": "因为 Order 是不可变 record，"
+    },
+    {
+      "start": 551.247,
+      "end": 554.357,
+      "text": "第一次转换返回新对象，第二次返回 this，"
+    },
+    {
+      "start": 554.357,
+      "end": 556.76,
+      "text": "Service 可以据此短路保存。"
+    },
+    {
+      "start": 556.76,
+      "end": 560.99,
+      "text": "真实生产也可以使用显式 Transition Resul"
+    },
+    {
+      "start": 560.99,
+      "end": 562.652,
+      "text": "t，不必照抄对象身份；"
+    },
+    {
+      "start": 562.652,
+      "end": 565.522,
+      "text": "关键是把可观察结果和副作用都写进契约。"
+    },
+    {
+      "start": 565.522,
+      "end": 569.203,
+      "text": "四百零九只是 PAID 冲突的 HTTP 表达，"
+    },
+    {
+      "start": 569.203,
+      "end": 571.657,
+      "text": "四百零四只是查询失败的协议表达，"
+    },
+    {
+      "start": 571.657,
+      "end": 575.032,
+      "text": "领域对象不应该依赖 Spring 的状态码。"
+    },
+    {
+      "start": 575.642,
+      "end": 576.593,
+      "text": "有了状态机，"
+    },
+    {
+      "start": 576.593,
+      "end": 580.714,
+      "text": "Agent 的执行循环就不再是“一次生成完整答案”。"
+    },
+    {
+      "start": 580.714,
+      "end": 585.529,
+      "text": "先写能表达一个行为的失败测试，运行并确认失败原因；"
+    },
+    {
+      "start": 585.529,
+      "end": 590.729,
+      "text": "补满足当前缺口的最小实现；再次运行；所有行为变绿以后，"
+    },
+    {
+      "start": 590.729,
+      "end": 593.618,
+      "text": "再重构职责，同时保持测试通过。"
+    },
+    {
+      "start": 593.618,
+      "end": 596.287,
+      "text": "每个动作由上一轮确定性反馈驱动，"
+    },
+    {
+      "start": 596.287,
+      "end": 600.457,
+      "text": "模型不需要在一个长 Prompt 里猜完所有细节。"
+    },
+    {
+      "start": 600.457,
+      "end": 604.109,
+      "text": "聚焦测试和全量测试承担不同任务。"
+    },
+    {
+      "start": 604.109,
+      "end": 604.988,
+      "text": "开发过程中，"
+    },
+    {
+      "start": 604.988,
+      "end": 608.357,
+      "text": "Domain 和 Service 测试反馈快，"
+    },
+    {
+      "start": 608.357,
+      "end": 610.261,
+      "text": "适合反复运行；准备交付时，"
+    },
+    {
+      "start": 610.261,
+      "end": 614.363,
+      "text": "Maven 全量测试还会启动 Spring 对象图和 M"
+    },
+    {
+      "start": 614.363,
+      "end": 616.56,
+      "text": "ockMvc，保护旧创建路径。"
+    },
+    {
+      "start": 616.56,
+      "end": 620.67,
+      "text": "绿色也有边界：它只证明当前测试编码的性质，"
+    },
+    {
+      "start": 620.67,
+      "end": 623.802,
+      "text": "没有证明并发、数据库和生产安全。"
+    },
+    {
+      "start": 623.802,
+      "end": 625.598,
+      "text": "测试驱动不是一种仪式，"
+    },
+    {
+      "start": 625.598,
+      "end": 628.864,
+      "text": "更不是让 Agent 为了绿灯放宽断言。"
+    },
+    {
+      "start": 628.864,
+      "end": 633.208,
+      "text": "只要任务契约没有改变，失败首先要求修正实现，"
+    },
+    {
+      "start": 633.208,
+      "end": 635.775,
+      "text": "而不是删除测试或降低期望。"
+    },
+    {
+      "start": 636.402,
+      "end": 638.039,
+      "text": "取消用例只有一个 UUID，"
+    },
+    {
+      "start": 638.039,
+      "end": 641.312,
+      "text": "所以 Repository 必须增加 Optional "
+    },
+    {
+      "start": 641.312,
+      "end": 643.3,
+      "text": "Order 的 findById。"
+    },
+    {
+      "start": 643.3,
+      "end": 645.543,
+      "text": "Optional 明确表达不存在，"
+    },
+    {
+      "start": 645.543,
+      "end": 647.258,
+      "text": "不让 null 语义散落。"
+    },
+    {
+      "start": 647.258,
+      "end": 650.018,
+      "text": "Service 查询不到时抛应用异常；"
+    },
+    {
+      "start": 650.018,
+      "end": 653.068,
+      "text": "查询成功后调用 Order.cancel；"
+    },
+    {
+      "start": 653.068,
+      "end": 656.554,
+      "text": "如果 Domain 返回同一对象，说明已经取消，"
+    },
+    {
+      "start": 656.554,
+      "end": 658.442,
+      "text": "直接返回；如果返回新对象，"
+    },
+    {
+      "start": 658.442,
+      "end": 661.057,
+      "text": "再交给 Repository 保存。"
+    },
+    {
+      "start": 661.057,
+      "end": 664.235,
+      "text": "Controller 只把 Service 结果变成二百"
+    },
+    {
+      "start": 664.235,
+      "end": 664.575,
+      "text": "响应。"
+    },
+    {
+      "start": 664.575,
+      "end": 668.688,
+      "text": "这个流程让每层只有一种变化原因：Port 负责存取契约，"
+    },
+    {
+      "start": 668.688,
+      "end": 671.626,
+      "text": "Application 负责查询和编排，"
+    },
+    {
+      "start": 671.626,
+      "end": 675.151,
+      "text": "Domain 负责状态不变量，Web 负责协议。"
+    },
+    {
+      "start": 675.151,
+      "end": 676.971,
+      "text": "接口增加方法以后，"
+    },
+    {
+      "start": 676.971,
+      "end": 681.014,
+      "text": "编译器会迫使内存实现和测试替身一起更新，"
+    },
+    {
+      "start": 681.014,
+      "end": 682.834,
+      "text": "反而帮助发现遗漏。"
+    },
+    {
+      "start": 682.834,
+      "end": 687.217,
+      "text": "这里仍然有一个明确限制：查询和保存不是数据库事务，"
+    },
+    {
+      "start": 687.217,
+      "end": 690.898,
+      "text": "两个并发请求可能同时读取 CREATED。"
+    },
+    {
+      "start": 690.898,
+      "end": 694.505,
+      "text": "任务要求不增加数据库，所以我们记录限制，"
+    },
+    {
+      "start": 694.505,
+      "end": 697.932,
+      "text": "不用一把本地锁假装已经解决生产一致性。"
+    },
+    {
+      "start": 698.554,
+      "end": 702.045,
+      "text": "初次实现节点是九 e 四 a 三七九。"
+    },
+    {
+      "start": 702.045,
+      "end": 705.674,
+      "text": "Agent 把查询、不存在、CANCELLED 短路、P"
+    },
+    {
+      "start": 705.674,
+      "end": 709.302,
+      "text": "AID 冲突、构造新订单和保存全部放在 OrderSer"
+    },
+    {
+      "start": 709.302,
+      "end": 709.95,
+      "text": "vice。"
+    },
+    {
+      "start": 709.95,
+      "end": 712.695,
+      "text": "运行测试，十三个测试通过。"
+    },
+    {
+      "start": 712.695,
+      "end": 715.856,
+      "text": "从行为上看，它满足当前契约。"
+    },
+    {
+      "start": 715.856,
+      "end": 719.619,
+      "text": "如果工作到这里就停止，我们很容易宣布完成。"
+    },
+    {
+      "start": 719.619,
+      "end": 722.562,
+      "text": "但 Review 要问另一个问题："
+    },
+    {
+      "start": 722.562,
+      "end": 726.371,
+      "text": "取消条件究竟属于这个用例，还是属于订单自身？"
+    },
+    {
+      "start": 726.371,
+      "end": 730.826,
+      "text": "未来如果增加批处理、消息消费者或者另一个 Service"
+    },
+    {
+      "start": 730.826,
+      "end": 733.213,
+      "text": "，它们能不能绕过这段状态判断，"
+    },
+    {
+      "start": 733.213,
+      "end": 735.44,
+      "text": "直接把 PAID 订单改掉？"
+    },
+    {
+      "start": 735.44,
+      "end": 736.837,
+      "text": "答案是可以。"
+    },
+    {
+      "start": 736.837,
+      "end": 741.935,
+      "text": "测试通过只能说明行为成立，不能说明责任分配已经合理。"
+    },
+    {
+      "start": 741.935,
+      "end": 745.138,
+      "text": "这里不需要为了“领域驱动”引入复杂框架，"
+    },
+    {
+      "start": 745.138,
+      "end": 749.141,
+      "text": "只需要把仅依赖订单自身状态的规则放回 Order。"
+    },
+    {
+      "start": 749.141,
+      "end": 753.54,
+      "text": "跨聚合协调、权限和持久化仍留在应用层。"
+    },
+    {
+      "start": 753.54,
+      "end": 757.98,
+      "text": "这个例子展示了为什么绿色以后仍需要一个尝试反驳方案的 R"
+    },
+    {
+      "start": 757.98,
+      "end": 758.932,
+      "text": "eview。"
+    },
+    {
+      "start": 759.53,
+      "end": 763.871,
+      "text": "在新的审查上下文里，我们只给任务契约、基线和 Diff，"
+    },
+    {
+      "start": 763.871,
+      "end": 766.661,
+      "text": "让 Reviewer 重新构建问题。"
+    },
+    {
+      "start": 766.661,
+      "end": 772.376,
+      "text": "它关注状态是否由所有调用者共享、幂等是否检查副作用、异常"
+    },
+    {
+      "start": 772.376,
+      "end": 776.662,
+      "text": "层次是否反向依赖、接口演进是否漏掉实现者，"
+    },
+    {
+      "start": 776.662,
+      "end": 778.499,
+      "text": "而不是先挑变量名。"
+    },
+    {
+      "start": 778.499,
+      "end": 782.726,
+      "text": "审查结果把状态规则从 Service 移到 Order."
+    },
+    {
+      "start": 782.726,
+      "end": 785.595,
+      "text": "cancel，并新增三个直接领域测试。"
+    },
+    {
+      "start": 785.595,
+      "end": 788.671,
+      "text": "修正节点是零 d 三 a 零一九。"
+    },
+    {
+      "start": 788.671,
+      "end": 791.136,
+      "text": "此时 Service 只查询、调用和保存，"
+    },
+    {
+      "start": 791.136,
+      "end": 794.423,
+      "text": "Order 统一表达 CREATED、CANCELLED"
+    },
+    {
+      "start": 794.423,
+      "end": 795.362,
+      "text": " 与 PAID。"
+    },
+    {
+      "start": 795.362,
+      "end": 799.921,
+      "text": "全量测试从十三个增加到十六个，仍然全部通过。"
+    },
+    {
+      "start": 799.921,
+      "end": 802.24,
+      "text": "第二意见也不是自动正确，"
+    },
+    {
+      "start": 802.24,
+      "end": 806.685,
+      "text": "最终仍由代码所有者根据范围和风险决定是否接受。"
+    },
+    {
+      "start": 806.685,
+      "end": 808.971,
+      "text": "独立 Review 的目标，"
+    },
+    {
+      "start": 808.971,
+      "end": 811.583,
+      "text": "是主动寻找能推翻当前结论的反例，"
+    },
+    {
+      "start": 811.583,
+      "end": 815.828,
+      "text": "而不是生成一段“代码结构清晰、测试充分”的礼貌摘要。"
+    },
+    {
+      "start": 816.45,
+      "end": 819.525,
+      "text": "最终的 Order.cancel 只有三段判断。"
+    },
+    {
+      "start": 819.525,
+      "end": 823.269,
+      "text": "状态已经是 CANCELLED，返回当前对象，"
+    },
+    {
+      "start": 823.269,
+      "end": 825.223,
+      "text": "表达重复取消的幂等结果。"
+    },
+    {
+      "start": 825.223,
+      "end": 828.224,
+      "text": "状态不是 CREATED，也就是当前示例里的 PAID，"
+    },
+    {
+      "start": 828.224,
+      "end": 831.225,
+      "text": "抛出 OrderCannotBeCancelledExc"
+    },
+    {
+      "start": 831.225,
+      "end": 831.975,
+      "text": "eption。"
+    },
+    {
+      "start": 831.975,
+      "end": 836.067,
+      "text": "剩下的合法分支创建一个字段相同、状态变为 CANCELL"
+    },
+    {
+      "start": 836.067,
+      "end": 837.821,
+      "text": "ED 的新 Order。"
+    },
+    {
+      "start": 837.821,
+      "end": 841.776,
+      "text": "整个方法不认识 HTTP、不访问 Repository，"
+    },
+    {
+      "start": 841.776,
+      "end": 843.471,
+      "text": "也不依赖 Spring。"
+    },
+    {
+      "start": 843.471,
+      "end": 846.288,
+      "text": "这段代码短，但它的可信度来自上下文："
+    },
+    {
+      "start": 846.288,
+      "end": 849.888,
+      "text": "状态机先被任务契约定义，测试在实现前真实失败，"
+    },
+    {
+      "start": 849.888,
+      "end": 854.114,
+      "text": "Service 和 Domain 测试检查结果与保存，"
+    },
+    {
+      "start": 854.114,
+      "end": 856.148,
+      "text": "MockMvc 检查协议，"
+    },
+    {
+      "start": 856.148,
+      "end": 859.122,
+      "text": "Review 又把规则移动到正确责任。"
+    },
+    {
+      "start": 859.122,
+      "end": 863.315,
+      "text": "不要把最终九行代码孤立出来当作“最佳 Prompt 生成"
+    },
+    {
+      "start": 863.315,
+      "end": 863.914,
+      "text": "结果”。"
+    },
+    {
+      "start": 863.914,
+      "end": 867.413,
+      "text": "Brownfield 的质量不只在最终文本，"
+    },
+    {
+      "start": 867.413,
+      "end": 871.071,
+      "text": "更在它是怎样被事实、失败和审查逐步约束出来的。"
+    },
+    {
+      "start": 871.071,
+      "end": 872.762,
+      "text": "未来增加更多终态时，"
+    },
+    {
+      "start": 872.762,
+      "end": 876.144,
+      "text": "Domain 测试会直接暴露未处理分支。"
+    },
+    {
+      "start": 876.754,
+      "end": 880.32,
+      "text": "在 review correction 和 final "
+    },
+    {
+      "start": 880.32,
+      "end": 883.759,
+      "text": "节点运行 Maven 全量测试，实际结果是十六个测试，"
+    },
+    {
+      "start": 883.759,
+      "end": 887.071,
+      "text": "零失败、零错误、零跳过，BUILD SUCCESS。"
+    },
+    {
+      "start": 887.071,
+      "end": 888.981,
+      "text": "这里包含原来的八个回归测试，"
+    },
+    {
+      "start": 888.981,
+      "end": 892.801,
+      "text": "也包含 Domain、Application 和 Moc"
+    },
+    {
+      "start": 892.801,
+      "end": 894.302,
+      "text": "kMvc 的取消行为。"
+    },
+    {
+      "start": 894.302,
+      "end": 899.289,
+      "text": "工作树最终保持干净，代码和证据文档都进入 Git 节点。"
+    },
+    {
+      "start": 899.289,
+      "end": 901.52,
+      "text": "我们只能按这个结果声称："
+    },
+    {
+      "start": 901.52,
+      "end": 905.797,
+      "text": "当前本地代码在当前测试环境满足已经编码的行为。"
+    },
+    {
+      "start": 905.797,
+      "end": 908.056,
+      "text": "不能因为十六个测试通过，"
+    },
+    {
+      "start": 908.056,
+      "end": 912.01,
+      "text": "就说线上可用、并发安全或者所有客户端兼容。"
+    },
+    {
+      "start": 912.01,
+      "end": 914.73,
+      "text": "测试数量也不是价值本身。"
+    },
+    {
+      "start": 914.73,
+      "end": 917.905,
+      "text": "真正重要的是它们能否在错误实现下失败："
+    },
+    {
+      "start": 917.905,
+      "end": 920.078,
+      "text": "把 PAID 改成可取消，"
+    },
+    {
+      "start": 920.078,
+      "end": 924.423,
+      "text": "领域和 Service 测试会红；重复请求再次保存，"
+    },
+    {
+      "start": 924.423,
+      "end": 927.598,
+      "text": "计数断言会红；路由返回错误 JSON，"
+    },
+    {
+      "start": 927.598,
+      "end": 929.436,
+      "text": "MockMvc 会红。"
+    },
+    {
+      "start": 929.436,
+      "end": 934.265,
+      "text": "验证证据有层级，结论必须止于实际观察到的最高一层。"
+    },
+    {
+      "start": 934.874,
+      "end": 937.111,
+      "text": "MockMvc 通过之后，"
+    },
+    {
+      "start": 937.111,
+      "end": 940.553,
+      "text": "我们把应用真实启动在本地一八零八一端口，"
+    },
+    {
+      "start": 940.553,
+      "end": 942.446,
+      "text": "用网络请求走完整路径。"
+    },
+    {
+      "start": 942.446,
+      "end": 944.193,
+      "text": "创建订单实际返回二零一，"
+    },
+    {
+      "start": 944.193,
+      "end": 946.814,
+      "text": "Location 指向新 UUID，"
+    },
+    {
+      "start": 946.814,
+      "end": 948.561,
+      "text": "状态是 CREATED。"
+    },
+    {
+      "start": 948.561,
+      "end": 952.236,
+      "text": "第一次调用 cancel 返回二百和 CANCELLED"
+    },
+    {
+      "start": 952.236,
+      "end": 953.68,
+      "text": "；对同一地址再次调用，"
+    },
+    {
+      "start": 953.68,
+      "end": 956.042,
+      "text": "仍然返回二百和 CANCELLED；"
+    },
+    {
+      "start": 956.042,
+      "end": 958.011,
+      "text": "对随机不存在 UUID 请求，"
+    },
+    {
+      "start": 958.011,
+      "end": 961.686,
+      "text": "返回四百零四和稳定代码 ORDER NOT FOUND。"
+    },
+    {
+      "start": 961.686,
+      "end": 964.383,
+      "text": "完成后进程被正常停止。"
+    },
+    {
+      "start": 964.383,
+      "end": 968.145,
+      "text": "这比 MockMvc 多证明了一层：应用能够启动，"
+    },
+    {
+      "start": 968.145,
+      "end": 972.359,
+      "text": "真实网络栈、路由、序列化和内存 Repository 组"
+    },
+    {
+      "start": 972.359,
+      "end": 972.961,
+      "text": "合成立。"
+    },
+    {
+      "start": 972.961,
+      "end": 975.025,
+      "text": "它仍然不是部署验证，"
+    },
+    {
+      "start": 975.025,
+      "end": 979.566,
+      "text": "没有 TLS、网关、认证、数据库和并发流量。"
+    },
+    {
+      "start": 979.566,
+      "end": 982.934,
+      "text": "因为公开 API 没有把订单变成 PAID 的入口，"
+    },
+    {
+      "start": 982.934,
+      "end": 986.561,
+      "text": "PAID 拒绝由 Domain 和 Service 测试"
+    },
+    {
+      "start": 986.561,
+      "end": 989.799,
+      "text": "覆盖，但没有真实 PAID HTTP 端到端观察。"
+    },
+    {
+      "start": 989.799,
+      "end": 993.063,
+      "text": "把这项差异写出来，不是在削弱演示，"
+    },
+    {
+      "start": 993.063,
+      "end": 995.559,
+      "text": "而是在保持证据与声明一致。"
+    },
+    {
+      "start": 996.162,
+      "end": 1001.171,
+      "text": "最终 Review 从任务契约开始，先确认目标和非目标；"
+    },
+    {
+      "start": 1001.171,
+      "end": 1004.391,
+      "text": "再看 Diff 统计，寻找异常扩大；"
+    },
+    {
+      "start": 1004.391,
+      "end": 1007.433,
+      "text": "然后按状态机审核心业务和失败分支；"
+    },
+    {
+      "start": 1007.433,
+      "end": 1010.295,
+      "text": "接着检查测试有没有真实检测能力；"
+    },
+    {
+      "start": 1010.295,
+      "end": 1012.621,
+      "text": "最后才看安全、性能和风格。"
+    },
+    {
+      "start": 1012.621,
+      "end": 1016.917,
+      "text": "本例从 baseline 到 final 涉及十九个文件"
+    },
+    {
+      "start": 1016.917,
+      "end": 1020.599,
+      "text": "，新增内容大部分是测试和文档，生产修改仍然局部。"
+    },
+    {
+      "start": 1020.599,
+      "end": 1023.931,
+      "text": "统计不会自动判断设计，但它会提出问题："
+    },
+    {
+      "start": 1023.931,
+      "end": 1025.685,
+      "text": "为什么需要两个异常？"
+    },
+    {
+      "start": 1025.685,
+      "end": 1028.883,
+      "text": "Repository 新方法影响了哪些实现？"
+    },
+    {
+      "start": 1028.883,
+      "end": 1031.628,
+      "text": "Controller 有没有越过 Service？"
+    },
+    {
+      "start": 1031.628,
+      "end": 1034.435,
+      "text": "是否真的没有新增依赖和数据库？"
+    },
+    {
+      "start": 1034.435,
+      "end": 1038.724,
+      "text": "Reviewer 还要检查不存在是否变成四百零四，"
+    },
+    {
+      "start": 1038.724,
+      "end": 1043.185,
+      "text": "PAID 是否变成四百零九，重复取消是否无额外保存。"
+    },
+    {
+      "start": 1043.185,
+      "end": 1045.976,
+      "text": "若先花时间讨论变量名和空行，"
+    },
+    {
+      "start": 1045.976,
+      "end": 1049.165,
+      "text": "有限注意力就会被低风险问题消耗。"
+    },
+    {
+      "start": 1049.165,
+      "end": 1052.617,
+      "text": "AI Review 的优势是扩大搜索范围，"
+    },
+    {
+      "start": 1052.617,
+      "end": 1056.726,
+      "text": "它的评论仍然只是候选证据，不能自动批准自己的实现。"
+    },
+    {
+      "start": 1057.354,
+      "end": 1059.399,
+      "text": "现在把过程连起来。"
+    },
+    {
+      "start": 1059.399,
+      "end": 1063.579,
+      "text": "baseline，e 零八零一一三七，八个测试通过，"
+    },
+    {
+      "start": 1063.579,
+      "end": 1064.705,
+      "text": "证明起点稳定。"
+    },
+    {
+      "start": 1064.705,
+      "end": 1068.535,
+      "text": "failing tests，四三二八 c 一 f，"
+    },
+    {
+      "start": 1068.535,
+      "end": 1072.058,
+      "text": "测试编译出现十个缺失符号，证明新行为尚未实现。"
+    },
+    {
+      "start": 1072.058,
+      "end": 1074.956,
+      "text": "initial implementation，"
+    },
+    {
+      "start": 1074.956,
+      "end": 1077.477,
+      "text": "九 e 四 a 三七九，十三个测试通过，"
+    },
+    {
+      "start": 1077.477,
+      "end": 1078.737,
+      "text": "证明第一版行为成立。"
+    },
+    {
+      "start": 1078.737,
+      "end": 1080.952,
+      "text": "review correction，"
+    },
+    {
+      "start": 1080.952,
+      "end": 1084.028,
+      "text": "零 d 三 a 零一九，规则移动到 Domain，"
+    },
+    {
+      "start": 1084.028,
+      "end": 1085.012,
+      "text": "十六个测试通过。"
+    },
+    {
+      "start": 1085.012,
+      "end": 1087.861,
+      "text": "final，四八五八二 b b，"
+    },
+    {
+      "start": 1087.861,
+      "end": 1091.066,
+      "text": "记录真实 HTTP、风险和本地状态。"
+    },
+    {
+      "start": 1091.066,
+      "end": 1095.351,
+      "text": "这条链回答了“为什么可以相信”：测试曾经发现缺失，"
+    },
+    {
+      "start": 1095.351,
+      "end": 1098.779,
+      "text": "代码改变后同一行为变绿，旧行为仍受保护，"
+    },
+    {
+      "start": 1098.779,
+      "end": 1101.865,
+      "text": "结构问题被独立 Review 修正，"
+    },
+    {
+      "start": 1101.865,
+      "end": 1104.093,
+      "text": "用户路径又被真实进程观察。"
+    },
+    {
+      "start": 1104.093,
+      "end": 1109.546,
+      "text": "单个最终提交只能展示结果，不能证明测试不是事后装饰。"
+    },
+    {
+      "start": 1109.546,
+      "end": 1112.458,
+      "text": "团队在正式合并时可以压缩提交，"
+    },
+    {
+      "start": 1112.458,
+      "end": 1117.118,
+      "text": "但仍应保留 CI Run、测试报告或可追溯记录，"
+    },
+    {
+      "start": 1117.118,
+      "end": 1119.448,
+      "text": "让第三方能复查关键转折。"
+    },
+    {
+      "start": 1120.058,
+      "end": 1123.218,
+      "text": "到这里，我们完成的是本地交付。"
+    },
+    {
+      "start": 1123.218,
+      "end": 1127.79,
+      "text": "已验证的包括源码 Diff、十六个测试、真实 HTTP "
+    },
+    {
+      "start": 1127.79,
+      "end": 1130.24,
+      "text": "主要路径和五个 Git 节点。"
+    },
+    {
+      "start": 1130.24,
+      "end": 1135.024,
+      "text": "没有发生的包括创建远程仓库、提交 Pull Reques"
+    },
+    {
+      "start": 1135.024,
+      "end": 1139.125,
+      "text": "t、运行远程 CI、部署测试环境和处理生产流量。"
+    },
+    {
+      "start": 1139.125,
+      "end": 1141.885,
+      "text": "所以文档只能写“本地 PR 草稿”，"
+    },
+    {
+      "start": 1141.885,
+      "end": 1145.412,
+      "text": "不能写“PR 已创建”，更不能写“生产可用”。"
+    },
+    {
+      "start": 1145.412,
+      "end": 1148.096,
+      "text": "外部副作用需要独立授权。"
+    },
+    {
+      "start": 1148.096,
+      "end": 1153.166,
+      "text": "一个代码任务不会自动授权 Agent 推送仓库、发消息、"
+    },
+    {
+      "start": 1153.166,
+      "end": 1154.615,
+      "text": "部署或删除资源。"
+    },
+    {
+      "start": 1154.615,
+      "end": 1156.626,
+      "text": "即使用户未来授权发布，"
+    },
+    {
+      "start": 1156.626,
+      "end": 1161.747,
+      "text": "也要增加远程 CI、身份与 Secret、数据库并发、可"
+    },
+    {
+      "start": 1161.747,
+      "end": 1163.758,
+      "text": "观测、灰度和回滚证据。"
+    },
+    {
+      "start": 1163.758,
+      "end": 1167.042,
+      "text": "Agent 的能力可以委托，责任不会转移。"
+    },
+    {
+      "start": 1167.042,
+      "end": 1171.288,
+      "text": "工具产生确定性记录，Reviewer 检查业务与风险，"
+    },
+    {
+      "start": 1171.288,
+      "end": 1174.591,
+      "text": "Owner 批准交付，组织定义权限和审计。"
+    },
+    {
+      "start": 1174.591,
+      "end": 1175.457,
+      "text": "状态写清楚，"
+    },
+    {
+      "start": 1175.457,
+      "end": 1179.498,
+      "text": "是 Agentic Engineering 最容易被忽略"
+    },
+    {
+      "start": 1179.498,
+      "end": 1181.086,
+      "text": "、也最重要的诚实边界。"
+    },
+    {
+      "start": 1181.706,
+      "end": 1184.401,
+      "text": "最后回看这项任务的完成定义。"
+    },
+    {
+      "start": 1184.401,
+      "end": 1185.16,
+      "text": "行为上，"
+    },
+    {
+      "start": 1185.16,
+      "end": 1190.092,
+      "text": "首次取消、重复幂等、PAID 冲突和不存在都被表达；"
+    },
+    {
+      "start": 1190.092,
+      "end": 1194.265,
+      "text": "范围上，没有数据库、支付和无关依赖；测试上，"
+    },
+    {
+      "start": 1194.265,
+      "end": 1199.197,
+      "text": "红灯真实存在，新旧十六个测试全部通过；安全与风险上，"
+    },
+    {
+      "start": 1199.197,
+      "end": 1203.181,
+      "text": "并发、认证和持久化限制没有被隐藏；文档上，"
+    },
+    {
+      "start": 1203.181,
+      "end": 1207.544,
+      "text": "任务、计划、PR 草稿和验证记录一致；状态上，"
+    },
+    {
+      "start": 1207.544,
+      "end": 1210.579,
+      "text": "明确写着 local only。"
+    },
+    {
+      "start": 1210.579,
+      "end": 1214.975,
+      "text": "这就是 Codex 从需求走到可验证交付的完整路径："
+    },
+    {
+      "start": 1214.975,
+      "end": 1219.371,
+      "text": "先把任务写成可执行合同，再用最小上下文理解真实仓库；"
+    },
+    {
+      "start": 1219.371,
+      "end": 1223.598,
+      "text": "先让测试证明行为缺失，再让 Agent 小步实现；"
+    },
+    {
+      "start": 1223.598,
+      "end": 1227.149,
+      "text": "绿色以后仍用独立 Review 质疑责任；"
+    },
+    {
+      "start": 1227.149,
+      "end": 1231.883,
+      "text": "最后用测试、HTTP、Diff 和 Git 建立证据链，"
+    },
+    {
+      "start": 1231.883,
+      "end": 1234.588,
+      "text": "并把没有验证的事情留在边界之外。"
+    },
+    {
+      "start": 1234.588,
+      "end": 1239.061,
+      "text": "最值得学习的不是哪一句 Prompt，而是这套控制循环。"
+    },
+    {
+      "start": 1239.061,
+      "end": 1242.162,
+      "text": "Agent 停止生成只是一个事件，"
+    },
+    {
+      "start": 1242.162,
+      "end": 1247.088,
+      "text": "证据满足、风险可接受、责任人批准，工程任务才真正完成。"
+    }
+  ],
+  "duration": 1247.128,
+  "audio": "assets/audio/narration.wav"
+}

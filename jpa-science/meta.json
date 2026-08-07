@@ -1,0 +1,7 @@
+{
+  "id": "jpa-science",
+  "name": "JPA 为什么改个对象就能自动更新数据库？",
+  "createdAt": "2026-07-16T00:00:00+08:00",
+  "specBaseline": "Jakarta Persistence 3.2",
+  "providerBaseline": "Hibernate ORM 7.1"
+}

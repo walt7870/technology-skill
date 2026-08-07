@@ -1,0 +1,1 @@
+事务拦截器的 invoke 先确定真实目标类。然后进入 invokeWithinTransaction。同步路径先读取事务属性，并选择事务管理器。接着 createTransactionIfNecessary 取得事务。之后 proceedWithInvocation 继续 AOP 链，通常最终进入业务方法。抛出异常时先完成异常事务，再原样抛出。finally 清理 TransactionInfo。正常返回后才调用 commitTransactionAfterReturning。

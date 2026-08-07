@@ -1,0 +1,1 @@
+现在可以把 run 收成一条可验证的主链。先创建 Startup 和 BootstrapContext，再通知 starting。随后准备 Environment，创建并装配 ApplicationContext，然后执行 refresh。最后发布 started，运行 Runner，再发布 ready。下一步深入 RunListeners 和事件机制，就能解释 Boot 为什么能在正式容器创建前后持续开放扩展点。

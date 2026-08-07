@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="#287E79" stroke-width="1" opacity="0.12"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#B84A3A"/></marker>
+    <marker id="arrowInk" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#172126"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="#F2F0EA"/>
+  <rect x="250" width="1350" height="900" fill="url(#grid)"/>
+  <rect width="250" height="900" fill="#172126"/>
+  <rect x="0" y="0" width="9" height="900" fill="#287E79"/>
+  <rect x="28" y="48" width="17" height="17" fill="#B84A3A" transform="rotate(45 36.5 56.5)"/>
+  <text x="62" y="64" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" letter-spacing="0"><tspan x="62" dy="0">AI CODING / 工程</tspan></text>
+  <text x="36" y="130" text-anchor="start" fill="#9EC8C4" font-family="SF Mono, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">第 09 篇</tspan></text>
+  <text x="36" y="172" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">实战探索</tspan></text>
+  <rect x="28" y="214" width="194" height="3" fill="#E7B64D"/>
+  <text x="36" y="790" text-anchor="start" fill="#E7B64D" font-family="SF Mono, Menlo, monospace" font-size="56" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">04</tspan></text>
+  <text x="112" y="788" text-anchor="start" fill="#AAB8B9" font-family="SF Mono, Menlo, monospace" font-size="20" font-weight="700" letter-spacing="0"><tspan x="112" dy="0">/ 11</tspan></text>
+  <text x="1540" y="175" text-anchor="end" fill="#287E79" opacity="0.13" font-family="SF Mono, Menlo, monospace" font-size="88" font-weight="900" letter-spacing="0"><tspan x="1540" dy="0">EXPLORE FIRST</tspan></text>
+  <text x="315" y="58" text-anchor="start" fill="#287E79" font-family="SF Mono, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="0"><tspan x="315" dy="0">TIMELINE</tspan></text>
+  <text x="315" y="112" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="44" font-weight="700" letter-spacing="0"><tspan x="315" dy="0">Git 节点保存实验过程</tspan></text>
+  
+  <rect x="295" y="200" width="1265" height="545" rx="10" fill="#F9F8F3" stroke="#91A39F" stroke-width="2"/>
+  <line x1="375" y1="445" x2="1480" y2="445" stroke="#172126" stroke-width="5"/><circle cx="375" cy="445" r="18" fill="#287E79" stroke="#172126" stroke-width="4"/><text x="375" y="375" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="375" dy="0">baseline</tspan></text><text x="375" y="507" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="500" letter-spacing="0"><tspan x="375" dy="0">现有行为</tspan></text><circle cx="651.25" cy="445" r="18" fill="#287E79" stroke="#172126" stroke-width="4"/><text x="651.25" y="330" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="651.25" dy="0">failing-tests</tspan></text><text x="651.25" y="552" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="500" letter-spacing="0"><tspan x="651.25" dy="0">新需求证据</tspan></text><circle cx="927.5" cy="445" r="18" fill="#287E79" stroke="#172126" stroke-width="4"/><text x="927.5" y="375" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="927.5" dy="0">initial</tspan></text><text x="927.5" y="507" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="500" letter-spacing="0"><tspan x="927.5" dy="0">第一次实现</tspan></text><circle cx="1203.75" cy="445" r="18" fill="#287E79" stroke="#172126" stroke-width="4"/><text x="1203.75" y="330" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="1203.75" dy="0">review-fix</tspan></text><text x="1203.75" y="552" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="500" letter-spacing="0"><tspan x="1203.75" dy="0">结构纠正</tspan></text><circle cx="1480" cy="445" r="18" fill="#E7B64D" stroke="#172126" stroke-width="4"/><text x="1480" y="375" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="1480" dy="0">final</tspan></text><text x="1480" y="507" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="500" letter-spacing="0"><tspan x="1480" dy="0">文档与验证</tspan></text>
+  <rect x="295" y="772" width="1265" height="86" rx="6" fill="#172126"/>
+  <circle cx="332" cy="815" r="8" fill="#E7B64D"/>
+  <text x="356" y="823" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="650" letter-spacing="0"><tspan x="356" dy="0">可复现节点让文章和视频引用同一事实。</tspan></text>
+  <text x="1540" y="46" text-anchor="end" fill="#5D706E" font-family="SF Mono, Menlo, monospace" font-size="15">1600 × 900 · STRUCTURE FIGURE</text>
+</svg>

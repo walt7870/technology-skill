@@ -1,0 +1,1 @@
+事务 Advisor 的 Pointcut 会询问 TransactionAttributeSource。它结合当前方法和最具体目标类查找事务属性。只要类中存在可匹配的事务方法，Advisor 就能进入当前 Bean 的候选增强集合。没有事务属性的方法不会凭空获得事务语义。Bean 若没有任何适用 Advisor，也不会仅仅因为项目启用了事务管理就被统一包装成代理。

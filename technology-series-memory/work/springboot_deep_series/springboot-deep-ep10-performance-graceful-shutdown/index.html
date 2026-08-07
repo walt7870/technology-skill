@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #111712; color: #f5f1e8; font-family: sans-serif; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #111712; }
+.grid { position: absolute; inset: 0; opacity: .18; background-image: linear-gradient(rgba(245,241,232,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(245,241,232,.08) 1px, transparent 1px); background-size: 96px 96px; }
+.wash { position: absolute; width: 820px; height: 820px; border-radius: 50%; filter: blur(105px); opacity: .20; }
+.wash.spring { left: -270px; bottom: -260px; background: #6DB33F; }
+.wash.gold { right: -280px; top: -300px; background: #D6A64F; }
+.wash.blue { right: 260px; bottom: -420px; background: #587B95; opacity: .12; }
+.meta { position: absolute; left: 72px; right: 72px; top: 48px; height: 54px; display: flex; justify-content: space-between; align-items: center; z-index: 30; color: #bfb8aa; font-size: 23px; }
+.meta b { color: #f5f1e8; font-weight: 900; }
+.scene { position: absolute; inset: 0; padding: 136px 80px 76px; opacity: 0; filter: blur(14px); }
+#s1 { opacity: 1; filter: blur(0); }
+.scene-content { width: 100%; height: 100%; display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: stretch; }
+.copy { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.eyebrow { color: #D6A64F; font-size: 26px; font-weight: 900; letter-spacing: 0; }
+h1 { margin: 0; max-width: 820px; font-size: 70px; line-height: 1.10; letter-spacing: 0; font-weight: 900; }
+.lead { margin: 0; max-width: 820px; color: #ded7ca; font-size: 29px; line-height: 1.48; font-weight: 360; }
+.stage { position: relative; min-height: 760px; padding: 52px; background: rgba(25,34,29,.82); border: 3px solid rgba(245,241,232,.14); overflow: hidden; }
+.stage::after { content: ""; position: absolute; inset: 20px; border: 1px solid rgba(245,241,232,.08); pointer-events: none; }
+.viz { position: relative; z-index: 2; width: 100%; height: 100%; min-height: 632px; display: flex; align-items: center; justify-content: center; }
+.flow { gap: 14px; }
+.node { min-width: 145px; max-width: 230px; min-height: 86px; padding: 14px 15px; background: #212c25; border: 2px solid rgba(245,241,232,.17); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px; text-align: center; font-size: 20px; line-height: 1.22; font-weight: 850; overflow-wrap: anywhere; }
+.node > span:first-child { white-space: normal; overflow-wrap: anywhere; }
+.node .sub { color: #beb7a8; font-size: 18px; font-weight: 720; }
+.green { border-color: rgba(109,179,63,.78); }
+.gold { border-color: rgba(214,166,79,.78); }
+.blue { border-color: rgba(88,123,149,.84); }
+.red { border-color: rgba(219,91,71,.82); }
+.arrow { flex: 0 0 36px; height: 4px; background: #6DB33F; position: relative; }
+.arrow::after { content: ""; position: absolute; right: -2px; top: -8px; border-left: 15px solid #6DB33F; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+.grid-viz { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-content: center; }
+.grid-viz.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card { min-height: 138px; padding: 21px 22px; background: #212c25; border: 2px solid rgba(245,241,232,.16); display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.card strong { color: #74C04A; font-size: 26px; line-height: 1.18; overflow-wrap: anywhere; }
+.card span { color: #ded7ca; font-size: 22px; line-height: 1.34; }
+.layers { flex-direction: column; gap: 15px; align-items: stretch; padding: 34px 70px; }
+.layer { min-height: 76px; padding: 15px 20px; display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: center; background: #212c25; border: 2px solid rgba(245,241,232,.16); }
+.layer strong { color: #D6A64F; font-size: 23px; line-height: 1.15; overflow-wrap: anywhere; }
+.layer span { color: #ded7ca; font-size: 22px; line-height: 1.33; }
+.compare { flex-direction: column; gap: 15px; align-items: stretch; padding: 24px 44px; }
+.compare-head, .compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.compare-head div { height: 58px; display: flex; align-items: center; justify-content: center; background: #D6A64F; color: #111712; font-size: 25px; font-weight: 900; }
+.compare-cell { min-height: 76px; padding: 16px 18px; display: flex; align-items: center; justify-content: center; text-align: center; background: #212c25; border: 2px solid rgba(245,241,232,.16); color: #ded7ca; font-size: 22px; line-height: 1.32; }
+.code-viz { flex-direction: column; align-items: stretch; gap: 16px; padding: 32px 54px; }
+.code-line { min-height: 58px; padding: 14px 18px; background: #101812; border-left: 6px solid #6DB33F; color: #ded7ca; font-size: 22px; line-height: 1.28; display: flex; align-items: center; }
+.code-line b { color: #D6A64F; margin-right: 14px; font-weight: 900; }
+audio { display: none; }
+</style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="276" data-width="1920" data-height="1080">
+    <div class="grid"></div><div class="wash spring"></div><div class="wash gold"></div><div class="wash blue"></div>
+    <div class="meta mono"><span><b>Spring Boot 深入原理 / 第10集</b> 启动优化、运行性能与优雅停机</span><span>生命周期里的成本控制</span></div>
+    <audio id="narration" data-start="0" data-duration="276" data-track-index="0" src="assets/narration.wav" data-volume="1"></audio>
+    <section id="s1" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">视角</div>
+      <h1>性能覆盖完整生命周期</h1>
+      <p class="lead">启动、运行、发布、关闭都影响工程质量。</p>
+    </div>
+    <div class="stage"><div class="viz flow"><div class="node green"><span>启动</span></div><div class="arrow"></div><div class="node gold"><span>预热</span></div><div class="arrow"></div><div class="node blue"><span>运行</span></div><div class="arrow"></div><div class="node red"><span>发布</span></div><div class="arrow"></div><div class="node green"><span>停机</span></div></div></div>
+  </div>
+</section>
+<section id="s2" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">启动</div>
+      <h1>启动慢要拆成本来源</h1>
+      <p class="lead">扫描、条件判断、Bean 初始化和外部连接都可能拖慢启动。</p>
+    </div>
+    <div class="stage"><div class="viz grid-viz"><div class="card"><strong>类路径扫描</strong><span>发现组件</span></div><div class="card"><strong>自动配置</strong><span>条件判断</span></div><div class="card"><strong>Bean 初始化</strong><span>创建对象</span></div><div class="card"><strong>外部连接</strong><span>依赖握手</span></div></div></div>
+  </div>
+</section>
+<section id="s3" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">懒加载</div>
+      <h1>Lazy 不是免费优化</h1>
+      <p class="lead">它把创建成本推迟，也可能把错误推迟到首个请求。</p>
+    </div>
+    <div class="stage"><div class="viz compare"><div class="compare-head"><div>Lazy</div><div>取舍</div></div><div class="compare-row"><div class="compare-cell">收益</div><div class="compare-cell">启动更快</div></div><div class="compare-row"><div class="compare-cell">风险</div><div class="compare-cell">运行期暴露错误</div></div><div class="compare-row"><div class="compare-cell">适合</div><div class="compare-cell">非关键 Bean</div></div><div class="compare-row"><div class="compare-cell">谨慎</div><div class="compare-cell">核心链路</div></div></div></div>
+  </div>
+</section>
+<section id="s4" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">AOT</div>
+      <h1>AOT 减少运行时推断</h1>
+      <p class="lead">构建期提前处理反射和配置，降低启动与内存成本。</p>
+    </div>
+    <div class="stage"><div class="viz layers"><div class="layer"><strong>AOT Processing</strong><span>构建期分析</span></div><div class="layer"><strong>Runtime Hints</strong><span>反射提示</span></div><div class="layer"><strong>Native Image</strong><span>原生镜像</span></div><div class="layer"><strong>Tradeoff</strong><span>构建复杂度</span></div></div></div>
+  </div>
+</section>
+<section id="s5" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">吞吐</div>
+      <h1>并发能力由瓶颈资源决定</h1>
+      <p class="lead">入口线程、数据库连接、下游连接和队列要一起看。</p>
+    </div>
+    <div class="stage"><div class="viz grid-viz"><div class="card"><strong>Tomcat 线程</strong><span>入口上限</span></div><div class="card"><strong>DB 连接池</strong><span>数据并发</span></div><div class="card"><strong>HTTP Pool</strong><span>下游并发</span></div><div class="card"><strong>队列</strong><span>堆积边界</span></div></div></div>
+  </div>
+</section>
+<section id="s6" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">估算</div>
+      <h1>线程数不等于吞吐量</h1>
+      <p class="lead">接口耗时越长，同样线程数能处理的请求越少。</p>
+    </div>
+    <div class="stage"><div class="viz code-viz"><div class="code-line"><b>Little's Law</b><span>并发约等于吞吐乘耗时</span></div><div class="code-line"><b>慢请求</b><span>占住工作线程</span></div><div class="code-line"><b>超时</b><span>释放等待资源</span></div><div class="code-line"><b>限流</b><span>保护瓶颈</span></div></div></div>
+  </div>
+</section>
+<section id="s7" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">隔离</div>
+      <h1>故障要被限制在局部</h1>
+      <p class="lead">线程池隔离、连接池隔离和超时能防止扩散。</p>
+    </div>
+    <div class="stage"><div class="viz grid-viz"><div class="card"><strong>Timeout</strong><span>避免无限等待</span></div><div class="card"><strong>Bulkhead</strong><span>舱壁隔离</span></div><div class="card"><strong>Rate Limit</strong><span>限制入口</span></div><div class="card"><strong>Circuit Breaker</strong><span>快速失败</span></div></div></div>
+  </div>
+</section>
+<section id="s8" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">停机</div>
+      <h1>优雅停机先摘流量</h1>
+      <p class="lead">停止接新请求，等待处理中请求，再释放资源。</p>
+    </div>
+    <div class="stage"><div class="viz flow"><div class="node green"><span>收到信号</span></div><div class="arrow"></div><div class="node gold"><span>摘除流量</span></div><div class="arrow"></div><div class="node blue"><span>等待请求</span></div><div class="arrow"></div><div class="node red"><span>关闭上下文</span></div><div class="arrow"></div><div class="node green"><span>释放资源</span></div></div></div>
+  </div>
+</section>
+<section id="s9" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">容器</div>
+      <h1>K8s 需要配合探针</h1>
+      <p class="lead">readiness、preStop 和终止宽限时间要和应用关闭逻辑匹配。</p>
+    </div>
+    <div class="stage"><div class="viz grid-viz"><div class="card"><strong>readiness</strong><span>停止接流量</span></div><div class="card"><strong>preStop</strong><span>提前通知</span></div><div class="card"><strong>grace period</strong><span>等待收束</span></div><div class="card"><strong>rollout</strong><span>滚动发布</span></div></div></div>
+  </div>
+</section>
+<section id="s10" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">总结</div>
+      <h1>优化是成本控制，不是乱调参</h1>
+      <p class="lead">找到瓶颈、设置边界、平滑关闭，才是可持续性能。</p>
+    </div>
+    <div class="stage"><div class="viz flow"><div class="node green"><span>定位</span></div><div class="arrow"></div><div class="node gold"><span>调参</span></div><div class="arrow"></div><div class="node blue"><span>隔离</span></div><div class="arrow"></div><div class="node red"><span>观测</span></div><div class="arrow"></div><div class="node green"><span>收束</span></div></div></div>
+  </div>
+</section>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const scenes = ["#s1","#s2","#s3","#s4","#s5","#s6","#s7","#s8","#s9","#s10"];
+    const starts = [0,27.6,55.2,82.80000000000001,110.4,138,165.60000000000002,193.20000000000002,220.8,248.4];
+    const dur = 276;
+    tl.to(".grid", { x: -110, y: 110, duration: 24, ease: "none", repeat: 18, yoyo: true }, 0);
+    tl.to(".wash.spring", { scale: 1.10, x: 58, y: -34, duration: 10, ease: "sine.inOut", repeat: 42, yoyo: true }, 0);
+    tl.to(".wash.gold", { scale: 1.07, x: -54, y: 44, duration: 12, ease: "sine.inOut", repeat: 35, yoyo: true }, 0);
+    tl.to(".wash.blue", { scale: 1.06, x: -42, y: -36, duration: 14, ease: "sine.inOut", repeat: 30, yoyo: true }, 0);
+    function safeFromTo(selector, fromVars, toVars, at) {
+      const targets = gsap.utils.toArray(selector);
+      if (targets.length) tl.fromTo(targets, fromVars, toVars, at);
+    }
+    function enter(sel, t) {
+      safeFromTo(sel + " .eyebrow", { x: -54, opacity: 0 }, { x: 0, opacity: 1, duration: .46, ease: "expo.out" }, t + .18);
+      safeFromTo(sel + " h1", { y: 66, opacity: 0, scale: .97 }, { y: 0, opacity: 1, scale: 1, duration: .76, ease: "power3.out" }, t + .30);
+      safeFromTo(sel + " .lead", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .64, ease: "power2.out" }, t + .62);
+      safeFromTo(sel + " .stage", { x: 82, opacity: 0, scale: .985 }, { x: 0, opacity: 1, scale: 1, duration: .84, ease: "back.out(1.10)" }, t + .34);
+      safeFromTo(sel + " .node, " + sel + " .card, " + sel + " .compare-head, " + sel + " .compare-row, " + sel + " .layer, " + sel + " .code-line", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .52, ease: "power4.out", stagger: .052 }, t + .90);
+      safeFromTo(sel + " .arrow", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: .56, ease: "circ.out", stagger: .055 }, t + 1.02);
+    }
+    starts.forEach((t, i) => enter(scenes[i], t));
+    for (let i = 0; i < scenes.length - 1; i++) {
+      const t = starts[i + 1] - .62;
+      tl.to(scenes[i], { opacity: 0, filter: "blur(14px)", duration: .62, ease: "power2.inOut" }, t);
+      tl.to(scenes[i + 1], { opacity: 1, filter: "blur(0px)", duration: .62, ease: "power2.inOut" }, t);
+    }
+    tl.to(scenes[scenes.length - 1], { opacity: 0, filter: "blur(10px)", duration: 1, ease: "sine.inOut" }, dur - 1);
+    window.__timelines["main"] = tl;
+  </script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+DispatcherServlet 先按正序执行执行链中的 preHandle。任何一个返回 false，主线立即停止，并对已经成功通过的拦截器触发完成回调。全部通过后，getHandlerAdapter 遍历适配器，选择支持当前 Handler 的实现。HandlerMethod 通常由 RequestMappingHandlerAdapter 处理。适配器让 DispatcherServlet 无需知道注解方法究竟怎样准备参数和处理返回值。

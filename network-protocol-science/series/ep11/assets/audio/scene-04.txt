@@ -1,0 +1,1 @@
+Traceroute 从较小 TTL 开始发送探测。第一台路由器让 TTL 到期并返回自己的地址。随后递增 TTL，逐步观察更远节点。Linux 传统实现常用 UDP 高端口，Windows 常用 ICMP，也可以使用 TCP SYN。不同模式可能穿过不同防火墙策略。

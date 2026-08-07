@@ -1,0 +1,1 @@
+QUIC 仍保证单条 Stream 内有序可靠，但不要求所有 Stream 共用一个全局交付顺序。某个 STREAM Frame 丢失后，只阻塞依赖该 Offset 的 Stream。其他 Stream 的完整数据可以先交给 HTTP/3。共享的拥塞控制仍可能降低整个连接发送速度，因此它不是完全互不影响。

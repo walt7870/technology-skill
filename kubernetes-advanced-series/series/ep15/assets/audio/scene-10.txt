@@ -1,0 +1,1 @@
+部署多个 Operator 副本时，Leader Election 通常保证同一组控制器只有一个活跃实例，其余实例等待租约，在进程或节点故障后接管。它提高进程可用性，却不会让同一个对象被更多 Worker 安全地并发处理；水平扩展收益取决于对象数量、队列分片和外部依赖。完整流程是：API 对象变化进入 Cache，Watch 映射对象键，WorkQueue 去重限速，Worker 调用 Reconcile，Client 写回子资源和 Status，新的变化再次触发观察。源码系列后续再展开 Builder、Controller 与队列的函数调用链。

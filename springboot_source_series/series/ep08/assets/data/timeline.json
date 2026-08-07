@@ -1,0 +1,970 @@
+{
+  "episode": {
+    "id": "ep08",
+    "number": 8,
+    "title": "refresh 十三个关键动作总览",
+    "subtitle": "看懂定义、处理器、基础设施与单例怎样被串成可用容器",
+    "coverTitle": "refresh 怎样把定义变成可用容器",
+    "coverSubtitle": "十三个关键动作总览"
+  },
+  "sourceBaseline": {
+    "springBoot": "4.1.0",
+    "springFramework": "7.0.8",
+    "java": "25"
+  },
+  "scenes": [
+    {
+      "kicker": "一次调用，容器状态彻底改变",
+      "heading": "refresh 进入前还只有定义，返回后为什么已经能取得 Bean 并处理事件",
+      "summary": "真正让 ApplicationContext 从配置档案走向运行状态的，是一条有严格先后关系的编排链",
+      "visual": {
+        "type": "layers",
+        "layers": [
+          [
+            "before refresh",
+            "BeanDefinition · Environment · early objects"
+          ],
+          [
+            "after refresh",
+            "processed definitions · singleton Beans · events · lifecycle"
+          ]
+        ],
+        "active": 1
+      },
+      "text": "上一集结束时，容器已经登记主配置类和基础设施 BeanDefinition，却还没有创建完整的业务对象。进入 refresh 之后，配置类会被解析，后处理器会进入工厂，非懒加载单例会被创建，事件与生命周期设施也会就位。等 refresh 正常返回，ApplicationContext 才真正进入活动状态。这个变化不是一个巨大方法一次完成，而是多个阶段按严格顺序协作。顺序一旦颠倒，后处理器就来不及参与 Bean 创建，监听器也接不到完整事件。",
+      "index": 0,
+      "start": 0,
+      "end": 43.56,
+      "duration": 43.56
+    },
+    {
+      "kicker": "先建立全局地图",
+      "heading": "源码有十二个模板方法，再加最外层启动锁，组成十三个关键动作",
+      "summary": "准备边界、增强工厂、建立基础设施、创建单例与完成刷新，是五类不同职责",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "进入与准备",
+            "01 lock",
+            "02 prepare context",
+            "03 obtain factory"
+          ],
+          [
+            "增强工厂",
+            "04 prepare",
+            "05 subclass hook",
+            "06-07 processors"
+          ],
+          [
+            "基础设施",
+            "08 message",
+            "09 events",
+            "10-11 web/listeners"
+          ],
+          [
+            "完成",
+            "12 singletons",
+            "13 finish"
+          ]
+        ],
+        "active": 0
+      },
+      "text": "先看完整地图。Spring Framework 七点零点八的 refresh 正常路径，直接调用十二个具名模板方法。这里为了看清并发边界，把最外层启动关闭锁单独算作第一个关键动作。再接十二个模板方法，共十三个关键动作。这是便于理解的讲解编号，不是框架公开的官方编号。它们可以分成五类职责。先进入刷新边界，准备 Context 和 BeanFactory，再执行两类后处理器。随后建立消息与事件等基础设施，最后创建单例并发布刷新完成事件。",
+      "index": 1,
+      "start": 43.78,
+      "end": 88.732,
+      "duration": 44.952
+    },
+    {
+      "kicker": "动作一到三",
+      "heading": "先锁住刷新边界，再校验 Context，最后取得内部 BeanFactory",
+      "summary": "同一个上下文不能同时刷新和关闭，环境与早期事件也必须先进入确定状态",
+      "visual": {
+        "type": "code",
+        "title": "AbstractApplicationContext.refresh",
+        "lines": [
+          "startupShutdownLock.lock();",
+          "prepareRefresh();",
+          "beanFactory = obtainFreshBeanFactory();",
+          "prepareBeanFactory(beanFactory);"
+        ],
+        "active": 1
+      },
+      "text": "第一个动作是取得 startupShutdownLock，并记录当前刷新线程。这样，同一个上下文的 refresh 和 close 不会并发破坏状态。第二个动作 prepareRefresh 会记录启动时间，把 active 设为真，初始化属性源，并校验所有必需配置是否可解析。它还保存早期监听器，并打开 earlyApplicationEvents 容器，让事件在广播器尚未就位时可以暂存。第三个动作是 obtainFreshBeanFactory。它调用子类的 refreshBeanFactory，再返回当前 BeanFactory。至此，刷新有了稳定边界和内部工厂。",
+      "index": 2,
+      "start": 88.952,
+      "end": 134.744,
+      "duration": 45.792
+    },
+    {
+      "kicker": "动作四到七",
+      "heading": "先给 BeanFactory 装基础能力，再让两类后处理器按顺序接管",
+      "summary": "工厂级处理器改定义，Bean 级处理器拦截对象创建，两者不能交换次序",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "prepare factory",
+          "subclass hook",
+          "factory processors",
+          "register BPP",
+          "ready to create"
+        ],
+        "active": 2
+      },
+      "text": "第四个动作 prepareBeanFactory，为工厂设置 ClassLoader、表达式解析器和资源编辑器。它直接加入 ApplicationContextAwareProcessor。它还登记 Environment、ApplicationContext 等可解析依赖与默认单例。第五个动作 postProcessBeanFactory，是留给具体 Context 子类的扩展钩子。第六个动作是 invokeBeanFactoryPostProcessors。它会实例化并调用 BeanFactoryPostProcessor。它们处理的是定义，其中最重要的一条路径就是配置类解析。第七个动作是 registerBeanPostProcessors。它把拦截 Bean 创建的处理器按顺序登记进工厂。",
+      "index": 3,
+      "start": 134.964,
+      "end": 184.572,
+      "duration": 49.608
+    },
+    {
+      "kicker": "两类 Processor 不做同一件事",
+      "heading": "BeanFactoryPostProcessor 先改图纸，BeanPostProcessor 后参与造对象",
+      "summary": "配置类必须先展开成更多定义，自动注入和代理处理器才能覆盖随后创建的 Bean",
+      "visual": {
+        "type": "layers",
+        "layers": [
+          [
+            "factory post-process",
+            "read and add BeanDefinitions before ordinary Beans"
+          ],
+          [
+            "bean post-process",
+            "intercept initialization of each Bean instance"
+          ]
+        ],
+        "active": 0
+      },
+      "text": "这两类 Processor 名字相近，作用点却不同。BeanFactoryPostProcessor 面向 BeanFactory 和 BeanDefinition。它可以在业务对象创建前读取、补充或修改定义。ConfigurationClassPostProcessor 正是在这里解析主配置类，展开组件扫描、导入和 Bean 方法。BeanPostProcessor 面向以后创建出来的每个 Bean。自动注入、初始化回调以及代理入口，都依赖这类处理器。先改图纸，再登记造对象时使用的检查器，最后才能批量实例化。这个顺序是 refresh 的核心约束。",
+      "index": 4,
+      "start": 184.792,
+      "end": 231.088,
+      "duration": 46.296
+    },
+    {
+      "kicker": "动作八到十一",
+      "heading": "消息源、事件广播器、子类刷新钩子和监听器依次就位",
+      "summary": "容器不仅创建 Bean，还要补齐国际化、事件派发以及不同 Context 的专属能力",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "message",
+            "initMessageSource",
+            "default fallback"
+          ],
+          [
+            "events",
+            "init multicaster",
+            "early event target"
+          ],
+          [
+            "context hook",
+            "onRefresh",
+            "web server hook"
+          ],
+          [
+            "listeners",
+            "register names",
+            "replay early events"
+          ]
+        ],
+        "active": 2
+      },
+      "text": "第八个动作 initMessageSource 准备消息源。如果没有名为 messageSource 的 Bean，容器会提供一个可用的默认实现。第九个动作是 initApplicationEventMulticaster。它准备事件广播器。没有自定义实现时，就创建 SimpleApplicationEventMulticaster。第十个动作 onRefresh 是子类专属钩子。普通 Context 默认不做事，WebServer Context 会在这里进入服务器创建路径。第十一个动作 registerListeners 登记静态监听器和监听器 Bean 名称。然后把之前暂存的早期事件交给广播器。",
+      "index": 5,
+      "start": 231.308,
+      "end": 277.748,
+      "duration": 46.44
+    },
+    {
+      "kicker": "动作十二",
+      "heading": "finishBeanFactoryInitialization 才开始批量创建非懒加载单例",
+      "summary": "转换服务、占位符、定义冻结准备完成后，preInstantiateSingletons 才真正触发对象生命周期",
+      "visual": {
+        "type": "code",
+        "title": "finishBeanFactoryInitialization",
+        "lines": [
+          "prepareSingletonBootstrap();",
+          "configure conversion and value resolver",
+          "freezeConfiguration();",
+          "preInstantiateSingletons();"
+        ],
+        "active": 3
+      },
+      "text": "第十二个动作是完成 BeanFactory 初始化。这是定义大规模变成对象的关键点。它先准备单例启动边界，接入可选的转换服务和默认嵌入值解析器。它还会提前初始化少量特殊组件，然后清除临时 ClassLoader。接着，BeanFactory 冻结配置元数据，表示常规定义注册已经完成。最后调用 preInstantiateSingletons，创建剩余的非懒加载单例。构造、依赖注入、初始化和 BeanPostProcessor 回调，都从这里沿着 getBean 链路真正展开。懒加载 Bean 仍然可以留到第一次使用时创建。",
+      "index": 6,
+      "start": 277.968,
+      "end": 325.272,
+      "duration": 47.304
+    },
+    {
+      "kicker": "动作十三",
+      "heading": "finishRefresh 启动生命周期组件并发布 ContextRefreshedEvent",
+      "summary": "Context 刷新完成不等于 SpringApplication 已经 Ready，Runner 和 ReadyEvent 仍在后面",
+      "visual": {
+        "type": "timeline",
+        "events": [
+          "onRefresh hook",
+          "create singletons",
+          "finishRefresh",
+          "ContextRefreshedEvent",
+          "Boot started",
+          "ReadyEvent"
+        ],
+        "active": 2
+      },
+      "text": "第十三个动作是 finishRefresh。它会清理公共与资源缓存，并初始化 LifecycleProcessor。随后调用它的 onRefresh，让生命周期组件进入运行状态。接着发布 ContextRefreshedEvent，表示 Spring Context 的刷新流程完成。这里要区分三条时间线。WebServer Context 可能在前面的 onRefresh 钩子中创建服务器。非懒加载业务 Bean 在第十二个动作集中创建。Spring Boot 的 Runner 和 started 回调还在后面。ApplicationReadyEvent 也要等 refreshContext 返回以后。ContextRefreshed 不等于整个 Boot 应用已经 Ready。",
+      "index": 7,
+      "start": 325.492,
+      "end": 374.092,
+      "duration": 48.6
+    },
+    {
+      "kicker": "失败不会留下半套容器",
+      "heading": "任一步抛出异常，refresh 都会停止生命周期、销毁单例并取消活动状态",
+      "summary": "失败路径负责回收已创建资源，再把原异常继续抛给 SpringApplication 的故障处理链",
+      "visual": {
+        "type": "failure",
+        "main": [
+          "prepare",
+          "post-process",
+          "create beans",
+          "finish"
+        ],
+        "branch": [
+          "stop lifecycle",
+          "destroy singletons",
+          "active=false",
+          "rethrow"
+        ]
+      },
+      "text": "如果中间任一步抛出 RuntimeException 或 Error，refresh 不会把半成品 Context 留在活动状态。它先尝试停止已经启动的 LifecycleProcessor，避免后台组件继续运行。然后 destroyBeans 销毁已经创建的单例。cancelRefresh 再把 active 重置为假，最后重新抛出原异常。外层 finally 结束启动观测步骤，清除刷新线程并释放锁。异常继续回到 SpringApplication，进入失败事件和故障分析链。这个回滚边界解释了为什么某个 Bean 创建失败时，前面已经创建的单例也会收到销毁回调。",
+      "index": 8,
+      "start": 374.312,
+      "end": 422.888,
+      "duration": 48.576
+    },
+    {
+      "kicker": "把十三个动作压回一条主线",
+      "heading": "定义先被扩展，处理器先被登记，基础设施先就位，最后才批量创建 Bean",
+      "summary": "下一步深入 prepareBeanFactory，观察 BeanFactory 怎样获得表达式、Aware 与默认组件能力",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "lock and prepare",
+          "enhance definitions",
+          "register processors",
+          "infra ready",
+          "create and finish"
+        ],
+        "active": 4
+      },
+      "text": "把整条链压缩起来就很清楚。先锁住并准备刷新环境，再让工厂级处理器扩展定义。然后登记参与对象创建的 BeanPostProcessor。接着补齐消息、事件、Web 与监听器能力。最后批量创建非懒加载单例，并发布刷新完成事件。观察日志或断点时，可以用三个状态判断位置。先看 BeanDefinition 数量是否继续增长。再看 BeanPostProcessor 是否已经登记。最后看单例池是否开始快速增加。下一步深入 prepareBeanFactory。我们看看原始 BeanFactory 怎样获得表达式解析、Aware 回调和默认上下文组件能力。",
+      "index": 9,
+      "start": 423.108,
+      "end": 476.844,
+      "duration": 53.736
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 10.043,
+      "text": "上一集结束时，容器已经登记主配置类和基础设施 BeanDefinition，却还没有创建完整的业务对象。",
+      "lines": [
+        "上一集结束时，容器已经登记主配置类和基础设施",
+        "BeanDefinition，却还没有创建完整的业务对象。"
+      ]
+    },
+    {
+      "start": 10.043,
+      "end": 21.511,
+      "text": "进入 refresh 之后，配置类会被解析，后处理器会进入工厂，非懒加载单例会被创建，事件与生命周期设施也会就位。",
+      "lines": [
+        "进入 refresh 之后，配置类会被解析，后处理器会进入工厂，",
+        "非懒加载单例会被创建，事件与生命周期设施也会就位。"
+      ]
+    },
+    {
+      "start": 21.511,
+      "end": 27.877,
+      "text": "等 refresh 正常返回，ApplicationContext 才真正进入活动状态。",
+      "lines": [
+        "等 refresh 正常返回，ApplicationContext",
+        "才真正进入活动状态。"
+      ]
+    },
+    {
+      "start": 27.877,
+      "end": 35.087,
+      "text": "这个变化不是一个巨大方法一次完成，而是多个阶段按严格顺序协作。",
+      "lines": [
+        "这个变化不是一个巨大方法一次完成，而是多个阶段按严格顺序协作。"
+      ]
+    },
+    {
+      "start": 35.087,
+      "end": 43.502,
+      "text": "顺序一旦颠倒，后处理器就来不及参与 Bean 创建，监听器也接不到完整事件。",
+      "lines": [
+        "顺序一旦颠倒，后处理器就来不及参与 Bean 创建，",
+        "监听器也接不到完整事件。"
+      ]
+    },
+    {
+      "start": 43.83,
+      "end": 46.003,
+      "text": "先看完整地图。",
+      "lines": [
+        "先看完整地图。"
+      ]
+    },
+    {
+      "start": 46.003,
+      "end": 53.489,
+      "text": "Spring Framework 七点零点八的 refresh 正常路径，直接调用十二个具名模板方法。",
+      "lines": [
+        "Spring Framework 七点零点八的 refresh",
+        "正常路径，直接调用十二个具名模板方法。"
+      ]
+    },
+    {
+      "start": 53.489,
+      "end": 61.047,
+      "text": "这里为了看清并发边界，把最外层启动关闭锁单独算作第一个关键动作。",
+      "lines": [
+        "这里为了看清并发边界，把最外层启动关闭锁单独算作第一个关键动作。"
+      ]
+    },
+    {
+      "start": 61.047,
+      "end": 65.8,
+      "text": "再接十二个模板方法，共十三个关键动作。",
+      "lines": [
+        "再接十二个模板方法，共十三个关键动作。"
+      ]
+    },
+    {
+      "start": 65.8,
+      "end": 71.367,
+      "text": "这是便于理解的讲解编号，不是框架公开的官方编号。",
+      "lines": [
+        "这是便于理解的讲解编号，不是框架公开的官方编号。"
+      ]
+    },
+    {
+      "start": 71.367,
+      "end": 74.245,
+      "text": "它们可以分成五类职责。",
+      "lines": [
+        "它们可以分成五类职责。"
+      ]
+    },
+    {
+      "start": 74.245,
+      "end": 80.96,
+      "text": "先进入刷新边界，准备 Context 和 BeanFactory，再执行两类后处理器。",
+      "lines": [
+        "先进入刷新边界，准备 Context 和 BeanFactory，",
+        "再执行两类后处理器。"
+      ]
+    },
+    {
+      "start": 80.96,
+      "end": 88.663,
+      "text": "随后建立消息与事件等基础设施，最后创建单例并发布刷新完成事件。",
+      "lines": [
+        "随后建立消息与事件等基础设施，最后创建单例并发布刷新完成事件。"
+      ]
+    },
+    {
+      "start": 89.002,
+      "end": 94.911,
+      "text": "第一个动作是取得 startupShutdownLock，并记录当前刷新线程。",
+      "lines": [
+        "第一个动作是取得 startupShutdownLock，",
+        "并记录当前刷新线程。"
+      ]
+    },
+    {
+      "start": 94.911,
+      "end": 101.117,
+      "text": "这样，同一个上下文的 refresh 和 close 不会并发破坏状态。",
+      "lines": [
+        "这样，同一个上下文的 refresh 和 close 不会并发破坏状态。"
+      ]
+    },
+    {
+      "start": 101.117,
+      "end": 111.8,
+      "text": "第二个动作 prepareRefresh 会记录启动时间，把 active 设为真，初始化属性源，并校验所有必需配置是否可解析。",
+      "lines": [
+        "第二个动作 prepareRefresh 会记录启动时间，把",
+        "active 设为真，初始化属性源，并校验所有必需配置是否可解析。"
+      ]
+    },
+    {
+      "start": 111.8,
+      "end": 120.783,
+      "text": "它还保存早期监听器，并打开 earlyApplicationEvents 容器，让事件在广播器尚未就位时可以暂存。",
+      "lines": [
+        "它还保存早期监听器，并打开 earlyApplicationEvents",
+        "容器，让事件在广播器尚未就位时可以暂存。"
+      ]
+    },
+    {
+      "start": 120.783,
+      "end": 124.417,
+      "text": "第三个动作是 obtainFreshBeanFactory。",
+      "lines": [
+        "第三个动作是 obtainFreshBeanFactory。"
+      ]
+    },
+    {
+      "start": 124.417,
+      "end": 129.722,
+      "text": "它调用子类的 refreshBeanFactory，再返回当前 BeanFactory。",
+      "lines": [
+        "它调用子类的 refreshBeanFactory，再返回当前",
+        "BeanFactory。"
+      ]
+    },
+    {
+      "start": 129.722,
+      "end": 134.678,
+      "text": "至此，刷新有了稳定边界和内部工厂。",
+      "lines": [
+        "至此，刷新有了稳定边界和内部工厂。"
+      ]
+    },
+    {
+      "start": 135.014,
+      "end": 143.176,
+      "text": "第四个动作 prepareBeanFactory，为工厂设置 ClassLoader、表达式解析器和资源编辑器。",
+      "lines": [
+        "第四个动作 prepareBeanFactory，为工厂设置",
+        "ClassLoader、表达式解析器和资源编辑器。"
+      ]
+    },
+    {
+      "start": 143.176,
+      "end": 147.347,
+      "text": "它直接加入 ApplicationContextAwareProcessor。",
+      "lines": [
+        "它直接加入",
+        "ApplicationContextAwareProcessor。"
+      ]
+    },
+    {
+      "start": 147.347,
+      "end": 153.728,
+      "text": "它还登记 Environment、ApplicationContext 等可解析依赖与默认单例。",
+      "lines": [
+        "它还登记 Environment、ApplicationContext",
+        "等可解析依赖与默认单例。"
+      ]
+    },
+    {
+      "start": 153.728,
+      "end": 160.298,
+      "text": "第五个动作 postProcessBeanFactory，是留给具体 Context 子类的扩展钩子。",
+      "lines": [
+        "第五个动作 postProcessBeanFactory，是留给具体",
+        "Context 子类的扩展钩子。"
+      ]
+    },
+    {
+      "start": 160.298,
+      "end": 164.629,
+      "text": "第六个动作是 invokeBeanFactoryPostProcessors。",
+      "lines": [
+        "第六个动作是",
+        "invokeBeanFactoryPostProcessors。"
+      ]
+    },
+    {
+      "start": 164.629,
+      "end": 168.946,
+      "text": "它会实例化并调用 BeanFactoryPostProcessor。",
+      "lines": [
+        "它会实例化并调用 BeanFactoryPostProcessor。"
+      ]
+    },
+    {
+      "start": 168.946,
+      "end": 175.08,
+      "text": "它们处理的是定义，其中最重要的一条路径就是配置类解析。",
+      "lines": [
+        "它们处理的是定义，其中最重要的一条路径就是配置类解析。"
+      ]
+    },
+    {
+      "start": 175.08,
+      "end": 179.106,
+      "text": "第七个动作是 registerBeanPostProcessors。",
+      "lines": [
+        "第七个动作是 registerBeanPostProcessors。"
+      ]
+    },
+    {
+      "start": 179.106,
+      "end": 184.513,
+      "text": "它把拦截 Bean 创建的处理器按顺序登记进工厂。",
+      "lines": [
+        "它把拦截 Bean 创建的处理器按顺序登记进工厂。"
+      ]
+    },
+    {
+      "start": 184.842,
+      "end": 189.515,
+      "text": "这两类 Processor 名字相近，作用点却不同。",
+      "lines": [
+        "这两类 Processor 名字相近，作用点却不同。"
+      ]
+    },
+    {
+      "start": 189.515,
+      "end": 194.268,
+      "text": "BeanFactoryPostProcessor 面向 BeanFactory 和 BeanDefinition。",
+      "lines": [
+        "BeanFactoryPostProcessor 面向",
+        "BeanFactory 和 BeanDefinition。"
+      ]
+    },
+    {
+      "start": 194.268,
+      "end": 200.155,
+      "text": "它可以在业务对象创建前读取、补充或修改定义。",
+      "lines": [
+        "它可以在业务对象创建前读取、补充或修改定义。"
+      ]
+    },
+    {
+      "start": 200.155,
+      "end": 209.254,
+      "text": "ConfigurationClassPostProcessor 正是在这里解析主配置类，展开组件扫描、导入和 Bean 方法。",
+      "lines": [
+        "ConfigurationClassPostProcessor",
+        "正是在这里解析主配置类，展开组件扫描、导入和 Bean 方法。"
+      ]
+    },
+    {
+      "start": 209.254,
+      "end": 213.6,
+      "text": "BeanPostProcessor 面向以后创建出来的每个 Bean。",
+      "lines": [
+        "BeanPostProcessor 面向以后创建出来的每个 Bean。"
+      ]
+    },
+    {
+      "start": 213.6,
+      "end": 220.039,
+      "text": "自动注入、初始化回调以及代理入口，都依赖这类处理器。",
+      "lines": [
+        "自动注入、初始化回调以及代理入口，都依赖这类处理器。"
+      ]
+    },
+    {
+      "start": 220.039,
+      "end": 226.986,
+      "text": "先改图纸，再登记造对象时使用的检查器，最后才能批量实例化。",
+      "lines": [
+        "先改图纸，再登记造对象时使用的检查器，最后才能批量实例化。"
+      ]
+    },
+    {
+      "start": 226.986,
+      "end": 231.027,
+      "text": "这个顺序是 refresh 的核心约束。",
+      "lines": [
+        "这个顺序是 refresh 的核心约束。"
+      ]
+    },
+    {
+      "start": 231.358,
+      "end": 235.464,
+      "text": "第八个动作 initMessageSource 准备消息源。",
+      "lines": [
+        "第八个动作 initMessageSource 准备消息源。"
+      ]
+    },
+    {
+      "start": 235.464,
+      "end": 242.049,
+      "text": "如果没有名为 messageSource 的 Bean，容器会提供一个可用的默认实现。",
+      "lines": [
+        "如果没有名为 messageSource 的 Bean，",
+        "容器会提供一个可用的默认实现。"
+      ]
+    },
+    {
+      "start": 242.049,
+      "end": 246.278,
+      "text": "第九个动作是 initApplicationEventMulticaster。",
+      "lines": [
+        "第九个动作是",
+        "initApplicationEventMulticaster。"
+      ]
+    },
+    {
+      "start": 246.278,
+      "end": 248.778,
+      "text": "它准备事件广播器。",
+      "lines": [
+        "它准备事件广播器。"
+      ]
+    },
+    {
+      "start": 248.778,
+      "end": 254.607,
+      "text": "没有自定义实现时，就创建 SimpleApplicationEventMulticaster。",
+      "lines": [
+        "没有自定义实现时，就创建",
+        "SimpleApplicationEventMulticaster。"
+      ]
+    },
+    {
+      "start": 254.607,
+      "end": 258.996,
+      "text": "第十个动作 onRefresh 是子类专属钩子。",
+      "lines": [
+        "第十个动作 onRefresh 是子类专属钩子。"
+      ]
+    },
+    {
+      "start": 258.996,
+      "end": 266.366,
+      "text": "普通 Context 默认不做事，WebServer Context 会在这里进入服务器创建路径。",
+      "lines": [
+        "普通 Context 默认不做事，WebServer Context",
+        "会在这里进入服务器创建路径。"
+      ]
+    },
+    {
+      "start": 266.366,
+      "end": 272.645,
+      "text": "第十一个动作 registerListeners 登记静态监听器和监听器 Bean 名称。",
+      "lines": [
+        "第十一个动作 registerListeners",
+        "登记静态监听器和监听器 Bean 名称。"
+      ]
+    },
+    {
+      "start": 272.645,
+      "end": 277.688,
+      "text": "然后把之前暂存的早期事件交给广播器。",
+      "lines": [
+        "然后把之前暂存的早期事件交给广播器。"
+      ]
+    },
+    {
+      "start": 278.018,
+      "end": 282.168,
+      "text": "第十二个动作是完成 BeanFactory 初始化。",
+      "lines": [
+        "第十二个动作是完成 BeanFactory 初始化。"
+      ]
+    },
+    {
+      "start": 282.168,
+      "end": 286.151,
+      "text": "这是定义大规模变成对象的关键点。",
+      "lines": [
+        "这是定义大规模变成对象的关键点。"
+      ]
+    },
+    {
+      "start": 286.151,
+      "end": 293.273,
+      "text": "它先准备单例启动边界，接入可选的转换服务和默认嵌入值解析器。",
+      "lines": [
+        "它先准备单例启动边界，接入可选的转换服务和默认嵌入值解析器。"
+      ]
+    },
+    {
+      "start": 293.273,
+      "end": 299.392,
+      "text": "它还会提前初始化少量特殊组件，然后清除临时 ClassLoader。",
+      "lines": [
+        "它还会提前初始化少量特殊组件，然后清除临时 ClassLoader。"
+      ]
+    },
+    {
+      "start": 299.392,
+      "end": 305.933,
+      "text": "接着，BeanFactory 冻结配置元数据，表示常规定义注册已经完成。",
+      "lines": [
+        "接着，BeanFactory 冻结配置元数据，表示常规定义注册已经完成。"
+      ]
+    },
+    {
+      "start": 305.933,
+      "end": 311.921,
+      "text": "最后调用 preInstantiateSingletons，创建剩余的非懒加载单例。",
+      "lines": [
+        "最后调用 preInstantiateSingletons，",
+        "创建剩余的非懒加载单例。"
+      ]
+    },
+    {
+      "start": 311.921,
+      "end": 320.395,
+      "text": "构造、依赖注入、初始化和 BeanPostProcessor 回调，都从这里沿着 getBean 链路真正展开。",
+      "lines": [
+        "构造、依赖注入、初始化和 BeanPostProcessor 回调，",
+        "都从这里沿着 getBean 链路真正展开。"
+      ]
+    },
+    {
+      "start": 320.395,
+      "end": 325.22,
+      "text": "懒加载 Bean 仍然可以留到第一次使用时创建。",
+      "lines": [
+        "懒加载 Bean 仍然可以留到第一次使用时创建。"
+      ]
+    },
+    {
+      "start": 325.542,
+      "end": 328.82,
+      "text": "第十三个动作是 finishRefresh。",
+      "lines": [
+        "第十三个动作是 finishRefresh。"
+      ]
+    },
+    {
+      "start": 328.82,
+      "end": 334.489,
+      "text": "它会清理公共与资源缓存，并初始化 LifecycleProcessor。",
+      "lines": [
+        "它会清理公共与资源缓存，并初始化 LifecycleProcessor。"
+      ]
+    },
+    {
+      "start": 334.489,
+      "end": 340.651,
+      "text": "随后调用它的 onRefresh，让生命周期组件进入运行状态。",
+      "lines": [
+        "随后调用它的 onRefresh，让生命周期组件进入运行状态。"
+      ]
+    },
+    {
+      "start": 340.651,
+      "end": 347.236,
+      "text": "接着发布 ContextRefreshedEvent，表示 Spring Context 的刷新流程完成。",
+      "lines": [
+        "接着发布 ContextRefreshedEvent，表示",
+        "Spring Context 的刷新流程完成。"
+      ]
+    },
+    {
+      "start": 347.236,
+      "end": 350.114,
+      "text": "这里要区分三条时间线。",
+      "lines": [
+        "这里要区分三条时间线。"
+      ]
+    },
+    {
+      "start": 350.114,
+      "end": 355.768,
+      "text": "WebServer Context 可能在前面的 onRefresh 钩子中创建服务器。",
+      "lines": [
+        "WebServer Context 可能在前面的 onRefresh",
+        "钩子中创建服务器。"
+      ]
+    },
+    {
+      "start": 355.768,
+      "end": 360.622,
+      "text": "非懒加载业务 Bean 在第十二个动作集中创建。",
+      "lines": [
+        "非懒加载业务 Bean 在第十二个动作集中创建。"
+      ]
+    },
+    {
+      "start": 360.622,
+      "end": 364.91,
+      "text": "Spring Boot 的 Runner 和 started 回调还在后面。",
+      "lines": [
+        "Spring Boot 的 Runner 和",
+        "started回调还在后面。"
+      ]
+    },
+    {
+      "start": 364.91,
+      "end": 369.343,
+      "text": "ApplicationReadyEvent 也要等 refreshContext 返回以后。",
+      "lines": [
+        "ApplicationReadyEvent 也要等",
+        "refreshContext 返回以后。"
+      ]
+    },
+    {
+      "start": 369.343,
+      "end": 374.038,
+      "text": "ContextRefreshed 不等于整个 Boot 应用已经 Ready。",
+      "lines": [
+        "ContextRefreshed 不等于整个 Boot 应",
+        "用已经Ready。"
+      ]
+    },
+    {
+      "start": 374.362,
+      "end": 383.28,
+      "text": "如果中间任一步抛出 RuntimeException 或 Error，refresh 不会把半成品 Context 留在活动状态。",
+      "lines": [
+        "如果中间任一步抛出 RuntimeException 或 Error，",
+        "refresh 不会把半成品 Context 留在活动状态。"
+      ]
+    },
+    {
+      "start": 383.28,
+      "end": 390.314,
+      "text": "它先尝试停止已经启动的 LifecycleProcessor，避免后台组件继续运行。",
+      "lines": [
+        "它先尝试停止已经启动的 LifecycleProcessor，",
+        "避免后台组件继续运行。"
+      ]
+    },
+    {
+      "start": 390.314,
+      "end": 394.282,
+      "text": "然后 destroyBeans 销毁已经创建的单例。",
+      "lines": [
+        "然后 destroyBeans 销毁已经创建的单例。"
+      ]
+    },
+    {
+      "start": 394.282,
+      "end": 400.518,
+      "text": "cancelRefresh 再把 active 重置为假，最后重新抛出原异常。",
+      "lines": [
+        "cancelRefresh 再把 active 重置为假，",
+        "最后重新抛出原异常。"
+      ]
+    },
+    {
+      "start": 400.518,
+      "end": 406.899,
+      "text": "外层 finally 结束启动观测步骤，清除刷新线程并释放锁。",
+      "lines": [
+        "外层 finally 结束启动观测步骤，清除刷新线程并释放锁。"
+      ]
+    },
+    {
+      "start": 406.899,
+      "end": 413.105,
+      "text": "异常继续回到 SpringApplication，进入失败事件和故障分析链。",
+      "lines": [
+        "异常继续回到 SpringApplication，",
+        "进入失败事件和故障分析链。"
+      ]
+    },
+    {
+      "start": 413.105,
+      "end": 422.829,
+      "text": "这个回滚边界解释了为什么某个 Bean 创建失败时，前面已经创建的单例也会收到销毁回调。",
+      "lines": [
+        "这个回滚边界解释了为什么某个 Bean 创建失败时，",
+        "前面已经创建的单例也会收到销毁回调。"
+      ]
+    },
+    {
+      "start": 423.158,
+      "end": 426.596,
+      "text": "把整条链压缩起来就很清楚。",
+      "lines": [
+        "把整条链压缩起来就很清楚。"
+      ]
+    },
+    {
+      "start": 426.596,
+      "end": 432.759,
+      "text": "先锁住并准备刷新环境，再让工厂级处理器扩展定义。",
+      "lines": [
+        "先锁住并准备刷新环境，再让工厂级处理器扩展定义。"
+      ]
+    },
+    {
+      "start": 432.759,
+      "end": 437.279,
+      "text": "然后登记参与对象创建的 BeanPostProcessor。",
+      "lines": [
+        "然后登记参与对象创建的 BeanPostProcessor。"
+      ]
+    },
+    {
+      "start": 437.279,
+      "end": 441.785,
+      "text": "接着补齐消息、事件、Web 与监听器能力。",
+      "lines": [
+        "接着补齐消息、事件、Web 与监听器能力。"
+      ]
+    },
+    {
+      "start": 441.785,
+      "end": 447.541,
+      "text": "最后批量创建非懒加载单例，并发布刷新完成事件。",
+      "lines": [
+        "最后批量创建非懒加载单例，并发布刷新完成事件。"
+      ]
+    },
+    {
+      "start": 447.541,
+      "end": 453.107,
+      "text": "观察日志或断点时，可以用三个状态判断位置。",
+      "lines": [
+        "观察日志或断点时，可以用三个状态判断位置。"
+      ]
+    },
+    {
+      "start": 453.108,
+      "end": 457.003,
+      "text": "先看 BeanDefinition 数量是否继续增长。",
+      "lines": [
+        "先看 BeanDefinition 数量是否继续增长。"
+      ]
+    },
+    {
+      "start": 457.003,
+      "end": 460.782,
+      "text": "再看 BeanPostProcessor 是否已经登记。",
+      "lines": [
+        "再看 BeanPostProcessor 是否已经登记。"
+      ]
+    },
+    {
+      "start": 460.782,
+      "end": 464.764,
+      "text": "最后看单例池是否开始快速增加。",
+      "lines": [
+        "最后看单例池是否开始快速增加。"
+      ]
+    },
+    {
+      "start": 464.764,
+      "end": 468.049,
+      "text": "下一步深入 prepareBeanFactory。",
+      "lines": [
+        "下一步深入 prepareBeanFactory。"
+      ]
+    },
+    {
+      "start": 468.049,
+      "end": 476.77,
+      "text": "我们看看原始 BeanFactory 怎样获得表达式解析、Aware 回调和默认上下文组件能力。",
+      "lines": [
+        "我们看看原始 BeanFactory 怎样获得表达式解析、Aware",
+        "回调和默认上下文组件能力。"
+      ]
+    }
+  ],
+  "duration": 478.744,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

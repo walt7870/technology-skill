@@ -1,0 +1,1 @@
+Mapper 接口提供 Java 调用入口。XML、注解或 Java DSL 描述 SQL。Configuration 保存框架设置和映射信息。SqlSession 提供执行与事务入口。Executor 组织查询和更新。多个 Handler 分别处理语句、参数和结果。TypeHandler 转换 Java 类型与 JDBC 类型。

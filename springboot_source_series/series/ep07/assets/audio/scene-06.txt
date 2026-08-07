@@ -1,0 +1,1 @@
+读取器把 Bean 名称和定义组合成 BeanDefinitionHolder，需要时再应用作用域代理。BeanDefinitionReaderUtils 随后调用注册表的 registerBeanDefinition。以 DefaultListableBeanFactory 为例，它会校验定义，检查同名定义能否覆盖，再更新内部映射和名称列表。这里发生的是登记，不是生产。注册成功只说明容器可以按名称找到主配置类的创建档案。真正调用构造方法、填充属性和执行生命周期回调，都在后续阶段。

@@ -1,0 +1,3 @@
+调参时一次只改一个关键参数。
+例如固定输入和下游服务，分别调整 max_workers、queue_size、timeout 或 batch_size。
+如果同时改很多东西，即使结果变好，也很难知道原因。

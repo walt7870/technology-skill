@@ -1,0 +1,1 @@
+Controller 返回后，框架选择支持该类型的返回值处理器。响应体处理器负责 ResponseBody 语义，再选择 HttpMessageConverter 写出 JSON。ModelAndView 则可能交给 ViewResolver 和 render。异常会进入 HandlerExceptionResolver 链。正常结果处理后，postHandle 和 afterCompletion 按反向顺序执行。异步处理启动时，当前调度会提前退出，等待后续调度继续。

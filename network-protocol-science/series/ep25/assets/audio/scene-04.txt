@@ -1,0 +1,1 @@
+接收端通过 ACK Frame 描述收到的 Packet Number 区间。发送端结合往返时延、确认延迟和丢包阈值判断重传。丢失 Packet 中的 STREAM 数据会装入新的 Packet，并获得新编号。QUIC 不把原 Packet 原样重发，这让每次传输尝试都可以被准确区分。

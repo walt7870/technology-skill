@@ -1,0 +1,512 @@
+{
+  "episode": {
+    "id": "ep31",
+    "number": 31,
+    "title": "代理、负载均衡与 CDN 的完整链路",
+    "subtitle": "看懂请求如何经过边缘、网关、连接池和后端实例"
+  },
+  "scenes": [
+    {
+      "kicker": "中间层价值",
+      "heading": "真实请求常在到达应用前经过多层代理与调度",
+      "summary": "每一层都可能终止连接、修改 Header、缓存或重新选路",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "客户端",
+          "CDN 边缘",
+          "公网负载均衡",
+          "反向代理",
+          "应用实例"
+        ],
+        "active": 2,
+        "note": ""
+      },
+      "text": "用户访问的 IP 往往属于 CDN 或负载均衡，而不是业务进程。边缘节点可能终止 TLS 并缓存内容，代理再建立新的上游连接。端到端一次 HTTP 请求，在线路上可能对应多段 TCP 或 QUIC 连接。排障必须明确每一段的协议与责任边界。",
+      "index": 0,
+      "start": 0,
+      "end": 26.232,
+      "duration": 26.232
+    },
+    {
+      "kicker": "正向与反向",
+      "heading": "正向代理代表客户端访问外部，反向代理代表服务端接收请求",
+      "summary": "二者都转发流量，但控制方、地址可见性和策略不同",
+      "visual": {
+        "type": "compare",
+        "left": [
+          "Forward Proxy：由客户端网络控制",
+          "用途：出口治理、隐私与访问策略",
+          "目标：多个外部站点"
+        ],
+        "right": [
+          "Reverse Proxy：由服务提供方控制",
+          "用途：TLS、路由、限流与缓存",
+          "目标：内部服务实例"
+        ]
+      },
+      "text": "企业出口代理替内部客户端访问互联网，目标站点看到的可能是代理地址。反向代理位于服务入口，用户只看到统一域名。代理是否能读取内容取决于是否终止 TLS。CONNECT 隧道与 TLS 解密代理具有完全不同的安全边界。",
+      "index": 1,
+      "start": 26.412,
+      "end": 50.988,
+      "duration": 24.576
+    },
+    {
+      "kicker": "四层与七层",
+      "heading": "四层负载均衡按连接字段转发，七层能理解 HTTP 语义",
+      "summary": "理解越深，路由能力越强，处理成本和状态也越多",
+      "visual": {
+        "type": "cards",
+        "items": [
+          [
+            "L4",
+            "IP、Port、TCP/UDP 连接"
+          ],
+          [
+            "L7",
+            "Host、Path、Header 与 Cookie"
+          ],
+          [
+            "TLS passthrough",
+            "后端持有证书"
+          ],
+          [
+            "TLS termination",
+            "入口解密后重新代理"
+          ]
+        ],
+        "active": 0,
+        "note": ""
+      },
+      "text": "四层设备通常依据五元组和健康状态选择后端，不能直接按 URL 路径路由。七层代理解析 HTTP，可按域名、Header 与路径分流，并实施认证和限流。终止 TLS 后需要管理证书，也要决定到后端是否再次加密。",
+      "index": 2,
+      "start": 51.168,
+      "end": 74.832,
+      "duration": 23.664
+    },
+    {
+      "kicker": "调度算法",
+      "heading": "轮询、最少连接与一致性哈希适合不同负载形态",
+      "summary": "算法只看到代理掌握的指标，不一定知道后端真实业务成本",
+      "visual": {
+        "type": "cards",
+        "items": [
+          [
+            "Round Robin",
+            "实例能力接近时均匀轮换"
+          ],
+          [
+            "Least Connections",
+            "倾向当前连接较少的实例"
+          ],
+          [
+            "Weighted",
+            "按容量设置不同权重"
+          ],
+          [
+            "Consistent Hash",
+            "同一键尽量落到同一节点"
+          ]
+        ],
+        "active": 0,
+        "note": ""
+      },
+      "text": "短请求且实例同质时轮询足够简单。长连接会让轮询后的并发不均，最少连接更合适。缓存或会话亲和可用一致性哈希，但节点变化仍会迁移部分键。最可靠的无状态服务不应把正确性依赖在粘性会话上。",
+      "index": 3,
+      "start": 75.012,
+      "end": 99.588,
+      "duration": 24.576
+    },
+    {
+      "kicker": "连接池",
+      "heading": "代理接收下游连接后，通常复用另一组上游连接",
+      "summary": "连接池过小会排队，过大又会压垮后端或触发端口压力",
+      "visual": {
+        "type": "formula",
+        "label": "Upstream capacity",
+        "expression": "connections × streams per connection × service rate",
+        "factors": [
+          [
+            "HTTP/1.1",
+            "limited in-flight per connection"
+          ],
+          [
+            "HTTP/2",
+            "multiple concurrent streams"
+          ],
+          [
+            "Idle timeout",
+            "reuse versus resource cost"
+          ],
+          [
+            "Queue",
+            "bounded waiting before overload"
+          ]
+        ]
+      },
+      "text": "客户端一万条连接不代表代理也要向每个后端建立一万条连接。代理通过连接池复用上游。HTTP/2 还能在单连接上并发多个 Stream。池容量、并发上限和排队超时应与后端吞吐匹配，否则入口看似健康，内部已经积压。",
+      "index": 4,
+      "start": 99.768,
+      "end": 124.392,
+      "duration": 24.624
+    },
+    {
+      "kicker": "CDN 缓存",
+      "heading": "CDN 用 Cache Key、TTL 和验证请求决定是否回源",
+      "summary": "错误 Key 会串内容，过度绕过缓存则失去边缘价值",
+      "visual": {
+        "type": "stack",
+        "layers": [
+          [
+            "Request",
+            "host + path + selected query/header"
+          ],
+          [
+            "Cache lookup",
+            "HIT / MISS / STALE"
+          ],
+          [
+            "Fresh object",
+            "serve at edge"
+          ],
+          [
+            "Revalidate",
+            "ETag / Last-Modified"
+          ],
+          [
+            "Origin",
+            "fetch when required"
+          ]
+        ],
+        "active": 1
+      },
+      "text": "CDN 缓存键通常包含域名和路径，并按配置选择 Query、Header 或 Cookie。若用户身份字段未进入 Key，私有内容可能串给其他用户。若把所有随机参数都纳入 Key，命中率又会下降。Cache-Control、Vary、ETag 与清除策略需要共同设计。",
+      "index": 5,
+      "start": 124.572,
+      "end": 149.748,
+      "duration": 25.176
+    },
+    {
+      "kicker": "真实客户端",
+      "heading": "多层代理会改变源地址，应用需按可信链解析转发 Header",
+      "summary": "盲信客户端提交的 X-Forwarded-For 会造成审计与限流绕过",
+      "visual": {
+        "type": "packet",
+        "title": "Proxy Metadata",
+        "fields": [
+          [
+            "X-Forwarded-For",
+            "client, proxy chain"
+          ],
+          [
+            "Forwarded",
+            "standardized proxy parameters"
+          ],
+          [
+            "X-Forwarded-Proto",
+            "original scheme"
+          ],
+          [
+            "Trace ID",
+            "cross-hop request correlation"
+          ]
+        ],
+        "state": ""
+      },
+      "text": "入口代理应覆盖或规范化来自公网的转发 Header，再逐跳追加可信信息。应用只从已知代理链解析真实地址。若直接信任最左或最右字段，攻击者可能伪造来源。PROXY Protocol 可在四层连接前传递地址，但两端必须同时配置，否则数据会被误当应用内容。",
+      "index": 6,
+      "start": 149.928,
+      "end": 178.416,
+      "duration": 28.488
+    },
+    {
+      "kicker": "全链路诊断",
+      "heading": "按 DNS、边缘、入口、上游和应用逐段记录耗时与状态",
+      "summary": "统一 Trace ID 能把多个连接上的同一次请求重新关联",
+      "visual": {
+        "type": "cards",
+        "items": [
+          [
+            "Edge",
+            "cache status 与回源耗时"
+          ],
+          [
+            "Proxy",
+            "queue、connect、first byte"
+          ],
+          [
+            "Upstream",
+            "实例、重试与关闭原因"
+          ],
+          [
+            "Application",
+            "业务 Trace 与依赖耗时"
+          ]
+        ],
+        "active": 0,
+        "note": ""
+      },
+      "text": "客户端慢可能来自 DNS、边缘缓存未命中、代理排队、上游建连或应用依赖。应记录 DNS、连接、TLS、首字节和总耗时，并让 Trace ID 贯穿代理与服务。网关自动重试可能隐藏一次失败，也可能放大流量，所以日志必须保留每次 Attempt。",
+      "code": "curl -sS -o /dev/null -w 'dns=%{time_namelookup} connect=%{time_connect} tls=%{time_appconnect} ttfb=%{time_starttransfer} total=%{time_total}\n' https://example.com/\ncurl -I https://example.com/",
+      "index": 7,
+      "start": 178.596,
+      "end": 204.804,
+      "duration": 26.208
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 7.238,
+      "text": "用户访问的 IP 往往属于 CDN 或负载均衡，而不是业务进程。",
+      "lines": [
+        "用户访问的 IP 往往属于 CDN 或负载均衡，而不是业务进程。"
+      ]
+    },
+    {
+      "start": 7.238,
+      "end": 14.156,
+      "text": "边缘节点可能终止 TLS 并缓存内容，代理再建立新的上游连接。",
+      "lines": [
+        "边缘节点可能终止 TLS 并缓存内容，代理再建立新的上游连接。"
+      ]
+    },
+    {
+      "start": 14.156,
+      "end": 21.293,
+      "text": "端到端一次 HTTP 请求，在线路上可能对应多段 TCP 或 QUIC 连接。",
+      "lines": [
+        "端到端一次 HTTP 请求，在线路上可能对应多段 TCP 或 QUIC",
+        "连接。"
+      ]
+    },
+    {
+      "start": 21.293,
+      "end": 26.177,
+      "text": "排障必须明确每一段的协议与责任边界。",
+      "lines": [
+        "排障必须明确每一段的协议与责任边界。"
+      ]
+    },
+    {
+      "start": 26.462,
+      "end": 34.202,
+      "text": "企业出口代理替内部客户端访问互联网，目标站点看到的可能是代理地址。",
+      "lines": [
+        "企业出口代理替内部客户端访问互联网，目标站点看到的可能是代理地址。"
+      ]
+    },
+    {
+      "start": 34.202,
+      "end": 39.798,
+      "text": "反向代理位于服务入口，用户只看到统一域名。",
+      "lines": [
+        "反向代理位于服务入口，用户只看到统一域名。"
+      ]
+    },
+    {
+      "start": 39.798,
+      "end": 44.667,
+      "text": "代理是否能读取内容取决于是否终止 TLS。",
+      "lines": [
+        "代理是否能读取内容取决于是否终止 TLS。"
+      ]
+    },
+    {
+      "start": 44.667,
+      "end": 50.917,
+      "text": "CONNECT 隧道与 TLS 解密代理具有完全不同的安全边界。",
+      "lines": [
+        "CONNECT 隧道与 TLS 解密代理具有完全不同的安全边界。"
+      ]
+    },
+    {
+      "start": 51.218,
+      "end": 59.54,
+      "text": "四层设备通常依据五元组和健康状态选择后端，不能直接按 URL 路径路由。",
+      "lines": [
+        "四层设备通常依据五元组和健康状态选择后端，不能直接按 URL 路径路由。"
+      ]
+    },
+    {
+      "start": 59.54,
+      "end": 67.897,
+      "text": "七层代理解析 HTTP，可按域名、Header 与路径分流，并实施认证和限流。",
+      "lines": [
+        "七层代理解析 HTTP，可按域名、Header 与路径分流，",
+        "并实施认证和限流。"
+      ]
+    },
+    {
+      "start": 67.897,
+      "end": 74.772,
+      "text": "终止 TLS 后需要管理证书，也要决定到后端是否再次加密。",
+      "lines": [
+        "终止 TLS 后需要管理证书，也要决定到后端是否再次加密。"
+      ]
+    },
+    {
+      "start": 75.062,
+      "end": 79.881,
+      "text": "短请求且实例同质时轮询足够简单。",
+      "lines": [
+        "短请求且实例同质时轮询足够简单。"
+      ]
+    },
+    {
+      "start": 79.881,
+      "end": 85.709,
+      "text": "长连接会让轮询后的并发不均，最少连接更合适。",
+      "lines": [
+        "长连接会让轮询后的并发不均，最少连接更合适。"
+      ]
+    },
+    {
+      "start": 85.709,
+      "end": 93.122,
+      "text": "缓存或会话亲和可用一致性哈希，但节点变化仍会迁移部分键。",
+      "lines": [
+        "缓存或会话亲和可用一致性哈希，但节点变化仍会迁移部分键。"
+      ]
+    },
+    {
+      "start": 93.122,
+      "end": 99.517,
+      "text": "最可靠的无状态服务不应把正确性依赖在粘性会话上。",
+      "lines": [
+        "最可靠的无状态服务不应把正确性依赖在粘性会话上。"
+      ]
+    },
+    {
+      "start": 99.818,
+      "end": 106.584,
+      "text": "客户端一万条连接不代表代理也要向每个后端建立一万条连接。",
+      "lines": [
+        "客户端一万条连接不代表代理也要向每个后端建立一万条连接。"
+      ]
+    },
+    {
+      "start": 106.584,
+      "end": 109.637,
+      "text": "代理通过连接池复用上游。",
+      "lines": [
+        "代理通过连接池复用上游。"
+      ]
+    },
+    {
+      "start": 109.637,
+      "end": 114.113,
+      "text": "HTTP/2 还能在单连接上并发多个 Stream。",
+      "lines": [
+        "HTTP/2 还能在单连接上并发多个 Stream。"
+      ]
+    },
+    {
+      "start": 114.113,
+      "end": 124.331,
+      "text": "池容量、并发上限和排队超时应与后端吞吐匹配，否则入口看似健康，内部已经积压。",
+      "lines": [
+        "池容量、并发上限和排队超时应与后端吞吐匹配，否则入口看似健康，",
+        "内部已经积压。"
+      ]
+    },
+    {
+      "start": 124.622,
+      "end": 132.464,
+      "text": "CDN 缓存键通常包含域名和路径，并按配置选择 Query、Header 或 Cookie。",
+      "lines": [
+        "CDN 缓存键通常包含域名和路径，并按配置选择 Query、",
+        "Header 或 Cookie。"
+      ]
+    },
+    {
+      "start": 132.464,
+      "end": 138.38,
+      "text": "若用户身份字段未进入 Key，私有内容可能串给其他用户。",
+      "lines": [
+        "若用户身份字段未进入 Key，私有内容可能串给其他用户。"
+      ]
+    },
+    {
+      "start": 138.38,
+      "end": 143.656,
+      "text": "若把所有随机参数都纳入 Key，命中率又会下降。",
+      "lines": [
+        "若把所有随机参数都纳入 Key，命中率又会下降。"
+      ]
+    },
+    {
+      "start": 143.656,
+      "end": 149.673,
+      "text": "Cache-Control、Vary、ETag 与清除策略需要共同设计。",
+      "lines": [
+        "Cache-Control、Vary、ETag 与清除策略需要共同设计。"
+      ]
+    },
+    {
+      "start": 149.978,
+      "end": 157.98,
+      "text": "入口代理应覆盖或规范化来自公网的转发 Header，再逐跳追加可信信息。",
+      "lines": [
+        "入口代理应覆盖或规范化来自公网的转发 Header，再逐跳追加可信信息。"
+      ]
+    },
+    {
+      "start": 157.98,
+      "end": 162.108,
+      "text": "应用只从已知代理链解析真实地址。",
+      "lines": [
+        "应用只从已知代理链解析真实地址。"
+      ]
+    },
+    {
+      "start": 162.108,
+      "end": 167.907,
+      "text": "若直接信任最左或最右字段，攻击者可能伪造来源。",
+      "lines": [
+        "若直接信任最左或最右字段，攻击者可能伪造来源。"
+      ]
+    },
+    {
+      "start": 167.907,
+      "end": 178.343,
+      "text": "PROXY Protocol 可在四层连接前传递地址，但两端必须同时配置，否则数据会被误当应用内容。",
+      "lines": [
+        "PROXY Protocol 可在四层连接前传递地址，",
+        "但两端必须同时配置，否则数据会被误当应用内容。"
+      ]
+    },
+    {
+      "start": 178.646,
+      "end": 187.098,
+      "text": "客户端慢可能来自 DNS、边缘缓存未命中、代理排队、上游建连或应用依赖。",
+      "lines": [
+        "客户端慢可能来自 DNS、边缘缓存未命中、代理排队、上游建连或应用依赖。"
+      ]
+    },
+    {
+      "start": 187.098,
+      "end": 195.529,
+      "text": "应记录 DNS、连接、TLS、首字节和总耗时，并让 Trace ID 贯穿代理与服务。",
+      "lines": [
+        "应记录 DNS、连接、TLS、首字节和总耗时，并让 Trace ID",
+        "贯穿代理与服务。"
+      ]
+    },
+    {
+      "start": 195.529,
+      "end": 204.744,
+      "text": "网关自动重试可能隐藏一次失败，也可能放大流量，所以日志必须保留每次 Attempt。",
+      "lines": [
+        "网关自动重试可能隐藏一次失败，也可能放大流量，所以日志必须保留每次",
+        "Attempt。"
+      ]
+    }
+  ],
+  "duration": 204.804,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

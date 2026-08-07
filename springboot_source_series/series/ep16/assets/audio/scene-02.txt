@@ -1,0 +1,1 @@
+回到 refresh 主线。容器先执行 BeanFactoryPostProcessor。因为它们处理的是 BeanDefinition 和工厂。随后 registerBeanPostProcessors 把对象处理器登记进 BeanFactory。消息源、事件广播器和上下文特有组件在后面准备。剩余非懒加载单例，最后才集中创建。对应的方法是 finishBeanFactoryInitialization。所以大多数业务 Bean 出现之前，处理器链已经就位。这也解释了工厂处理器和 Bean 处理器不能混成一个概念。

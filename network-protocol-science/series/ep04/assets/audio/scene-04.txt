@@ -1,0 +1,1 @@
+发送端设置不分片标志，若某台路由器发现包太大，就丢弃并返回 ICMP Fragmentation Needed，通常还会携带可接受 MTU。发送端据此调整路径 MTU。IPv6 路由器不会替主机分片，主机必须处理 Packet Too Big 消息并自行决定发送尺寸。

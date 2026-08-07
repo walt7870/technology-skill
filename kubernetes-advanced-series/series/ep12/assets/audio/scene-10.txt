@@ -1,0 +1,1 @@
+最后用“Operator 在扩展 API 上持续自动化”形成生产判断。Operator Watch 自定义和内置资源持续自动化；它不扩展 API Server 核心，却能产生广泛外部副作用。 适用条件是问题规模和团队能力确实需要这套机制；不适用条件是复杂度大于收益，或关键依赖没有高可用与回退方案。源码阅读只定位到 CRI/CNI/CSI specs、aggregation layer、admission、apiextensions，函数级调用链留给后续源码系列。 验证这一段时，还要记录本层输入、输出和等待时间，避免只凭最终结果判断。

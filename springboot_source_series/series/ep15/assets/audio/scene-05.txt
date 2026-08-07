@@ -1,0 +1,1 @@
+doResolveDependency 会先按目标类型和 autowire candidate 资格收集候选。只有一个时可以直接选定。多个候选时，determineAutowireCandidate 先找 Primary。如果没有明确结果，就尝试用注入点名称匹配 Bean 名称。候选解析器还可以提供建议名称。然后才比较 Priority，数值越小优先级越高。最后还可能选唯一默认候选。如果必需注入点仍无法确定唯一对象，容器会抛出非唯一定义异常，不会随机挑一个。

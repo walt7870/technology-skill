@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #101411; color: #f2eee4; font-family: sans-serif; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #101411; }
+.grid { position: absolute; inset: 0; opacity: .20; background-image: linear-gradient(rgba(242,238,228,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(242,238,228,.08) 1px, transparent 1px); background-size: 80px 80px; }
+.glow { position: absolute; width: 780px; height: 780px; border-radius: 50%; filter: blur(96px); opacity: .18; }
+.g1 { left: -280px; bottom: -300px; background: #E7B75F; }
+.g2 { right: -250px; top: -290px; background: #7AA7C7; }
+.meta { position: absolute; left: 72px; right: 72px; top: 48px; height: 52px; display: flex; align-items: center; justify-content: space-between; color: #b9b3a7; font-size: 23px; z-index: 50; }
+.meta b { color: #f2eee4; font-weight: 900; }
+.scene { position: absolute; inset: 0; padding: 132px 82px 78px; opacity: 0; filter: blur(14px); }
+#s1 { opacity: 1; filter: blur(0); }
+.scene-content { width: 100%; height: 100%; display: grid; grid-template-columns: .92fr 1.08fr; gap: 58px; align-items: stretch; }
+.copy { display: flex; flex-direction: column; justify-content: center; gap: 24px; min-width: 0; }
+.eyebrow { color: #E7B75F; font-size: 26px; font-weight: 900; letter-spacing: 0; }
+h1 { margin: 0; max-width: 840px; font-size: 74px; line-height: 1.10; letter-spacing: 0; font-weight: 900; }
+.lead { margin: 0; max-width: 810px; color: #d8d1c4; font-size: 30px; line-height: 1.48; font-weight: 360; }
+.stage { position: relative; min-height: 760px; padding: 54px; border: 3px solid rgba(242,238,228,.14); background: rgba(24,32,28,.78); overflow: hidden; }
+.stage::after { content: ""; position: absolute; inset: 20px; border: 1px solid rgba(242,238,228,.08); pointer-events: none; }
+.viz { position: relative; z-index: 2; width: 100%; height: 100%; min-height: 630px; display: flex; align-items: center; justify-content: center; }
+.flow { gap: 10px; padding: 0 30px; }
+.flow .node { min-width: 126px; max-width: 170px; min-height: 78px; padding: 12px 12px; font-size: 18px; }
+.flow .node .sub { font-size: 16px; }
+.flow .arrow { flex: 0 0 30px; }
+.node { min-width: 150px; max-width: 220px; min-height: 84px; padding: 14px 16px; border: 2px solid rgba(242,238,228,.18); background: #202822; display: flex; flex-direction: column; gap: 7px; align-items: center; justify-content: center; text-align: center; font-size: 20px; line-height: 1.22; font-weight: 850; overflow-wrap: anywhere; }
+.node > span:first-child { white-space: nowrap; }
+.node .sub { color: #b9b3a7; font-size: 18px; font-weight: 720; }
+.node.green { border-color: rgba(121,210,140,.72); }
+.node.amber { border-color: rgba(231,183,95,.72); }
+.node.blue { border-color: rgba(122,167,199,.72); }
+.node.red { border-color: rgba(242,92,59,.72); }
+.arrow { flex: 0 0 38px; height: 4px; background: #79d28c; position: relative; }
+.arrow::after { content: ""; position: absolute; right: -2px; top: -8px; border-left: 15px solid #79d28c; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+.grid-viz { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-content: center; }
+.grid-viz.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card { min-height: 140px; padding: 22px; border: 2px solid rgba(242,238,228,.16); background: #202822; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.card strong { color: #79d28c; font-size: 27px; line-height: 1.18; overflow-wrap: anywhere; }
+.card span { color: #d8d1c4; font-size: 22px; line-height: 1.34; }
+.compare { flex-direction: column; gap: 16px; align-items: stretch; padding: 26px 46px; }
+.compare-head, .compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.compare-head div { height: 58px; display: flex; align-items: center; justify-content: center; background: #E7B75F; color: #101411; font-size: 25px; font-weight: 900; }
+.compare-cell { min-height: 82px; padding: 18px 20px; display: flex; align-items: center; justify-content: center; text-align: center; background: #202822; border: 2px solid rgba(242,238,228,.16); color: #d8d1c4; font-size: 23px; line-height: 1.32; }
+.storage { flex-direction: column; gap: 16px; align-items: stretch; padding: 40px 82px; }
+.layer { min-height: 76px; padding: 16px 22px; display: grid; grid-template-columns: 210px 1fr; gap: 18px; align-items: center; background: #202822; border: 2px solid rgba(242,238,228,.16); }
+.layer strong { color: #E7B75F; font-size: 24px; }
+.layer span { color: #d8d1c4; font-size: 22px; line-height: 1.33; }
+audio { display: none; }
+</style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="278" data-width="1920" data-height="1080">
+    <div class="grid"></div><div class="glow g1"></div><div class="glow g2"></div>
+    <div class="meta mono"><span><b>RocketMQ 深入原理 / 第08集</b> 事务消息的设计边界</span><span>半消息、二次确认和事务回查</span></div>
+    <audio id="narration" data-start="0" data-duration="278" data-track-index="0" src="assets/narration.wav" data-volume="1"></audio>
+    <section id="s1" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">开场</div>
+      <h1>事务消息不是万能事务</h1>
+      <p class="lead">它连接本地事务结果和消息可见性，不包办消费者侧处理。</p>
+    </div>
+    <div class="stage"><div class="viz flow"><div class="node green"><span>半消息</span></div><div class="arrow"></div><div class="node amber"><span>本地事务</span></div><div class="arrow"></div><div class="node blue"><span>提交/回滚</span></div><div class="arrow"></div><div class="node red"><span>消费者可见</span></div></div></div>
+  </div>
+</section>
+<section id="s2" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">半消息</div>
+      <h1>先存储但不可消费</h1>
+      <p class="lead">半消息写入 Broker 后，对 Consumer 暂时不可见。</p>
+    </div>
+    <div class="stage"><div class="viz storage"><div class="layer"><strong>Broker 存储</strong><span>半消息落地</span></div><div class="layer"><strong>Consumer</strong><span>暂不可见</span></div><div class="layer"><strong>等待确认</strong><span>提交或回滚</span></div></div></div>
+  </div>
+</section>
+<section id="s3" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">本地</div>
+      <h1>本地事务决定最终状态</h1>
+      <p class="lead">Producer 执行业务数据库事务，再根据结果二次确认。</p>
+    </div>
+    <div class="stage"><div class="viz flow"><div class="node green"><span>写半消息</span></div><div class="arrow"></div><div class="node amber"><span>执行本地事务</span></div><div class="arrow"></div><div class="node blue"><span>确认状态</span></div><div class="arrow"></div><div class="node red"><span>提交消息</span></div></div></div>
+  </div>
+</section>
+<section id="s4" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">异常</div>
+      <h1>提交前宕机怎么办</h1>
+      <p class="lead">本地事务成功但确认失败时，Broker 需要事务回查。</p>
+    </div>
+    <div class="stage"><div class="viz grid-viz"><div class="card"><strong>半消息成功</strong><span>已存储</span></div><div class="card"><strong>本地成功</strong><span>状态已变</span></div><div class="card"><strong>确认丢失</strong><span>Broker 未知</span></div><div class="card"><strong>回查机制</strong><span>查询结果</span></div></div></div>
+  </div>
+</section>
+<section id="s5" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">回查</div>
+      <h1>回查只能查状态</h1>
+      <p class="lead">回查逻辑不能重做业务动作，必须查询本地事务最终结果。</p>
+    </div>
+    <div class="stage"><div class="viz compare"><div class="compare-head"><div>错误</div><div>正确</div></div><div class="compare-row"><div class="compare-cell">错误回查</div><div class="compare-cell">正确回查</div></div><div class="compare-row"><div class="compare-cell">重新执行业务</div><div class="compare-cell">查询事务表</div></div><div class="compare-row"><div class="compare-cell">可能重复扣减</div><div class="compare-cell">幂等返回状态</div></div><div class="compare-row"><div class="compare-cell">副作用很大</div><div class="compare-cell">只读判断</div></div></div></div>
+  </div>
+</section>
+<section id="s6" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">事务表</div>
+      <h1>本地事务表是关键</h1>
+      <p class="lead">业务状态和事务消息状态一起落库，回查才有依据。</p>
+    </div>
+    <div class="stage"><div class="viz storage"><div class="layer"><strong>业务主表</strong><span>订单状态</span></div><div class="layer"><strong>事务表</strong><span>消息状态</span></div><div class="layer"><strong>唯一键</strong><span>防重复</span></div><div class="layer"><strong>更新时间</strong><span>排查依据</span></div></div></div>
+  </div>
+</section>
+<section id="s7" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">边界</div>
+      <h1>消费者处理不在同一事务</h1>
+      <p class="lead">事务消息保证可见性衔接，消费失败仍靠重试死信和幂等。</p>
+    </div>
+    <div class="stage"><div class="viz grid-viz"><div class="card"><strong>可保证</strong><span>消息可见性</span></div><div class="card"><strong>不保证</strong><span>消费成功</span></div><div class="card"><strong>仍需要</strong><span>消费者幂等</span></div><div class="card"><strong>仍需要</strong><span>失败补偿</span></div></div></div>
+  </div>
+</section>
+<section id="s8" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">对比</div>
+      <h1>Kafka 事务语义不同</h1>
+      <p class="lead">Kafka 偏流处理读写原子性，RocketMQ 偏本地事务加消息通知。</p>
+    </div>
+    <div class="stage"><div class="viz compare"><div class="compare-head"><div>Kafka</div><div>RocketMQ</div></div><div class="compare-row"><div class="compare-cell">流处理读写</div><div class="compare-cell">本地事务通知</div></div><div class="compare-row"><div class="compare-cell">offset 原子提交</div><div class="compare-cell">半消息回查</div></div><div class="compare-row"><div class="compare-cell">日志语义</div><div class="compare-cell">业务语义</div></div><div class="compare-row"><div class="compare-cell">管道一致性</div><div class="compare-cell">状态衔接</div></div></div></div>
+  </div>
+</section>
+<section id="s9" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">容量</div>
+      <h1>事务消息成本更高</h1>
+      <p class="lead">半消息、二次确认、回查调度和事务表查询都会降低吞吐。</p>
+    </div>
+    <div class="stage"><div class="viz grid-viz"><div class="card"><strong>半消息</strong><span>额外存储</span></div><div class="card"><strong>二次确认</strong><span>多一次交互</span></div><div class="card"><strong>回查</strong><span>调度压力</span></div><div class="card"><strong>事务表</strong><span>查询压力</span></div></div></div>
+  </div>
+</section>
+<section id="s10" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">总结</div>
+      <h1>解决状态与通知衔接</h1>
+      <p class="lead">事务消息适合关键业务事件，但必须配合事务表、回查幂等和补偿机制。</p>
+    </div>
+    <div class="stage"><div class="viz grid-viz"><div class="card"><strong>半消息</strong><span>先隐藏</span></div><div class="card"><strong>本地事务</strong><span>定结果</span></div><div class="card"><strong>回查</strong><span>补异常</span></div><div class="card"><strong>幂等补偿</strong><span>兜底</span></div></div></div>
+  </div>
+</section>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const scenes = ["#s1","#s2","#s3","#s4","#s5","#s6","#s7","#s8","#s9","#s10"];
+    const starts = [0,27.8,55.6,83.4,111.2,139,166.8,194.6,222.4,250.20000000000002];
+    const dur = 278;
+    tl.to(".grid", { x: -90, y: 90, duration: 22, ease: "none", repeat: 13, yoyo: true }, 0);
+    tl.to(".g1", { scale: 1.10, x: 58, y: -36, duration: 9, ease: "sine.inOut", repeat: 32, yoyo: true }, 0);
+    tl.to(".g2", { scale: 1.08, x: -50, y: 48, duration: 11, ease: "sine.inOut", repeat: 26, yoyo: true }, 0);
+    function safeFromTo(selector, fromVars, toVars, at) {
+      const targets = gsap.utils.toArray(selector);
+      if (targets.length) tl.fromTo(targets, fromVars, toVars, at);
+    }
+    function enter(sel, t) {
+      safeFromTo(sel + " .eyebrow", { x: -58, opacity: 0 }, { x: 0, opacity: 1, duration: .45, ease: "expo.out" }, t + .20);
+      safeFromTo(sel + " h1", { y: 68, opacity: 0, scale: .97 }, { y: 0, opacity: 1, scale: 1, duration: .78, ease: "power3.out" }, t + .32);
+      safeFromTo(sel + " .lead", { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: .62, ease: "power2.out" }, t + .64);
+      safeFromTo(sel + " .stage", { x: 86, opacity: 0, scale: .985 }, { x: 0, opacity: 1, scale: 1, duration: .86, ease: "back.out(1.12)" }, t + .36);
+      safeFromTo(sel + " .node, " + sel + " .card, " + sel + " .compare-head, " + sel + " .compare-row, " + sel + " .layer", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .52, ease: "power4.out", stagger: .055 }, t + .92);
+      safeFromTo(sel + " .arrow", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: .56, ease: "circ.out", stagger: .06 }, t + 1.04);
+    }
+    starts.forEach((t, i) => enter(scenes[i], t));
+    for (let i = 0; i < scenes.length - 1; i++) {
+      const t = starts[i + 1] - .6;
+      tl.to(scenes[i], { opacity: 0, filter: "blur(14px)", duration: .6, ease: "power2.inOut" }, t);
+      tl.to(scenes[i + 1], { opacity: 1, filter: "blur(0px)", duration: .6, ease: "power2.inOut" }, t);
+    }
+    tl.to(scenes[scenes.length - 1], { opacity: 0, filter: "blur(10px)", duration: 1, ease: "sine.inOut" }, dur - 1);
+    window.__timelines["main"] = tl;
+  </script>
+</body>
+</html>

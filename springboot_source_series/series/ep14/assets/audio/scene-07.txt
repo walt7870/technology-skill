@@ -1,0 +1,1 @@
+populateBean 的名字容易让人以为它只是把几个属性值拷贝进去。实际上，实例化感知处理器会先收到一个回调。这个回调叫 postProcessAfterInstantiation。传统的 byName 或 byType 自动装配也会在这里补充属性值。接着 postProcessProperties 让注解注入处理器解析字段和方法注入点。最后 BeanWrapper 才应用整理后的 PropertyValues。因此实例化和依赖注入是前后两个阶段。注入点怎样选候选 Bean，留到 EP15。

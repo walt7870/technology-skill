@@ -1,0 +1,1 @@
+创建出来的 ApplicationEnvironment 继承 StandardEnvironment。因此，JVM 系统属性和操作系统环境变量已经是初始配置源。SpringApplication 随后执行 configurePropertySources。通过 setDefaultProperties 传入的默认值，会被加到队尾。它们是最后的兜底。如果允许命令行属性，并且参数不为空，命令行来源就会被加到队首。源码中使用的是 addFirst。这就是命令行能覆盖已有配置的直接证据。

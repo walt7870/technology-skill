@@ -1,0 +1,159 @@
+== kafka-ep05-cluster-controller ==
+◆  Validating kafka-ep05-cluster-controller in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep05-cluster-controller (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== kafka-ep06-producer-write-path ==
+◆  Validating kafka-ep06-producer-write-path in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep06-producer-write-path (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== kafka-ep07-replica-isr ==
+◆  Validating kafka-ep07-replica-isr in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep07-replica-isr (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== kafka-ep08-consumer-group ==
+◆  Validating kafka-ep08-consumer-group in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep08-consumer-group (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== kafka-ep09-delivery-semantics ==
+◆  Validating kafka-ep09-delivery-semantics in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep09-delivery-semantics (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== kafka-ep10-transactions ==
+◆  Validating kafka-ep10-transactions in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep10-transactions (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== kafka-ep11-storage-log ==
+◆  Validating kafka-ep11-storage-log in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep11-storage-log (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== kafka-ep12-performance ==
+◆  Validating kafka-ep12-performance in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep12-performance (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== kafka-ep13-topic-planning ==
+◆  Validating kafka-ep13-topic-planning in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep13-topic-planning (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== kafka-ep14-security-ops ==
+◆  Validating kafka-ep14-security-ops in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep14-security-ops (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== kafka-ep15-stream-ecosystem ==
+◆  Validating kafka-ep15-stream-ecosystem in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep15-stream-ecosystem (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== kafka-ep16-scenarios ==
+◆  Validating kafka-ep16-scenarios in headless Chrome
+◇  No console errors
+◆  Inspecting layout for kafka-ep16-scenarios (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== rocketmq-ep01-overview ==
+◆  Validating rocketmq-ep01-overview in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep01-overview (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== rocketmq-ep02-architecture ==
+◆  Validating rocketmq-ep02-architecture in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep02-architecture (8 timeline samples)
+
+  ✗ t=48.75s text_box_overflow div.viz.flow inside div.stage overflowed left 17.54px, right 17.55px "NameServer 路由 Broker 存储 Producer 发送 Consumer 消费" — Text extends outside its nearest visual/container box.
+        Fix: Text is 952px x 115px inside 917px x 870px and overflows by up to 18px; widen the container to at least ~952px or shrink font-size from 16px to ~15px, or allow wrapping with max-width/fitTextFontSize.
+
+◇  1 error(s), 0 warning(s), 0 info(s)
+== rocketmq-ep03-topic-queue ==
+◆  Validating rocketmq-ep03-topic-queue in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep03-topic-queue (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== rocketmq-ep04-producer-send ==
+◆  Validating rocketmq-ep04-producer-send in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep04-producer-send (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== rocketmq-ep05-consumer-model ==
+◆  Validating rocketmq-ep05-consumer-model in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep05-consumer-model (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== rocketmq-ep06-order-message ==
+◆  Validating rocketmq-ep06-order-message in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep06-order-message (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== rocketmq-ep07-transaction ==
+◆  Validating rocketmq-ep07-transaction in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep07-transaction (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== rocketmq-ep08-delay-timer ==
+◆  Validating rocketmq-ep08-delay-timer in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep08-delay-timer (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== rocketmq-ep09-retry-dlq ==
+◆  Validating rocketmq-ep09-retry-dlq in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep09-retry-dlq (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== rocketmq-ep10-storage ==
+◆  Validating rocketmq-ep10-storage in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep10-storage (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== rocketmq-ep11-ha ==
+◆  Validating rocketmq-ep11-ha in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep11-ha (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== rocketmq-ep12-message-types ==
+◆  Validating rocketmq-ep12-message-types in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep12-message-types (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== rocketmq-ep13-ops ==
+◆  Validating rocketmq-ep13-ops in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep13-ops (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)
+== rocketmq-ep14-kafka-comparison ==
+◆  Validating rocketmq-ep14-kafka-comparison in headless Chrome
+◇  No console errors
+◆  Inspecting layout for rocketmq-ep14-kafka-comparison (8 timeline samples)
+
+◇  0 layout issues across 8 sample(s)

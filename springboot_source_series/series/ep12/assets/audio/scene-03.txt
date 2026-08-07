@@ -1,0 +1,1 @@
+真正整理候选的是 getAutoConfigurationEntry。源码先确认自动配置没有被全局关闭，再读取 EnableAutoConfiguration 的属性。然后加载候选配置，按出现顺序去掉重复项。接下来收集排除项，检查排除目标是否有效，并从候选中移除。之后 ConfigurationClassFilter 执行快速过滤。最后，Boot 把保留下来的配置和排除项包装成事件，通知自动配置导入监听器。这个顺序决定了每一步看到的数据范围。

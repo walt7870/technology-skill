@@ -1,0 +1,1 @@
+createWebServer 先从当前 BeanFactory 按类型查找 ServletWebServerFactory。数量为零，说明应用被当成 Servlet Web 应用，却没有可用的服务器实现。数量大于一，框架也不会随便挑选，而是直接报告多个工厂。只有恰好一个时才取出 Bean。常见 Tomcat 依赖会通过自动配置提供 TomcatServletWebServerFactory。替换 Jetty 等实现，本质上就是换掉这层工厂。

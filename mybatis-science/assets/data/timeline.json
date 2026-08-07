@@ -1,0 +1,695 @@
+{
+  "scenes": [
+    {
+      "index": 0,
+      "heading": "接口背后的 SQL",
+      "text": "业务代码只调用 userMapper.findById，参数是七。下一秒，数据库却收到一条带参数的 SQL。接口没有实现类，SQL 也不在方法体里。真正的实现逻辑，藏在代理和映射配置之间。这条调用链，正是理解 MyBatis 的入口。",
+      "chapter": 0,
+      "kicker": "真实调用",
+      "title": "接口没有实现类，为什么数据库仍会执行 SQL",
+      "type": "hook",
+      "points": [
+        "方法调用被代理接管",
+        "参数最终进入预编译 SQL"
+      ],
+      "start": 0,
+      "end": 22.896,
+      "duration": 22.896
+    },
+    {
+      "index": 1,
+      "heading": "MyBatis 解决什么问题",
+      "text": "直接使用 JDBC，需要反复获取连接、创建语句、绑定参数。执行以后，还要遍历结果集并释放资源。MyBatis 保留开发者对 SQL 的控制。它不会把关系表完全隐藏成对象模型。它主要接管映射、执行样板代码和会话管理。",
+      "chapter": 0,
+      "kicker": "框架定位",
+      "title": "MyBatis 保留 SQL 控制，减少 JDBC 样板代码",
+      "type": "position",
+      "points": [
+        "SQL 仍由开发者设计",
+        "映射、执行与资源管理被统一"
+      ],
+      "start": 23.136,
+      "end": 47.112,
+      "duration": 23.976
+    },
+    {
+      "index": 2,
+      "heading": "先看完整调用链",
+      "text": "一次查询从 Mapper 代理开始。调用随后进入 SqlSession 和 Executor。StatementHandler 负责准备 JDBC 语句。参数处理器绑定值，结果处理器再组装对象。这些组件围绕同一份 MappedStatement 协作。",
+      "chapter": 0,
+      "kicker": "核心地图",
+      "title": "一条查询会经过代理、会话、执行器与 JDBC",
+      "type": "pipeline",
+      "points": [
+        "入口是 Mapper 动态代理",
+        "出口仍是 JDBC 与数据库"
+      ],
+      "start": 47.352,
+      "end": 67.056,
+      "duration": 19.704
+    },
+    {
+      "index": 3,
+      "heading": "启动时准备映射",
+      "text": "应用启动时，MyBatis 读取配置、XML 和注解。每条语句会被整理成 MappedStatement。它记录 SQL 来源、参数类型和结果映射。ResultMap、缓存和执行选项也会一起登记。运行时查表即可，不必重新解析整份 XML。",
+      "chapter": 1,
+      "kicker": "启动阶段",
+      "title": "配置先被整理成可快速查找的 MappedStatement",
+      "type": "config",
+      "points": [
+        "XML 与注解在启动期解析",
+        "namespace + id 成为语句索引"
+      ],
+      "start": 67.296,
+      "end": 90.12,
+      "duration": 22.824
+    },
+    {
+      "index": 4,
+      "heading": "代理怎样找到语句",
+      "text": "Mapper 接口会被创建成动态代理。方法调用先被 MapperProxy 拦截。接口全限定名加方法名，组成语句标识。这也是 XML namespace 常对应接口全限定名的原因。代理找到对应映射，再调用 SqlSession 执行。",
+      "chapter": 1,
+      "kicker": "方法路由",
+      "title": "MapperProxy 把接口方法转换成语句标识",
+      "type": "proxy",
+      "points": [
+        "全限定接口名加方法名",
+        "代理再委托 SqlSession 执行"
+      ],
+      "start": 90.36,
+      "end": 111.456,
+      "duration": 21.096
+    },
+    {
+      "index": 5,
+      "heading": "参数怎样进入 SQL",
+      "text": "动态 SQL 先选择需要的语句片段。井号大括号会变成问号占位符。TypeHandler 再把 Java 值绑定到预编译语句。只有列名等不能参数化的位置，才可能需要文本替换。美元大括号直接拼接文本，必须警惕注入风险。",
+      "chapter": 1,
+      "kicker": "SQL 装配",
+      "title": "井号绑定参数，美元符号直接拼接文本",
+      "type": "params",
+      "points": [
+        "#{id} 生成 ? 占位符",
+        "${order} 必须限制输入范围"
+      ],
+      "start": 111.696,
+      "end": 134.856,
+      "duration": 23.16
+    },
+    {
+      "index": 6,
+      "heading": "执行器怎样落到 JDBC",
+      "text": "Executor 决定语句怎样被执行。SIMPLE 每次创建新的预编译语句。REUSE 会复用可用语句，BATCH 会批量提交更新。选择 BATCH 后，还要明确刷新和事务提交时机。最后仍由 JDBC 驱动和数据库完成查询。",
+      "chapter": 1,
+      "kicker": "真实执行",
+      "title": "Executor 选择策略，StatementHandler 驱动 JDBC",
+      "type": "executor",
+      "points": [
+        "SIMPLE、REUSE、BATCH 各有语义",
+        "prepare、bind、execute 仍由 JDBC 完成"
+      ],
+      "start": 135.096,
+      "end": 155.904,
+      "duration": 20.808
+    },
+    {
+      "index": 7,
+      "heading": "结果怎样变成对象",
+      "text": "数据库返回的是 ResultSet。ResultSetHandler 按 ResultMap 读取行和列。TypeHandler 负责 JDBC 类型与 Java 类型转换。嵌套结果可减少查询，嵌套查询更容易出现 N 加一。自动映射方便，但复杂关联仍要明确设计。",
+      "chapter": 1,
+      "kicker": "结果映射",
+      "title": "ResultSet 经 ResultMap 与 TypeHandler 变成对象",
+      "type": "result",
+      "points": [
+        "列名映射到属性",
+        "复杂关联需要显式控制查询方式"
+      ],
+      "start": 156.144,
+      "end": 177.936,
+      "duration": 21.792
+    },
+    {
+      "index": 8,
+      "heading": "会话与事务边界",
+      "text": "DefaultSqlSession 不是线程安全对象。它应限制在一次请求或事务范围内。把默认会话注入成单例，可能产生并发和数据完整性问题。MyBatis-Spring 提供线程安全模板。这个模板名为 SqlSessionTemplate。它负责选择当前事务的真实会话。提交、回滚和关闭也由 Spring 协调。",
+      "chapter": 2,
+      "kicker": "生命周期",
+      "title": "DefaultSqlSession 不能跨线程共享",
+      "type": "session",
+      "points": [
+        "会话应限制在请求或事务范围",
+        "Spring 模板绑定当前事务会话"
+      ],
+      "start": 178.176,
+      "end": 206.112,
+      "duration": 27.936
+    },
+    {
+      "index": 9,
+      "heading": "两级缓存怎样工作",
+      "text": "一级缓存随 SqlSession 创建，默认作用于整个会话。相同语句和参数可能直接命中本地缓存。二级缓存绑定 Mapper namespace，并且需要显式启用。写操作会清理相关缓存，二级缓存通常在事务结束后更新。缓存服从事务和失效规则，不是越多越好。",
+      "chapter": 2,
+      "kicker": "缓存边界",
+      "title": "一级缓存属于会话，二级缓存属于 namespace",
+      "type": "cache",
+      "points": [
+        "本地缓存默认作用于整个 SqlSession",
+        "二级缓存显式启用并服从事务"
+      ],
+      "start": 206.352,
+      "end": 232.488,
+      "duration": 26.136
+    },
+    {
+      "index": 10,
+      "heading": "常见性能与安全问题",
+      "text": "MyBatis 不会让慢 SQL 自动变快。嵌套查询可能制造 N 加一问题。美元大括号可能把外部文本直接带进 SQL。插件可以观察执行链，但不能判断索引是否合理。排查时要同时看语句次数、返回行数、执行计划和事务范围。",
+      "chapter": 3,
+      "kicker": "生产风险",
+      "title": "慢 SQL、N+1 与文本拼接不会被框架自动消除",
+      "type": "risks",
+      "points": [
+        "同时观察 SQL 次数、行数和执行计划",
+        "事务范围决定一致性与资源占用"
+      ],
+      "start": 232.728,
+      "end": 256.56,
+      "duration": 23.832
+    },
+    {
+      "index": 11,
+      "heading": "把模型完整连起来",
+      "text": "接口调用先被代理转换成语句标识。映射配置生成 BoundSql，处理器绑定参数。Executor 通过 JDBC 执行，再把结果映射为对象。理解这条链路以后，日志、插件和断点才有明确落点。MyBatis 适合精细控制 SQL，但不会替代数据库设计。",
+      "chapter": 3,
+      "kicker": "完整模型",
+      "title": "MyBatis 管理映射链路，但不替代数据库设计",
+      "type": "summary",
+      "points": [
+        "接口 → 映射 → 参数 → JDBC → 对象",
+        "适合需要精细控制 SQL 的系统"
+      ],
+      "start": 256.8,
+      "end": 282.336,
+      "duration": 25.536
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 4.714,
+      "text": "业务代码只调用 userMapper.findById，参数是七。",
+      "lines": [
+        "业务代码只调用 userMapper.findById，参数是七。"
+      ]
+    },
+    {
+      "start": 4.714,
+      "end": 9.415,
+      "text": "下一秒，数据库却收到一条带参数的 SQL。",
+      "lines": [
+        "下一秒，数据库却收到一条带参数的 SQL。"
+      ]
+    },
+    {
+      "start": 9.415,
+      "end": 13.464,
+      "text": "接口没有实现类，SQL 也不在方法体里。",
+      "lines": [
+        "接口没有实现类，SQL 也不在方法体里。"
+      ]
+    },
+    {
+      "start": 13.464,
+      "end": 18.369,
+      "text": "真正的实现逻辑，藏在代理和映射配置之间。",
+      "lines": [
+        "真正的实现逻辑，藏在代理和映射配置之间。"
+      ]
+    },
+    {
+      "start": 18.369,
+      "end": 22.839,
+      "text": "这条调用链，正是理解 MyBatis 的入口。",
+      "lines": [
+        "这条调用链，正是理解 MyBatis 的入口。"
+      ]
+    },
+    {
+      "start": 23.186,
+      "end": 29.508,
+      "text": "直接使用 JDBC，需要反复获取连接、创建语句、绑定参数。",
+      "lines": [
+        "直接使用 JDBC，需要反复获取连接、创建语句、绑定参数。"
+      ]
+    },
+    {
+      "start": 29.508,
+      "end": 33.706,
+      "text": "执行以后，还要遍历结果集并释放资源。",
+      "lines": [
+        "执行以后，还要遍历结果集并释放资源。"
+      ]
+    },
+    {
+      "start": 33.706,
+      "end": 37.293,
+      "text": "MyBatis 保留开发者对 SQL 的控制。",
+      "lines": [
+        "MyBatis 保留开发者对 SQL 的控制。"
+      ]
+    },
+    {
+      "start": 37.293,
+      "end": 41.464,
+      "text": "它不会把关系表完全隐藏成对象模型。",
+      "lines": [
+        "它不会把关系表完全隐藏成对象模型。"
+      ]
+    },
+    {
+      "start": 41.464,
+      "end": 47.062,
+      "text": "它主要接管映射、执行样板代码和会话管理。",
+      "lines": [
+        "它主要接管映射、执行样板代码和会话管理。"
+      ]
+    },
+    {
+      "start": 47.402,
+      "end": 50.354,
+      "text": "一次查询从 Mapper 代理开始。",
+      "lines": [
+        "一次查询从 Mapper 代理开始。"
+      ]
+    },
+    {
+      "start": 50.354,
+      "end": 54.131,
+      "text": "调用随后进入 SqlSession 和 Executor。",
+      "lines": [
+        "调用随后进入 SqlSession 和 Executor。"
+      ]
+    },
+    {
+      "start": 54.131,
+      "end": 57.759,
+      "text": "StatementHandler 负责准备 JDBC 语句。",
+      "lines": [
+        "StatementHandler 负责准备 JDBC 语句。"
+      ]
+    },
+    {
+      "start": 57.759,
+      "end": 62.732,
+      "text": "参数处理器绑定值，结果处理器再组装对象。",
+      "lines": [
+        "参数处理器绑定值，结果处理器再组装对象。"
+      ]
+    },
+    {
+      "start": 62.732,
+      "end": 66.985,
+      "text": "这些组件围绕同一份 MappedStatement 协作。",
+      "lines": [
+        "这些组件围绕同一份 MappedStatement 协作。"
+      ]
+    },
+    {
+      "start": 67.346,
+      "end": 72.241,
+      "text": "应用启动时，MyBatis 读取配置、XML 和注解。",
+      "lines": [
+        "应用启动时，MyBatis 读取配置、XML 和注解。"
+      ]
+    },
+    {
+      "start": 72.241,
+      "end": 75.801,
+      "text": "每条语句会被整理成 MappedStatement。",
+      "lines": [
+        "每条语句会被整理成 MappedStatement。"
+      ]
+    },
+    {
+      "start": 75.801,
+      "end": 80.407,
+      "text": "它记录 SQL 来源、参数类型和结果映射。",
+      "lines": [
+        "它记录 SQL 来源、参数类型和结果映射。"
+      ]
+    },
+    {
+      "start": 80.407,
+      "end": 84.986,
+      "text": "ResultMap、缓存和执行选项也会一起登记。",
+      "lines": [
+        "ResultMap、缓存和执行选项也会一起登记。"
+      ]
+    },
+    {
+      "start": 84.986,
+      "end": 90.067,
+      "text": "运行时查表即可，不必重新解析整份 XML。",
+      "lines": [
+        "运行时查表即可，不必重新解析整份 XML。"
+      ]
+    },
+    {
+      "start": 90.41,
+      "end": 94.096,
+      "text": "Mapper 接口会被创建成动态代理。",
+      "lines": [
+        "Mapper 接口会被创建成动态代理。"
+      ]
+    },
+    {
+      "start": 94.096,
+      "end": 97.316,
+      "text": "方法调用先被 MapperProxy 拦截。",
+      "lines": [
+        "方法调用先被 MapperProxy 拦截。"
+      ]
+    },
+    {
+      "start": 97.316,
+      "end": 101.732,
+      "text": "接口全限定名加方法名，组成语句标识。",
+      "lines": [
+        "接口全限定名加方法名，组成语句标识。"
+      ]
+    },
+    {
+      "start": 101.732,
+      "end": 106.8,
+      "text": "这也是 XML namespace 常对应接口全限定名的原因。",
+      "lines": [
+        "这也是 XML namespace 常对应接口全限定名的原因。"
+      ]
+    },
+    {
+      "start": 106.8,
+      "end": 111.406,
+      "text": "代理找到对应映射，再调用 SqlSession 执行。",
+      "lines": [
+        "代理找到对应映射，再调用 SqlSession 执行。"
+      ]
+    },
+    {
+      "start": 111.746,
+      "end": 115.731,
+      "text": "动态 SQL 先选择需要的语句片段。",
+      "lines": [
+        "动态 SQL 先选择需要的语句片段。"
+      ]
+    },
+    {
+      "start": 115.731,
+      "end": 119.562,
+      "text": "井号大括号会变成问号占位符。",
+      "lines": [
+        "井号大括号会变成问号占位符。"
+      ]
+    },
+    {
+      "start": 119.562,
+      "end": 123.978,
+      "text": "TypeHandler 再把 Java 值绑定到预编译语句。",
+      "lines": [
+        "TypeHandler 再把 Java 值绑定到预编译语句。"
+      ]
+    },
+    {
+      "start": 123.978,
+      "end": 129.426,
+      "text": "只有列名等不能参数化的位置，才可能需要文本替换。",
+      "lines": [
+        "只有列名等不能参数化的位置，才可能需要文本替换。"
+      ]
+    },
+    {
+      "start": 129.426,
+      "end": 134.807,
+      "text": "美元大括号直接拼接文本，必须警惕注入风险。",
+      "lines": [
+        "美元大括号直接拼接文本，必须警惕注入风险。"
+      ]
+    },
+    {
+      "start": 135.146,
+      "end": 138.574,
+      "text": "Executor 决定语句怎样被执行。",
+      "lines": [
+        "Executor 决定语句怎样被执行。"
+      ]
+    },
+    {
+      "start": 138.574,
+      "end": 142.025,
+      "text": "SIMPLE 每次创建新的预编译语句。",
+      "lines": [
+        "SIMPLE 每次创建新的预编译语句。"
+      ]
+    },
+    {
+      "start": 142.025,
+      "end": 146.4,
+      "text": "REUSE 会复用可用语句，BATCH 会批量提交更新。",
+      "lines": [
+        "REUSE 会复用可用语句，BATCH 会批量提交更新。"
+      ]
+    },
+    {
+      "start": 146.4,
+      "end": 151.087,
+      "text": "选择 BATCH 后，还要明确刷新和事务提交时机。",
+      "lines": [
+        "选择 BATCH 后，还要明确刷新和事务提交时机。"
+      ]
+    },
+    {
+      "start": 151.087,
+      "end": 155.843,
+      "text": "最后仍由 JDBC 驱动和数据库完成查询。",
+      "lines": [
+        "最后仍由 JDBC 驱动和数据库完成查询。"
+      ]
+    },
+    {
+      "start": 156.194,
+      "end": 159.065,
+      "text": "数据库返回的是 ResultSet。",
+      "lines": [
+        "数据库返回的是 ResultSet。"
+      ]
+    },
+    {
+      "start": 159.065,
+      "end": 163.019,
+      "text": "ResultSetHandler 按 ResultMap 读取行和列。",
+      "lines": [
+        "ResultSetHandler 按 ResultMap 读取行和列。"
+      ]
+    },
+    {
+      "start": 163.019,
+      "end": 167.461,
+      "text": "TypeHandler 负责 JDBC 类型与 Java 类型转换。",
+      "lines": [
+        "TypeHandler 负责 JDBC 类型与 Java 类型转换。"
+      ]
+    },
+    {
+      "start": 167.461,
+      "end": 172.747,
+      "text": "嵌套结果可减少查询，嵌套查询更容易出现 N 加一。",
+      "lines": [
+        "嵌套结果可减少查询，嵌套查询更容易出现 N 加一。"
+      ]
+    },
+    {
+      "start": 172.747,
+      "end": 177.883,
+      "text": "自动映射方便，但复杂关联仍要明确设计。",
+      "lines": [
+        "自动映射方便，但复杂关联仍要明确设计。"
+      ]
+    },
+    {
+      "start": 178.226,
+      "end": 181.749,
+      "text": "DefaultSqlSession 不是线程安全对象。",
+      "lines": [
+        "DefaultSqlSession 不是线程安全对象。"
+      ]
+    },
+    {
+      "start": 181.749,
+      "end": 185.39,
+      "text": "它应限制在一次请求或事务范围内。",
+      "lines": [
+        "它应限制在一次请求或事务范围内。"
+      ]
+    },
+    {
+      "start": 185.39,
+      "end": 191.45,
+      "text": "把默认会话注入成单例，可能产生并发和数据完整性问题。",
+      "lines": [
+        "把默认会话注入成单例，可能产生并发和数据完整性问题。"
+      ]
+    },
+    {
+      "start": 191.45,
+      "end": 194.901,
+      "text": "MyBatis-Spring 提供线程安全模板。",
+      "lines": [
+        "MyBatis-Spring 提供线程安全模板。"
+      ]
+    },
+    {
+      "start": 194.901,
+      "end": 198.108,
+      "text": "这个模板名为 SqlSessionTemplate。",
+      "lines": [
+        "这个模板名为 SqlSessionTemplate。"
+      ]
+    },
+    {
+      "start": 198.108,
+      "end": 201.681,
+      "text": "它负责选择当前事务的真实会话。",
+      "lines": [
+        "它负责选择当前事务的真实会话。"
+      ]
+    },
+    {
+      "start": 201.681,
+      "end": 206.042,
+      "text": "提交、回滚和关闭也由 Spring 协调。",
+      "lines": [
+        "提交、回滚和关闭也由 Spring 协调。"
+      ]
+    },
+    {
+      "start": 206.402,
+      "end": 211.813,
+      "text": "一级缓存随 SqlSession 创建，默认作用于整个会话。",
+      "lines": [
+        "一级缓存随 SqlSession 创建，默认作用于整个会话。"
+      ]
+    },
+    {
+      "start": 211.813,
+      "end": 216.243,
+      "text": "相同语句和参数可能直接命中本地缓存。",
+      "lines": [
+        "相同语句和参数可能直接命中本地缓存。"
+      ]
+    },
+    {
+      "start": 216.243,
+      "end": 220.903,
+      "text": "二级缓存绑定 Mapper namespace，并且需要显式启用。",
+      "lines": [
+        "二级缓存绑定 Mapper namespace，并且需要显式启用。"
+      ]
+    },
+    {
+      "start": 220.903,
+      "end": 227.656,
+      "text": "写操作会清理相关缓存，二级缓存通常在事务结束后更新。",
+      "lines": [
+        "写操作会清理相关缓存，二级缓存通常在事务结束后更新。"
+      ]
+    },
+    {
+      "start": 227.656,
+      "end": 232.425,
+      "text": "缓存服从事务和失效规则，不是越多越好。",
+      "lines": [
+        "缓存服从事务和失效规则，不是越多越好。"
+      ]
+    },
+    {
+      "start": 232.778,
+      "end": 236.518,
+      "text": "MyBatis 不会让慢 SQL 自动变快。",
+      "lines": [
+        "MyBatis 不会让慢 SQL 自动变快。"
+      ]
+    },
+    {
+      "start": 236.518,
+      "end": 240.064,
+      "text": "嵌套查询可能制造 N 加一问题。",
+      "lines": [
+        "嵌套查询可能制造 N 加一问题。"
+      ]
+    },
+    {
+      "start": 240.064,
+      "end": 244.766,
+      "text": "美元大括号可能把外部文本直接带进 SQL。",
+      "lines": [
+        "美元大括号可能把外部文本直接带进 SQL。"
+      ]
+    },
+    {
+      "start": 244.766,
+      "end": 249.901,
+      "text": "插件可以观察执行链，但不能判断索引是否合理。",
+      "lines": [
+        "插件可以观察执行链，但不能判断索引是否合理。"
+      ]
+    },
+    {
+      "start": 249.901,
+      "end": 256.491,
+      "text": "排查时要同时看语句次数、返回行数、执行计划和事务范围。",
+      "lines": [
+        "排查时要同时看语句次数、返回行数、执行计划和事务范围。"
+      ]
+    },
+    {
+      "start": 256.85,
+      "end": 260.74,
+      "text": "接口调用先被代理转换成语句标识。",
+      "lines": [
+        "接口调用先被代理转换成语句标识。"
+      ]
+    },
+    {
+      "start": 260.74,
+      "end": 265.155,
+      "text": "映射配置生成 BoundSql，处理器绑定参数。",
+      "lines": [
+        "映射配置生成 BoundSql，处理器绑定参数。"
+      ]
+    },
+    {
+      "start": 265.155,
+      "end": 270.346,
+      "text": "Executor 通过 JDBC 执行，再把结果映射为对象。",
+      "lines": [
+        "Executor 通过 JDBC 执行，再把结果映射为对象。"
+      ]
+    },
+    {
+      "start": 270.346,
+      "end": 276.202,
+      "text": "理解这条链路以后，日志、插件和断点才有明确落点。",
+      "lines": [
+        "理解这条链路以后，日志、插件和断点才有明确落点。"
+      ]
+    },
+    {
+      "start": 276.202,
+      "end": 282.275,
+      "text": "MyBatis 适合精细控制 SQL，但不会替代数据库设计。",
+      "lines": [
+        "MyBatis 适合精细控制 SQL，但不会替代数据库设计。"
+      ]
+    }
+  ],
+  "duration": 282.336
+}

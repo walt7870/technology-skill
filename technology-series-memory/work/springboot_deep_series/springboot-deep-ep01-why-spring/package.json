@@ -1,0 +1,9 @@
+{
+  "name": "springboot-deep-ep01-why-spring",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "npx --yes hyperframes@0.6.119 lint && npx --yes hyperframes@0.6.119 validate && npx --yes hyperframes@0.6.119 inspect --samples 14",
+    "render": "npx --yes hyperframes@0.6.119 render"
+  }
+}

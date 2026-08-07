@@ -1,0 +1,1 @@
+链路层使用 EtherType 判断上层是 IPv4、IPv6 还是其他协议。IP 头的 Protocol 或 Next Header 决定交给 TCP、UDP 或 ICMP。传输层再按目的端口和连接四元组寻找 Socket。这个逐层分用过程，让同一块网卡可以同时承载大量协议和应用。

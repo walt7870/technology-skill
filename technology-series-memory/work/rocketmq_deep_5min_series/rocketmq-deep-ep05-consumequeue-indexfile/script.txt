@@ -1,0 +1,17 @@
+上一集讲了消息主体集中写入 CommitLog，这一集看一个关键问题：既然消息都写在同一条 CommitLog 里，Consumer 怎么按 Topic 和 MessageQueue 并行消费？答案是 ConsumeQueue。它不是消息全文，而是一层很薄的逻辑消费索引。每个 Topic 下的每个 MessageQueue 都有自己的 ConsumeQueue，里面记录消息在 CommitLog 里的物理偏移、消息大小和 Tag Hash。
+
+Broker 写入 CommitLog 后，会有派发流程把这条消息解析出来，按照 Topic 和队列维度写入对应的 ConsumeQueue。这样，写入路径仍然保持统一顺序追加，消费路径却能按队列建立独立视图。Consumer 拉取某个 MessageQueue 时，不需要扫描整个 CommitLog，只要读取这个队列的 ConsumeQueue 条目，再根据物理偏移回到 CommitLog 取消息主体。
+
+这个设计很像数据库里的主表和索引。CommitLog 是保存完整消息的主存储，ConsumeQueue 是按消费维度建立的索引。好处是写入简单、读取消费视图清晰。代价是系统需要维护派发一致性：CommitLog 已经写入，ConsumeQueue 也要及时构建，否则消费者看不到新消息。Broker 恢复时，也可能需要根据 CommitLog 重新恢复消费队列索引。
+
+读路径可以拆开看。Consumer 请求某个队列的某个 offset。Broker 先定位 ConsumeQueue 条目，拿到 CommitLog offset 和消息大小，再读 CommitLog 内容。对于热数据，这些内容可能还在 Page Cache 中，读取很快。对于冷数据，如果磁盘随机读变多，延迟会明显上升。所以消费堆积时间越长，恢复时越可能从热读变成冷读，消费速度也会下降。
+
+过滤也要理解边界。Tag 过滤比较轻，因为 ConsumeQueue 里有 Tag Hash，可以先做一层粗过滤。SQL 属性过滤能力更灵活，但 Broker 端要解析和判断更多属性，成本更高。过滤不是免费功能，如果把大量复杂筛选压到 Broker，可能影响整体消费吞吐。业务上更推荐 Topic 和 Tag 合理规划，复杂规则谨慎使用。
+
+IndexFile 是另一类索引，主要支持按 Key 查询消息。它通常用于问题排查、消息轨迹、补偿查询，而不是正常消费主路径。IndexFile 可以通过哈希槽和链式结构找到某个 Key 对应的消息位置，但它不应该替代 Consumer 的队列消费模型。正常消费要沿着 MessageQueue 的 offset 前进，按 Key 查询更适合定位某一条业务消息。
+
+容量评估时，读能力不只看消费者线程数。要看 ConsumeQueue 是否连续命中，CommitLog 读取是否还在 Page Cache，消息大小多大，消费者处理多快，下游是否限流。堆积也不能只看条数，十万条 1KB 消息和十万条 100KB 消息不是一个恢复难度。更实用的口径是计算堆积字节量和净消费速率，估算恢复时间。
+
+所以 ConsumeQueue 的核心价值，是把写入吞吐和消费视图拆开。Broker 写入时只追求统一追加，消费时再通过轻量索引按队列推进。这个模型解释了 RocketMQ 为什么能同时支持高吞吐写入、队列并行消费、按 Key 查询和消息排查，也解释了为什么存储、索引和消费进度必须一起看。
+
+线上还有一个常见误区：看到消费慢，就立刻扩消费者。扩容之前要先判断慢在哪里。如果 ConsumeQueue 读取很快，但消费者处理耗时很长，瓶颈在业务逻辑或下游。如果读取 CommitLog 时冷读多，说明堆积时间太久，恢复阶段磁盘读会拖慢消费。如果 Tag 或 SQL 过滤规则复杂，Broker 端过滤也可能消耗明显。排查堆积时，建议同时看每个队列的最大 offset、消费 offset、堆积条数、消息平均大小和消费耗时分布。只看总堆积条数，很容易忽略某个队列倾斜或者某类大消息拖慢恢复。

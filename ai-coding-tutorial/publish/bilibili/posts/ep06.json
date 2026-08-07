@@ -1,0 +1,24 @@
+{
+  "video": "/Users/niu/project/AI/技术科普/ai-coding-tutorial/video/ep06/output/ai-coding-agent-era.mp4",
+  "cover": "/Users/niu/project/AI/技术科普/ai-coding-tutorial/video/ep06/output/covers/cover-01.png",
+  "title": "AI 编程进入 Agent 时代：从代码建议到可验证交付",
+  "description": "本视频含 AI 辅助生成内容，旁白为合成语音。\n\nAI 编程的基本单位正在从一段代码变成一项任务，能力扩大也意味着权限、验证和责任必须同步升级。\n\n你会看到：\n• 补全、Chat、Agent 与 Cloud Agent 的演进\n• 人、Agent 和确定性工具如何分工\n• 哪些任务适合提高自治\n• 团队怎样建立生产边界\n\nAI 编程深度系列持续更新：不追逐神奇 Prompt，重点讨论任务契约、上下文、工具、权限、验证和工程责任。",
+  "dynamic": "AI 编程进入 Agent 时代：从代码建议到可验证交付\n用工程证据讨论 AI 编程，不把生成代码等同于完成。",
+  "tags": [
+    "AI编程",
+    "人工智能",
+    "软件工程",
+    "程序员",
+    "CodingAgent",
+    "AI编程工具",
+    "开发效率",
+    "代码生成",
+    "工程实践"
+  ],
+  "tid": 231,
+  "copyright": "original",
+  "source": "",
+  "no_reprint": 1,
+  "scheduled_at": "2026-07-26 13:57:00",
+  "dtime": 1785045420
+}

@@ -1,0 +1,246 @@
+{
+  "title": "Cloud Agent、Worktree 与多 Agent：并行不是复制任务",
+  "outputFile": "output/cloud-agent-worktree-multi-agent.mp4",
+  "compositionId": "cloud-agent-worktree-multi-agent",
+  "brand": "AI 编程 / 并行执行",
+  "subbrand": "CLOUD · WORKTREE · ORCHESTRATION · HANDOFF",
+  "registerLeft": "PARALLEL DELIVERY SYSTEM",
+  "registerRight": "ISOLATION + INTEGRATION · 2026-07-20",
+  "chapters": ["云端与隔离", "任务与角色", "冲突与成本", "集成与交接"],
+  "scenes": [
+    {
+      "chapter": 0,
+      "kicker": "全章地图",
+      "title": "并行能力来自任务独立、环境隔离、证据交接和统一集成",
+      "type": "prompt",
+      "promptLabel": "PARALLEL REQUEST / WRONG",
+      "prompt": "开五个 Agent 同时做，应该能快五倍",
+      "promptNote": "任务依赖、Review 和集成成本被忽略",
+      "responseLabel": "SYSTEM MODEL",
+      "response": "4 Gates",
+      "questions": ["能否独立", "怎样隔离", "谁来整合"],
+      "responseNote": "目标是缩短关键路径，不是增加忙碌数量",
+      "stamp": "并发 ≠ 并行收益",
+      "points": ["先理解 Cloud Agent 和 Worktree 的真实隔离范围", "再处理角色契约、语义冲突、成本和集成门禁"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "云端拓扑",
+      "title": "Cloud Agent 是任务入口、临时环境、工具、分支和审批的组合",
+      "type": "figure",
+      "asset": "ep12/fig-01.png",
+      "points": ["云端转移等待时间，不自动取消工程约束", "结果应以分支、提交、日志和验证证据返回"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "可重建环境",
+      "title": "异步任务能否运行，首先取决于项目能否非交互重建",
+      "type": "code",
+      "label": "CLOUD TASK / ENVIRONMENT CONTRACT",
+      "code": [
+        "runtime: JDK 21 + pinned Maven wrapper",
+        "install: ./mvnw -q dependency:go-offline",
+        "test data: deterministic factory or fixture",
+        "services: declared containers + health checks",
+        "secrets: short-lived task-scoped references",
+        "network: explicit allowlist",
+        "verify: focused + full suite with exit codes",
+        "output: branch, commit, logs, risks, next step"
+      ],
+      "focus": [1, 2, 3, 4, 5, 6, 7, 8],
+      "points": ["环境债务会在 Cloud Agent 中被快速放大", "不需要复制生产，只需满足当前契约的最小环境"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "Worktree",
+      "title": "Git Worktree 隔离文件树和分支，但不隔离业务语义",
+      "type": "figure",
+      "asset": "ep12/fig-02.png",
+      "points": ["多个工作树共享 Git 对象，却拥有独立检出状态", "不同文件没有冲突，也可能在公共接口上不兼容"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "运行时隔离",
+      "title": "端口、缓存、数据库和账号必须跟着 Worktree 一起命名空间化",
+      "type": "terminal",
+      "label": "WORKTREE RUNTIME NAMESPACE",
+      "lines": [
+        "task-a branch ........ feature/order-query",
+        "task-a app port ...... 18081",
+        "task-a database ...... order_task_a",
+        "task-a docker project  agent_task_a",
+        "task-b branch ........ feature/address-check",
+        "task-b app port ...... 18082",
+        "task-b database ...... order_task_b",
+        "shared production account .................. DENIED"
+      ],
+      "points": ["文件隔离只是第一层，运行资源冲突同样会污染证据", "测试账号和外部副作用也要按任务隔离"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "任务适配",
+      "title": "低耦合与高可验证性共同决定任务是否值得并行",
+      "type": "figure",
+      "asset": "ep12/fig-03.png",
+      "points": ["任务独立性来自接口与状态，不来自文件数量", "模糊问题复制给多个 Agent 只会得到多种猜测"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "角色编排",
+      "title": "协调、研究、实现、验证和整合需要不同输入输出契约",
+      "type": "figure",
+      "asset": "ep12/fig-04.png",
+      "points": ["角色拆分按责任和工件，不按 Agent 数量", "整合者拥有共享接口和最终证据责任"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "子任务契约",
+      "title": "每个 Agent 都要知道自己的输入、输出、依赖和停止条件",
+      "type": "code",
+      "label": "SUBTASK CONTRACT / IMPLEMENTER B",
+      "code": [
+        "input commit: shared-model@4a9c1e2",
+        "owns: address validation service + tests",
+        "must not edit: Order state machine",
+        "dependency: CustomerAddress interface v2",
+        "accept: invalid postcode -> typed error",
+        "verify: focused tests + module suite",
+        "deliver: commit + diff + evidence + limitations",
+        "stop: interface mismatch -> coordinator decision"
+      ],
+      "focus": [1, 2, 3, 4, 5, 6, 7, 8],
+      "points": ["明确所有权能减少重复修改和责任空洞", "接口变化必须回到协调者重新扇出"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "冲突链",
+      "title": "局部测试全绿，仍可能在集成时发生语义失败",
+      "type": "figure",
+      "asset": "ep12/fig-05.png",
+      "points": ["Git 冲突只是一种可见冲突", "状态、接口、配置、迁移和测试假设都可能分叉"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "语义冲突",
+      "title": "两个分支修改不同文件，也可能共同破坏同一个业务不变量",
+      "type": "terminal",
+      "label": "INTEGRATION FAILURE / BOTH BRANCHES GREEN",
+      "tone": "danger",
+      "lines": [
+        "branch A: OrderService query tests ........ PASS",
+        "branch B: AddressValidator tests .......... PASS",
+        "A assumes Order.customerId is nullable",
+        "B assumes Order.customerId is required",
+        "git merge conflict ........................ NONE",
+        "integration fixture startup ............... FAILURE",
+        "root cause: shared semantic contract diverged"
+      ],
+      "points": ["无文本冲突不代表可以安全合并", "共享模型和隐含契约应在扇出前冻结或版本化"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "交接包",
+      "title": "异步任务必须返回另一个人能够立即接手的状态",
+      "type": "figure",
+      "asset": "ep12/fig-06.png",
+      "points": ["提交、验证、限制、环境和下一步共同构成交接", "长篇聊天摘要不能替代可运行工件"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "总成本",
+      "title": "多 Agent 成本包含模型、环境、工具、审查、冲突和排队",
+      "type": "figure",
+      "asset": "ep12/fig-07.png",
+      "points": ["并行降低部分墙钟时间，却可能增加总工作量", "Reviewer 吞吐常常成为新的关键路径"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "净收益模型",
+      "title": "只有关键路径缩短超过协调与集成成本，并行才产生净收益",
+      "type": "metric",
+      "label": "PARALLEL NET VALUE",
+      "metrics": [["ΔT", "PATH SAVED"], ["Cc", "COORDINATION"], ["Ci", "INTEGRATION"], ["Cr", "REVIEW"]],
+      "lines": ["benefit = ΔT - Cc - Ci - Cr", "measure failed branches", "cap work in progress"],
+      "points": ["Agent 数量增加不等于关键路径线性缩短", "限制并行在制品能保护集成和审查能力"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "模式选择",
+      "title": "同步、异步与并行应从需求稳定和验证条件反推",
+      "type": "figure",
+      "asset": "ep12/fig-08.png",
+      "points": ["环境不可重建或验收不自动时，先保持同步", "高耦合任务先完成共享设计，再谨慎扇出"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "集成门禁",
+      "title": "Agent 越多，独立分支和组合验证越不能省略",
+      "type": "figure",
+      "asset": "ep12/fig-09.png",
+      "points": ["子分支局部证据进入整合分支后要重新验证", "人工合并处理的是业务冲突，不只是 Git 冲突"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "环境门禁",
+      "title": "把隐性开发步骤编码成可声明、可检查的环境契约",
+      "type": "code",
+      "label": "REPRODUCIBLE AGENT ENVIRONMENT",
+      "code": [
+        "versions: runtime + package manager + lockfiles",
+        "bootstrap: one non-interactive command",
+        "fixtures: deterministic time, locale and random seed",
+        "dependencies: containers or contract doubles",
+        "health: explicit readiness probes",
+        "ports/cache/db: task-scoped namespaces",
+        "cleanup: safe and evidence-preserving",
+        "CI: same commands as agent verification"
+      ],
+      "focus": [1, 2, 3, 4, 5, 6, 7, 8],
+      "points": ["可重建环境是异步能力的前置基础设施", "环境契约还能改善人类开发和 CI 一致性"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "订单示例",
+      "title": "共享领域模型先冻结，再并行实现独立调用链",
+      "type": "terminal",
+      "label": "ORDER SERVICE / SAFE FAN-OUT",
+      "lines": [
+        "00 freeze Order + shared error contract .... commit S0",
+        "01 worktree A: order query endpoint ........ branch A",
+        "02 worktree B: address validation .......... branch B",
+        "03 focused checks A/B ...................... PASS",
+        "04 merge A into integration ................ PASS",
+        "05 rebase B on integration ................. CLEAN",
+        "06 combined MockMvc + full suite ........... PASS",
+        "07 human review shared semantics ........... APPROVED"
+      ],
+      "points": ["共享提交作为扇出基线能降低语义分叉", "每次整合都重新运行组合测试而不是复用旧绿灯"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "失败模式",
+      "title": "机械拆分、共享目录和无交接会让并行比串行更慢",
+      "type": "terminal",
+      "label": "MULTI-AGENT ANTI-PATTERNS",
+      "tone": "danger",
+      "lines": [
+        "split by file count ......................... WRONG AXIS",
+        "all agents share one workdir ................ OVERWRITE",
+        "check Git conflicts only .................... INCOMPLETE",
+        "no handoff package .......................... ORPHANED",
+        "more agents for vague goal .................. DIVERGENCE",
+        "ignore reviewer capacity .................... QUEUE",
+        "background task expands authority ........... DENIED"
+      ],
+      "points": ["并行失败通常来自系统设计而非 Agent 速度", "后台运行不会扩大原始任务授权"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "本章总结",
+      "title": "并行的目标是缩短关键路径，同时保持证据质量",
+      "type": "figure",
+      "asset": "ep12/fig-09.png",
+      "points": ["先判断独立性，再隔离文件与运行时，最后统一集成", "每个异步结果都以可接手交接包和重新验证关闭闭环"]
+    }
+  ]
+}

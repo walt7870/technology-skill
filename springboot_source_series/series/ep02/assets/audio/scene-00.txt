@@ -1,0 +1,1 @@
+打开一个最常见的 Spring Boot 启动类，main 方法里通常只有一句 SpringApplication.run。它看起来像一个简单的启动按钮，但返回之前，Spring Boot 已经走过一条完整流水线。它先准备启动计时、早期上下文和监听器，再准备配置环境，创建并装配 ApplicationContext。随后把控制权交给 Spring 容器完成 refresh，最后运行 Runner 并发布 Ready 事件。沿着 Spring Boot 四点一的真实方法顺序往下走，就能看清这些阶段为什么存在，又是怎样被串起来的。

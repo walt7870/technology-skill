@@ -1,0 +1,46 @@
+BV1ZYKV6UEMN	Kubernetes 进阶 24｜从集群到内部开发平台	[1;93m审核中[0m
+BV1dYKV6UEgP	Kubernetes 进阶 23｜Kubernetes 可观测体系	[1;92m开放浏览[0m
+BV1iYKV6SEhW	真正可靠的人，不靠誓言，靠系统	这期聊“誓言 / 轨道”：信任、长期合作、嘴上承诺多但行动不稳定。
+
+思想点：儒家慎独、契约精神、流程管理。
+
+今天只做一个小动作：真正可靠的人，不靠誓言撑场面，而靠系统守住日常。
+BV17YKV6SEUz	Kubernetes 进阶 22｜策略、安全与供应链	[1;92m开放浏览[0m
+BV1qvKV6EEFi	Kubernetes 进阶 21｜GitOps 控制循环	[1;92m开放浏览[0m
+BV1dvKV67Egd	Kubernetes 进阶 20｜Istio 服务网格深入	[1;92m开放浏览[0m
+BV1PEKV6FET5	Kubernetes 进阶 19｜Cilium 与 eBPF 网络	[1;92m开放浏览[0m
+BV1AEKV6FErC	Kubernetes 进阶 18｜Gateway API 下一代入口	[1;92m开放浏览[0m
+BV1NEKV6FEw6	把痛苦从敌人改成信号	这期聊“警报器 / 仪表盘”：情绪抗拒、害怕痛苦、只想立刻摆脱难受。
+
+思想点：佛家苦谛、情绪功能论、ACT。
+
+今天只做一个小动作：今天别急着消灭痛苦。
+BV1PJKV6bEyE	Kubernetes 进阶 17｜Operator 生命周期管理	[1;92m开放浏览[0m
+BV1PJKV6bEYL	Kubernetes 进阶 16｜生产级 Reconcile	[1;92m开放浏览[0m
+BV14LKV6wEpR	Kubernetes 进阶 15｜Operator 的运行模型	[1;92m开放浏览[0m
+BV1KLKV6wEb4	Kubernetes 进阶 14｜CRD 版本演进与兼容	[1;92m开放浏览[0m
+BV1PLKV6wES3	Kubernetes 进阶 13｜设计真正可用的 CRD	[1;92m开放浏览[0m
+BV1NjKV6hE9u	Kubernetes 进阶 12｜Kubernetes 扩展体系	[1;92m开放浏览[0m
+BV11jKV6hENK	你要的不是被理解，是先理解自己在要什么	这期聊“雾 / 标签”：表达混乱、委屈堆积、以为别人应该自动懂。
+
+思想点：苏格拉底追问、金字塔表达、需求识别。
+
+今天只做一个小动作：你要的不是别人神奇地理解你，而是你先理解自己正在要什么。
+BV1PjKV6hEKP	Kubernetes 进阶 11｜生产集群如何安全升级	[1;92m开放浏览[0m
+BV1wWKV6dEVo	Kubernetes 进阶 10｜Kubernetes 版本如何产生	[1;92m开放浏览[0m
+BV1HWKV6dE1F	Kubernetes 进阶 09｜弹性与容量规划	[1;92m开放浏览[0m
+BV1cxKV6sE3V	Kubernetes 进阶 08｜高可用不只是增加副本	[1;92m开放浏览[0m
+BV1JxKV6sEmc	Kubernetes 进阶 07｜存储数据面完整路径	[1;92m开放浏览[0m
+BV1JxKV6sEa6	别让比较偷走你的时间感	这期聊“跑道 / 时区”：同龄焦虑、进度焦虑、总觉得自己落后。
+
+思想点：庄子大小之辩、社会比较理论、长期主义。
+
+今天只做一个小动作：你不是晚了，你是在自己的时区里。
+BV1HnKV6ZERq	Kubernetes 进阶 06｜网络数据面完整路径	[1;92m开放浏览[0m
+BV1HpKV64EyK	Kubernetes 进阶 05｜Pod 从提交到运行	[1;92m开放浏览[0m
+BV1cpKV64ErR	Kubernetes 进阶 04｜控制器如何持续发现变化	[1;92m开放浏览[0m
+BV14RKV6vERc	Kubernetes 进阶 03｜etcd 与 API 一致性	[1;92m开放浏览[0m
+BV11RKV6eEuJ	Kubernetes 进阶 02｜一次 API 请求经历了什么	[1;92m开放浏览[0m
+BV1KoKV6PEQK	Kubernetes 进阶 01｜为什么它是分布式控制系统	[1;92m开放浏览[0m
+BV1KuMv6YECX	不要把一次失败升级成人生判词	[1;92m开放浏览[0m
+BV199Me6kEhQ	一个人变稳，是从不再追着每个念头解释开始	[1;92m开放浏览[0m

@@ -1,0 +1,815 @@
+{
+  "scenes": [
+    {
+      "index": 0,
+      "heading": "MyBatis 是什么",
+      "text": "MyBatis 是 Java 应用中的持久层框架。它连接业务对象与关系型数据库。开发者继续编写和控制 SQL。框架统一参数绑定、语句执行、结果映射、会话与事务协作。它不隐藏数据库，而是集中管理 SQL 与 Java 代码的转换。",
+      "chapter": 0,
+      "kicker": "框架定义",
+      "title": "MyBatis 连接 Java 业务对象与关系型数据库",
+      "type": "definition",
+      "points": [
+        "开发者继续编写并控制 SQL",
+        "框架统一映射、执行与会话协作"
+      ],
+      "start": 0,
+      "end": 23.952,
+      "duration": 23.952
+    },
+    {
+      "index": 1,
+      "heading": "它位于系统哪一层",
+      "text": "在常见 Java 应用中，Controller 接收请求。Service 编排业务，Mapper 负责数据访问。MyBatis 位于 Mapper 与 JDBC 之间。向上，它接收 Java 方法和参数。向下，它使用 JDBC 连接数据库。数据库仍负责解析 SQL、选择计划、读取索引和执行事务。",
+      "chapter": 0,
+      "kicker": "系统位置",
+      "title": "它位于 Mapper 与 JDBC 之间",
+      "type": "layers",
+      "points": [
+        "向上接收 Java 方法和参数",
+        "向下使用 JDBC 连接数据库"
+      ],
+      "start": 24.192,
+      "end": 49.992,
+      "duration": 25.8
+    },
+    {
+      "index": 2,
+      "heading": "它包含哪些核心部分",
+      "text": "Mapper 接口提供 Java 调用入口。XML、注解或 Java DSL 描述 SQL。Configuration 保存框架设置和映射信息。SqlSession 提供执行与事务入口。Executor 组织查询和更新。多个 Handler 分别处理语句、参数和结果。TypeHandler 转换 Java 类型与 JDBC 类型。",
+      "chapter": 1,
+      "kicker": "核心组成",
+      "title": "接口、映射配置、会话、执行器与处理器协同工作",
+      "type": "components",
+      "points": [
+        "Configuration 保存设置和映射信息",
+        "多个 Handler 分别处理语句、参数和结果"
+      ],
+      "start": 50.232,
+      "end": 77.184,
+      "duration": 26.952
+    },
+    {
+      "index": 3,
+      "heading": "它能完成哪些数据操作",
+      "text": "MyBatis 可以执行查询、插入、更新和删除。它也能调用存储过程、读取生成主键和处理批量更新。大量结果可以使用游标或结果处理器逐步读取。简单查询可映射为基础类型、Map 或普通对象。复杂查询可组装一对一、一对多和多层对象结构。",
+      "chapter": 1,
+      "kicker": "数据操作",
+      "title": "从 CRUD 到存储过程、批处理与游标读取",
+      "type": "operations",
+      "points": [
+        "支持查询、插入、更新和删除",
+        "结果可映射为基础类型、对象和复杂关系"
+      ],
+      "start": 77.424,
+      "end": 103.224,
+      "duration": 25.8
+    },
+    {
+      "index": 4,
+      "heading": "SQL 可以怎样编写",
+      "text": "SQL 可以放在 Mapper XML 中。它也可以写在注解或 Provider 方法里。条件较多时，可以使用 if、choose 和 where。set 与 foreach 负责更新列和集合。MyBatis 还提供 SQL Builder。独立的 MyBatis Dynamic SQL 则提供类型安全 DSL。不同写法最终都会生成 SQL 文本和参数列表。",
+      "chapter": 1,
+      "kicker": "SQL 编写",
+      "title": "XML、注解、Provider、Builder 与类型安全 DSL",
+      "type": "authoring",
+      "points": [
+        "动态标签根据条件选择 SQL 片段",
+        "不同写法最终生成 SQL 文本与参数列表"
+      ],
+      "start": 103.464,
+      "end": 130.728,
+      "duration": 27.264
+    },
+    {
+      "index": 5,
+      "heading": "一次调用大致怎样运行",
+      "text": "业务代码调用 Mapper 方法后，动态代理先定位映射语句。映射配置根据参数生成 BoundSql。参数处理器把 Java 值绑定到预编译语句。Executor 通过 JDBC 发起查询或更新。数据库返回结果后，结果处理器按 ResultMap 创建对象。TypeHandler 完成其中的类型转换。",
+      "chapter": 1,
+      "kicker": "调用全景",
+      "title": "一次 Mapper 调用怎样到达数据库并返回对象",
+      "type": "overview_flow",
+      "points": [
+        "动态代理定位映射语句并生成 BoundSql",
+        "JDBC 执行后由 ResultMap 创建 Java 对象"
+      ],
+      "start": 130.968,
+      "end": 158.496,
+      "duration": 27.528
+    },
+    {
+      "index": 6,
+      "heading": "映射能力解决什么问题",
+      "text": "数据库结果由行和列组成。Java 代码使用对象、属性、集合和枚举。MyBatis 可以自动匹配简单列名。ResultMap 可明确指定构造器、属性、关联对象和集合。它还支持分支映射、多结果集和输出参数。复杂数据库结果因此可以进入清晰的 Java 模型。",
+      "chapter": 1,
+      "kicker": "结果映射",
+      "title": "把数据库的行与列转换成对象、关联和集合",
+      "type": "mapping_scope",
+      "points": [
+        "简单列名可以自动匹配",
+        "复杂结构通过 ResultMap 明确描述"
+      ],
+      "start": 158.736,
+      "end": 184.872,
+      "duration": 26.136
+    },
+    {
+      "index": 7,
+      "heading": "运行期还有哪些能力",
+      "text": "MyBatis 提供会话级一级缓存。它也支持按 Mapper namespace 配置二级缓存。三种 Executor 对应普通执行、语句复用和批处理。插件可以拦截执行器与几个核心 Handler。日志能够输出语句、参数和结果数量。使用这些能力时，仍要明确事务和一致性边界。",
+      "chapter": 2,
+      "kicker": "运行期能力",
+      "title": "缓存、执行策略、插件与日志围绕会话运行",
+      "type": "runtime",
+      "points": [
+        "Executor 提供 SIMPLE、REUSE 与 BATCH",
+        "缓存和插件必须服从事务与一致性边界"
+      ],
+      "start": 185.112,
+      "end": 212.232,
+      "duration": 27.12
+    },
+    {
+      "index": 8,
+      "heading": "它怎样进入 Spring 应用",
+      "text": "MyBatis-Spring 会创建会话工厂。这个工厂就是 SqlSessionFactory。它还管理线程安全的 SqlSessionTemplate。Mapper 也会被注册为 Spring Bean。MyBatis 因此可以参与 Spring 事务。持久层异常也能转换为 Spring 数据访问异常。Spring Boot Starter 负责识别数据源。它也会扫描 Mapper 并装配常用组件。",
+      "chapter": 2,
+      "kicker": "Spring 集成",
+      "title": "MyBatis-Spring 把会话、Mapper 与事务接入容器",
+      "type": "spring",
+      "points": [
+        "SqlSessionTemplate 绑定当前 Spring 事务",
+        "Boot Starter 完成扫描和常用自动装配"
+      ],
+      "start": 212.472,
+      "end": 242.04,
+      "duration": 29.568
+    },
+    {
+      "index": 9,
+      "heading": "它的生态还包括什么",
+      "text": "MyBatis Generator 可根据数据库表生成模型和基础代码。它主要减少重复 CRUD。MyBatis Dynamic SQL 提供类型安全 DSL。DSL 会生成完整语句和参数。它同时支持 Java 与 Kotlin。社区还提供脚本语言驱动和框架集成。核心框架、Spring 集成与这些工具各有职责。",
+      "chapter": 2,
+      "kicker": "生态工具",
+      "title": "核心框架、Spring 集成、Generator 与 Dynamic SQL 各司其职",
+      "type": "ecosystem",
+      "points": [
+        "Generator 减少重复模型和 CRUD 代码",
+        "Dynamic SQL 提供 Java 与 Kotlin 类型安全 DSL"
+      ],
+      "start": 242.28,
+      "end": 270.456,
+      "duration": 28.176
+    },
+    {
+      "index": 10,
+      "heading": "它不替代哪些工作",
+      "text": "MyBatis 不会自动选择索引，也不会把低效 SQL 变快。它同样不会替应用决定事务边界。错误的动态 SQL 仍会产生全表扫描。文本替换仍可能造成注入。嵌套查询也可能形成 N 加一。数据库设计、SQL 质量和生产观测仍属于工程责任。",
+      "chapter": 2,
+      "kicker": "责任边界",
+      "title": "MyBatis 管理映射链路，但不替代数据库工程",
+      "type": "boundaries",
+      "points": [
+        "它不会自动选择索引或优化低效 SQL",
+        "事务、安全、容量和观测仍需工程治理"
+      ],
+      "start": 270.696,
+      "end": 296.664,
+      "duration": 25.968
+    },
+    {
+      "index": 11,
+      "heading": "后续内容怎样展开",
+      "text": "完整理解 MyBatis 可以分成四层。第一层是配置、语句和参数。第二层是动态 SQL 与结果映射。第三层沿代理和 BoundSql 进入执行内核。这里还包括 Executor 与多个 Handler。第四层处理缓存、插件、性能和安全。Spring 事务与生态工具也位于这一层。后续内容会沿这条路径逐层展开。",
+      "chapter": 3,
+      "kicker": "学习地图",
+      "title": "后续 27 集沿四层路径逐步深入",
+      "type": "roadmap",
+      "points": [
+        "先掌握配置、语句、参数和结果映射",
+        "再进入执行内核、工程实践与生态集成"
+      ],
+      "start": 296.904,
+      "end": 328.512,
+      "duration": 31.608
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 3.953,
+      "text": "MyBatis 是 Java 应用中的持久层框架。",
+      "lines": [
+        "MyBatis 是 Java 应用中的持久层框架。"
+      ]
+    },
+    {
+      "start": 3.953,
+      "end": 7.472,
+      "text": "它连接业务对象与关系型数据库。",
+      "lines": [
+        "它连接业务对象与关系型数据库。"
+      ]
+    },
+    {
+      "start": 7.472,
+      "end": 10.91,
+      "text": "开发者继续编写和控制 SQL。",
+      "lines": [
+        "开发者继续编写和控制 SQL。"
+      ]
+    },
+    {
+      "start": 10.91,
+      "end": 17.744,
+      "text": "框架统一参数绑定、语句执行、结果映射、会话与事务协作。",
+      "lines": [
+        "框架统一参数绑定、语句执行、结果映射、会话与事务协作。"
+      ]
+    },
+    {
+      "start": 17.744,
+      "end": 23.885,
+      "text": "它不隐藏数据库，而是集中管理 SQL 与 Java 代码的转换。",
+      "lines": [
+        "它不隐藏数据库，而是集中管理 SQL 与 Java 代码的转换。"
+      ]
+    },
+    {
+      "start": 24.242,
+      "end": 28.308,
+      "text": "在常见 Java 应用中，Controller 接收请求。",
+      "lines": [
+        "在常见 Java 应用中，Controller 接收请求。"
+      ]
+    },
+    {
+      "start": 28.308,
+      "end": 32.235,
+      "text": "Service 编排业务，Mapper 负责数据访问。",
+      "lines": [
+        "Service 编排业务，Mapper 负责数据访问。"
+      ]
+    },
+    {
+      "start": 32.235,
+      "end": 35.808,
+      "text": "MyBatis 位于 Mapper 与 JDBC 之间。",
+      "lines": [
+        "MyBatis 位于 Mapper 与 JDBC 之间。"
+      ]
+    },
+    {
+      "start": 35.808,
+      "end": 39.11,
+      "text": "向上，它接收 Java 方法和参数。",
+      "lines": [
+        "向上，它接收 Java 方法和参数。"
+      ]
+    },
+    {
+      "start": 39.11,
+      "end": 43.186,
+      "text": "向下，它使用 JDBC 连接数据库。",
+      "lines": [
+        "向下，它使用 JDBC 连接数据库。"
+      ]
+    },
+    {
+      "start": 43.186,
+      "end": 49.939,
+      "text": "数据库仍负责解析 SQL、选择计划、读取索引和执行事务。",
+      "lines": [
+        "数据库仍负责解析 SQL、选择计划、读取索引和执行事务。"
+      ]
+    },
+    {
+      "start": 50.282,
+      "end": 53.506,
+      "text": "Mapper 接口提供 Java 调用入口。",
+      "lines": [
+        "Mapper 接口提供 Java 调用入口。"
+      ]
+    },
+    {
+      "start": 53.506,
+      "end": 57.677,
+      "text": "XML、注解或 Java DSL 描述 SQL。",
+      "lines": [
+        "XML、注解或 Java DSL 描述 SQL。"
+      ]
+    },
+    {
+      "start": 57.677,
+      "end": 61.808,
+      "text": "Configuration 保存框架设置和映射信息。",
+      "lines": [
+        "Configuration 保存框架设置和映射信息。"
+      ]
+    },
+    {
+      "start": 61.808,
+      "end": 65.327,
+      "text": "SqlSession 提供执行与事务入口。",
+      "lines": [
+        "SqlSession 提供执行与事务入口。"
+      ]
+    },
+    {
+      "start": 65.327,
+      "end": 68.261,
+      "text": "Executor 组织查询和更新。",
+      "lines": [
+        "Executor 组织查询和更新。"
+      ]
+    },
+    {
+      "start": 68.261,
+      "end": 72.65,
+      "text": "多个 Handler 分别处理语句、参数和结果。",
+      "lines": [
+        "多个 Handler 分别处理语句、参数和结果。"
+      ]
+    },
+    {
+      "start": 72.65,
+      "end": 77.12,
+      "text": "TypeHandler 转换 Java 类型与 JDBC 类型。",
+      "lines": [
+        "TypeHandler 转换 Java 类型与 JDBC 类型。"
+      ]
+    },
+    {
+      "start": 77.474,
+      "end": 82.016,
+      "text": "MyBatis 可以执行查询、插入、更新和删除。",
+      "lines": [
+        "MyBatis 可以执行查询、插入、更新和删除。"
+      ]
+    },
+    {
+      "start": 82.016,
+      "end": 87.451,
+      "text": "它也能调用存储过程、读取生成主键和处理批量更新。",
+      "lines": [
+        "它也能调用存储过程、读取生成主键和处理批量更新。"
+      ]
+    },
+    {
+      "start": 87.451,
+      "end": 92.519,
+      "text": "大量结果可以使用游标或结果处理器逐步读取。",
+      "lines": [
+        "大量结果可以使用游标或结果处理器逐步读取。"
+      ]
+    },
+    {
+      "start": 92.519,
+      "end": 97.519,
+      "text": "简单查询可映射为基础类型、Map 或普通对象。",
+      "lines": [
+        "简单查询可映射为基础类型、Map 或普通对象。"
+      ]
+    },
+    {
+      "start": 97.519,
+      "end": 103.171,
+      "text": "复杂查询可组装一对一、一对多和多层对象结构。",
+      "lines": [
+        "复杂查询可组装一对一、一对多和多层对象结构。"
+      ]
+    },
+    {
+      "start": 103.514,
+      "end": 106.738,
+      "text": "SQL 可以放在 Mapper XML 中。",
+      "lines": [
+        "SQL 可以放在 Mapper XML 中。"
+      ]
+    },
+    {
+      "start": 106.738,
+      "end": 110.175,
+      "text": "它也可以写在注解或 Provider 方法里。",
+      "lines": [
+        "它也可以写在注解或 Provider 方法里。"
+      ]
+    },
+    {
+      "start": 110.175,
+      "end": 114.51,
+      "text": "条件较多时，可以使用 if、choose 和 where。",
+      "lines": [
+        "条件较多时，可以使用 if、choose 和 where。"
+      ]
+    },
+    {
+      "start": 114.51,
+      "end": 117.92,
+      "text": "set 与 foreach 负责更新列和集合。",
+      "lines": [
+        "set 与 foreach 负责更新列和集合。"
+      ]
+    },
+    {
+      "start": 117.92,
+      "end": 120.692,
+      "text": "MyBatis 还提供 SQL Builder。",
+      "lines": [
+        "MyBatis 还提供 SQL Builder。"
+      ]
+    },
+    {
+      "start": 120.692,
+      "end": 125.325,
+      "text": "独立的 MyBatis Dynamic SQL 则提供类型安全 DSL。",
+      "lines": [
+        "独立的 MyBatis Dynamic SQL 则提供类型安全 DSL。"
+      ]
+    },
+    {
+      "start": 125.325,
+      "end": 130.665,
+      "text": "不同写法最终都会生成 SQL 文本和参数列表。",
+      "lines": [
+        "不同写法最终都会生成 SQL 文本和参数列表。"
+      ]
+    },
+    {
+      "start": 131.018,
+      "end": 136.416,
+      "text": "业务代码调用 Mapper 方法后，动态代理先定位映射语句。",
+      "lines": [
+        "业务代码调用 Mapper 方法后，动态代理先定位映射语句。"
+      ]
+    },
+    {
+      "start": 136.416,
+      "end": 140.383,
+      "text": "映射配置根据参数生成 BoundSql。",
+      "lines": [
+        "映射配置根据参数生成 BoundSql。"
+      ]
+    },
+    {
+      "start": 140.383,
+      "end": 144.881,
+      "text": "参数处理器把 Java 值绑定到预编译语句。",
+      "lines": [
+        "参数处理器把 Java 值绑定到预编译语句。"
+      ]
+    },
+    {
+      "start": 144.881,
+      "end": 149.242,
+      "text": "Executor 通过 JDBC 发起查询或更新。",
+      "lines": [
+        "Executor 通过 JDBC 发起查询或更新。"
+      ]
+    },
+    {
+      "start": 149.242,
+      "end": 154.609,
+      "text": "数据库返回结果后，结果处理器按 ResultMap 创建对象。",
+      "lines": [
+        "数据库返回结果后，结果处理器按 ResultMap 创建对象。"
+      ]
+    },
+    {
+      "start": 154.609,
+      "end": 158.427,
+      "text": "TypeHandler 完成其中的类型转换。",
+      "lines": [
+        "TypeHandler 完成其中的类型转换。"
+      ]
+    },
+    {
+      "start": 158.786,
+      "end": 161.928,
+      "text": "数据库结果由行和列组成。",
+      "lines": [
+        "数据库结果由行和列组成。"
+      ]
+    },
+    {
+      "start": 161.928,
+      "end": 166.507,
+      "text": "Java 代码使用对象、属性、集合和枚举。",
+      "lines": [
+        "Java 代码使用对象、属性、集合和枚举。"
+      ]
+    },
+    {
+      "start": 166.507,
+      "end": 169.999,
+      "text": "MyBatis 可以自动匹配简单列名。",
+      "lines": [
+        "MyBatis 可以自动匹配简单列名。"
+      ]
+    },
+    {
+      "start": 169.999,
+      "end": 175.434,
+      "text": "ResultMap 可明确指定构造器、属性、关联对象和集合。",
+      "lines": [
+        "ResultMap 可明确指定构造器、属性、关联对象和集合。"
+      ]
+    },
+    {
+      "start": 175.434,
+      "end": 179.877,
+      "text": "它还支持分支映射、多结果集和输出参数。",
+      "lines": [
+        "它还支持分支映射、多结果集和输出参数。"
+      ]
+    },
+    {
+      "start": 179.877,
+      "end": 184.822,
+      "text": "复杂数据库结果因此可以进入清晰的 Java 模型。",
+      "lines": [
+        "复杂数据库结果因此可以进入清晰的 Java 模型。"
+      ]
+    },
+    {
+      "start": 185.162,
+      "end": 188.794,
+      "text": "MyBatis 提供会话级一级缓存。",
+      "lines": [
+        "MyBatis 提供会话级一级缓存。"
+      ]
+    },
+    {
+      "start": 188.794,
+      "end": 192.584,
+      "text": "它也支持按 Mapper namespace 配置二级缓存。",
+      "lines": [
+        "它也支持按 Mapper namespace 配置二级缓存。"
+      ]
+    },
+    {
+      "start": 192.584,
+      "end": 197.897,
+      "text": "三种 Executor 对应普通执行、语句复用和批处理。",
+      "lines": [
+        "三种 Executor 对应普通执行、语句复用和批处理。"
+      ]
+    },
+    {
+      "start": 197.897,
+      "end": 202.027,
+      "text": "插件可以拦截执行器与几个核心 Handler。",
+      "lines": [
+        "插件可以拦截执行器与几个核心 Handler。"
+      ]
+    },
+    {
+      "start": 202.027,
+      "end": 206.579,
+      "text": "日志能够输出语句、参数和结果数量。",
+      "lines": [
+        "日志能够输出语句、参数和结果数量。"
+      ]
+    },
+    {
+      "start": 206.579,
+      "end": 212.163,
+      "text": "使用这些能力时，仍要明确事务和一致性边界。",
+      "lines": [
+        "使用这些能力时，仍要明确事务和一致性边界。"
+      ]
+    },
+    {
+      "start": 212.522,
+      "end": 215.936,
+      "text": "MyBatis-Spring 会创建会话工厂。",
+      "lines": [
+        "MyBatis-Spring 会创建会话工厂。"
+      ]
+    },
+    {
+      "start": 215.936,
+      "end": 219.238,
+      "text": "这个工厂就是 SqlSessionFactory。",
+      "lines": [
+        "这个工厂就是 SqlSessionFactory。"
+      ]
+    },
+    {
+      "start": 219.238,
+      "end": 223.097,
+      "text": "它还管理线程安全的 SqlSessionTemplate。",
+      "lines": [
+        "它还管理线程安全的 SqlSessionTemplate。"
+      ]
+    },
+    {
+      "start": 223.097,
+      "end": 226.33,
+      "text": "Mapper 也会被注册为 Spring Bean。",
+      "lines": [
+        "Mapper 也会被注册为 Spring Bean。"
+      ]
+    },
+    {
+      "start": 226.33,
+      "end": 229.808,
+      "text": "MyBatis 因此可以参与 Spring 事务。",
+      "lines": [
+        "MyBatis 因此可以参与 Spring 事务。"
+      ]
+    },
+    {
+      "start": 229.808,
+      "end": 234.482,
+      "text": "持久层异常也能转换为 Spring 数据访问异常。",
+      "lines": [
+        "持久层异常也能转换为 Spring 数据访问异常。"
+      ]
+    },
+    {
+      "start": 234.482,
+      "end": 237.798,
+      "text": "Spring Boot Starter 负责识别数据源。",
+      "lines": [
+        "Spring Boot Starter 负责识别数据源。"
+      ]
+    },
+    {
+      "start": 237.798,
+      "end": 241.982,
+      "text": "它也会扫描 Mapper 并装配常用组件。",
+      "lines": [
+        "它也会扫描 Mapper 并装配常用组件。"
+      ]
+    },
+    {
+      "start": 242.33,
+      "end": 247.741,
+      "text": "MyBatis Generator 可根据数据库表生成模型和基础代码。",
+      "lines": [
+        "MyBatis Generator 可根据数据库表生成模型和基础代码。"
+      ]
+    },
+    {
+      "start": 247.741,
+      "end": 250.269,
+      "text": "它主要减少重复 CRUD。",
+      "lines": [
+        "它主要减少重复 CRUD。"
+      ]
+    },
+    {
+      "start": 250.269,
+      "end": 254.304,
+      "text": "MyBatis Dynamic SQL 提供类型安全 DSL。",
+      "lines": [
+        "MyBatis Dynamic SQL 提供类型安全 DSL。"
+      ]
+    },
+    {
+      "start": 254.304,
+      "end": 257.674,
+      "text": "DSL 会生成完整语句和参数。",
+      "lines": [
+        "DSL 会生成完整语句和参数。"
+      ]
+    },
+    {
+      "start": 257.674,
+      "end": 260.785,
+      "text": "它同时支持 Java 与 Kotlin。",
+      "lines": [
+        "它同时支持 Java 与 Kotlin。"
+      ]
+    },
+    {
+      "start": 260.785,
+      "end": 265.282,
+      "text": "社区还提供脚本语言驱动和框架集成。",
+      "lines": [
+        "社区还提供脚本语言驱动和框架集成。"
+      ]
+    },
+    {
+      "start": 265.282,
+      "end": 270.404,
+      "text": "核心框架、Spring 集成与这些工具各有职责。",
+      "lines": [
+        "核心框架、Spring 集成与这些工具各有职责。"
+      ]
+    },
+    {
+      "start": 270.746,
+      "end": 275.967,
+      "text": "MyBatis 不会自动选择索引，也不会把低效 SQL 变快。",
+      "lines": [
+        "MyBatis 不会自动选择索引，也不会把低效 SQL 变快。"
+      ]
+    },
+    {
+      "start": 275.967,
+      "end": 279.541,
+      "text": "它同样不会替应用决定事务边界。",
+      "lines": [
+        "它同样不会替应用决定事务边界。"
+      ]
+    },
+    {
+      "start": 279.541,
+      "end": 284.051,
+      "text": "错误的动态 SQL 仍会产生全表扫描。",
+      "lines": [
+        "错误的动态 SQL 仍会产生全表扫描。"
+      ]
+    },
+    {
+      "start": 284.051,
+      "end": 287.312,
+      "text": "文本替换仍可能造成注入。",
+      "lines": [
+        "文本替换仍可能造成注入。"
+      ]
+    },
+    {
+      "start": 287.312,
+      "end": 290.723,
+      "text": "嵌套查询也可能形成 N 加一。",
+      "lines": [
+        "嵌套查询也可能形成 N 加一。"
+      ]
+    },
+    {
+      "start": 290.723,
+      "end": 296.606,
+      "text": "数据库设计、SQL 质量和生产观测仍属于工程责任。",
+      "lines": [
+        "数据库设计、SQL 质量和生产观测仍属于工程责任。"
+      ]
+    },
+    {
+      "start": 296.954,
+      "end": 300.327,
+      "text": "完整理解 MyBatis 可以分成四层。",
+      "lines": [
+        "完整理解 MyBatis 可以分成四层。"
+      ]
+    },
+    {
+      "start": 300.327,
+      "end": 303.493,
+      "text": "第一层是配置、语句和参数。",
+      "lines": [
+        "第一层是配置、语句和参数。"
+      ]
+    },
+    {
+      "start": 303.493,
+      "end": 307.216,
+      "text": "第二层是动态 SQL 与结果映射。",
+      "lines": [
+        "第二层是动态 SQL 与结果映射。"
+      ]
+    },
+    {
+      "start": 307.216,
+      "end": 311.7,
+      "text": "第三层沿代理和 BoundSql 进入执行内核。",
+      "lines": [
+        "第三层沿代理和 BoundSql 进入执行内核。"
+      ]
+    },
+    {
+      "start": 311.7,
+      "end": 315.423,
+      "text": "这里还包括 Executor 与多个 Handler。",
+      "lines": [
+        "这里还包括 Executor 与多个 Handler。"
+      ]
+    },
+    {
+      "start": 315.423,
+      "end": 320.164,
+      "text": "第四层处理缓存、插件、性能和安全。",
+      "lines": [
+        "第四层处理缓存、插件、性能和安全。"
+      ]
+    },
+    {
+      "start": 320.164,
+      "end": 324.105,
+      "text": "Spring 事务与生态工具也位于这一层。",
+      "lines": [
+        "Spring 事务与生态工具也位于这一层。"
+      ]
+    },
+    {
+      "start": 324.105,
+      "end": 328.452,
+      "text": "后续内容会沿这条路径逐层展开。",
+      "lines": [
+        "后续内容会沿这条路径逐层展开。"
+      ]
+    }
+  ],
+  "duration": 328.512
+}

@@ -1,0 +1,1 @@
+启动日志里先出现 Tomcat initialized，稍后才出现 Tomcat started。它们不是一句话的两种写法。Spring Boot 先创建并初始化内嵌服务器，让 Servlet 上下文和应用组件准备好。等 ApplicationContext 即将完成 refresh，再通过生命周期组件真正启动 Connector。端口从这时才进入监听状态。所以本集要追踪的是两段相连但职责不同的源码。

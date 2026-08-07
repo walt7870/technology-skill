@@ -1,0 +1,1 @@
+这一集把 RocketMQ 的深入学习路线收束成一张图。第一层先看架构：NameServer 只管路由发现，Broker 才管存储和请求处理，Producer、Consumer 都要从路由开始。第二层看数据模型：Topic 是业务分类，MessageQueue 是并行、顺序和消费分配边界。第三层看写入和存储：CommitLog 负责顺序追加，Page Cache 和刷盘决定返回点，ConsumeQueue 把统一日志变成队列消费视图。第四层看消费：长轮询、位点提交、重平衡和队列锁，决定延迟、重复和顺序边界。第五层再看事务、定时、重试、死信和高可用。学到这里，才算从 API 走到了系统设计。

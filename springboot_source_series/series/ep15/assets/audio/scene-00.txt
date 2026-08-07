@@ -1,0 +1,1 @@
+UserController 只声明了一个 UserService 字段，启动后却能直接调用它。这个值不是反射看到类型后随便塞进来的。Spring 要先把字段、方法参数或构造参数描述成注入点。它再搜集类型兼容且具备候选资格的 Bean，并结合 Primary、名称与 Priority 做决定。只有得到明确结果，容器才会调用 getBean 取出或创建对象。

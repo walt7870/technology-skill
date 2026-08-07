@@ -1,0 +1,1 @@
+最后用“Git、Registry 与密钥故障边界”形成生产判断。CI 构建测试制品，CD 交付变更，GitOps 是以声明式源和 Pull 控制器实现 CD，Operator 管理应用生命周期。 适用条件是问题规模和团队能力确实需要这套机制；不适用条件是复杂度大于收益，或关键依赖没有高可用与回退方案。源码阅读只定位到 Argo application controller、Flux source/kustomize/helm controllers；只讲控制关系，函数级调用链留给后续源码系列。 验证这一段时，还要记录本层输入、输出和等待时间，避免只凭最终结果判断。

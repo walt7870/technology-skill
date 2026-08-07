@@ -1,0 +1,1 @@
+IPv6 接口通常自动拥有 Link-local 地址，路由器邻居和 NDP 通信大量使用它。Global Unicast 可在更大范围路由。Unique Local 适合内部使用，但并不自动等同于安全。IPv6 没有传统广播，协议通过不同范围的组播找到目标接收者。

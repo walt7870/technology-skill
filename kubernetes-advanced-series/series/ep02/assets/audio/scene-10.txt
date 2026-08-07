@@ -1,0 +1,1 @@
+最后用“Webhook 超时如何放大成控制面故障”形成生产判断。Webhook 超时占用 API 请求并放大队列积压；failurePolicy、timeoutSeconds、副本与匹配范围共同决定故障半径。 适用条件是问题规模和团队能力确实需要这套机制；不适用条件是复杂度大于收益，或关键依赖没有高可用与回退方案。源码阅读只定位到 kube-apiserver request pipeline；只给 Handler Chain 与 admission 模块地图，函数级调用链留给后续源码系列。 验证这一段时，还要记录本层输入、输出和等待时间，避免只凭最终结果判断。

@@ -1,0 +1,547 @@
+{
+  "episode": {
+    "id": "ep11",
+    "number": 11,
+    "title": "ICMP、Ping、Traceroute 与网络诊断",
+    "subtitle": "把控制消息当成协议栈反馈，而不是简单的通断测试"
+  },
+  "scenes": [
+    {
+      "kicker": "协议角色",
+      "heading": "ICMP 为 IP 提供错误报告和运行诊断",
+      "summary": "它不承载常规业务流，却是网络正确运行的重要反馈通道",
+      "visual": {
+        "type": "cards",
+        "items": [
+          [
+            "Echo",
+            "请求与响应可达性测试"
+          ],
+          [
+            "Unreachable",
+            "目标或端口不可达"
+          ],
+          [
+            "Time Exceeded",
+            "TTL 到期"
+          ],
+          [
+            "Packet Too Big",
+            "路径 MTU 反馈"
+          ]
+        ],
+        "active": 0,
+        "note": ""
+      },
+      "text": "IP 是尽力而为协议，转发失败时需要一种方式向源端报告原因。ICMP 承担这类控制消息。它可以表示目标不可达、TTL 到期、需要更小数据包，也可以响应 Echo 探测。ICMP 报错本身也可能丢失，因此没有消息不等于没有故障。",
+      "index": 0,
+      "start": 0,
+      "end": 24.672,
+      "duration": 24.672
+    },
+    {
+      "kicker": "Ping 原理",
+      "heading": "Ping 发送 Echo Request，并等待 Echo Reply",
+      "summary": "往返时间包含双向路径、排队和目标处理",
+      "visual": {
+        "type": "sequence",
+        "actors": [
+          "探测主机",
+          "网络路径",
+          "目标主机"
+        ],
+        "messages": [
+          [
+            0,
+            2,
+            "ICMP Echo Request"
+          ],
+          [
+            2,
+            0,
+            "ICMP Echo Reply"
+          ],
+          [
+            0,
+            0,
+            "计算 RTT 与丢包率"
+          ]
+        ],
+        "focus": 0
+      },
+      "text": "Ping 通常在 ICMP Payload 中写入序号和时间信息。收到 Reply 后计算往返时延，并统计丢失。不同包的 RTT 波动反映排队、路径变化或主机调度。目标可能限制或禁止 Echo，却仍允许 TCP 服务，因此 Ping 失败不能直接证明业务服务不可用。",
+      "index": 1,
+      "start": 24.852,
+      "end": 50.652,
+      "duration": 25.8
+    },
+    {
+      "kicker": "不可达消息",
+      "heading": "Destination Unreachable 包含多种具体失败原因",
+      "summary": "网络不可达、主机不可达和端口不可达语义不同",
+      "visual": {
+        "type": "packet",
+        "title": "ICMP Unreachable",
+        "fields": [
+          [
+            "Type",
+            "Destination Unreachable"
+          ],
+          [
+            "Code",
+            "network / host / port"
+          ],
+          [
+            "Quoted Packet",
+            "original IP + payload"
+          ],
+          [
+            "Receiver",
+            "match failed operation"
+          ]
+        ],
+        "state": ""
+      },
+      "text": "路由器没有路径时可能返回网络不可达。目标主机收到 UDP 数据报却没有监听端口，常返回端口不可达。消息会引用原始包的一部分，让发送主机找到对应 Socket 或探测。防火墙也可能主动返回 administratively prohibited，或者直接静默丢弃。",
+      "index": 2,
+      "start": 50.832,
+      "end": 76.728,
+      "duration": 25.896
+    },
+    {
+      "kicker": "TTL 与环路",
+      "heading": "每台路由器减少 TTL，归零后丢包并返回 Time Exceeded",
+      "summary": "这个机制阻止错误路由让数据包永久循环",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "TTL 3",
+          "TTL 2",
+          "TTL 1",
+          "丢弃并回复 ICMP"
+        ],
+        "active": 3,
+        "note": ""
+      },
+      "text": "发送端设置初始 TTL。每经过一个三层转发节点，值至少减一。路由器发现 TTL 即将归零时，不再继续转发，而是发送 Time Exceeded。即使路由表暂时形成环路，数据包也会在有限跳数后消失。IPv6 使用 Hop Limit 表达相同作用。",
+      "index": 3,
+      "start": 76.908,
+      "end": 102.204,
+      "duration": 25.296
+    },
+    {
+      "kicker": "Traceroute",
+      "heading": "逐步增加 TTL，利用每一跳的超时报文暴露路径",
+      "summary": "最后一跳通过端口不可达、Echo Reply 或 TCP 响应结束",
+      "visual": {
+        "type": "sequence",
+        "actors": [
+          "探测端",
+          "中间路由器",
+          "目标"
+        ],
+        "messages": [
+          [
+            0,
+            1,
+            "TTL=1 → Time Exceeded"
+          ],
+          [
+            0,
+            1,
+            "TTL=2 → 下一跳回应"
+          ],
+          [
+            0,
+            2,
+            "TTL 足够 → 目标响应"
+          ]
+        ],
+        "focus": 1
+      },
+      "text": "Traceroute 从较小 TTL 开始发送探测。第一台路由器让 TTL 到期并返回自己的地址。随后递增 TTL，逐步观察更远节点。Linux 传统实现常用 UDP 高端口，Windows 常用 ICMP，也可以使用 TCP SYN。不同模式可能穿过不同防火墙策略。",
+      "index": 4,
+      "start": 102.384,
+      "end": 128.448,
+      "duration": 26.064
+    },
+    {
+      "kicker": "结果误区",
+      "heading": "星号、时延突增和路径变化都需要结合后续跳解释",
+      "summary": "中间路由器不回应探测，不代表它没有转发业务流量",
+      "visual": {
+        "type": "compare",
+        "left": [
+          "某跳不回应：控制面限速或过滤 ICMP",
+          "后续正常：数据面仍在转发",
+          "结论：不能认定该跳故障"
+        ],
+        "right": [
+          "从某跳后全断：可能存在黑洞或返回路由问题",
+          "业务也失败：需要继续抓包与路由核对",
+          "结论：形成更强证据"
+        ]
+      },
+      "text": "路由器常优先处理转发，低优先级回应 ICMP。某一跳显示高时延，而后续跳恢复正常，通常只是该设备慢速回答探测，不代表转发变慢。负载均衡还可能让连续探测走不同路径。Traceroute 是观测线索，不是精确拓扑证明。",
+      "index": 5,
+      "start": 128.628,
+      "end": 153.204,
+      "duration": 24.576
+    },
+    {
+      "kicker": "PMTU 依赖",
+      "heading": "ICMP Fragmentation Needed 与 IPv6 Packet Too Big 保障大包传输",
+      "summary": "屏蔽所有 ICMP 会制造连接已建立但大数据卡住的黑洞",
+      "visual": {
+        "type": "cards",
+        "items": [
+          [
+            "IPv4",
+            "Type 3 Code 4 通知需要分片"
+          ],
+          [
+            "IPv6",
+            "Packet Too Big 携带可用 MTU"
+          ],
+          [
+            "发送端",
+            "降低数据包或 TCP MSS"
+          ],
+          [
+            "错误过滤",
+            "大包持续重传"
+          ]
+        ],
+        "active": 0,
+        "note": ""
+      },
+      "text": "很多安全策略把 ICMP 当成可有可无的 Ping。实际上路径 MTU 发现依赖特定 ICMP 报文。TLS 证书、上传和大响应可能在握手成功后卡住，就是典型后果。正确做法是按类型和速率控制，而不是无差别丢弃所有 ICMP 与 ICMPv6。",
+      "index": 6,
+      "start": 153.384,
+      "end": 179.28,
+      "duration": 25.896
+    },
+    {
+      "kicker": "组合诊断",
+      "heading": "Ping、Traceroute、TCP 探测和抓包回答不同层次的问题",
+      "summary": "业务端口测试比单独 Ping 更接近真实用户路径",
+      "visual": {
+        "type": "cards",
+        "items": [
+          [
+            "ping",
+            "ICMP 往返与基础丢包"
+          ],
+          [
+            "tracepath",
+            "路径与 PMTU 线索"
+          ],
+          [
+            "nc / curl",
+            "真实传输层和应用层"
+          ],
+          [
+            "tcpdump",
+            "确认请求、响应和错误消息"
+          ]
+        ],
+        "active": 0,
+        "note": ""
+      },
+      "text": "先测试本地网关，再测试目标 IP 和域名，可以区分局域网、路由与 DNS。业务使用四四三端口时，应补充 TCP 或 HTTPS 探测。抓包观察是否收到 ICMP 错误、TCP RST 或完全无响应。多个工具互相印证，比一句 Ping 不通更有诊断价值。",
+      "code": "ping -c 4 10.0.0.1\ntracepath 203.0.113.20\nnc -vz 203.0.113.20 443\nsudo tcpdump -nn 'icmp or tcp port 443'",
+      "index": 7,
+      "start": 179.46,
+      "end": 206.436,
+      "duration": 26.976
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 7.281,
+      "text": "IP 是尽力而为协议，转发失败时需要一种方式向源端报告原因。",
+      "lines": [
+        "IP 是尽力而为协议，转发失败时需要一种方式向源端报告原因。"
+      ]
+    },
+    {
+      "start": 7.281,
+      "end": 10.537,
+      "text": "ICMP 承担这类控制消息。",
+      "lines": [
+        "ICMP 承担这类控制消息。"
+      ]
+    },
+    {
+      "start": 10.537,
+      "end": 18.241,
+      "text": "它可以表示目标不可达、TTL 到期、需要更小数据包，也可以响应 Echo 探测。",
+      "lines": [
+        "它可以表示目标不可达、TTL 到期、需要更小数据包，也可以响应",
+        "Echo 探测。"
+      ]
+    },
+    {
+      "start": 18.241,
+      "end": 24.607,
+      "text": "ICMP 报错本身也可能丢失，因此没有消息不等于没有故障。",
+      "lines": [
+        "ICMP 报错本身也可能丢失，因此没有消息不等于没有故障。"
+      ]
+    },
+    {
+      "start": 24.902,
+      "end": 29.793,
+      "text": "Ping 通常在 ICMP Payload 中写入序号和时间信息。",
+      "lines": [
+        "Ping 通常在 ICMP Payload 中写入序号和时间信息。"
+      ]
+    },
+    {
+      "start": 29.793,
+      "end": 34.299,
+      "text": "收到 Reply 后计算往返时延，并统计丢失。",
+      "lines": [
+        "收到 Reply 后计算往返时延，并统计丢失。"
+      ]
+    },
+    {
+      "start": 34.299,
+      "end": 40.447,
+      "text": "不同包的 RTT 波动反映排队、路径变化或主机调度。",
+      "lines": [
+        "不同包的 RTT 波动反映排队、路径变化或主机调度。"
+      ]
+    },
+    {
+      "start": 40.447,
+      "end": 50.578,
+      "text": "目标可能限制或禁止 Echo，却仍允许 TCP 服务，因此 Ping 失败不能直接证明业务服务不可用。",
+      "lines": [
+        "目标可能限制或禁止 Echo，却仍允许 TCP 服务，因此 Ping",
+        "失败不能直接证明业务服务不可用。"
+      ]
+    },
+    {
+      "start": 50.882,
+      "end": 55.439,
+      "text": "路由器没有路径时可能返回网络不可达。",
+      "lines": [
+        "路由器没有路径时可能返回网络不可达。"
+      ]
+    },
+    {
+      "start": 55.439,
+      "end": 62.329,
+      "text": "目标主机收到 UDP 数据报却没有监听端口，常返回端口不可达。",
+      "lines": [
+        "目标主机收到 UDP 数据报却没有监听端口，常返回端口不可达。"
+      ]
+    },
+    {
+      "start": 62.329,
+      "end": 69.291,
+      "text": "消息会引用原始包的一部分，让发送主机找到对应 Socket 或探测。",
+      "lines": [
+        "消息会引用原始包的一部分，让发送主机找到对应 Socket 或探测。"
+      ]
+    },
+    {
+      "start": 69.291,
+      "end": 76.66,
+      "text": "防火墙也可能主动返回 administratively prohibited，或者直接静默丢弃。",
+      "lines": [
+        "防火墙也可能主动返回 administratively",
+        "prohibited，或者直接静默丢弃。"
+      ]
+    },
+    {
+      "start": 76.958,
+      "end": 79.742,
+      "text": "发送端设置初始 TTL。",
+      "lines": [
+        "发送端设置初始 TTL。"
+      ]
+    },
+    {
+      "start": 79.742,
+      "end": 84.655,
+      "text": "每经过一个三层转发节点，值至少减一。",
+      "lines": [
+        "每经过一个三层转发节点，值至少减一。"
+      ]
+    },
+    {
+      "start": 84.655,
+      "end": 91.748,
+      "text": "路由器发现 TTL 即将归零时，不再继续转发，而是发送 Time Exceeded。",
+      "lines": [
+        "路由器发现 TTL 即将归零时，不再继续转发，而是发送 Time",
+        "Exceeded。"
+      ]
+    },
+    {
+      "start": 91.748,
+      "end": 97.867,
+      "text": "即使路由表暂时形成环路，数据包也会在有限跳数后消失。",
+      "lines": [
+        "即使路由表暂时形成环路，数据包也会在有限跳数后消失。"
+      ]
+    },
+    {
+      "start": 97.867,
+      "end": 102.14,
+      "text": "IPv6 使用 Hop Limit 表达相同作用。",
+      "lines": [
+        "IPv6 使用 Hop Limit 表达相同作用。"
+      ]
+    },
+    {
+      "start": 102.434,
+      "end": 106.671,
+      "text": "Traceroute 从较小 TTL 开始发送探测。",
+      "lines": [
+        "Traceroute 从较小 TTL 开始发送探测。"
+      ]
+    },
+    {
+      "start": 106.671,
+      "end": 111.526,
+      "text": "第一台路由器让 TTL 到期并返回自己的地址。",
+      "lines": [
+        "第一台路由器让 TTL 到期并返回自己的地址。"
+      ]
+    },
+    {
+      "start": 111.526,
+      "end": 115.857,
+      "text": "随后递增 TTL，逐步观察更远节点。",
+      "lines": [
+        "随后递增 TTL，逐步观察更远节点。"
+      ]
+    },
+    {
+      "start": 115.857,
+      "end": 123.837,
+      "text": "Linux 传统实现常用 UDP 高端口，Windows 常用 ICMP，也可以使用 TCP SYN。",
+      "lines": [
+        "Linux 传统实现常用 UDP 高端口，Windows 常用",
+        "ICMP，也可以使用 TCP SYN。"
+      ]
+    },
+    {
+      "start": 123.837,
+      "end": 128.386,
+      "text": "不同模式可能穿过不同防火墙策略。",
+      "lines": [
+        "不同模式可能穿过不同防火墙策略。"
+      ]
+    },
+    {
+      "start": 128.678,
+      "end": 133.598,
+      "text": "路由器常优先处理转发，低优先级回应 ICMP。",
+      "lines": [
+        "路由器常优先处理转发，低优先级回应 ICMP。"
+      ]
+    },
+    {
+      "start": 133.598,
+      "end": 143.628,
+      "text": "某一跳显示高时延，而后续跳恢复正常，通常只是该设备慢速回答探测，不代表转发变慢。",
+      "lines": [
+        "某一跳显示高时延，而后续跳恢复正常，通常只是该设备慢速回答探测，",
+        "不代表转发变慢。"
+      ]
+    },
+    {
+      "start": 143.628,
+      "end": 148.264,
+      "text": "负载均衡还可能让连续探测走不同路径。",
+      "lines": [
+        "负载均衡还可能让连续探测走不同路径。"
+      ]
+    },
+    {
+      "start": 148.264,
+      "end": 153.148,
+      "text": "Traceroute 是观测线索，不是精确拓扑证明。",
+      "lines": [
+        "Traceroute 是观测线索，不是精确拓扑证明。"
+      ]
+    },
+    {
+      "start": 153.434,
+      "end": 158.107,
+      "text": "很多安全策略把 ICMP 当成可有可无的 Ping。",
+      "lines": [
+        "很多安全策略把 ICMP 当成可有可无的 Ping。"
+      ]
+    },
+    {
+      "start": 158.107,
+      "end": 163.02,
+      "text": "实际上路径 MTU 发现依赖特定 ICMP 报文。",
+      "lines": [
+        "实际上路径 MTU 发现依赖特定 ICMP 报文。"
+      ]
+    },
+    {
+      "start": 163.02,
+      "end": 170.418,
+      "text": "TLS 证书、上传和大响应可能在握手成功后卡住，就是典型后果。",
+      "lines": [
+        "TLS 证书、上传和大响应可能在握手成功后卡住，就是典型后果。"
+      ]
+    },
+    {
+      "start": 170.418,
+      "end": 179.212,
+      "text": "正确做法是按类型和速率控制，而不是无差别丢弃所有 ICMP 与 ICMPv6。",
+      "lines": [
+        "正确做法是按类型和速率控制，而不是无差别丢弃所有 ICMP 与",
+        "ICMPv6。"
+      ]
+    },
+    {
+      "start": 179.51,
+      "end": 187.294,
+      "text": "先测试本地网关，再测试目标 IP 和域名，可以区分局域网、路由与 DNS。",
+      "lines": [
+        "先测试本地网关，再测试目标 IP 和域名，可以区分局域网、路由与",
+        "DNS。"
+      ]
+    },
+    {
+      "start": 187.294,
+      "end": 193.762,
+      "text": "业务使用四四三端口时，应补充 TCP 或 HTTPS 探测。",
+      "lines": [
+        "业务使用四四三端口时，应补充 TCP 或 HTTPS 探测。"
+      ]
+    },
+    {
+      "start": 193.762,
+      "end": 200.259,
+      "text": "抓包观察是否收到 ICMP 错误、TCP RST 或完全无响应。",
+      "lines": [
+        "抓包观察是否收到 ICMP 错误、TCP RST 或完全无响应。"
+      ]
+    },
+    {
+      "start": 200.259,
+      "end": 206.378,
+      "text": "多个工具互相印证，比一句 Ping 不通更有诊断价值。",
+      "lines": [
+        "多个工具互相印证，比一句 Ping 不通更有诊断价值。"
+      ]
+    }
+  ],
+  "duration": 206.436,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

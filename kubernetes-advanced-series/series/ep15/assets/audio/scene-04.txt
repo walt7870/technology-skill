@@ -1,0 +1,1 @@
+Watch 的职责不是执行操作，而是把变化映射成调谐请求。主资源 AppRelease 变化，通常直接入队它的 namespace 和 name。Deployment、Service 这类子资源变化，可以通过 OwnerReference 找回拥有它的 AppRelease，再把主资源键入队。外部配置或跨命名空间依赖，则需要显式 MapFunc 或索引关系。Predicate 可以过滤无意义更新，但过滤过度会让真实偏差失去触发。即便没有事件，周期性 Requeue 或重新同步也能提供恢复机会。

@@ -1,0 +1,14 @@
+{
+  "name": "springboot-source-series",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:series": "node build-series.mjs",
+    "check:ep01": "cd series/ep01 && npx --yes hyperframes@0.7.54 check --json",
+    "check:ep02": "cd series/ep02 && npx --yes hyperframes@0.7.54 check --json"
+  },
+  "devDependencies": {
+    "@hyperframes/producer": "0.7.54",
+    "gsap": "3.14.2"
+  }
+}

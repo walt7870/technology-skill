@@ -1,0 +1,1 @@
+应用启动时，MyBatis 读取配置、XML 和注解。每条语句会被整理成 MappedStatement。它记录 SQL 来源、参数类型和结果映射。ResultMap、缓存和执行选项也会一起登记。运行时查表即可，不必重新解析整份 XML。

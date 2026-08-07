@@ -1,0 +1,1 @@
+Bean 条件并不只是检查一个名称。注解可以按类型、Bean 名称或 Bean 上的注解查询。search 决定只看当前 BeanFactory，还是把父工厂也纳入。parameterizedContainer 还能识别容器泛型中的目标类型。对于 MissingBean，非 autowire candidate 的定义不会阻止默认实现。非 default candidate 也不会阻止。被 ignored 或 ignoredType 指定的类型同样会被排除。这些规则让退让逻辑针对真正可作为默认依赖的候选，而不是注册表里任何同类型条目。

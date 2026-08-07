@@ -1,0 +1,1 @@
+上一张 refresh 地图里，有一个完成 BeanFactory 初始化的动作。它会调用 preInstantiateSingletons。DefaultListableBeanFactory 遍历定义名称，对非抽象单例触发预实例化。这是启动期批量创建的来源。运行期主动查找某个 Bean，或者解析另一个 Bean 的依赖，也会进入 getBean 体系。因此预创建和按需创建不是两套生命周期。它们最终都汇入 doGetBean。

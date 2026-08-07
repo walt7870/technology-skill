@@ -1,0 +1,1 @@
+Spring Boot 四点一的 processAndApply 可以压缩成四段。第一段处理初始导入，让基础配置先进入贡献者集合。第二段创建激活上下文，并在尚未确定完整 Profile 时处理普通资源。第三段从已有环境和配置文档中推导 active、include 等 Profile。然后带着这些 Profile 再处理一次导入，补上 application-prod 这类资源。第四段跳过未激活文档，把有效 PropertySource 应用到 Environment。最后再设置默认 Profile 和活动 Profile。Profile 是在加载过程中逐步确定的，不是进方法前就全部写死。

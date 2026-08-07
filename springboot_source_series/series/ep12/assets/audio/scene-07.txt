@@ -1,0 +1,1 @@
+排除之后，ConfigurationClassFilter 开始快速预筛。它通过 SpringFactoriesLoader 找到 AutoConfigurationImportFilter。随后，Boot 向需要的过滤器提供类加载器、资源加载器、BeanFactory 和 Environment。过滤器接收全部候选名称与自动配置元数据，返回一组布尔结果。false 对应的候选会被移除。这个扩展点的目标，是在读取候选类字节码之前快速淘汰明显不匹配项。它不是所有 Conditional 注解的最终判定，完整条件流程留到下一集。

@@ -1,0 +1,1 @@
+OnClassCondition 先从注解元数据取得必需类名。它使用当前 ClassLoader 判断名称能否解析。如果 ConditionalOnClass 要求的类缺失，结果就是不匹配。对于 ConditionalOnMissingClass，如果本不希望出现的类实际存在，同样不匹配。这里不是扫描所有业务类，而是检查注解列出的目标名称。配置类上的 Class 类型参数可以通过 ASM 元数据安全读取，避免为了判断条件就先加载自动配置类。也可以使用字符串 name 明确提供类名。

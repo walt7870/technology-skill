@@ -1,0 +1,1 @@
+Spring Boot 四点一把应用类型判断拆成有顺序的 Deducer，也就是类型判定器。MVC 判定器先检查 Servlet 和 DispatcherServlet 等关键类。条件齐全就返回 SERVLET。WebFlux 判定器排在后面。它检查 Reactor 的 Mono 和 DispatcherHandler，成立时返回 REACTIVE。如果这些扩展都不能判定，核心逻辑再检查基础 Servlet 指示类。仍不成立，就得到 NONE。这里检查的是类是否存在，不是去扫描 Controller。

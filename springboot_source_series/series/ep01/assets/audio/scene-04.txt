@@ -1,0 +1,1 @@
+根据 BeanDefinition 创建出来，并交给 Spring 管理的 Java 对象，叫 Bean。创建、保管这些 Bean，并为它们连接依赖关系的运行空间，叫 ApplicationContext。这里的容器不是 Docker；它是 Spring 容器。请求入口、用户业务和数据读取三个对象，会在这个容器里被创建并连接。当这些对象准备完成，WebServer 再监听 8080 端口，浏览器的请求才有入口，也有一条完整的处理路线。

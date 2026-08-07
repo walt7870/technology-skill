@@ -1,0 +1,8 @@
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep11/midpoints/01-intro.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep11/midpoints/02-incident.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep11/midpoints/03-limit-window.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep11/midpoints/04-backpressure.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep11/midpoints/05-retry.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep11/midpoints/06-task-table.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep11/midpoints/07-diagnose.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep11/midpoints/08-close.jpg'

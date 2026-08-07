@@ -1,0 +1,1 @@
+RocketMQ 的架构里，NameServer 负责轻量级路由发现。Broker 启动后会向 NameServer 注册自己的 Topic 路由信息，Producer 和 Consumer 从 NameServer 拉取路由，再直接连接 Broker。NameServer 本身通常是无状态的，多台之间不强同步，这让它比较简单。Broker 才是真正存消息、处理发送和消费请求的节点。对比 Kafka，Kafka 客户端通常从 Broker 获取集群元数据，控制面依赖 Controller；RocketMQ 则把路由发现单独抽成 NameServer。理解这个差异，后面看扩容和故障恢复会更清晰。

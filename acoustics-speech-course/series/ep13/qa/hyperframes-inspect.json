@@ -1,0 +1,46 @@
+'hyperframes inspect' is deprecated and will be removed in a future release. Use 'hyperframes check' instead.
+{
+  "schemaVersion": 1,
+  "duration": 276.636,
+  "samples": [
+    6.287,
+    18.862,
+    31.436,
+    44.01,
+    56.585,
+    69.159,
+    81.733,
+    94.308,
+    106.882,
+    119.456,
+    132.031,
+    144.605,
+    157.18,
+    169.754,
+    182.328,
+    194.903,
+    207.477,
+    220.051,
+    232.626,
+    245.2,
+    257.774,
+    270.349
+  ],
+  "tolerance": 2,
+  "strict": false,
+  "collapseStatic": true,
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 0,
+  "infoCount": 0,
+  "issueCount": 0,
+  "totalIssueCount": 0,
+  "truncated": false,
+  "issues": [],
+  "_meta": {
+    "version": "0.7.54",
+    "latestVersion": "0.7.55",
+    "updateAvailable": true,
+    "deprecated": true
+  }
+}

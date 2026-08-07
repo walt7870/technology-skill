@@ -1,0 +1,206 @@
+{
+  "title": "Vibe、Agentic 与 Spec-Driven：AI 编程到底该用哪种方法",
+  "outputFile": "output/vibe-agentic-spec-driven.mp4",
+  "compositionId": "ai-coding-three-methods",
+  "brand": "AI 编程 / 方法选择",
+  "subbrand": "VIBE · AGENTIC · SPEC-DRIVEN",
+  "registerLeft": "AI CODING / THREE METHODS",
+  "registerRight": "RISK MATCHING · 2026-07-20",
+  "chapters": ["三种目标", "风险与规格", "原型转生产", "完成定义"],
+  "scenes": [
+    {
+      "chapter": 0,
+      "kicker": "全局地图",
+      "title": "先看任务处于哪个阶段，再决定使用哪种方法",
+      "type": "prompt",
+      "promptLabel": "METHOD LANDSCAPE",
+      "prompt": "Vibe、Spec、Agentic 分别处理价值、决策与执行不确定性",
+      "promptNote": "三种方法可以连续接力",
+      "responseLabel": "DECISION LENS",
+      "response": "R·A·V",
+      "questions": ["风险 Risk", "歧义 Ambiguity", "可验证性 Verifiability"],
+      "responseNote": "三项变量决定流程强度与停止条件",
+      "stamp": "先匹配问题，再选择方法",
+      "points": ["前半建立方法、风险与规格地图", "后半讨论生产转换与完成定义"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "三种目标",
+      "title": "Vibe、Agentic 与 Spec-Driven 解决不同不确定性",
+      "type": "figure",
+      "asset": "ep04/fig-01.png",
+      "points": ["Vibe 探索价值，Agentic 降低执行成本", "Spec 降低多人理解和设计分歧"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "Vibe Coding",
+      "title": "凭运行和感觉快速收敛，适合发现自己真正想要什么",
+      "type": "figure",
+      "asset": "ep04/fig-02.png",
+      "points": ["反馈来自界面、输出和交互观察", "可见主路径不能证明不可见生产性质"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "原型协议",
+      "title": "Vibe 可以快，但必须显式标记风险和数据边界",
+      "type": "code",
+      "label": "PROTOTYPE-NOTE.MD",
+      "code": [
+        "purpose: validate approval workflow and copy",
+        "lifetime: disposable internal prototype",
+        "data: synthetic only; no customer records",
+        "access: local machine; no public URL",
+        "known gaps: auth, concurrency, audit, recovery",
+        "success: five users complete the demo path",
+        "stop: value feedback collected",
+        "production claim: none"
+      ],
+      "focus": [1, 2, 3, 4, 5, 7, 8],
+      "points": ["快并不要求隐藏非生产状态", "短寿命也不能取消数据保护"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "Agentic",
+      "title": "目标清楚时，用任务契约、工具和证据完成工程闭环",
+      "type": "figure",
+      "asset": "ep04/fig-03.png",
+      "points": ["自治意味着自主选择动作，不意味着放任", "人仍负责目标、权限、Review 与发布"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "Spec-Driven",
+      "title": "在高成本分歧变成代码之前，先让关键行为可评审",
+      "type": "figure",
+      "asset": "ep04/fig-04.png",
+      "points": ["Constitution 到 Tasks 逐步降低歧义", "规格价值来自决策，不来自文档数量"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "规格样例",
+      "title": "订单取消要先确定状态、幂等、错误与非目标",
+      "type": "code",
+      "label": "CANCEL-ORDER.SPEC",
+      "code": [
+        "CREATED -> CANCELLED returns 200",
+        "CANCELLED -> CANCELLED returns 200",
+        "repeated cancel must not save again",
+        "PAID -> conflict returns 409",
+        "unknown order -> 404",
+        "no database schema change",
+        "existing create contract remains unchanged",
+        "verify with failing tests and full regression"
+      ],
+      "focus": [1, 2, 3, 4, 5, 6, 7, 8],
+      "points": ["先决定会导致大面积返工的问题", "私有方法命名留给实现阶段"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "风险梯度",
+      "title": "破坏半径越大，生产门禁越不能只靠运行观察",
+      "type": "figure",
+      "asset": "ep04/fig-05.png",
+      "points": ["资金、身份和隐私需要威胁建模与审计", "流程强度取决于风险，不取决于代码行数"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "选择象限",
+      "title": "先看风险与歧义，再决定直接实现、Vibe 还是 Spec",
+      "type": "figure",
+      "asset": "ep04/fig-06.png",
+      "points": ["低风险模糊适合 Vibe，高风险模糊先 Spec", "高风险清晰仍需 Agentic 强门禁"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "第三维度",
+      "title": "可验证性决定自治能走多远",
+      "type": "metric",
+      "label": "METHOD SELECTION / THREE DIMENSIONS",
+      "metrics": [["R", "RISK"], ["A", "AMBIGUITY"], ["V", "VERIFIABILITY"], ["G", "GATE"]],
+      "lines": ["high risk + weak checks -> build checks first", "large task != high risk", "evidence controls autonomy"],
+      "points": ["缺少基准与测试时，先建设验证能力", "规模大但规则稳定的迁移反而适合高自治"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "五道转换",
+      "title": "原型进入生产，要依次补价值、行为、工程、质量和运维",
+      "type": "figure",
+      "asset": "ep04/fig-07.png",
+      "points": ["原型结构不是必须保留的架构承诺", "代码行完成比例不能代表生产完成度"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "转换检查",
+      "title": "所谓剩余二成，往往装着大部分生产责任",
+      "type": "terminal",
+      "label": "PROTOTYPE -> PRODUCTION / GAP REVIEW",
+      "lines": [
+        "[value] user need validated ............ PASS",
+        "[behavior] states and failures ......... MISSING",
+        "[engineering] data and boundaries ...... MISSING",
+        "[quality] tests, security, performance . MISSING",
+        "[operations] monitor and rollback ...... MISSING",
+        "result: prototype accepted; release blocked"
+      ],
+      "tone": "danger",
+      "points": ["演示成功只证明价值假设的一部分", "发布门禁应该诚实阻断未完成责任"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "规格厚度",
+      "title": "规格不足会让模型猜，规格过度会在学习前冻结细节",
+      "type": "figure",
+      "asset": "ep04/fig-08.png",
+      "points": ["适中规格覆盖行为、边界、风险与验证", "实现发现新事实时，规格与测试一起更新"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "三档协议",
+      "title": "团队可以按轻量、标准和严格三档匹配任务",
+      "type": "metric",
+      "label": "TEAM PROTOCOL / RISK-BASED",
+      "metrics": [["L", "LIGHT"], ["S", "STANDARD"], ["X", "STRICT"], ["↕", "ESCALATE"]],
+      "lines": ["local edit + focused check", "plan + tests + review", "threat model + rollback + approval"],
+      "points": ["发现数据库、公共接口或跨服务影响时升级", "流程是风险控制，不是固定官僚步骤"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "连续方法",
+      "title": "同一项订单取消，可以先 Vibe、再 Spec、最后 Agentic",
+      "type": "terminal",
+      "label": "ORDER CANCELLATION / METHOD HANDOFF",
+      "lines": [
+        "VIBE     observe button, copy and interaction",
+        "SPEC     define states, idempotency and errors",
+        "AGENTIC  inspect repo and establish baseline",
+        "AGENTIC  failing tests -> implementation -> review",
+        "EVIDENCE 16 tests + observed local HTTP paths",
+        "STATUS   local-only; no release claim"
+      ],
+      "points": ["三种方法不是阵营，而是阶段工具", "每次交接都要切换完成定义"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "停止条件",
+      "title": "Vibe、Spec、Agentic 与生产交付拥有不同终点",
+      "type": "figure",
+      "asset": "ep04/fig-09.png",
+      "points": ["原型停止于价值反馈，规格停止于可评审", "实现停止于证据，生产停止于责任人批准"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "事实同步",
+      "title": "实现发现新约束时，不能让文档、测试和代码分裂",
+      "type": "figure",
+      "asset": "ep11/fig-05.png",
+      "points": ["代码偏离已确认行为就修代码", "方向变化必须由责任人重新批准"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "核心结论",
+      "title": "真正危险的不是选错名词，而是阶段变了，完成定义没变",
+      "type": "figure",
+      "asset": "ep11/fig-11.png",
+      "points": ["探索、决策与交付可以连续使用不同方法", "方法强度始终与风险、歧义和证据匹配"]
+    }
+  ]
+}

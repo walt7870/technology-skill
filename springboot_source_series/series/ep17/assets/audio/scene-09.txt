@@ -1,0 +1,1 @@
+现在把两条时间线合起来。Bean 创建阶段，AbstractAutoProxyCreator 在初始化后检查当前对象。Advisor 创建器寻找候选、匹配目标类并排序。ProxyFactory 装入目标、接口和 Advisor，再选择 JDK 或 CGLIB 生成代理。运行阶段，每次代理方法调用都会为当前方法取得拦截器链。proceed 逐站执行，最后进入目标方法。下一集把声明式事务放进这套通用机制，看事务 Advisor 怎样开启、提交或回滚事务。

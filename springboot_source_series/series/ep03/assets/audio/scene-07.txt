@@ -1,0 +1,1 @@
+refresh 返回后，正式上下文会发布 ApplicationStartedEvent。紧接着，Liveness 被设为 CORRECT。随后 run 方法执行 ApplicationRunner 和 CommandLineRunner。只有 Runner 全部完成，ApplicationReadyEvent 才会发布。然后，Readiness 才切换为 ACCEPTING_TRAFFIC。因此 Started 只说明上下文已经刷新，Ready 才表示启动任务已经走完。健康检查和流量门禁必须区分这两个时刻。

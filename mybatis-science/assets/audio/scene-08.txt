@@ -1,0 +1,1 @@
+DefaultSqlSession 不是线程安全对象。它应限制在一次请求或事务范围内。把默认会话注入成单例，可能产生并发和数据完整性问题。MyBatis-Spring 提供线程安全模板。这个模板名为 SqlSessionTemplate。它负责选择当前事务的真实会话。提交、回滚和关闭也由 Spring 协调。

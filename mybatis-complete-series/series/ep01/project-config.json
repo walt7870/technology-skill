@@ -1,0 +1,135 @@
+{
+  "title": "MyBatis 是什么：能力、组成与学习地图",
+  "brandTitle": "MYBATIS / 全链路",
+  "brandSubtitle": "第 01 集 · 框架全景",
+  "registrationLeft": "MYBATIS / OVERVIEW",
+  "registrationRight": "EP01 · PERSISTENCE FRAMEWORK",
+  "chapters": [
+    "定义与位置",
+    "能力与组成",
+    "集成与边界",
+    "系列学习地图"
+  ],
+  "scenes": [
+    {
+      "chapter": 0,
+      "kicker": "框架定义",
+      "title": "MyBatis 连接 Java 业务对象与关系型数据库",
+      "type": "definition",
+      "points": [
+        "开发者继续编写并控制 SQL",
+        "框架统一映射、执行与会话协作"
+      ]
+    },
+    {
+      "chapter": 0,
+      "kicker": "系统位置",
+      "title": "它位于 Mapper 与 JDBC 之间",
+      "type": "layers",
+      "points": [
+        "向上接收 Java 方法和参数",
+        "向下使用 JDBC 连接数据库"
+      ]
+    },
+    {
+      "chapter": 1,
+      "kicker": "核心组成",
+      "title": "接口、映射配置、会话、执行器与处理器协同工作",
+      "type": "components",
+      "points": [
+        "Configuration 保存设置和映射信息",
+        "多个 Handler 分别处理语句、参数和结果"
+      ]
+    },
+    {
+      "chapter": 1,
+      "kicker": "数据操作",
+      "title": "从 CRUD 到存储过程、批处理与游标读取",
+      "type": "operations",
+      "points": [
+        "支持查询、插入、更新和删除",
+        "结果可映射为基础类型、对象和复杂关系"
+      ]
+    },
+    {
+      "chapter": 1,
+      "kicker": "SQL 编写",
+      "title": "XML、注解、Provider、Builder 与类型安全 DSL",
+      "type": "authoring",
+      "points": [
+        "动态标签根据条件选择 SQL 片段",
+        "不同写法最终生成 SQL 文本与参数列表"
+      ]
+    },
+    {
+      "chapter": 1,
+      "kicker": "调用全景",
+      "title": "一次 Mapper 调用怎样到达数据库并返回对象",
+      "type": "overview_flow",
+      "points": [
+        "动态代理定位映射语句并生成 BoundSql",
+        "JDBC 执行后由 ResultMap 创建 Java 对象"
+      ]
+    },
+    {
+      "chapter": 1,
+      "kicker": "结果映射",
+      "title": "把数据库的行与列转换成对象、关联和集合",
+      "type": "mapping_scope",
+      "points": [
+        "简单列名可以自动匹配",
+        "复杂结构通过 ResultMap 明确描述"
+      ]
+    },
+    {
+      "chapter": 2,
+      "kicker": "运行期能力",
+      "title": "缓存、执行策略、插件与日志围绕会话运行",
+      "type": "runtime",
+      "points": [
+        "Executor 提供 SIMPLE、REUSE 与 BATCH",
+        "缓存和插件必须服从事务与一致性边界"
+      ]
+    },
+    {
+      "chapter": 2,
+      "kicker": "Spring 集成",
+      "title": "MyBatis-Spring 把会话、Mapper 与事务接入容器",
+      "type": "spring",
+      "points": [
+        "SqlSessionTemplate 绑定当前 Spring 事务",
+        "Boot Starter 完成扫描和常用自动装配"
+      ]
+    },
+    {
+      "chapter": 2,
+      "kicker": "生态工具",
+      "title": "核心框架、Spring 集成、Generator 与 Dynamic SQL 各司其职",
+      "type": "ecosystem",
+      "points": [
+        "Generator 减少重复模型和 CRUD 代码",
+        "Dynamic SQL 提供 Java 与 Kotlin 类型安全 DSL"
+      ]
+    },
+    {
+      "chapter": 2,
+      "kicker": "责任边界",
+      "title": "MyBatis 管理映射链路，但不替代数据库工程",
+      "type": "boundaries",
+      "points": [
+        "它不会自动选择索引或优化低效 SQL",
+        "事务、安全、容量和观测仍需工程治理"
+      ]
+    },
+    {
+      "chapter": 3,
+      "kicker": "学习地图",
+      "title": "后续 27 集沿四层路径逐步深入",
+      "type": "roadmap",
+      "points": [
+        "先掌握配置、语句、参数和结果映射",
+        "再进入执行内核、工程实践与生态集成"
+      ]
+    }
+  ]
+}

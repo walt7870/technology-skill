@@ -1,0 +1,1 @@
+MyBatis Generator 可根据数据库表生成模型和基础代码。它主要减少重复 CRUD。MyBatis Dynamic SQL 提供类型安全 DSL。DSL 会生成完整语句和参数。它同时支持 Java 与 Kotlin。社区还提供脚本语言驱动和框架集成。核心框架、Spring 集成与这些工具各有职责。

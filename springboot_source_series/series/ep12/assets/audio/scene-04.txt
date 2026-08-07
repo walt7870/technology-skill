@@ -1,0 +1,1 @@
+getCandidateConfigurations 会调用 ImportCandidates。目标注解是 AutoConfiguration。它据此拼出固定资源位置：META-INF、spring 目录，再加 AutoConfiguration 的完整类名和 imports 后缀。类加载器的 getResources 会返回类路径上所有同名资源。因此，不同 starter 和自动配置模块都能贡献候选。Boot 使用 UTF 八逐行读取，去掉井号后的注释，忽略空行并合并剩余类名。这里读取的是清单，不是扫描整个依赖包。

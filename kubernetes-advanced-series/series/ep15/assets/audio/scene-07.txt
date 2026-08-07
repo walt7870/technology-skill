@@ -1,0 +1,1 @@
+controller-runtime 的默认 Client 通常从 Cache 读取、直接向 API Server 写入。创建子资源后要设置 OwnerReference，既表达归属，也让垃圾回收和 Watch 映射生效。修改共享对象时应优先 Patch，缩小字段冲突；Update 遇到 resourceVersion 已变化会返回 409，需要重新读取再计算。Status 使用独立子资源更新，避免业务状态写入覆盖用户 Spec。不要在一次 Reconcile 中假设所有写入都组成事务，任何一条成功、下一条失败，下一轮都必须能从中间状态恢复。

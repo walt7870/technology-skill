@@ -1,0 +1,1 @@
+IPv6 不使用广播 ARP，而通过 ICMPv6 Neighbor Solicitation 与 Advertisement 解析链路地址。查询发送到目标对应的 Solicited-node 组播，减少所有主机都处理请求的开销。NDP 还负责路由器发现、前缀通告、重复地址检测和邻居不可达检测，因此 ICMPv6 不能被简单屏蔽。

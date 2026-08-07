@@ -1,0 +1,1 @@
+一个已经打包的应用，包内 application.yml 把端口写成八零八零。部署时，外部 config 目录又放了一份 application.yml，端口是九零九零。启动参数还激活了 prod，外部 application-prod.yml 写着八零八八。最终应用会监听八零八八。这个结果不是碰巧读到了最后一个文件。Spring Boot 会先确定去哪里找，再把位置解析成资源，把资源读成配置来源，最后根据 Profile 和优先级合并。今天我们就把这条完整链路走一遍。

@@ -1,0 +1,1 @@
+属性填充完成后，initializeBean 按固定顺序工作。它先处理三个工厂内部 Aware 回调。前两个是 BeanNameAware 和 BeanClassLoaderAware。第三个是 BeanFactoryAware。然后执行 BeanPostProcessor 的初始化前回调。接着调用 InitializingBean 的 afterPropertiesSet。之后再执行定义里的自定义 init 方法。最后经过初始化后回调。每一轮处理器都可以返回当前对象的新包装。所以容器最终暴露的 Bean，不一定就是第一步创建的原始实例。

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #111712; color: #f5f1e8; font-family: sans-serif; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #111712; }
+.grid { position: absolute; inset: 0; opacity: .18; background-image: linear-gradient(rgba(245,241,232,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(245,241,232,.08) 1px, transparent 1px); background-size: 96px 96px; }
+.wash { position: absolute; width: 820px; height: 820px; border-radius: 50%; filter: blur(105px); opacity: .20; }
+.wash.spring { left: -270px; bottom: -260px; background: #6DB33F; }
+.wash.gold { right: -280px; top: -300px; background: #D6A64F; }
+.wash.blue { right: 260px; bottom: -420px; background: #587B95; opacity: .12; }
+.meta { position: absolute; left: 72px; right: 72px; top: 48px; height: 54px; display: flex; justify-content: space-between; align-items: center; z-index: 30; color: #bfb8aa; font-size: 23px; }
+.meta b { color: #f5f1e8; font-weight: 900; }
+.scene { position: absolute; inset: 0; padding: 136px 80px 76px; opacity: 0; filter: blur(14px); }
+#s1 { opacity: 1; filter: blur(0); }
+.scene-content { width: 100%; height: 100%; display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: stretch; }
+.copy { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.eyebrow { color: #D6A64F; font-size: 26px; font-weight: 900; letter-spacing: 0; }
+h1 { margin: 0; max-width: 820px; font-size: 70px; line-height: 1.10; letter-spacing: 0; font-weight: 900; }
+.lead { margin: 0; max-width: 820px; color: #ded7ca; font-size: 29px; line-height: 1.48; font-weight: 360; }
+.stage { position: relative; min-height: 760px; padding: 52px; background: rgba(25,34,29,.82); border: 3px solid rgba(245,241,232,.14); overflow: hidden; }
+.stage::after { content: ""; position: absolute; inset: 20px; border: 1px solid rgba(245,241,232,.08); pointer-events: none; }
+.viz { position: relative; z-index: 2; width: 100%; height: 100%; min-height: 632px; display: flex; align-items: center; justify-content: center; }
+.flow { gap: 14px; }
+.node { min-width: 145px; max-width: 230px; min-height: 86px; padding: 14px 15px; background: #212c25; border: 2px solid rgba(245,241,232,.17); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px; text-align: center; font-size: 20px; line-height: 1.22; font-weight: 850; overflow-wrap: anywhere; }
+.node > span:first-child { white-space: normal; overflow-wrap: anywhere; }
+.node .sub { color: #beb7a8; font-size: 18px; font-weight: 720; }
+.green { border-color: rgba(109,179,63,.78); }
+.gold { border-color: rgba(214,166,79,.78); }
+.blue { border-color: rgba(88,123,149,.84); }
+.red { border-color: rgba(219,91,71,.82); }
+.arrow { flex: 0 0 36px; height: 4px; background: #6DB33F; position: relative; }
+.arrow::after { content: ""; position: absolute; right: -2px; top: -8px; border-left: 15px solid #6DB33F; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+.grid-viz { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-content: center; }
+.grid-viz.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card { min-height: 138px; padding: 21px 22px; background: #212c25; border: 2px solid rgba(245,241,232,.16); display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.card strong { color: #74C04A; font-size: 26px; line-height: 1.18; overflow-wrap: anywhere; }
+.card span { color: #ded7ca; font-size: 22px; line-height: 1.34; }
+.layers { flex-direction: column; gap: 15px; align-items: stretch; padding: 34px 70px; }
+.layer { min-height: 76px; padding: 15px 20px; display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: center; background: #212c25; border: 2px solid rgba(245,241,232,.16); }
+.layer strong { color: #D6A64F; font-size: 23px; line-height: 1.15; overflow-wrap: anywhere; }
+.layer span { color: #ded7ca; font-size: 22px; line-height: 1.33; }
+.compare { flex-direction: column; gap: 15px; align-items: stretch; padding: 24px 44px; }
+.compare-head, .compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.compare-head div { height: 58px; display: flex; align-items: center; justify-content: center; background: #D6A64F; color: #111712; font-size: 25px; font-weight: 900; }
+.compare-cell { min-height: 76px; padding: 16px 18px; display: flex; align-items: center; justify-content: center; text-align: center; background: #212c25; border: 2px solid rgba(245,241,232,.16); color: #ded7ca; font-size: 22px; line-height: 1.32; }
+.code-viz { flex-direction: column; align-items: stretch; gap: 16px; padding: 32px 54px; }
+.code-line { min-height: 58px; padding: 14px 18px; background: #101812; border-left: 6px solid #6DB33F; color: #ded7ca; font-size: 22px; line-height: 1.28; display: flex; align-items: center; }
+.code-line b { color: #D6A64F; margin-right: 14px; font-weight: 900; }
+audio { display: none; }
+</style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="295" data-width="1920" data-height="1080">
+    <div class="grid"></div><div class="wash spring"></div><div class="wash gold"></div><div class="wash blue"></div>
+    <div class="meta mono"><span><b>Spring Boot 深入原理 / 第07集</b> 数据访问与事务底层逻辑</span><span>代理、连接与线程资源绑定</span></div>
+    <audio id="narration" data-start="0" data-duration="295" data-track-index="0" src="assets/narration.wav" data-volume="1"></audio>
+    <section id="s1" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">分层</div>
+      <h1>数据访问先看资源层</h1>
+      <p class="lead">DataSource、连接池、ORM 和事务管理器各有职责。</p>
+    </div>
+    <div class="stage"><div class="viz layers"><div class="layer"><strong>DataSource</strong><span>提供连接</span></div><div class="layer"><strong>连接池</strong><span>复用连接</span></div><div class="layer"><strong>JdbcTemplate/ORM</strong><span>执行数据访问</span></div><div class="layer"><strong>TransactionManager</strong><span>控制提交回滚</span></div></div></div>
+  </div>
+</section>
+<section id="s2" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">入口</div>
+      <h1>声明式事务由代理触发</h1>
+      <p class="lead">调用必须经过代理，TransactionInterceptor 才能建立事务边界。</p>
+    </div>
+    <div class="stage"><div class="viz flow"><div class="node green"><span>调用方</span></div><div class="arrow"></div><div class="node gold"><span>事务代理</span></div><div class="arrow"></div><div class="node blue"><span>事务管理器</span></div><div class="arrow"></div><div class="node red"><span>目标方法</span></div><div class="arrow"></div><div class="node green"><span>提交/回滚</span></div></div></div>
+  </div>
+</section>
+<section id="s3" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">绑定</div>
+      <h1>事务资源绑在当前线程</h1>
+      <p class="lead">同一线程内的数据访问复用事务连接。</p>
+    </div>
+    <div class="stage"><div class="viz layers"><div class="layer"><strong>ThreadLocal</strong><span>当前事务上下文</span></div><div class="layer"><strong>ConnectionHolder</strong><span>绑定数据库连接</span></div><div class="layer"><strong>Synchronization</strong><span>事务同步回调</span></div><div class="layer"><strong>异步线程</strong><span>不会自动继承</span></div></div></div>
+  </div>
+</section>
+<section id="s4" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">传播</div>
+      <h1>传播行为处理已有事务</h1>
+      <p class="lead">重点看是否加入、是否新建、是否挂起外层事务。</p>
+    </div>
+    <div class="stage"><div class="viz compare"><div class="compare-head"><div>传播</div><div>含义</div></div><div class="compare-row"><div class="compare-cell">REQUIRED</div><div class="compare-cell">加入或新建</div></div><div class="compare-row"><div class="compare-cell">REQUIRES_NEW</div><div class="compare-cell">挂起并新建</div></div><div class="compare-row"><div class="compare-cell">NESTED</div><div class="compare-cell">保存点局部回滚</div></div><div class="compare-row"><div class="compare-cell">SUPPORTS</div><div class="compare-cell">有则加入</div></div></div></div>
+  </div>
+</section>
+<section id="s5" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">回滚</div>
+      <h1>异常类型影响回滚规则</h1>
+      <p class="lead">默认运行时异常回滚，受检异常需要显式声明。</p>
+    </div>
+    <div class="stage"><div class="viz code-viz"><div class="code-line"><b>RuntimeException</b><span>默认回滚</span></div><div class="code-line"><b>Checked Exception</b><span>默认不回滚</span></div><div class="code-line"><b>rollbackFor</b><span>显式指定</span></div><div class="code-line"><b>catch 掉异常</b><span>外层可能提交</span></div></div></div>
+  </div>
+</section>
+<section id="s6" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">隔离</div>
+      <h1>隔离级别控制可见性</h1>
+      <p class="lead">不要脱离数据库实现和业务并发场景讨论隔离。</p>
+    </div>
+    <div class="stage"><div class="viz grid-viz"><div class="card"><strong>READ COMMITTED</strong><span>常见默认</span></div><div class="card"><strong>REPEATABLE READ</strong><span>可重复读</span></div><div class="card"><strong>SERIALIZABLE</strong><span>强隔离低并发</span></div><div class="card"><strong>乐观锁</strong><span>业务层补充</span></div></div></div>
+  </div>
+</section>
+<section id="s7" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">风险</div>
+      <h1>事务要短而明确</h1>
+      <p class="lead">长事务会占用连接、锁和版本资源，拖累吞吐。</p>
+    </div>
+    <div class="stage"><div class="viz grid-viz"><div class="card"><strong>远程调用</strong><span>不宜包在事务内</span></div><div class="card"><strong>大量计算</strong><span>拉长连接占用</span></div><div class="card"><strong>大批量写入</strong><span>分批提交</span></div><div class="card"><strong>慢 SQL</strong><span>放大锁等待</span></div></div></div>
+  </div>
+</section>
+<section id="s8" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">坑点</div>
+      <h1>不生效通常有路径原因</h1>
+      <p class="lead">自调用、异步线程和异常吞掉最常见。</p>
+    </div>
+    <div class="stage"><div class="viz grid-viz"><div class="card"><strong>自调用</strong><span>绕过代理</span></div><div class="card"><strong>异步</strong><span>线程上下文丢失</span></div><div class="card"><strong>非 public</strong><span>代理匹配受限</span></div><div class="card"><strong>catch 异常</strong><span>回滚信号丢失</span></div></div></div>
+  </div>
+</section>
+<section id="s9" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">总结</div>
+      <h1>事务是一条资源控制链</h1>
+      <p class="lead">代理、管理器、连接绑定、传播和回滚规则共同决定结果。</p>
+    </div>
+    <div class="stage"><div class="viz flow"><div class="node green"><span>代理</span></div><div class="arrow"></div><div class="node gold"><span>事务属性</span></div><div class="arrow"></div><div class="node blue"><span>连接绑定</span></div><div class="arrow"></div><div class="node red"><span>业务执行</span></div><div class="arrow"></div><div class="node green"><span>提交回滚</span></div></div></div>
+  </div>
+</section>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const scenes = ["#s1","#s2","#s3","#s4","#s5","#s6","#s7","#s8","#s9"];
+    const starts = [0,32.77777777777778,65.55555555555556,98.33333333333334,131.11111111111111,163.88888888888889,196.66666666666669,229.44444444444446,262.22222222222223];
+    const dur = 295;
+    tl.to(".grid", { x: -110, y: 110, duration: 24, ease: "none", repeat: 18, yoyo: true }, 0);
+    tl.to(".wash.spring", { scale: 1.10, x: 58, y: -34, duration: 10, ease: "sine.inOut", repeat: 42, yoyo: true }, 0);
+    tl.to(".wash.gold", { scale: 1.07, x: -54, y: 44, duration: 12, ease: "sine.inOut", repeat: 35, yoyo: true }, 0);
+    tl.to(".wash.blue", { scale: 1.06, x: -42, y: -36, duration: 14, ease: "sine.inOut", repeat: 30, yoyo: true }, 0);
+    function safeFromTo(selector, fromVars, toVars, at) {
+      const targets = gsap.utils.toArray(selector);
+      if (targets.length) tl.fromTo(targets, fromVars, toVars, at);
+    }
+    function enter(sel, t) {
+      safeFromTo(sel + " .eyebrow", { x: -54, opacity: 0 }, { x: 0, opacity: 1, duration: .46, ease: "expo.out" }, t + .18);
+      safeFromTo(sel + " h1", { y: 66, opacity: 0, scale: .97 }, { y: 0, opacity: 1, scale: 1, duration: .76, ease: "power3.out" }, t + .30);
+      safeFromTo(sel + " .lead", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .64, ease: "power2.out" }, t + .62);
+      safeFromTo(sel + " .stage", { x: 82, opacity: 0, scale: .985 }, { x: 0, opacity: 1, scale: 1, duration: .84, ease: "back.out(1.10)" }, t + .34);
+      safeFromTo(sel + " .node, " + sel + " .card, " + sel + " .compare-head, " + sel + " .compare-row, " + sel + " .layer, " + sel + " .code-line", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .52, ease: "power4.out", stagger: .052 }, t + .90);
+      safeFromTo(sel + " .arrow", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: .56, ease: "circ.out", stagger: .055 }, t + 1.02);
+    }
+    starts.forEach((t, i) => enter(scenes[i], t));
+    for (let i = 0; i < scenes.length - 1; i++) {
+      const t = starts[i + 1] - .62;
+      tl.to(scenes[i], { opacity: 0, filter: "blur(14px)", duration: .62, ease: "power2.inOut" }, t);
+      tl.to(scenes[i + 1], { opacity: 1, filter: "blur(0px)", duration: .62, ease: "power2.inOut" }, t);
+    }
+    tl.to(scenes[scenes.length - 1], { opacity: 0, filter: "blur(10px)", duration: 1, ease: "sine.inOut" }, dur - 1);
+    window.__timelines["main"] = tl;
+  </script>
+</body>
+</html>

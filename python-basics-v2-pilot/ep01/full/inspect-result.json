@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "duration": 328.512,
+  "samples": [
+    10.266,
+    30.798,
+    51.33,
+    71.862,
+    92.394,
+    112.926,
+    133.458,
+    153.99,
+    174.522,
+    195.054,
+    215.586,
+    236.118,
+    256.65,
+    277.182,
+    297.714,
+    318.246
+  ],
+  "tolerance": 2,
+  "strict": false,
+  "collapseStatic": true,
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 0,
+  "infoCount": 0,
+  "issueCount": 0,
+  "totalIssueCount": 0,
+  "truncated": false,
+  "issues": [],
+  "_meta": {
+    "version": "0.7.54",
+    "latestVersion": "0.7.96",
+    "updateAvailable": true,
+    "deprecated": true
+  }
+}

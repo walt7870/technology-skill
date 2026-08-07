@@ -1,0 +1,32 @@
+Kafka
+kafka-ep01-what-is-kafka.mp4 55.0s
+kafka-ep02-topic.mp4 60.0s
+kafka-ep03-partition-deep.mp4 60.0s
+kafka-ep04-key-offset-order.mp4 60.0s
+kafka-ep05-cluster-controller.mp4 60.0s
+kafka-ep06-producer-write-path.mp4 60.0s
+kafka-ep07-replica-isr.mp4 60.0s
+kafka-ep08-consumer-group.mp4 60.0s
+kafka-ep09-delivery-semantics.mp4 60.0s
+kafka-ep10-transactions.mp4 60.0s
+kafka-ep11-storage-log.mp4 60.0s
+kafka-ep12-performance.mp4 60.0s
+kafka-ep13-topic-planning.mp4 60.0s
+kafka-ep14-security-ops.mp4 60.0s
+kafka-ep15-stream-ecosystem.mp4 60.0s
+kafka-ep16-scenarios.mp4 60.0s
+RocketMQ
+rocketmq-ep01-overview.mp4 60.0s
+rocketmq-ep02-architecture.mp4 60.0s
+rocketmq-ep03-topic-queue.mp4 60.0s
+rocketmq-ep04-producer-send.mp4 60.0s
+rocketmq-ep05-consumer-model.mp4 60.0s
+rocketmq-ep06-order-message.mp4 60.0s
+rocketmq-ep07-transaction.mp4 60.0s
+rocketmq-ep08-delay-timer.mp4 60.0s
+rocketmq-ep09-retry-dlq.mp4 60.0s
+rocketmq-ep10-storage.mp4 60.0s
+rocketmq-ep11-ha.mp4 60.0s
+rocketmq-ep12-message-types.mp4 60.0s
+rocketmq-ep13-ops.mp4 60.0s
+rocketmq-ep14-kafka-comparison.mp4 60.0s

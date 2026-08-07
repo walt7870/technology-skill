@@ -1,0 +1,1 @@
+现在把主线收回来。Servlet Web 上下文在 onRefresh 中取得唯一工厂。Tomcat 工厂建立 Connector 和 Context，并返回 WebServer。构造阶段先初始化 Servlet 容器，但移除 Connector，防止过早接流量。上下文把 WebServer 交给 SmartLifecycle。finishRefresh 再统一调用 start，恢复 Connector、监听端口并发布事件。下一集从这个已监听入口继续，追踪一次 HTTP 请求怎样穿过 Servlet 链并进入 Controller。

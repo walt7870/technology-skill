@@ -1,0 +1,942 @@
+{
+  "mode": "apply",
+  "updatedAt": "2026-07-31T23:52:20.424Z",
+  "updatedAtAsiaShanghai": "2026/8/1 07:52:20",
+  "mid": "181407346",
+  "source": {
+    "cookiePath": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/cookies.json",
+    "archivesEndpoint": "https://member.bilibili.com/x/web/archives",
+    "seasonsEndpoint": "https://member.bilibili.com/x2/creative/web/seasons"
+  },
+  "results": [
+    {
+      "key": "git",
+      "title": "Git 从原理到协作",
+      "desiredCount": 18,
+      "matchedCount": 18,
+      "missing": [],
+      "season": {
+        "id": 8719301,
+        "title": "Git 从原理到协作",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 4
+      },
+      "addedCount": 18,
+      "verifiedCount": 4,
+      "status": "created_or_updated_with_missing",
+      "missingAfterApply": [
+        {
+          "title": "Git 从原理到协作 05｜Merge、三方合并与冲突处理",
+          "bvid": "BV1jjN96fEKR",
+          "aid": 116917314521634
+        },
+        {
+          "title": "Git 从原理到协作 06｜Rebase、Cherry-pick 与历史整理",
+          "bvid": "BV1BjN96fEM8",
+          "aid": 116917314590610
+        },
+        {
+          "title": "Git 从原理到协作 07｜撤销、恢复与 Reflog",
+          "bvid": "BV1ayNX6DEe3",
+          "aid": 116917331298050
+        },
+        {
+          "title": "Git 从原理到协作 08｜Remote、Fetch、Pull、Push 与 Refspec",
+          "bvid": "BV1GyNX6QEh4",
+          "aid": 116917331429229
+        },
+        {
+          "title": "Git 从原理到协作 09｜团队分支、评审与主干协作",
+          "bvid": "BV1YyNX6DEBk",
+          "aid": 116917331302104
+        },
+        {
+          "title": "Git 从原理到协作 10｜Tag、语义版本与发布追踪",
+          "bvid": "BV1eCNX6HELV",
+          "aid": 116917348078660
+        },
+        {
+          "title": "Git 从原理到协作 11｜对象存储、Packfile 与仓库维护",
+          "bvid": "BV1eCNX6HEWM",
+          "aid": 116917348079281
+        },
+        {
+          "title": "Git 从原理到协作 12｜大型仓库、Sparse、Partial Clone 与 LFS",
+          "bvid": "BV1amNX6SE2f",
+          "aid": 116917365053212
+        },
+        {
+          "title": "Git 从原理到协作 13｜Submodule、Subtree 与 Monorepo",
+          "bvid": "BV1QmNX6UEkQ",
+          "aid": 116917364921991
+        },
+        {
+          "title": "Git 从原理到协作 14｜Log、Blame、Bisect 与故障定位",
+          "bvid": "BV13mNX6SEo2",
+          "aid": 116917364988916
+        },
+        {
+          "title": "Git 从原理到协作 15｜签名、凭据、Hooks 与仓库安全",
+          "bvid": "BV1a2NX6JE1w",
+          "aid": 116917381634917
+        },
+        {
+          "title": "Git 从原理到协作 16｜Git 与 CI/CD 自动化发布",
+          "bvid": "BV1h2NX6JEmw",
+          "aid": 116917381629909
+        },
+        {
+          "title": "Git 从原理到协作 17｜仓库损坏、误删与灾难恢复",
+          "bvid": "BV1iBNX6REsg",
+          "aid": 116917398410309
+        },
+        {
+          "title": "Git 从原理到协作 18｜完整项目协作与故障恢复实战",
+          "bvid": "BV1RBNX6RE8C",
+          "aid": 116917398473395
+        }
+      ]
+    },
+    {
+      "key": "springboot-source",
+      "title": "Spring Boot 源码全流程",
+      "desiredCount": 20,
+      "matchedCount": 20,
+      "missing": [],
+      "season": {
+        "id": 8719302,
+        "title": "Spring Boot 源码全流程",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 4
+      },
+      "addedCount": 20,
+      "verifiedCount": 4,
+      "status": "created_or_updated_with_missing",
+      "missingAfterApply": [
+        {
+          "title": "Spring Boot 源码全流程 05｜Spring Boot 怎样找到配置文件",
+          "bvid": "BV1d8Ku6NEMh",
+          "aid": 116926592324709
+        },
+        {
+          "title": "Spring Boot 源码全流程 06｜同一段 main 为何启动三种容器",
+          "bvid": "BV1R8Ku6NEKT",
+          "aid": 116926592321492
+        },
+        {
+          "title": "Spring Boot 源码全流程 07｜Bean 未创建，容器先登记了什么",
+          "bvid": "BV1RtKu6iEqZ",
+          "aid": 116926609097799
+        },
+        {
+          "title": "Spring Boot 源码全流程 08｜refresh 怎样把定义变成可用容器",
+          "bvid": "BV1jtKu6qEEC",
+          "aid": 116926609167541
+        },
+        {
+          "title": "Spring Boot 源码全流程 09｜BeanFactory 创建 Bean 前的准备",
+          "bvid": "BV1GYKu6PE99",
+          "aid": 116926625942327
+        },
+        {
+          "title": "Spring Boot 源码全流程 10｜配置类怎样变成 BeanDefinition",
+          "bvid": "BV19YKu6AEFn",
+          "aid": 116926625874855
+        },
+        {
+          "title": "Spring Boot 源码全流程 11｜一个配置类怎样递归展开",
+          "bvid": "BV19hKu6eEAr",
+          "aid": 116926642653717
+        },
+        {
+          "title": "Spring Boot 源码全流程 12｜自动配置从哪里来",
+          "bvid": "BV1RhKu6eENY",
+          "aid": 116926642657413
+        },
+        {
+          "title": "Spring Boot 源码全流程 13｜自动配置为何会退让",
+          "bvid": "BV1RhKu6eE14",
+          "aid": 116926642655733
+        },
+        {
+          "title": "Spring Boot 源码全流程 14｜Bean 是怎样造出来的",
+          "bvid": "BV1fWKu6uE5W",
+          "aid": 116926659434340
+        },
+        {
+          "title": "Spring Boot 源码全流程 15｜Spring 怎样找到要注入的 Bean",
+          "bvid": "BV1oWKu6uEyp",
+          "aid": 116926659429587
+        },
+        {
+          "title": "Spring Boot 源码全流程 16｜Spring 怎样增强一个 Bean",
+          "bvid": "BV1fHKu66EeJ",
+          "aid": 116926676212290
+        },
+        {
+          "title": "Spring Boot 源码全流程 17｜一个 Bean 怎样变成代理",
+          "bvid": "BV1EHKu6rE39",
+          "aid": 116926676273073
+        },
+        {
+          "title": "Spring Boot 源码全流程 18｜Transactional 怎样生效",
+          "bvid": "BV1i4Ku6MEng",
+          "aid": 116926693114917
+        },
+        {
+          "title": "Spring Boot 源码全流程 19｜8080 是怎样监听起来的",
+          "bvid": "BV1o4Ku6TERf",
+          "aid": 116926692987284
+        },
+        {
+          "title": "Spring Boot 源码全流程 20｜请求怎样进入 Controller",
+          "bvid": "BV1osKu6BEqK",
+          "aid": 116926709760777
+        }
+      ]
+    },
+    {
+      "key": "kubernetes-advanced",
+      "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+      "desiredCount": 24,
+      "matchedCount": 24,
+      "missing": [],
+      "season": {
+        "id": 8719303,
+        "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 4
+      },
+      "addedCount": 24,
+      "verifiedCount": 4,
+      "status": "created_or_updated_with_missing",
+      "missingAfterApply": [
+        {
+          "title": "Kubernetes 进阶 05｜Pod 从提交到运行",
+          "bvid": "BV1HpKV64EyK",
+          "aid": 116930216264595
+        },
+        {
+          "title": "Kubernetes 进阶 06｜网络数据面完整路径",
+          "bvid": "BV1HnKV6ZERq",
+          "aid": 116930233042145
+        },
+        {
+          "title": "Kubernetes 进阶 07｜存储数据面完整路径",
+          "bvid": "BV1JxKV6sEmc",
+          "aid": 116930249819218
+        },
+        {
+          "title": "Kubernetes 进阶 08｜高可用不只是增加副本",
+          "bvid": "BV1cxKV6sE3V",
+          "aid": 116930249758916
+        },
+        {
+          "title": "Kubernetes 进阶 09｜弹性与容量规划",
+          "bvid": "BV1HWKV6dE1F",
+          "aid": 116930266600503
+        },
+        {
+          "title": "Kubernetes 进阶 10｜Kubernetes 版本如何产生",
+          "bvid": "BV1wWKV6dEVo",
+          "aid": 116930266535082
+        },
+        {
+          "title": "Kubernetes 进阶 11｜生产集群如何安全升级",
+          "bvid": "BV1PjKV6hEKP",
+          "aid": 116930283310363
+        },
+        {
+          "title": "Kubernetes 进阶 12｜Kubernetes 扩展体系",
+          "bvid": "BV1NjKV6hE9u",
+          "aid": 116930283312526
+        },
+        {
+          "title": "Kubernetes 进阶 13｜设计真正可用的 CRD",
+          "bvid": "BV1PLKV6wES3",
+          "aid": 116930300087552
+        },
+        {
+          "title": "Kubernetes 进阶 14｜CRD 版本演进与兼容",
+          "bvid": "BV1KLKV6wEb4",
+          "aid": 116930300091249
+        },
+        {
+          "title": "Kubernetes 进阶 15｜Operator 的运行模型",
+          "bvid": "BV14LKV6wEpR",
+          "aid": 116930300154338
+        },
+        {
+          "title": "Kubernetes 进阶 16｜生产级 Reconcile",
+          "bvid": "BV1PJKV6bEYL",
+          "aid": 116930316867156
+        },
+        {
+          "title": "Kubernetes 进阶 17｜Operator 生命周期管理",
+          "bvid": "BV1PJKV6bEyE",
+          "aid": 116930316865995
+        },
+        {
+          "title": "Kubernetes 进阶 18｜Gateway API 下一代入口",
+          "bvid": "BV1AEKV6FErC",
+          "aid": 116930333641021
+        },
+        {
+          "title": "Kubernetes 进阶 19｜Cilium 与 eBPF 网络",
+          "bvid": "BV1PEKV6FET5",
+          "aid": 116930333640623
+        },
+        {
+          "title": "Kubernetes 进阶 20｜Istio 服务网格深入",
+          "bvid": "BV1dvKV67Egd",
+          "aid": 116930350417441
+        },
+        {
+          "title": "Kubernetes 进阶 21｜GitOps 控制循环",
+          "bvid": "BV1qvKV6EEFi",
+          "aid": 116930350553752
+        },
+        {
+          "title": "Kubernetes 进阶 22｜策略、安全与供应链",
+          "bvid": "BV17YKV6SEUz",
+          "aid": 116930367262987
+        },
+        {
+          "title": "Kubernetes 进阶 23｜Kubernetes 可观测体系",
+          "bvid": "BV1dYKV6UEgP",
+          "aid": 116930367196547
+        },
+        {
+          "title": "Kubernetes 进阶 24｜从集群到内部开发平台",
+          "bvid": "BV1ZYKV6UEMN",
+          "aid": 116930367199222
+        }
+      ]
+    },
+    {
+      "key": "ai-coding",
+      "title": "AI 编程深度系列",
+      "desiredCount": 11,
+      "matchedCount": 11,
+      "missing": [],
+      "season": {
+        "id": 8719304,
+        "title": "AI 编程深度系列",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 4
+      },
+      "addedCount": 11,
+      "verifiedCount": 4,
+      "status": "created_or_updated_with_missing",
+      "missingAfterApply": [
+        {
+          "title": "MCP 与工具工程：给 Agent 能力，也要给它边界",
+          "bvid": "BV1U1Kp6aEHE",
+          "aid": 116951976314899
+        },
+        {
+          "title": "AI 编程进入 Agent 时代：从代码建议到可验证交付",
+          "bvid": "BV181Kp6aEhM",
+          "aid": 116951976253083
+        },
+        {
+          "title": "2026 AI 编程工具生态：不要找最强，先找最合适",
+          "bvid": "BV1mSKp6fEy8",
+          "aid": 116951993095200
+        },
+        {
+          "title": "Agent 可执行的任务契约：把需求写成可验证交付",
+          "bvid": "BV14SKp6fE5A",
+          "aid": 116951993026468
+        },
+        {
+          "title": "Cloud Agent、Worktree 与多 Agent：并行不是复制任务",
+          "bvid": "BV1TUKp6hEsB",
+          "aid": 116952009934890
+        },
+        {
+          "title": "AI 编程安全与团队治理：从 Prompt 到真实副作用",
+          "bvid": "BV1TUKp6hEUM",
+          "aid": 116952009934545
+        },
+        {
+          "title": "AI 编程到底有没有提效：从研究数字到团队净收益",
+          "bvid": "BV1arKp6NEas",
+          "aid": 116952026584153
+        }
+      ]
+    },
+    {
+      "key": "independent-cognition",
+      "title": "独立认知心法",
+      "desiredCount": 84,
+      "matchedCount": 80,
+      "missing": [
+        {
+          "order": 51,
+          "title": "不会休息的人，不是真的上进，而是不敢停下来",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/independent-cognition-51-rest-without-guilt.json"
+        },
+        {
+          "order": 52,
+          "title": "不会独处的人，不是害怕孤独，而是害怕听见自己",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/independent-cognition-52-alone-with-yourself.json"
+        },
+        {
+          "order": 53,
+          "title": "你不是缺自律，是奖励节奏被训练坏了",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/independent-cognition-53-reward-system-reset.json"
+        },
+        {
+          "order": 53,
+          "title": "你以为你在忍，其实是在把人生系统交给别人",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/independent-cognition-53-attention-still-yours.json"
+        }
+      ],
+      "season": {
+        "id": 8719307,
+        "title": "独立认知心法",
+        "state": -1,
+        "reviewStatus": 0,
+        "episodeCount": 4
+      },
+      "addedCount": 80,
+      "verifiedCount": 4,
+      "status": "created_or_updated_with_missing",
+      "missingAfterApply": [
+        {
+          "title": "真正的自律，是给懒惰留一条窄路",
+          "bvid": "BV1jwMa66Ejb",
+          "aid": 116879062467791
+        },
+        {
+          "title": "不要和念头辩论，先把身体放回现场",
+          "bvid": "BV1MEMa6fEoZ",
+          "aid": 116879079244653
+        },
+        {
+          "title": "关系变轻的第一步：把期待从合同改回邀请",
+          "bvid": "BV187Ma68EkT",
+          "aid": 116879096093190
+        },
+        {
+          "title": "别急着证明自己，先建立可重复的证据",
+          "bvid": "BV1h7Ma68Ew1",
+          "aid": 116879096092555
+        },
+        {
+          "title": "人生低谷不是深渊，是系统进入省电模式",
+          "bvid": "BV1THMa6oEyg",
+          "aid": 116879112805975
+        },
+        {
+          "title": "你不是不合群，是还没分清人群和共同体",
+          "bvid": "BV1tHMa6oEp6",
+          "aid": 116879112869996
+        },
+        {
+          "title": "把欲望从主人位请下来",
+          "bvid": "BV1TnMa6tErt",
+          "aid": 116879129576612
+        },
+        {
+          "title": "真正成熟的人，会给问题留一个过夜的抽屉",
+          "bvid": "BV13VMa6AEdW",
+          "aid": 116879146360284
+        },
+        {
+          "title": "别把人生过成别人的绩效表",
+          "bvid": "BV1gjMa6cEYs",
+          "aid": 116879179914515
+        },
+        {
+          "title": "沟通不是赢辩论，是修共同的桥",
+          "bvid": "BV135Ma6aEKH",
+          "aid": 116879196685134
+        },
+        {
+          "title": "你的拖延，可能是在保护一个害怕失败的自己",
+          "bvid": "BV1DfMe6uECi",
+          "aid": 116881360946296
+        },
+        {
+          "title": "学习不是堆资料，是让一个问题反复撞你",
+          "bvid": "BV1GoMe6rE4N",
+          "aid": 116881377788850
+        },
+        {
+          "title": "别把计划写成遗嘱，写成路线试验",
+          "bvid": "BV1DwMv6TEJT",
+          "aid": 116881394506474
+        },
+        {
+          "title": "钱不是安全感本身，只是安全感的一种容器",
+          "bvid": "BV1RXMe6VERC",
+          "aid": 116881428059427
+        },
+        {
+          "title": "真正的边界，不是冷漠，是把门装回自己家",
+          "bvid": "BV1RDMe6yEFC",
+          "aid": 116881444833373
+        },
+        {
+          "title": "别急着找热爱，先找到不讨厌的重复",
+          "bvid": "BV19dMe63EAW",
+          "aid": 116881461614742
+        },
+        {
+          "title": "一个人变稳，是从不再追着每个念头解释开始",
+          "bvid": "BV199Me6kEhQ",
+          "aid": 116881478393293
+        },
+        {
+          "title": "不要把一次失败升级成人生判词",
+          "bvid": "BV1KuMv6YECX",
+          "aid": 116881512006404
+        },
+        {
+          "title": "真正的自由，是能选择不回应",
+          "bvid": "BV1CVMv6fEmt",
+          "aid": 116881528719164
+        },
+        {
+          "title": "你需要的不是更多动力，是更少摩擦",
+          "bvid": "BV1PGMv6hE9Y",
+          "aid": 116881545561715
+        },
+        {
+          "title": "人际关系里最贵的能力，是不急着解释自己",
+          "bvid": "BV1UNMv6NEyo",
+          "aid": 116881562278066
+        },
+        {
+          "title": "把人生从“求确定”改成“能承受不确定”",
+          "bvid": "BV148Me6FEG6",
+          "aid": 116881746892460
+        },
+        {
+          "title": "复盘一旦开始找罪人，问题就会继续复发",
+          "bvid": "BV1voKv6kEHs",
+          "aid": 116943973523041
+        },
+        {
+          "title": "你害怕的不是独处，是没人替你证明你值得",
+          "bvid": "BV1XFKi66E7b",
+          "aid": 116944007137473
+        },
+        {
+          "title": "真正拖慢你的，不是能力，是急着证明自己",
+          "bvid": "BV1x5Ki6cEbR",
+          "aid": 116944057403682
+        },
+        {
+          "title": "你不是没有方向，是把愿望误写成了目标",
+          "bvid": "BV1sjKi6fERm",
+          "aid": 116944090963331
+        },
+        {
+          "title": "你舍不得的未必是爱，也可能是不甘和习惯",
+          "bvid": "BV1bMKi6NEif",
+          "aid": 116944124511716
+        },
+        {
+          "title": "你以为忙碌在证明价值，其实它在掩盖零产出",
+          "bvid": "BV1CBKv6REM5",
+          "aid": 116944174844741
+        },
+        {
+          "title": "撞墙时继续用力，往往只是把自己撞得更痛",
+          "bvid": "BV1bZK667EWL",
+          "aid": 116947127698790
+        },
+        {
+          "title": "低谷期最危险的，不是慢，是逼自己满格运行",
+          "bvid": "BV1TcKr6LETs",
+          "aid": 116947161188809
+        },
+        {
+          "title": "别让比较偷走你的时间感",
+          "bvid": "BV1JxKV6sEa6",
+          "aid": 116930249820562
+        },
+        {
+          "title": "你要的不是被理解，是先理解自己在要什么",
+          "bvid": "BV11jKV6hENK",
+          "aid": 116930283439091
+        },
+        {
+          "title": "把痛苦从敌人改成信号",
+          "bvid": "BV1NEKV6FEw6",
+          "aid": 116930333645652
+        },
+        {
+          "title": "真正可靠的人，不靠誓言，靠系统",
+          "bvid": "BV1iYKV6SEhW",
+          "aid": 116930367326900
+        },
+        {
+          "title": "别把起点低，当成命运低",
+          "bvid": "BV1EbKV6pEHR",
+          "aid": 116930417591316
+        },
+        {
+          "title": "人生不是一直加法，有时要先做减法",
+          "bvid": "BV1ZaKV6JE8R",
+          "aid": 116930451085940
+        },
+        {
+          "title": "把自己从观众席带回场上",
+          "bvid": "BV1z5Kj6bEgQ",
+          "aid": 116930484639957
+        },
+        {
+          "title": "你不是输给了懒，是输给了模糊",
+          "bvid": "BV1oLKj6ZEQm",
+          "aid": 116930535033141
+        },
+        {
+          "title": "别把关系经营成情绪借贷",
+          "bvid": "BV1kTKj6PEsu",
+          "aid": 116930568520598
+        },
+        {
+          "title": "真正的耐心，是知道哪些事不能催熟",
+          "bvid": "BV1wgKj6AEGp",
+          "aid": 116930602145269
+        },
+        {
+          "title": "当你不知道怎么选，先问代价能不能承受",
+          "bvid": "BV1a8Kj6EEL1",
+          "aid": 116930652412757
+        },
+        {
+          "title": "别把自我提升变成新的枷锁",
+          "bvid": "BV1inKj6sEJX",
+          "aid": 116930685966518
+        },
+        {
+          "title": "把人生从“等我准备好”改成“边走边校准”",
+          "bvid": "BV1dHKj69Ev7",
+          "aid": 116930736363030
+        },
+        {
+          "title": "你真正要守住的，是内在的解释权",
+          "bvid": "BV1DUKL6jEh2",
+          "aid": 116930769847414
+        },
+        {
+          "title": "真正会生活的人，懂得给心留一间杂物房",
+          "bvid": "BV1gQKL6LEzS",
+          "aid": 116930803473367
+        },
+        {
+          "title": "最后你会发现，变好不是变成别人，而是回到自己能行动的位置",
+          "bvid": "BV1X2KL6mEQG",
+          "aid": 116930853736759
+        },
+        {
+          "title": "事情还没发生，你已经在脑子里输了一遍",
+          "bvid": "BV1oLGM67E7S",
+          "aid": 117016887301637
+        },
+        {
+          "title": "你不是怕见人，是一直站在旁边审视自己",
+          "bvid": "BV1dLGM67Eyi",
+          "aid": 117016887304010
+        },
+        {
+          "title": "你怕的不是被讨厌，是别人一皱眉你就开始改自己",
+          "bvid": "BV1oLGM67EKq",
+          "aid": 117016887301263
+        },
+        {
+          "title": "反复确认不会让你安心，只会让大脑更不敢确定",
+          "bvid": "BV1oLGM67ENE",
+          "aid": 117016887301331
+        },
+        {
+          "title": "越想马上摆脱焦虑，身体越会把它当成危险",
+          "bvid": "BV1dVGM6UEeu",
+          "aid": 117016904076056
+        },
+        {
+          "title": "总想把每件事想通，才敢让今天结束",
+          "bvid": "BV1oVGM6UEa8",
+          "aid": 117016904079452
+        },
+        {
+          "title": "脑子里同时挂着十件事，最先丢掉的是现在",
+          "bvid": "BV1oVGM6UEuG",
+          "aid": 117016904074145
+        },
+        {
+          "title": "关系沉默时，别急着把空白填成拒绝",
+          "bvid": "BV1oVGM6UE6P",
+          "aid": 117016904080101
+        },
+        {
+          "title": "任务一多就僵住，是排序系统先坏了",
+          "bvid": "BV1GrGT6rEUc",
+          "aid": 117016920857132
+        },
+        {
+          "title": "别人脸色一变，你就开始替他负责",
+          "bvid": "BV1arGT6rExN",
+          "aid": 117016920917872
+        },
+        {
+          "title": "你总在等完整时间，所以重要的事一直没开始",
+          "bvid": "BV1GrGT6rEf9",
+          "aid": 117016920855989
+        },
+        {
+          "title": "好意不是债，你不必拿自己偿还",
+          "bvid": "BV1QrGT6rEBW",
+          "aid": 117016920982778
+        },
+        {
+          "title": "准备太久，可能是在逃避第一次真实反馈",
+          "bvid": "BV1V6GT6GESF",
+          "aid": 117016937633343
+        },
+        {
+          "title": "情绪上来时，先别急着解决关系",
+          "bvid": "BV1a6GT6GEy5",
+          "aid": 117016937695875
+        },
+        {
+          "title": "一天被切得太碎，再自律也很难进入状态",
+          "bvid": "BV1a6GT6GEmq",
+          "aid": 117016937696199
+        },
+        {
+          "title": "一句话解释十遍，关系反而越来越远",
+          "bvid": "BV13yGT6zET9",
+          "aid": 117016954412813
+        },
+        {
+          "title": "开会沉默不是没观点，是你先在心里否定了自己",
+          "bvid": "BV1gyGT6zE3i",
+          "aid": 117016954407762
+        },
+        {
+          "title": "越怕冲突，越容易用冷漠制造更大的冲突",
+          "bvid": "BV13yGT6zENa",
+          "aid": 117016954412950
+        },
+        {
+          "title": "你不是效率低，是每天都在替别人决定优先级",
+          "bvid": "BV13yGT6zEiK",
+          "aid": 117016954410715
+        },
+        {
+          "title": "真正的道歉，不是继续贬低自己",
+          "bvid": "BV1GCGT6gEVE",
+          "aid": 117016971187231
+        },
+        {
+          "title": "羡慕别人，常常是只看见选择，没看见代价",
+          "bvid": "BV13CGT6gERe",
+          "aid": 117016971188324
+        },
+        {
+          "title": "你不是需要更多建议，是需要停止把选择外包",
+          "bvid": "BV1gCGT6gE1w",
+          "aid": 117016971184553
+        },
+        {
+          "title": "只承认别人看得见的优势，会把自己活得很窄",
+          "bvid": "BV13CGT6gEn7",
+          "aid": 117016971182574
+        },
+        {
+          "title": "把兴趣变成身份，反而会让尝试变成考试",
+          "bvid": "BV1jvGT61EGj",
+          "aid": 117016987963699
+        },
+        {
+          "title": "自信不是相信会赢，是知道输了也能处理",
+          "bvid": "BV1ivGT61Ehn",
+          "aid": 117016988030839
+        },
+        {
+          "title": "周末越想休息好，星期天晚上越容易焦虑",
+          "bvid": "BV1jvGT61EcV",
+          "aid": 117016987965372
+        },
+        {
+          "title": "最适合的路，常常是走深以后才出现",
+          "bvid": "BV1veGT6jEo2",
+          "aid": 117017004803584
+        },
+        {
+          "title": "舍不得扔掉的，也许是那个没活成的计划",
+          "bvid": "BV1LeGT6jEPC",
+          "aid": 117017004738885
+        },
+        {
+          "title": "输入越多越迷茫，是因为问题一直没有说清",
+          "bvid": "BV1LeGT6jEG5",
+          "aid": 117017004739465
+        },
+        {
+          "title": "生活失控时，先守住一个固定时刻",
+          "bvid": "BV1LeGT6jEwH",
+          "aid": 117017004739022
+        }
+      ]
+    },
+    {
+      "key": "dao-de-jing",
+      "title": "道德经现实启发",
+      "desiredCount": 20,
+      "matchedCount": 12,
+      "missing": [
+        {
+          "order": 13,
+          "title": "《道德经》13：失而复得的影子｜宠辱若惊的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep13-shi-er-fu-de-ying-zi.json"
+        },
+        {
+          "order": 14,
+          "title": "《道德经》14：无声的乐师｜大音希声的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep14-wu-sheng-de-yue-shi.json"
+        },
+        {
+          "order": 15,
+          "title": "《道德经》15：草鞋皇榜｜以无事取天下的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep15-cao-xie-huang-bang.json"
+        },
+        {
+          "order": 16,
+          "title": "《道德经》16：抱着石头过河｜知足不辱，知止不殆的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep16-bao-zhe-shi-tou-guo-he.json"
+        },
+        {
+          "order": 17,
+          "title": "《道德经》17：最好的城门｜太上，下知有之的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep17-zui-hao-de-cheng-men.json"
+        },
+        {
+          "order": 18,
+          "title": "《道德经》18：小碗的过度关心｜大道废，有仁义的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep18-xiao-wan-de-guo-du-guan-xin.json"
+        },
+        {
+          "order": 19,
+          "title": "《道德经》19：小碗的慢慢指南｜见素抱朴，少私寡欲的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep19-xiao-wan-de-man-man-zhi-nan.json"
+        },
+        {
+          "order": 20,
+          "title": "《道德经》20：凌晨三点的KPI｜绝学无忧的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep20-ling-chen-san-dian-de-kpi.json"
+        }
+      ],
+      "season": {
+        "id": 8719309,
+        "title": "道德经现实启发",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 4
+      },
+      "addedCount": 12,
+      "verifiedCount": 4,
+      "status": "created_or_updated_with_missing",
+      "missingAfterApply": [
+        {
+          "title": "《道德经》05：竹林知道风的路｜道法自然不是随便",
+          "bvid": "BV1ccJ76NEZF",
+          "aid": 116740298118999
+        },
+        {
+          "title": "《道德经》06：退一步的棋王｜曲则全的真正含义",
+          "bvid": "BV1CrJJ6yE4G",
+          "aid": 116740482668267
+        },
+        {
+          "title": "《道德经》07：沉默的钟匠｜不言之教的力量",
+          "bvid": "BV11qJJ67ErQ",
+          "aid": 116740533000097
+        },
+        {
+          "title": "《道德经》08：不敢为天下先｜慢半步看见风险",
+          "bvid": "BV1oXJJ6TEUz",
+          "aid": 116740566615851
+        },
+        {
+          "title": "《道德经》09：柔绳断铁｜柔弱胜刚强的真正力量",
+          "bvid": "BV1idJJ6NEHM",
+          "aid": 116740600110373
+        },
+        {
+          "title": "《道德经》10：不喊第一的伞商｜自见者不明",
+          "bvid": "BV1vLJJ6YE84",
+          "aid": 116740700899167
+        },
+        {
+          "title": "《道德经》11：窗边的朴玉｜复归于朴不是粗糙",
+          "bvid": "BV1kHJE6zEAC",
+          "aid": 116741355150215
+        },
+        {
+          "title": "《道德经》12：慢溪镇的慢集市｜小国寡民的富足",
+          "bvid": "BV1eBJE6ZE7a",
+          "aid": 116741371926006
+        }
+      ]
+    },
+    {
+      "key": "su-shu",
+      "title": "素书处世心法",
+      "desiredCount": 5,
+      "matchedCount": 5,
+      "missing": [],
+      "season": {
+        "id": 8719310,
+        "title": "素书处世心法",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 4
+      },
+      "addedCount": 5,
+      "verifiedCount": 4,
+      "status": "created_or_updated_with_missing",
+      "missingAfterApply": [
+        {
+          "title": "很多失败，都是从“就这一次”开始的｜素书05",
+          "bvid": "BV1pxKS6cEaC",
+          "aid": 116832052774107
+        }
+      ]
+    },
+    {
+      "key": "psychology-books",
+      "title": "心理成长书单拆解",
+      "desiredCount": 5,
+      "matchedCount": 5,
+      "missing": [],
+      "season": {
+        "id": 8719311,
+        "title": "心理成长书单拆解",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 4
+      },
+      "addedCount": 5,
+      "verifiedCount": 4,
+      "status": "created_or_updated_with_missing",
+      "missingAfterApply": [
+        {
+          "title": "真正高效的人，不是更忙，而是更清楚｜7个习惯",
+          "bvid": "BV1kbMu6XEG9",
+          "aid": 116865288375635
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+这种模型首先体现在 Spec 和 Status 的分离。Spec 由用户或上层控制器写入，描述副本、镜像和发布策略。Status 由控制器更新，描述已经观察到什么。每次修改 Spec，metadata.generation 通常递增；控制器处理完这个版本后，应把 observedGeneration 写进状态。只有 observedGeneration 追上 generation，当前 Conditions 才能解释最新意图。否则，一个看似 Ready 的旧状态可能只是上一次配置留下的结果，这也是平台 API 设计必须保留代际信息的原因。

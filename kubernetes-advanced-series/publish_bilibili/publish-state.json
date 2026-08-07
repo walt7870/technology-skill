@@ -1,0 +1,289 @@
+{
+  "startedAt": "2026-07-16T14:46:02.958Z",
+  "items": {
+    "ep01": {
+      "title": "Kubernetes 进阶 01｜为什么它是分布式控制系统",
+      "bvid": "BV1KoKV6PEQK",
+      "status": "开放浏览",
+      "skippedAsExisting": true,
+      "aid": 116930182715321,
+      "coverUrl": "http://i2.hdslb.com/bfs/archive/50ae0d4833751cc25a26f751794c80c8b992dc40.jpg",
+      "duration": 484,
+      "verifiedAt": "2026-07-16T15:42:11.257Z",
+      "metadataVerified": true,
+      "cid": 40015562343
+    },
+    "ep02": {
+      "title": "Kubernetes 进阶 02｜一次 API 请求经历了什么",
+      "bvid": "BV11RKV6eEuJ",
+      "status": "开放浏览",
+      "skippedAsExisting": true,
+      "aid": 116930199424318,
+      "coverUrl": "http://i1.hdslb.com/bfs/archive/dc5d63650db804b1f2c0f1e86c0b981f7aa36083.jpg",
+      "duration": 560,
+      "verifiedAt": "2026-07-16T15:42:11.593Z",
+      "metadataVerified": true,
+      "cid": 40015627606
+    },
+    "ep03": {
+      "title": "Kubernetes 进阶 03｜etcd 与 API 一致性",
+      "bvid": "BV14RKV6vERc",
+      "status": "开放浏览",
+      "skippedAsExisting": true,
+      "aid": 116930199557552,
+      "coverUrl": "http://i1.hdslb.com/bfs/archive/8cb1c133515223eaf0da1d676c4f4932d6de5d1d.jpg",
+      "duration": 558,
+      "verifiedAt": "2026-07-16T15:42:11.946Z",
+      "metadataVerified": true,
+      "cid": 40015692273
+    },
+    "ep04": {
+      "title": "Kubernetes 进阶 04｜控制器如何持续发现变化",
+      "bvid": "BV1cpKV64ErR",
+      "status": "开放浏览",
+      "skippedAsExisting": true,
+      "aid": 116930216200994,
+      "coverUrl": "http://i2.hdslb.com/bfs/archive/7625042527838d34aa392a8498ffb2d9e03d8d41.jpg",
+      "duration": 524,
+      "verifiedAt": "2026-07-16T15:42:12.299Z",
+      "metadataVerified": true,
+      "cid": 40015695037
+    },
+    "ep05": {
+      "title": "Kubernetes 进阶 05｜Pod 从提交到运行",
+      "bvid": "BV1HpKV64EyK",
+      "status": "开放浏览",
+      "skippedAsExisting": true,
+      "aid": 116930216264595,
+      "coverUrl": "http://i1.hdslb.com/bfs/archive/e2c7bedd1259fbfd782ee99b06859e879b76fccf.jpg",
+      "duration": 561,
+      "verifiedAt": "2026-07-16T15:42:12.661Z",
+      "metadataVerified": true,
+      "cid": 40015759528
+    },
+    "ep06": {
+      "title": "Kubernetes 进阶 06｜网络数据面完整路径",
+      "bvid": "BV1HnKV6ZERq",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:13.003Z",
+      "aid": 116930233042145,
+      "coverUrl": "http://i0.hdslb.com/bfs/archive/f3921d6e0c907f31327d02061d674503ef213260.jpg",
+      "duration": 564,
+      "metadataVerified": true,
+      "cid": 40015891566
+    },
+    "ep07": {
+      "title": "Kubernetes 进阶 07｜存储数据面完整路径",
+      "bvid": "BV1JxKV6sEmc",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:13.359Z",
+      "aid": 116930249819218,
+      "coverUrl": "http://i0.hdslb.com/bfs/archive/68c81fcb19c9468903b5ca6868775175f50197e9.jpg",
+      "duration": 554,
+      "metadataVerified": true,
+      "cid": 40015955977
+    },
+    "ep08": {
+      "title": "Kubernetes 进阶 08｜高可用不只是增加副本",
+      "bvid": "BV1cxKV6sE3V",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:13.690Z",
+      "aid": 116930249758916,
+      "coverUrl": "http://i2.hdslb.com/bfs/archive/bb4514da0c0cec730014cf540576ebdb953c95e1.jpg",
+      "duration": 562,
+      "metadataVerified": true,
+      "cid": 40016020743
+    },
+    "ep09": {
+      "title": "Kubernetes 进阶 09｜弹性与容量规划",
+      "bvid": "BV1HWKV6dE1F",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:14.019Z",
+      "aid": 116930266600503,
+      "coverUrl": "http://i1.hdslb.com/bfs/archive/04fcd1d3ced8106910bfa2cfae81eb27bde08357.jpg",
+      "duration": 566,
+      "metadataVerified": true,
+      "cid": 40016085171
+    },
+    "ep10": {
+      "title": "Kubernetes 进阶 10｜Kubernetes 版本如何产生",
+      "bvid": "BV1wWKV6dEVo",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:14.348Z",
+      "aid": 116930266535082,
+      "coverUrl": "http://i0.hdslb.com/bfs/archive/b3a3e010223335f3d85d7c6950bd565bd42a5d8f.jpg",
+      "duration": 557,
+      "metadataVerified": true,
+      "cid": 40016088229
+    },
+    "ep11": {
+      "title": "Kubernetes 进阶 11｜生产集群如何安全升级",
+      "bvid": "BV1PjKV6hEKP",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:14.701Z",
+      "aid": 116930283310363,
+      "coverUrl": "http://i1.hdslb.com/bfs/archive/c569f72fcec8bd9cf0f03a1128c132bd9e33bcf3.jpg",
+      "duration": 570,
+      "metadataVerified": true,
+      "cid": 40016152662
+    },
+    "ep12": {
+      "title": "Kubernetes 进阶 12｜Kubernetes 扩展体系",
+      "bvid": "BV1NjKV6hE9u",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:15.077Z",
+      "aid": 116930283312526,
+      "coverUrl": "http://i2.hdslb.com/bfs/archive/0036af46468ad3ac05b241d2a232b16c80cf6b6d.jpg",
+      "duration": 563,
+      "metadataVerified": true,
+      "cid": 40016217421
+    },
+    "ep13": {
+      "title": "Kubernetes 进阶 13｜设计真正可用的 CRD",
+      "bvid": "BV1PLKV6wES3",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:15.436Z",
+      "aid": 116930300087552,
+      "coverUrl": "http://i2.hdslb.com/bfs/archive/741ccd061cec70d20f1ee168ad940e9d1574513e.jpg",
+      "duration": 560,
+      "metadataVerified": true,
+      "cid": 40016282230
+    },
+    "ep14": {
+      "title": "Kubernetes 进阶 14｜CRD 版本演进与兼容",
+      "bvid": "BV1KLKV6wEb4",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:15.772Z",
+      "aid": 116930300091249,
+      "coverUrl": "http://i0.hdslb.com/bfs/archive/f5e0762bc80088877e05d4c29a0c204ab46ccbf6.jpg",
+      "duration": 558,
+      "metadataVerified": true,
+      "cid": 40016284892
+    },
+    "ep15": {
+      "title": "Kubernetes 进阶 15｜Operator 的运行模型",
+      "bvid": "BV14LKV6wEpR",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:16.119Z",
+      "aid": 116930300154338,
+      "coverUrl": "http://i0.hdslb.com/bfs/archive/5a73c5be241e3731c6927ea3df5019107ef066d9.jpg",
+      "duration": 487,
+      "metadataVerified": true,
+      "cid": 40016349165
+    },
+    "ep16": {
+      "title": "Kubernetes 进阶 16｜生产级 Reconcile",
+      "bvid": "BV1PJKV6bEYL",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:16.438Z",
+      "aid": 116930316867156,
+      "coverUrl": "http://i2.hdslb.com/bfs/archive/0dc1a4987f5c6388676d82c4d7ea6154dffd6fba.jpg",
+      "duration": 562,
+      "metadataVerified": true,
+      "cid": 40016413351
+    },
+    "ep17": {
+      "title": "Kubernetes 进阶 17｜Operator 生命周期管理",
+      "bvid": "BV1PJKV6bEyE",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:16.795Z",
+      "aid": 116930316865995,
+      "coverUrl": "http://i0.hdslb.com/bfs/archive/aa98a10355b4eca5c2c9ba06b258578d557c9180.jpg",
+      "duration": 564,
+      "metadataVerified": true,
+      "cid": 40016416681
+    },
+    "ep18": {
+      "title": "Kubernetes 进阶 18｜Gateway API 下一代入口",
+      "bvid": "BV1AEKV6FErC",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:17.109Z",
+      "aid": 116930333641021,
+      "coverUrl": "http://i1.hdslb.com/bfs/archive/9557899fffee8faf1d96084aa6836572e00b3989.jpg",
+      "duration": 557,
+      "metadataVerified": true,
+      "cid": 40016480905
+    },
+    "ep19": {
+      "title": "Kubernetes 进阶 19｜Cilium 与 eBPF 网络",
+      "bvid": "BV1PEKV6FET5",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:17.440Z",
+      "aid": 116930333640623,
+      "coverUrl": "http://i0.hdslb.com/bfs/archive/fb65e002d0cb1ea8b558551d6e015b776ff0d28d.jpg",
+      "duration": 564,
+      "metadataVerified": true,
+      "cid": 40016545435
+    },
+    "ep20": {
+      "title": "Kubernetes 进阶 20｜Istio 服务网格深入",
+      "bvid": "BV1dvKV67Egd",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:17.763Z",
+      "aid": 116930350417441,
+      "coverUrl": "http://i0.hdslb.com/bfs/archive/de7149a03cef2963ba51917a56c9b37c0d2cb19e.jpg",
+      "duration": 565,
+      "metadataVerified": true,
+      "cid": 40016610081
+    },
+    "ep21": {
+      "title": "Kubernetes 进阶 21｜GitOps 控制循环",
+      "bvid": "BV1qvKV6EEFi",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:18.098Z",
+      "aid": 116930350553752,
+      "coverUrl": "http://i2.hdslb.com/bfs/archive/1abf974e294c39e9aaefecc65ee04aa5d80f3273.jpg",
+      "duration": 565,
+      "metadataVerified": true,
+      "cid": 40016675986
+    },
+    "ep22": {
+      "title": "Kubernetes 进阶 22｜策略、安全与供应链",
+      "bvid": "BV17YKV6SEUz",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:18.414Z",
+      "aid": 116930367262987,
+      "coverUrl": "http://i2.hdslb.com/bfs/archive/1878d0ccc32244554c0ddcfd9d50bd86900183ea.jpg",
+      "duration": 566,
+      "metadataVerified": true,
+      "cid": 40016740684
+    },
+    "ep23": {
+      "title": "Kubernetes 进阶 23｜Kubernetes 可观测体系",
+      "bvid": "BV1dYKV6UEgP",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:18.736Z",
+      "aid": 116930367196547,
+      "coverUrl": "http://i0.hdslb.com/bfs/archive/dd48052f3cf6fb80c796450dfe3f4b235e4930bb.jpg",
+      "duration": 562,
+      "metadataVerified": true,
+      "cid": 40016806008
+    },
+    "ep24": {
+      "title": "Kubernetes 进阶 24｜从集群到内部开发平台",
+      "bvid": "BV1ZYKV6UEMN",
+      "status": "开放浏览",
+      "verifiedAt": "2026-07-16T15:42:19.084Z",
+      "aid": 116930367199222,
+      "coverUrl": "http://i2.hdslb.com/bfs/archive/bcd548378783f596ea54677546825ad377564730.jpg",
+      "duration": 571,
+      "metadataVerified": true,
+      "cid": 40016809225
+    }
+  },
+  "completedAt": "2026-07-16T15:34:23.059Z",
+  "series": {
+    "id": 5147962,
+    "type": "视频列表",
+    "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+    "episodeCount": 24,
+    "verifiedEpisodeCount": 24,
+    "orderVerified": true,
+    "publicUrl": "https://space.bilibili.com/181407346/lists/5147962?type=series",
+    "verifiedAt": "2026-07-16T15:42:10.843Z",
+    "formalSeasonUnavailable": {
+      "code": 20082,
+      "message": "您创建的合集个数太多了。"
+    }
+  }
+}

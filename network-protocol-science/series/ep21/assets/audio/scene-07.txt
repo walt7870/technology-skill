@@ -1,0 +1,1 @@
+先检查响应状态、Answer、Authority、TTL 和实际响应服务器。SERVFAIL 可能来自 DNSSEC 验证、上游超时或权威故障。NXDOMAIN 表示名称不存在，空答案可能只是该类型没有记录。解析正常却连接失败，应转向路由、端口和 TLS，不要继续把所有问题归给 DNS。

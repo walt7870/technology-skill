@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920,height=1080">
+  <title>MyBatis 是怎么把一个接口变成 SQL 的？</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    @font-face{font-family:PF;src:local("PingFang SC")}
+    @font-face{font-family:Mono;src:local("SF Mono")}
+    @font-face{font-family:"Microsoft YaHei";src:local("Microsoft YaHei")}
+    *{box-sizing:border-box}
+    html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#172126;font-family:PF,"Microsoft YaHei",sans-serif;color:#172126}
+    #mybatis-video{position:relative;width:1920px;height:1080px;overflow:hidden;background:#F2F0EA}
+    .scene{position:absolute;inset:0;display:grid;grid-template-columns:330px 1fr;overflow:hidden;background-color:#F2F0EA;opacity:0}
+    #scene-0{opacity:1}
+    .grid-drift{position:absolute;inset:-80px;background-image:linear-gradient(rgba(40,126,121,.16) 2px,rgba(40,126,121,0) 2px),linear-gradient(90deg,rgba(40,126,121,.16) 2px,rgba(40,126,121,0) 2px);background-size:54px 54px;opacity:.48}
+    .watermark{position:absolute;z-index:0;right:28px;top:130px;width:1320px;color:#287E79;font:900 150px/1 Mono,monospace;letter-spacing:-.06em;text-align:right;opacity:.12;white-space:nowrap}
+    .registration{position:absolute;z-index:2;color:#287E79;font:800 20px Mono,monospace;letter-spacing:.06em}
+    .registration.top-left{left:368px;top:28px}.registration.bottom-right{right:136px;top:28px}
+    .ambient-dot{position:absolute;z-index:1;width:18px;height:18px;border:4px solid #B84A3A;transform:rotate(45deg)}
+    .dot-a{right:68px;top:72px}.dot-b{right:116px;top:72px;border-color:#E7B64D}
+    .rail{position:relative;z-index:5;padding:58px 38px;background:#172126;color:#F2F0EA;border-right:2px solid #365056}
+    .brand{display:flex;gap:16px;align-items:center;margin-bottom:70px}
+    .brand i{width:20px;height:20px;background:#B84A3A;transform:rotate(45deg);border-radius:2px}
+    .brand b{font-size:24px;letter-spacing:-.02em}.brand small{display:block;margin-top:8px;color:#9EC8C4;font-size:17px}
+    .rail ol{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+    .rail li{display:flex;align-items:center;gap:18px;min-height:64px;padding:0 16px;border-left:4px solid rgba(40,126,121,0);color:#B7C3C4;font-size:24px}
+    .rail li span{font:18px Mono,monospace;color:#7FA2A2}
+    .rail li.active{background:#263B3E;border-left-color:#E7B64D;color:#F2F0EA}
+    .rail li.active span{color:#E7B64D}
+    .count{position:absolute;left:50px;bottom:66px;color:#E7B64D;font:900 54px Mono,monospace;font-variant-numeric:tabular-nums}
+    .count span{font-size:19px;color:#AAB8B9}
+    .stage{position:relative;z-index:4;padding:58px 76px 214px;overflow:hidden}
+    .stage header{height:172px}.kicker{color:#287E79;font-size:24px;font-weight:800}
+    .stage h2{max-width:1320px;margin:15px 0 0;font-size:50px;line-height:1.18;letter-spacing:-.035em}
+    .visual-shell{position:relative;height:500px;padding:38px 44px;border:2px solid #91A39F;border-radius:7px;background:rgba(248,247,242,.96);overflow:hidden;box-shadow:0 14px 0 rgba(23,33,38,.08)}
+    .points{position:absolute;left:76px;right:76px;bottom:176px;display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:0;padding:0;list-style:none}
+    .points li{position:relative;min-height:66px;padding:17px 22px 17px 50px;background:#1D3033;border-left:5px solid #E7B64D;color:#F2F0EA;font-size:22px;line-height:1.4}
+    .points li:before{content:"";position:absolute;left:22px;top:27px;width:10px;height:10px;border-radius:50%;background:#E7B64D}
+    .node{position:relative;display:grid;place-items:center;min-width:160px;min-height:96px;padding:13px;border:2px solid #688580;border-radius:7px;background:#EEF3EF;text-align:center;font-size:25px;font-weight:900;line-height:1.2}
+    .node small{font-size:17px;font-weight:500;color:#5D706E}.node.mapper{border-color:#B84A3A;background:#FFF0EA}.node.jdbc-node{border-color:#4D72A8;background:#EAF0F8}.node.yellow{border-color:#E7B64D;background:#FFF7D9}.node.database{background:#172126;color:#F2F0EA}.node.database small{color:#F2F0EA}
+    code{font-family:Mono,monospace;font-variant-ligatures:none}
+    .caption-band{position:absolute;z-index:30;left:330px;right:0;bottom:0;height:146px;background:#172126;border-top:3px solid #385653}
+    .caption-stage{position:absolute;z-index:31;left:410px;right:80px;bottom:25px;height:92px;display:grid;place-items:center}
+    .caption{position:absolute;max-width:1360px;padding:15px 32px;border:2px solid #52706E;border-radius:7px;background:#223338;color:#F7F4ED;text-align:center;font-size:34px;line-height:1.38;font-weight:650;opacity:0;visibility:hidden}
+    .progress{position:absolute;z-index:40;left:330px;right:0;top:0;height:8px;background:#C7CCC8}.progress i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#B84A3A,#E7B64D,#287E79,#4D72A8);transform-origin:left;transform:scaleX(0)}
+    .hook-flow{height:310px;display:grid;grid-template-columns:1.45fr 100px .65fr 100px 1.65fr;align-items:center;gap:16px}
+    .code-card,.sql-card{position:relative;min-height:170px;padding:28px;border:2px solid #688580;background:#172126;color:#F2F0EA}
+    .code-card span,.sql-card span,.sql-template span,.bound-sql>span,.prepared>span,.method-card span,.statement-id span,.object-card>span{display:block;margin-bottom:24px;color:#9EC8C4;font:700 18px Mono,monospace;letter-spacing:.08em}
+    .code-card code,.sql-card code{font-size:24px;line-height:1.55}.sql-card{border-color:#4D72A8}.sql-card i{position:absolute;right:24px;bottom:-24px;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#E7B64D;color:#172126;font:900 28px Mono,monospace}
+    .flow-arrow,.route-arrow{color:#B84A3A;text-align:center;font:800 19px Mono,monospace}.flow-arrow:after,.route-arrow:after{content:"→";display:block;margin-top:10px;font-size:38px}
+    .mystery{display:grid;place-items:center;gap:8px}.mystery b{display:grid;place-items:center;width:110px;height:110px;border:4px dashed #B84A3A;border-radius:50%;color:#B84A3A;font:900 58px Mono,monospace}.mystery span{font-size:20px;font-weight:800}
+    .trace-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}.trace-strip span{padding:17px;border-top:4px solid #287E79;background:#E7ECE8;text-align:center;font:700 18px Mono,monospace}
+    .position-grid{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:34px}.compare-column{padding:26px 32px;border:2px solid #78908C;background:#F9F8F3}.compare-column h3{margin:0 0 25px;font-size:30px}.compare-column.jdbc h3{color:#4D72A8}.compare-column.mybatis{border-color:#B84A3A}.compare-column.mybatis h3{color:#B84A3A}
+    .step-list{display:grid;gap:10px}.step-list span{position:relative;padding:13px 18px;background:#E7ECE8;font-size:21px}.step-list span:not(:last-child):after{content:"↓";position:absolute;right:20px;color:#4D72A8}
+    .compact-flow{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;align-items:center;gap:8px;margin-top:54px}.compact-flow code{padding:28px 12px;border:2px solid #688580;background:#EEF3EF;text-align:center;font-size:21px}.compact-flow b{text-align:center;color:#B84A3A;font-size:30px}.stamp{margin:55px auto 0;width:88%;padding:18px;border:4px double #B84A3A;color:#B84A3A;text-align:center;font:900 21px Mono,monospace;transform:rotate(-2deg)}
+    .pipeline-main,.execution-line,.summary-chain{display:flex;align-items:center;justify-content:space-between;gap:18px}.pipeline-main{height:250px}.pipeline-main .node{flex:1}.pipeline-main .node:not(:last-child):after,.execution-line .node:not(:last-child):after,.summary-chain .node:not(:last-child):after{content:"→";position:absolute;right:-29px;z-index:3;color:#B84A3A;font-size:29px}
+    .handler-row{display:grid;grid-template-columns:1fr 1fr;gap:28px}.handler{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;border:2px solid #287E79;background:#E8F0ED}.handler b{font:800 21px Mono,monospace}.handler span{font-size:20px}
+    .config-flow{height:330px;display:grid;grid-template-columns:1.15fr 110px 1.2fr 110px 1.25fr;align-items:center;gap:12px}.source-stack,.mapped-stack{display:grid;gap:13px}.source-stack div,.mapped-stack div{padding:18px;border:2px solid #78908C;background:#FFF;font:700 19px Mono,monospace}.source-stack div:nth-child(2){transform:translateX(20px);border-color:#B84A3A}.source-stack div:nth-child(3){transform:translateX(40px)}
+    .wide-arrow{color:#B84A3A;text-align:center;font:800 22px Mono,monospace}.configuration{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:28px;border:3px solid #287E79;background:#E8F0ED}.configuration b{grid-column:1/-1;font-size:28px}.configuration span{padding:12px;background:#FFF;text-align:center;font:700 17px Mono,monospace}.mapped-stack div{border-color:#4D72A8}.mapped-stack b,.mapped-stack small{display:block}.mapped-stack small{margin-top:7px;color:#4D72A8;font-size:17px}.index-key{display:flex;align-items:center;gap:24px;padding:18px 24px;background:#172126;color:#F2F0EA}.index-key span{color:#E7B64D;font:800 18px Mono,monospace}.index-key code{font-size:22px}
+    .proxy-route{height:315px;display:grid;grid-template-columns:1.35fr 100px .9fr 100px 1.65fr;align-items:center;gap:16px}.method-card,.statement-id{padding:28px;border:2px solid #688580;background:#172126;color:#F2F0EA}.method-card code,.statement-id code{font-size:22px;line-height:1.5}.statement-id{border-color:#B84A3A}.proxy-box{display:grid;gap:12px;padding:28px;border:3px solid #B84A3A;background:#FFF0EA;text-align:center}.proxy-box b{font-size:27px}.proxy-box span{padding:10px;background:#FFF;font-size:18px}.delegate-bar{display:flex;align-items:center;justify-content:space-between;padding:21px 28px;background:#263B3E;color:#F2F0EA}.delegate-bar b{font:800 22px Mono,monospace}.delegate-bar span{font-size:20px}
+    .sql-assembly{height:325px;display:grid;grid-template-columns:1.05fr 1.15fr .9fr;gap:24px}.sql-template,.bound-sql,.prepared{position:relative;padding:25px;border:2px solid #78908C;background:#172126;color:#F2F0EA}.sql-template code,.bound-sql code{font-size:20px;line-height:1.72}.bound-sql{border-color:#E7B64D}.prepared{border-color:#4D72A8}.token{position:absolute;right:22px;bottom:20px;padding:10px 16px;background:#E7B64D;color:#172126;font:900 18px Mono,monospace}.bind-row{display:grid;gap:20px;margin-top:58px}.bind-row code{padding:18px;background:#EAF0F8;color:#172126;font-size:21px}.bind-row b{color:#9EC8C4;font:800 20px Mono,monospace}.parameter-rules{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}.parameter-rules>div{display:flex;align-items:center;gap:25px;padding:16px 22px;border:2px solid #287E79;background:#E8F0ED}.parameter-rules b{font:900 23px Mono,monospace}.parameter-rules span{font-size:20px}.parameter-rules .danger{border-color:#B7463E;background:#FFF0EA;color:#8F302A}
+    .executor-strategies{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.strategy{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border:2px solid #78908C;background:#FFF}.strategy b{color:#B84A3A;font:900 22px Mono,monospace}.strategy span{font-size:19px}.execution-line{height:265px}.execution-line .node{flex:1}.execution-line .phase{min-width:130px}.execution-line .yellow{border-color:#E7B64D}.execution-line .blue{border-color:#4D72A8}.driver-label{padding:17px;background:#4D72A8;color:#FFF;text-align:center;font:800 20px Mono,monospace;letter-spacing:.05em}
+    .result-flow{height:330px;display:grid;grid-template-columns:1.2fr .95fr 1fr;gap:24px}.result-table{align-self:center;border:2px solid #78908C;background:#FFF}.tr{display:grid;grid-template-columns:.8fr 1.2fr 1fr}.tr span{padding:16px;border-right:1px solid #AAB7B4;border-bottom:1px solid #AAB7B4;font:700 18px Mono,monospace}.tr.head{background:#263B3E;color:#FFF}.mapping-rules{display:grid;align-content:center;gap:13px;padding:24px;border:2px solid #287E79;background:#E8F0ED}.mapping-rules b{font-size:28px;color:#287E79}.mapping-rules span{padding:12px;background:#FFF;font:700 18px Mono,monospace}.object-card{padding:26px;border:2px solid #B84A3A;background:#172126;color:#F2F0EA}.object-card code{font-size:20px;line-height:1.55}.result-note{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:#263B3E;color:#F2F0EA}.result-note b{color:#E7B64D;font:900 21px Mono,monospace}.result-note span{font-size:20px}
+    .session-lanes{display:grid;gap:22px}.lane{display:grid;grid-template-columns:280px 1fr;align-items:center;gap:24px}.lane>b{color:#4D72A8;font:800 18px Mono,monospace}.tx{display:grid;grid-template-columns:120px 1fr 140px;align-items:center;border:2px solid #287E79;background:#E8F0ED}.tx span,.tx strong{padding:20px;text-align:center}.tx span{background:#263B3E;color:#FFF;font:800 18px Mono,monospace}.tx strong{font-size:23px}.session-choice{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;margin-top:42px}.session-choice>div{display:flex;align-items:center;justify-content:space-between;min-height:104px;padding:24px 28px}.wrong{border:3px solid #B7463E;background:#FFF0EA}.wrong span{padding:10px;background:#B7463E;color:#FFF;font:900 17px Mono,monospace}.right{border:3px solid #287E79;background:#E8F0ED}.right span{font-size:20px}.session-choice b{font-size:24px}
+    .cache-stack{display:grid;gap:22px}.cache-layer{display:grid;grid-template-columns:260px 1fr 180px;align-items:center;min-height:110px;padding:20px 26px;border:3px solid #287E79;background:#E8F0ED}.cache-layer.namespace{margin-left:80px;border-color:#B84A3A;background:#FFF0EA}.cache-layer div span,.cache-layer div b{display:block}.cache-layer div span{font:800 16px Mono,monospace}.cache-layer div b{margin-top:8px;font-size:26px}.cache-layer code{font-size:19px}.cache-layer i{padding:12px;background:#172126;color:#FFF;text-align:center;font:700 17px Mono,monospace}.cache-events{display:grid;grid-template-columns:.75fr 1.15fr 1.45fr;gap:18px;margin-top:30px}.event{display:flex;align-items:center;gap:18px;padding:18px;border:2px solid #78908C;background:#FFF}.event b{color:#B84A3A;font:900 20px Mono,monospace}.event span{font-size:18px}.event.flush b{color:#B7463E}.event.boundary b{color:#287E79}
+    .risk-board{height:335px;display:grid;grid-template-columns:1fr 1.2fr 1fr;grid-template-rows:1fr 1fr;gap:18px}.risk-card{display:grid;grid-template-columns:130px 1fr;align-items:center;padding:22px;border:2px solid #78908C;background:#FFF}.risk-card b{color:#B7463E;font:900 28px Mono,monospace}.risk-card span{font-size:20px}.risk-card strong{grid-column:1/-1;margin-top:12px;padding-top:12px;border-top:2px solid #D4D9D5;color:#697977;font:800 17px Mono,monospace}.risk-card.injection{grid-row:1/3;border-color:#B7463E;background:#FFF0EA}.risk-card.nplus{grid-column:2}.risk-card.rows{grid-column:2}.risk-card.plan{grid-column:3;grid-row:1/3;border-color:#4D72A8;background:#EAF0F8}.diagnostic-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}.diagnostic-strip span{padding:16px;background:#263B3E;color:#FFF;text-align:center;font-size:20px}
+    .summary-chain{height:265px}.summary-chain .node{flex:1}.summary-boundaries{display:grid;grid-template-columns:1fr 1fr;gap:26px}.summary-boundaries>div{display:grid;grid-template-columns:110px 1fr;align-items:center;min-height:112px;padding:22px 26px;border:3px solid #287E79;background:#E8F0ED}.summary-boundaries .not-fit{border-color:#B7463E;background:#FFF0EA}.summary-boundaries b{font-size:26px}.summary-boundaries span{font-size:21px;line-height:1.4}
+  </style>
+</head>
+<body>
+  <div id="mybatis-video" data-composition-id="mybatis-video" data-width="1920" data-height="1080" data-start="0" data-duration="282.336">
+    <section class="scene" id="scene-0">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-allow-occlusion>HOOK</div>
+    <div class="registration top-left anim">MYBATIS / TRACE 01</div>
+    <div class="registration bottom-right anim">1920 × 1080 · SQL MAPPING</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 调用链</b><small>接口如何变成 SQL</small></div></div>
+      <ol><li class="active anim"><span>01</span>入口与定位</li><li class=" anim"><span>02</span>映射与执行</li><li class=" anim"><span>03</span>会话与缓存</li><li class=" anim"><span>04</span>边界与实践</li></ol>
+      <div class="count anim">01<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">真实调用</div><h2>接口没有实现类，为什么数据库仍会执行 SQL</h2></header>
+      <div class="visual-shell hook">
+      <div class="hook-flow">
+        <div class="code-card anim"><span>JAVA</span><code>userMapper.findById(7)</code></div>
+        <div class="flow-arrow anim">调用</div>
+        <div class="mystery anim"><b>?</b><span>接口代理</span></div>
+        <div class="flow-arrow anim">执行</div>
+        <div class="sql-card anim"><span>DATABASE</span><code>SELECT * FROM user WHERE id = ?</code><i>7</i></div>
+      </div>
+      <div class="trace-strip anim"><span>method call</span><span>statement id</span><span>prepared SQL</span><span>result object</span></div></div>
+      <ul class="points"><li class="anim">方法调用被代理接管</li><li class="anim">参数最终进入预编译 SQL</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-1">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-allow-occlusion>POSITION</div>
+    <div class="registration top-left anim">MYBATIS / TRACE 02</div>
+    <div class="registration bottom-right anim">1920 × 1080 · SQL MAPPING</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 调用链</b><small>接口如何变成 SQL</small></div></div>
+      <ol><li class="active anim"><span>01</span>入口与定位</li><li class=" anim"><span>02</span>映射与执行</li><li class=" anim"><span>03</span>会话与缓存</li><li class=" anim"><span>04</span>边界与实践</li></ol>
+      <div class="count anim">02<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">框架定位</div><h2>MyBatis 保留 SQL 控制，减少 JDBC 样板代码</h2></header>
+      <div class="visual-shell position">
+      <div class="position-grid">
+        <div class="compare-column jdbc anim">
+          <h3>直接 JDBC</h3>
+          <div class="step-list"><span>获取连接</span><span>创建语句</span><span>绑定参数</span><span>遍历 ResultSet</span><span>释放资源</span></div>
+        </div>
+        <div class="compare-column mybatis anim">
+          <h3>MyBatis</h3>
+          <div class="compact-flow"><code>Mapper 方法</code><b>→</b><code>SQL 映射</code><b>→</b><code>Java 对象</code></div>
+          <div class="stamp">SQL CONTROL STAYS WITH YOU</div>
+        </div>
+      </div></div>
+      <ul class="points"><li class="anim">SQL 仍由开发者设计</li><li class="anim">映射、执行与资源管理被统一</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-2">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-allow-occlusion>PIPELINE</div>
+    <div class="registration top-left anim">MYBATIS / TRACE 03</div>
+    <div class="registration bottom-right anim">1920 × 1080 · SQL MAPPING</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 调用链</b><small>接口如何变成 SQL</small></div></div>
+      <ol><li class="active anim"><span>01</span>入口与定位</li><li class=" anim"><span>02</span>映射与执行</li><li class=" anim"><span>03</span>会话与缓存</li><li class=" anim"><span>04</span>边界与实践</li></ol>
+      <div class="count anim">03<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">核心地图</div><h2>一条查询会经过代理、会话、执行器与 JDBC</h2></header>
+      <div class="visual-shell pipeline">
+      <div class="pipeline-main">
+        <div class="node mapper anim">Mapper<br><small>动态代理</small></div>
+        <div class="node session-node anim">SqlSession</div>
+        <div class="node executor-node anim">Executor</div>
+        <div class="node statement anim">Statement<br><small>Handler</small></div>
+        <div class="node jdbc-node anim">JDBC</div>
+        <div class="node database anim">Database</div>
+      </div>
+      <div class="handler-row">
+        <div class="handler anim"><b>ParameterHandler</b><span>Java 值 → JDBC 参数</span></div>
+        <div class="handler anim"><b>ResultSetHandler</b><span>结果集 → Java 对象</span></div>
+      </div></div>
+      <ul class="points"><li class="anim">入口是 Mapper 动态代理</li><li class="anim">出口仍是 JDBC 与数据库</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-3">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-allow-occlusion>CONFIG</div>
+    <div class="registration top-left anim">MYBATIS / TRACE 04</div>
+    <div class="registration bottom-right anim">1920 × 1080 · SQL MAPPING</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 调用链</b><small>接口如何变成 SQL</small></div></div>
+      <ol><li class=" anim"><span>01</span>入口与定位</li><li class="active anim"><span>02</span>映射与执行</li><li class=" anim"><span>03</span>会话与缓存</li><li class=" anim"><span>04</span>边界与实践</li></ol>
+      <div class="count anim">04<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">启动阶段</div><h2>配置先被整理成可快速查找的 MappedStatement</h2></header>
+      <div class="visual-shell config">
+      <div class="config-flow">
+        <div class="source-stack anim"><div>mybatis-config.xml</div><div>UserMapper.xml</div><div>@Select / @Results</div></div>
+        <div class="wide-arrow anim">解析 →</div>
+        <div class="configuration anim"><b>Configuration</b><span>settings</span><span>typeHandlers</span><span>mappers</span></div>
+        <div class="wide-arrow anim">登记 →</div>
+        <div class="mapped-stack anim"><div><b>MappedStatement</b><small>selectUser</small></div><div><b>MappedStatement</b><small>updateUser</small></div></div>
+      </div>
+      <div class="index-key anim"><span>KEY</span><code>com.demo.UserMapper.findById</code></div></div>
+      <ul class="points"><li class="anim">XML 与注解在启动期解析</li><li class="anim">namespace + id 成为语句索引</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-4">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-allow-occlusion>PROXY</div>
+    <div class="registration top-left anim">MYBATIS / TRACE 05</div>
+    <div class="registration bottom-right anim">1920 × 1080 · SQL MAPPING</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 调用链</b><small>接口如何变成 SQL</small></div></div>
+      <ol><li class=" anim"><span>01</span>入口与定位</li><li class="active anim"><span>02</span>映射与执行</li><li class=" anim"><span>03</span>会话与缓存</li><li class=" anim"><span>04</span>边界与实践</li></ol>
+      <div class="count anim">05<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">方法路由</div><h2>MapperProxy 把接口方法转换成语句标识</h2></header>
+      <div class="visual-shell proxy">
+      <div class="proxy-route">
+        <div class="method-card anim"><span>INTERFACE METHOD</span><code>User findById(long id)</code></div>
+        <div class="route-arrow anim">intercept</div>
+        <div class="proxy-box anim"><b>MapperProxy</b><span>方法缓存</span><span>参数整理</span></div>
+        <div class="route-arrow anim">lookup</div>
+        <div class="statement-id anim"><span>STATEMENT ID</span><code>com.demo.UserMapper.findById</code></div>
+      </div>
+      <div class="delegate-bar anim"><b>SqlSession.selectOne</b><span>MappedStatement + parameter</span></div></div>
+      <ul class="points"><li class="anim">全限定接口名加方法名</li><li class="anim">代理再委托 SqlSession 执行</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-5">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-allow-occlusion>BOUND SQL</div>
+    <div class="registration top-left anim">MYBATIS / TRACE 06</div>
+    <div class="registration bottom-right anim">1920 × 1080 · SQL MAPPING</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 调用链</b><small>接口如何变成 SQL</small></div></div>
+      <ol><li class=" anim"><span>01</span>入口与定位</li><li class="active anim"><span>02</span>映射与执行</li><li class=" anim"><span>03</span>会话与缓存</li><li class=" anim"><span>04</span>边界与实践</li></ol>
+      <div class="count anim">06<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">SQL 装配</div><h2>井号绑定参数，美元符号直接拼接文本</h2></header>
+      <div class="visual-shell params">
+      <div class="sql-assembly">
+        <div class="sql-template anim"><span>DYNAMIC SQL</span><code>SELECT * FROM user<br>WHERE id = #{id}<br>ORDER BY ${order}</code></div>
+        <div class="bound-sql anim"><span>BOUND SQL</span><code>SELECT * FROM user<br>WHERE id = ?<br>ORDER BY created_at</code><div class="token">id = 7</div></div>
+        <div class="prepared anim"><span>PREPARED STATEMENT</span><div class="bind-row"><code>setLong(1, 7)</code><b>TypeHandler</b></div></div>
+      </div>
+      <div class="parameter-rules"><div class="safe anim"><b>#{id}</b><span>占位符 + 参数绑定</span></div><div class="danger anim"><b>${order}</b><span>文本替换，输入必须受控</span></div></div></div>
+      <ul class="points"><li class="anim">#{id} 生成 ? 占位符</li><li class="anim">${order} 必须限制输入范围</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-6">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-allow-occlusion>EXECUTOR</div>
+    <div class="registration top-left anim">MYBATIS / TRACE 07</div>
+    <div class="registration bottom-right anim">1920 × 1080 · SQL MAPPING</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 调用链</b><small>接口如何变成 SQL</small></div></div>
+      <ol><li class=" anim"><span>01</span>入口与定位</li><li class="active anim"><span>02</span>映射与执行</li><li class=" anim"><span>03</span>会话与缓存</li><li class=" anim"><span>04</span>边界与实践</li></ol>
+      <div class="count anim">07<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">真实执行</div><h2>Executor 选择策略，StatementHandler 驱动 JDBC</h2></header>
+      <div class="visual-shell executor">
+      <div class="executor-strategies">
+        <div class="strategy anim"><b>SIMPLE</b><span>每次新建语句</span></div>
+        <div class="strategy anim"><b>REUSE</b><span>复用 PreparedStatement</span></div>
+        <div class="strategy anim"><b>BATCH</b><span>批量累积更新</span></div>
+      </div>
+      <div class="execution-line">
+        <div class="node executor-node anim">Executor</div>
+        <div class="node phase anim">prepare</div>
+        <div class="node phase yellow anim">bind</div>
+        <div class="node phase blue anim">execute</div>
+        <div class="node database anim">Database</div>
+      </div>
+      <div class="driver-label anim">JDBC DRIVER · CONNECTION · PREPARED STATEMENT</div></div>
+      <ul class="points"><li class="anim">SIMPLE、REUSE、BATCH 各有语义</li><li class="anim">prepare、bind、execute 仍由 JDBC 完成</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-7">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-allow-occlusion>RESULT</div>
+    <div class="registration top-left anim">MYBATIS / TRACE 08</div>
+    <div class="registration bottom-right anim">1920 × 1080 · SQL MAPPING</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 调用链</b><small>接口如何变成 SQL</small></div></div>
+      <ol><li class=" anim"><span>01</span>入口与定位</li><li class="active anim"><span>02</span>映射与执行</li><li class=" anim"><span>03</span>会话与缓存</li><li class=" anim"><span>04</span>边界与实践</li></ol>
+      <div class="count anim">08<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">结果映射</div><h2>ResultSet 经 ResultMap 与 TypeHandler 变成对象</h2></header>
+      <div class="visual-shell result">
+      <div class="result-flow">
+        <div class="result-table anim"><div class="tr head"><span>user_id</span><span>user_name</span><span>status</span></div><div class="tr"><span>7</span><span>Ada</span><span>ACTIVE</span></div><div class="tr"><span>8</span><span>Linus</span><span>LOCKED</span></div></div>
+        <div class="mapping-rules anim"><b>ResultMap</b><span>user_id → userId</span><span>user_name → userName</span><span>status → UserStatus</span></div>
+        <div class="object-card anim"><span>JAVA OBJECT</span><code>User {<br>&nbsp;userId: 7,<br>&nbsp;userName: "Ada",<br>&nbsp;status: ACTIVE<br>}</code></div>
+      </div>
+      <div class="result-note anim"><b>TypeHandler</b><span>负责 JDBC 类型与 Java 类型之间的读取和转换</span></div></div>
+      <ul class="points"><li class="anim">列名映射到属性</li><li class="anim">复杂关联需要显式控制查询方式</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-8">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-allow-occlusion>SESSION</div>
+    <div class="registration top-left anim">MYBATIS / TRACE 09</div>
+    <div class="registration bottom-right anim">1920 × 1080 · SQL MAPPING</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 调用链</b><small>接口如何变成 SQL</small></div></div>
+      <ol><li class=" anim"><span>01</span>入口与定位</li><li class=" anim"><span>02</span>映射与执行</li><li class="active anim"><span>03</span>会话与缓存</li><li class=" anim"><span>04</span>边界与实践</li></ol>
+      <div class="count anim">09<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">生命周期</div><h2>DefaultSqlSession 不能跨线程共享</h2></header>
+      <div class="visual-shell session">
+      <div class="session-lanes">
+        <div class="lane anim"><b>REQUEST A / THREAD 17</b><div class="tx"><span>BEGIN</span><strong>SqlSession A</strong><span>COMMIT</span></div></div>
+        <div class="lane anim"><b>REQUEST B / THREAD 24</b><div class="tx"><span>BEGIN</span><strong>SqlSession B</strong><span>ROLLBACK</span></div></div>
+      </div>
+      <div class="session-choice">
+        <div class="wrong anim"><b>DefaultSqlSession 单例共享</b><span>NOT THREAD SAFE</span></div>
+        <div class="right anim"><b>SqlSessionTemplate</b><span>按当前 Spring 事务选择真实会话</span></div>
+      </div></div>
+      <ul class="points"><li class="anim">会话应限制在请求或事务范围</li><li class="anim">Spring 模板绑定当前事务会话</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-9">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-allow-occlusion>CACHE</div>
+    <div class="registration top-left anim">MYBATIS / TRACE 10</div>
+    <div class="registration bottom-right anim">1920 × 1080 · SQL MAPPING</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 调用链</b><small>接口如何变成 SQL</small></div></div>
+      <ol><li class=" anim"><span>01</span>入口与定位</li><li class=" anim"><span>02</span>映射与执行</li><li class="active anim"><span>03</span>会话与缓存</li><li class=" anim"><span>04</span>边界与实践</li></ol>
+      <div class="count anim">10<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">缓存边界</div><h2>一级缓存属于会话，二级缓存属于 namespace</h2></header>
+      <div class="visual-shell cache">
+      <div class="cache-stack">
+        <div class="cache-layer local anim"><div><span>L1 / LOCAL CACHE</span><b>SqlSession</b></div><code>statement + parameter + rowBounds</code><i>SESSION scope</i></div>
+        <div class="cache-layer namespace anim"><div><span>L2 / NAMESPACE CACHE</span><b>UserMapper</b></div><code>&lt;cache/&gt; explicit opt-in</code><i>transactional</i></div>
+      </div>
+      <div class="cache-events">
+        <div class="event hit anim"><b>HIT</b><span>相同语句与参数</span></div>
+        <div class="event flush anim"><b>FLUSH</b><span>update / commit / rollback / close</span></div>
+        <div class="event boundary anim"><b>BOUNDARY</b><span>不要把缓存当成数据库一致性替代品</span></div>
+      </div></div>
+      <ul class="points"><li class="anim">本地缓存默认作用于整个 SqlSession</li><li class="anim">二级缓存显式启用并服从事务</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-10">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-allow-occlusion>RISKS</div>
+    <div class="registration top-left anim">MYBATIS / TRACE 11</div>
+    <div class="registration bottom-right anim">1920 × 1080 · SQL MAPPING</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 调用链</b><small>接口如何变成 SQL</small></div></div>
+      <ol><li class=" anim"><span>01</span>入口与定位</li><li class=" anim"><span>02</span>映射与执行</li><li class=" anim"><span>03</span>会话与缓存</li><li class="active anim"><span>04</span>边界与实践</li></ol>
+      <div class="count anim">11<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">生产风险</div><h2>慢 SQL、N+1 与文本拼接不会被框架自动消除</h2></header>
+      <div class="visual-shell risks">
+      <div class="risk-board">
+        <div class="risk-card injection anim"><b>${text}</b><span>外部文本直接拼接</span><strong>SQL INJECTION</strong></div>
+        <div class="risk-card nplus anim"><b>1 + N</b><span>关联对象逐条查询</span><strong>QUERY COUNT ↑</strong></div>
+        <div class="risk-card rows anim"><b>500K ROWS</b><span>结果集过大</span><strong>MEMORY / NETWORK</strong></div>
+        <div class="risk-card plan anim"><b>EXPLAIN</b><span>框架日志之外仍要看执行计划</span><strong>DATABASE EVIDENCE</strong></div>
+      </div>
+      <div class="diagnostic-strip anim"><span>SQL 次数</span><span>返回行数</span><span>索引与计划</span><span>事务范围</span></div></div>
+      <ul class="points"><li class="anim">同时观察 SQL 次数、行数和执行计划</li><li class="anim">事务范围决定一致性与资源占用</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-11">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-allow-occlusion>SUMMARY</div>
+    <div class="registration top-left anim">MYBATIS / TRACE 12</div>
+    <div class="registration bottom-right anim">1920 × 1080 · SQL MAPPING</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 调用链</b><small>接口如何变成 SQL</small></div></div>
+      <ol><li class=" anim"><span>01</span>入口与定位</li><li class=" anim"><span>02</span>映射与执行</li><li class=" anim"><span>03</span>会话与缓存</li><li class="active anim"><span>04</span>边界与实践</li></ol>
+      <div class="count anim">12<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">完整模型</div><h2>MyBatis 管理映射链路，但不替代数据库设计</h2></header>
+      <div class="visual-shell summary">
+      <div class="summary-chain">
+        <div class="node mapper anim">Mapper<br><small>接口调用</small></div>
+        <div class="node statement anim">Mapped<br><small>Statement</small></div>
+        <div class="node yellow anim">BoundSql<br><small>参数列表</small></div>
+        <div class="node jdbc-node anim">Executor<br><small>JDBC 执行</small></div>
+        <div class="node session-node anim">ResultMap<br><small>对象映射</small></div>
+      </div>
+      <div class="summary-boundaries">
+        <div class="fit anim"><b>适合</b><span>SQL 复杂、需要精细控制、重视可观测性</span></div>
+        <div class="not-fit anim"><b>不负责</b><span>自动优化 SQL、替代索引设计、消除事务复杂度</span></div>
+      </div></div>
+      <ul class="points"><li class="anim">接口 → 映射 → 参数 → JDBC → 对象</li><li class="anim">适合需要精细控制 SQL 的系统</li></ul>
+    </main>
+  </section>
+    <div class="progress"><i></i></div>
+    <div class="caption-band"></div>
+    <div class="caption-stage"><div class="caption" id="caption-0">业务代码只调用 userMapper.findById，参数是七。</div>
+<div class="caption" id="caption-1">下一秒，数据库却收到一条带参数的 SQL。</div>
+<div class="caption" id="caption-2">接口没有实现类，SQL 也不在方法体里。</div>
+<div class="caption" id="caption-3">真正的实现逻辑，藏在代理和映射配置之间。</div>
+<div class="caption" id="caption-4">这条调用链，正是理解 MyBatis 的入口。</div>
+<div class="caption" id="caption-5">直接使用 JDBC，需要反复获取连接、创建语句、绑定参数。</div>
+<div class="caption" id="caption-6">执行以后，还要遍历结果集并释放资源。</div>
+<div class="caption" id="caption-7">MyBatis 保留开发者对 SQL 的控制。</div>
+<div class="caption" id="caption-8">它不会把关系表完全隐藏成对象模型。</div>
+<div class="caption" id="caption-9">它主要接管映射、执行样板代码和会话管理。</div>
+<div class="caption" id="caption-10">一次查询从 Mapper 代理开始。</div>
+<div class="caption" id="caption-11">调用随后进入 SqlSession 和 Executor。</div>
+<div class="caption" id="caption-12">StatementHandler 负责准备 JDBC 语句。</div>
+<div class="caption" id="caption-13">参数处理器绑定值，结果处理器再组装对象。</div>
+<div class="caption" id="caption-14">这些组件围绕同一份 MappedStatement 协作。</div>
+<div class="caption" id="caption-15">应用启动时，MyBatis 读取配置、XML 和注解。</div>
+<div class="caption" id="caption-16">每条语句会被整理成 MappedStatement。</div>
+<div class="caption" id="caption-17">它记录 SQL 来源、参数类型和结果映射。</div>
+<div class="caption" id="caption-18">ResultMap、缓存和执行选项也会一起登记。</div>
+<div class="caption" id="caption-19">运行时查表即可，不必重新解析整份 XML。</div>
+<div class="caption" id="caption-20">Mapper 接口会被创建成动态代理。</div>
+<div class="caption" id="caption-21">方法调用先被 MapperProxy 拦截。</div>
+<div class="caption" id="caption-22">接口全限定名加方法名，组成语句标识。</div>
+<div class="caption" id="caption-23">这也是 XML namespace 常对应接口全限定名的原因。</div>
+<div class="caption" id="caption-24">代理找到对应映射，再调用 SqlSession 执行。</div>
+<div class="caption" id="caption-25">动态 SQL 先选择需要的语句片段。</div>
+<div class="caption" id="caption-26">井号大括号会变成问号占位符。</div>
+<div class="caption" id="caption-27">TypeHandler 再把 Java 值绑定到预编译语句。</div>
+<div class="caption" id="caption-28">只有列名等不能参数化的位置，才可能需要文本替换。</div>
+<div class="caption" id="caption-29">美元大括号直接拼接文本，必须警惕注入风险。</div>
+<div class="caption" id="caption-30">Executor 决定语句怎样被执行。</div>
+<div class="caption" id="caption-31">SIMPLE 每次创建新的预编译语句。</div>
+<div class="caption" id="caption-32">REUSE 会复用可用语句，BATCH 会批量提交更新。</div>
+<div class="caption" id="caption-33">选择 BATCH 后，还要明确刷新和事务提交时机。</div>
+<div class="caption" id="caption-34">最后仍由 JDBC 驱动和数据库完成查询。</div>
+<div class="caption" id="caption-35">数据库返回的是 ResultSet。</div>
+<div class="caption" id="caption-36">ResultSetHandler 按 ResultMap 读取行和列。</div>
+<div class="caption" id="caption-37">TypeHandler 负责 JDBC 类型与 Java 类型转换。</div>
+<div class="caption" id="caption-38">嵌套结果可减少查询，嵌套查询更容易出现 N 加一。</div>
+<div class="caption" id="caption-39">自动映射方便，但复杂关联仍要明确设计。</div>
+<div class="caption" id="caption-40">DefaultSqlSession 不是线程安全对象。</div>
+<div class="caption" id="caption-41">它应限制在一次请求或事务范围内。</div>
+<div class="caption" id="caption-42">把默认会话注入成单例，可能产生并发和数据完整性问题。</div>
+<div class="caption" id="caption-43">MyBatis-Spring 提供线程安全模板。</div>
+<div class="caption" id="caption-44">这个模板名为 SqlSessionTemplate。</div>
+<div class="caption" id="caption-45">它负责选择当前事务的真实会话。</div>
+<div class="caption" id="caption-46">提交、回滚和关闭也由 Spring 协调。</div>
+<div class="caption" id="caption-47">一级缓存随 SqlSession 创建，默认作用于整个会话。</div>
+<div class="caption" id="caption-48">相同语句和参数可能直接命中本地缓存。</div>
+<div class="caption" id="caption-49">二级缓存绑定 Mapper namespace，并且需要显式启用。</div>
+<div class="caption" id="caption-50">写操作会清理相关缓存，二级缓存通常在事务结束后更新。</div>
+<div class="caption" id="caption-51">缓存服从事务和失效规则，不是越多越好。</div>
+<div class="caption" id="caption-52">MyBatis 不会让慢 SQL 自动变快。</div>
+<div class="caption" id="caption-53">嵌套查询可能制造 N 加一问题。</div>
+<div class="caption" id="caption-54">美元大括号可能把外部文本直接带进 SQL。</div>
+<div class="caption" id="caption-55">插件可以观察执行链，但不能判断索引是否合理。</div>
+<div class="caption" id="caption-56">排查时要同时看语句次数、返回行数、执行计划和事务范围。</div>
+<div class="caption" id="caption-57">接口调用先被代理转换成语句标识。</div>
+<div class="caption" id="caption-58">映射配置生成 BoundSql，处理器绑定参数。</div>
+<div class="caption" id="caption-59">Executor 通过 JDBC 执行，再把结果映射为对象。</div>
+<div class="caption" id="caption-60">理解这条链路以后，日志、插件和断点才有明确落点。</div>
+<div class="caption" id="caption-61">MyBatis 适合精细控制 SQL，但不会替代数据库设计。</div></div>
+    <audio class="clip" id="narration" data-start="0" data-duration="282.336" data-track-index="3" src="assets/audio/narration.wav"></audio>
+  </div>
+  <script>
+    const data={"scenes":[{"index":0,"heading":"接口背后的 SQL","text":"业务代码只调用 userMapper.findById，参数是七。下一秒，数据库却收到一条带参数的 SQL。接口没有实现类，SQL 也不在方法体里。真正的实现逻辑，藏在代理和映射配置之间。这条调用链，正是理解 MyBatis 的入口。","chapter":0,"kicker":"真实调用","title":"接口没有实现类，为什么数据库仍会执行 SQL","type":"hook","points":["方法调用被代理接管","参数最终进入预编译 SQL"],"start":0,"end":22.896,"duration":22.896},{"index":1,"heading":"MyBatis 解决什么问题","text":"直接使用 JDBC，需要反复获取连接、创建语句、绑定参数。执行以后，还要遍历结果集并释放资源。MyBatis 保留开发者对 SQL 的控制。它不会把关系表完全隐藏成对象模型。它主要接管映射、执行样板代码和会话管理。","chapter":0,"kicker":"框架定位","title":"MyBatis 保留 SQL 控制，减少 JDBC 样板代码","type":"position","points":["SQL 仍由开发者设计","映射、执行与资源管理被统一"],"start":23.136,"end":47.112,"duration":23.976},{"index":2,"heading":"先看完整调用链","text":"一次查询从 Mapper 代理开始。调用随后进入 SqlSession 和 Executor。StatementHandler 负责准备 JDBC 语句。参数处理器绑定值，结果处理器再组装对象。这些组件围绕同一份 MappedStatement 协作。","chapter":0,"kicker":"核心地图","title":"一条查询会经过代理、会话、执行器与 JDBC","type":"pipeline","points":["入口是 Mapper 动态代理","出口仍是 JDBC 与数据库"],"start":47.352,"end":67.056,"duration":19.704},{"index":3,"heading":"启动时准备映射","text":"应用启动时，MyBatis 读取配置、XML 和注解。每条语句会被整理成 MappedStatement。它记录 SQL 来源、参数类型和结果映射。ResultMap、缓存和执行选项也会一起登记。运行时查表即可，不必重新解析整份 XML。","chapter":1,"kicker":"启动阶段","title":"配置先被整理成可快速查找的 MappedStatement","type":"config","points":["XML 与注解在启动期解析","namespace + id 成为语句索引"],"start":67.296,"end":90.12,"duration":22.824},{"index":4,"heading":"代理怎样找到语句","text":"Mapper 接口会被创建成动态代理。方法调用先被 MapperProxy 拦截。接口全限定名加方法名，组成语句标识。这也是 XML namespace 常对应接口全限定名的原因。代理找到对应映射，再调用 SqlSession 执行。","chapter":1,"kicker":"方法路由","title":"MapperProxy 把接口方法转换成语句标识","type":"proxy","points":["全限定接口名加方法名","代理再委托 SqlSession 执行"],"start":90.36,"end":111.456,"duration":21.096},{"index":5,"heading":"参数怎样进入 SQL","text":"动态 SQL 先选择需要的语句片段。井号大括号会变成问号占位符。TypeHandler 再把 Java 值绑定到预编译语句。只有列名等不能参数化的位置，才可能需要文本替换。美元大括号直接拼接文本，必须警惕注入风险。","chapter":1,"kicker":"SQL 装配","title":"井号绑定参数，美元符号直接拼接文本","type":"params","points":["#{id} 生成 ? 占位符","${order} 必须限制输入范围"],"start":111.696,"end":134.856,"duration":23.16},{"index":6,"heading":"执行器怎样落到 JDBC","text":"Executor 决定语句怎样被执行。SIMPLE 每次创建新的预编译语句。REUSE 会复用可用语句，BATCH 会批量提交更新。选择 BATCH 后，还要明确刷新和事务提交时机。最后仍由 JDBC 驱动和数据库完成查询。","chapter":1,"kicker":"真实执行","title":"Executor 选择策略，StatementHandler 驱动 JDBC","type":"executor","points":["SIMPLE、REUSE、BATCH 各有语义","prepare、bind、execute 仍由 JDBC 完成"],"start":135.096,"end":155.904,"duration":20.808},{"index":7,"heading":"结果怎样变成对象","text":"数据库返回的是 ResultSet。ResultSetHandler 按 ResultMap 读取行和列。TypeHandler 负责 JDBC 类型与 Java 类型转换。嵌套结果可减少查询，嵌套查询更容易出现 N 加一。自动映射方便，但复杂关联仍要明确设计。","chapter":1,"kicker":"结果映射","title":"ResultSet 经 ResultMap 与 TypeHandler 变成对象","type":"result","points":["列名映射到属性","复杂关联需要显式控制查询方式"],"start":156.144,"end":177.936,"duration":21.792},{"index":8,"heading":"会话与事务边界","text":"DefaultSqlSession 不是线程安全对象。它应限制在一次请求或事务范围内。把默认会话注入成单例，可能产生并发和数据完整性问题。MyBatis-Spring 提供线程安全模板。这个模板名为 SqlSessionTemplate。它负责选择当前事务的真实会话。提交、回滚和关闭也由 Spring 协调。","chapter":2,"kicker":"生命周期","title":"DefaultSqlSession 不能跨线程共享","type":"session","points":["会话应限制在请求或事务范围","Spring 模板绑定当前事务会话"],"start":178.176,"end":206.112,"duration":27.936},{"index":9,"heading":"两级缓存怎样工作","text":"一级缓存随 SqlSession 创建，默认作用于整个会话。相同语句和参数可能直接命中本地缓存。二级缓存绑定 Mapper namespace，并且需要显式启用。写操作会清理相关缓存，二级缓存通常在事务结束后更新。缓存服从事务和失效规则，不是越多越好。","chapter":2,"kicker":"缓存边界","title":"一级缓存属于会话，二级缓存属于 namespace","type":"cache","points":["本地缓存默认作用于整个 SqlSession","二级缓存显式启用并服从事务"],"start":206.352,"end":232.488,"duration":26.136},{"index":10,"heading":"常见性能与安全问题","text":"MyBatis 不会让慢 SQL 自动变快。嵌套查询可能制造 N 加一问题。美元大括号可能把外部文本直接带进 SQL。插件可以观察执行链，但不能判断索引是否合理。排查时要同时看语句次数、返回行数、执行计划和事务范围。","chapter":3,"kicker":"生产风险","title":"慢 SQL、N+1 与文本拼接不会被框架自动消除","type":"risks","points":["同时观察 SQL 次数、行数和执行计划","事务范围决定一致性与资源占用"],"start":232.728,"end":256.56,"duration":23.832},{"index":11,"heading":"把模型完整连起来","text":"接口调用先被代理转换成语句标识。映射配置生成 BoundSql，处理器绑定参数。Executor 通过 JDBC 执行，再把结果映射为对象。理解这条链路以后，日志、插件和断点才有明确落点。MyBatis 适合精细控制 SQL，但不会替代数据库设计。","chapter":3,"kicker":"完整模型","title":"MyBatis 管理映射链路，但不替代数据库设计","type":"summary","points":["接口 → 映射 → 参数 → JDBC → 对象","适合需要精细控制 SQL 的系统"],"start":256.8,"end":282.336,"duration":25.536}],"captions":[{"start":0.05,"end":4.714,"text":"业务代码只调用 userMapper.findById，参数是七。","lines":["业务代码只调用 userMapper.findById，参数是七。"]},{"start":4.714,"end":9.415,"text":"下一秒，数据库却收到一条带参数的 SQL。","lines":["下一秒，数据库却收到一条带参数的 SQL。"]},{"start":9.415,"end":13.464,"text":"接口没有实现类，SQL 也不在方法体里。","lines":["接口没有实现类，SQL 也不在方法体里。"]},{"start":13.464,"end":18.369,"text":"真正的实现逻辑，藏在代理和映射配置之间。","lines":["真正的实现逻辑，藏在代理和映射配置之间。"]},{"start":18.369,"end":22.839,"text":"这条调用链，正是理解 MyBatis 的入口。","lines":["这条调用链，正是理解 MyBatis 的入口。"]},{"start":23.186,"end":29.508,"text":"直接使用 JDBC，需要反复获取连接、创建语句、绑定参数。","lines":["直接使用 JDBC，需要反复获取连接、创建语句、绑定参数。"]},{"start":29.508,"end":33.706,"text":"执行以后，还要遍历结果集并释放资源。","lines":["执行以后，还要遍历结果集并释放资源。"]},{"start":33.706,"end":37.293,"text":"MyBatis 保留开发者对 SQL 的控制。","lines":["MyBatis 保留开发者对 SQL 的控制。"]},{"start":37.293,"end":41.464,"text":"它不会把关系表完全隐藏成对象模型。","lines":["它不会把关系表完全隐藏成对象模型。"]},{"start":41.464,"end":47.062,"text":"它主要接管映射、执行样板代码和会话管理。","lines":["它主要接管映射、执行样板代码和会话管理。"]},{"start":47.402,"end":50.354,"text":"一次查询从 Mapper 代理开始。","lines":["一次查询从 Mapper 代理开始。"]},{"start":50.354,"end":54.131,"text":"调用随后进入 SqlSession 和 Executor。","lines":["调用随后进入 SqlSession 和 Executor。"]},{"start":54.131,"end":57.759,"text":"StatementHandler 负责准备 JDBC 语句。","lines":["StatementHandler 负责准备 JDBC 语句。"]},{"start":57.759,"end":62.732,"text":"参数处理器绑定值，结果处理器再组装对象。","lines":["参数处理器绑定值，结果处理器再组装对象。"]},{"start":62.732,"end":66.985,"text":"这些组件围绕同一份 MappedStatement 协作。","lines":["这些组件围绕同一份 MappedStatement 协作。"]},{"start":67.346,"end":72.241,"text":"应用启动时，MyBatis 读取配置、XML 和注解。","lines":["应用启动时，MyBatis 读取配置、XML 和注解。"]},{"start":72.241,"end":75.801,"text":"每条语句会被整理成 MappedStatement。","lines":["每条语句会被整理成 MappedStatement。"]},{"start":75.801,"end":80.407,"text":"它记录 SQL 来源、参数类型和结果映射。","lines":["它记录 SQL 来源、参数类型和结果映射。"]},{"start":80.407,"end":84.986,"text":"ResultMap、缓存和执行选项也会一起登记。","lines":["ResultMap、缓存和执行选项也会一起登记。"]},{"start":84.986,"end":90.067,"text":"运行时查表即可，不必重新解析整份 XML。","lines":["运行时查表即可，不必重新解析整份 XML。"]},{"start":90.41,"end":94.096,"text":"Mapper 接口会被创建成动态代理。","lines":["Mapper 接口会被创建成动态代理。"]},{"start":94.096,"end":97.316,"text":"方法调用先被 MapperProxy 拦截。","lines":["方法调用先被 MapperProxy 拦截。"]},{"start":97.316,"end":101.732,"text":"接口全限定名加方法名，组成语句标识。","lines":["接口全限定名加方法名，组成语句标识。"]},{"start":101.732,"end":106.8,"text":"这也是 XML namespace 常对应接口全限定名的原因。","lines":["这也是 XML namespace 常对应接口全限定名的原因。"]},{"start":106.8,"end":111.406,"text":"代理找到对应映射，再调用 SqlSession 执行。","lines":["代理找到对应映射，再调用 SqlSession 执行。"]},{"start":111.746,"end":115.731,"text":"动态 SQL 先选择需要的语句片段。","lines":["动态 SQL 先选择需要的语句片段。"]},{"start":115.731,"end":119.562,"text":"井号大括号会变成问号占位符。","lines":["井号大括号会变成问号占位符。"]},{"start":119.562,"end":123.978,"text":"TypeHandler 再把 Java 值绑定到预编译语句。","lines":["TypeHandler 再把 Java 值绑定到预编译语句。"]},{"start":123.978,"end":129.426,"text":"只有列名等不能参数化的位置，才可能需要文本替换。","lines":["只有列名等不能参数化的位置，才可能需要文本替换。"]},{"start":129.426,"end":134.807,"text":"美元大括号直接拼接文本，必须警惕注入风险。","lines":["美元大括号直接拼接文本，必须警惕注入风险。"]},{"start":135.146,"end":138.574,"text":"Executor 决定语句怎样被执行。","lines":["Executor 决定语句怎样被执行。"]},{"start":138.574,"end":142.025,"text":"SIMPLE 每次创建新的预编译语句。","lines":["SIMPLE 每次创建新的预编译语句。"]},{"start":142.025,"end":146.4,"text":"REUSE 会复用可用语句，BATCH 会批量提交更新。","lines":["REUSE 会复用可用语句，BATCH 会批量提交更新。"]},{"start":146.4,"end":151.087,"text":"选择 BATCH 后，还要明确刷新和事务提交时机。","lines":["选择 BATCH 后，还要明确刷新和事务提交时机。"]},{"start":151.087,"end":155.843,"text":"最后仍由 JDBC 驱动和数据库完成查询。","lines":["最后仍由 JDBC 驱动和数据库完成查询。"]},{"start":156.194,"end":159.065,"text":"数据库返回的是 ResultSet。","lines":["数据库返回的是 ResultSet。"]},{"start":159.065,"end":163.019,"text":"ResultSetHandler 按 ResultMap 读取行和列。","lines":["ResultSetHandler 按 ResultMap 读取行和列。"]},{"start":163.019,"end":167.461,"text":"TypeHandler 负责 JDBC 类型与 Java 类型转换。","lines":["TypeHandler 负责 JDBC 类型与 Java 类型转换。"]},{"start":167.461,"end":172.747,"text":"嵌套结果可减少查询，嵌套查询更容易出现 N 加一。","lines":["嵌套结果可减少查询，嵌套查询更容易出现 N 加一。"]},{"start":172.747,"end":177.883,"text":"自动映射方便，但复杂关联仍要明确设计。","lines":["自动映射方便，但复杂关联仍要明确设计。"]},{"start":178.226,"end":181.749,"text":"DefaultSqlSession 不是线程安全对象。","lines":["DefaultSqlSession 不是线程安全对象。"]},{"start":181.749,"end":185.39,"text":"它应限制在一次请求或事务范围内。","lines":["它应限制在一次请求或事务范围内。"]},{"start":185.39,"end":191.45,"text":"把默认会话注入成单例，可能产生并发和数据完整性问题。","lines":["把默认会话注入成单例，可能产生并发和数据完整性问题。"]},{"start":191.45,"end":194.901,"text":"MyBatis-Spring 提供线程安全模板。","lines":["MyBatis-Spring 提供线程安全模板。"]},{"start":194.901,"end":198.108,"text":"这个模板名为 SqlSessionTemplate。","lines":["这个模板名为 SqlSessionTemplate。"]},{"start":198.108,"end":201.681,"text":"它负责选择当前事务的真实会话。","lines":["它负责选择当前事务的真实会话。"]},{"start":201.681,"end":206.042,"text":"提交、回滚和关闭也由 Spring 协调。","lines":["提交、回滚和关闭也由 Spring 协调。"]},{"start":206.402,"end":211.813,"text":"一级缓存随 SqlSession 创建，默认作用于整个会话。","lines":["一级缓存随 SqlSession 创建，默认作用于整个会话。"]},{"start":211.813,"end":216.243,"text":"相同语句和参数可能直接命中本地缓存。","lines":["相同语句和参数可能直接命中本地缓存。"]},{"start":216.243,"end":220.903,"text":"二级缓存绑定 Mapper namespace，并且需要显式启用。","lines":["二级缓存绑定 Mapper namespace，并且需要显式启用。"]},{"start":220.903,"end":227.656,"text":"写操作会清理相关缓存，二级缓存通常在事务结束后更新。","lines":["写操作会清理相关缓存，二级缓存通常在事务结束后更新。"]},{"start":227.656,"end":232.425,"text":"缓存服从事务和失效规则，不是越多越好。","lines":["缓存服从事务和失效规则，不是越多越好。"]},{"start":232.778,"end":236.518,"text":"MyBatis 不会让慢 SQL 自动变快。","lines":["MyBatis 不会让慢 SQL 自动变快。"]},{"start":236.518,"end":240.064,"text":"嵌套查询可能制造 N 加一问题。","lines":["嵌套查询可能制造 N 加一问题。"]},{"start":240.064,"end":244.766,"text":"美元大括号可能把外部文本直接带进 SQL。","lines":["美元大括号可能把外部文本直接带进 SQL。"]},{"start":244.766,"end":249.901,"text":"插件可以观察执行链，但不能判断索引是否合理。","lines":["插件可以观察执行链，但不能判断索引是否合理。"]},{"start":249.901,"end":256.491,"text":"排查时要同时看语句次数、返回行数、执行计划和事务范围。","lines":["排查时要同时看语句次数、返回行数、执行计划和事务范围。"]},{"start":256.85,"end":260.74,"text":"接口调用先被代理转换成语句标识。","lines":["接口调用先被代理转换成语句标识。"]},{"start":260.74,"end":265.155,"text":"映射配置生成 BoundSql，处理器绑定参数。","lines":["映射配置生成 BoundSql，处理器绑定参数。"]},{"start":265.155,"end":270.346,"text":"Executor 通过 JDBC 执行，再把结果映射为对象。","lines":["Executor 通过 JDBC 执行，再把结果映射为对象。"]},{"start":270.346,"end":276.202,"text":"理解这条链路以后，日志、插件和断点才有明确落点。","lines":["理解这条链路以后，日志、插件和断点才有明确落点。"]},{"start":276.202,"end":282.275,"text":"MyBatis 适合精细控制 SQL，但不会替代数据库设计。","lines":["MyBatis 适合精细控制 SQL，但不会替代数据库设计。"]}],"duration":282.336};
+    const tl=gsap.timeline({paused:true});
+    const entrancePatterns=[
+      {x:-24,y:0,scale:1,opacity:0,ease:"power3.out",duration:.58},
+      {x:22,y:0,scale:1,opacity:0,ease:"expo.out",duration:.52},
+      {x:0,y:18,scale:.98,opacity:0,ease:"back.out(1.25)",duration:.62},
+      {x:0,y:-14,scale:1,opacity:0,ease:"sine.out",duration:.48}
+    ];
+    data.scenes.forEach((scene,index)=>{
+      const sceneEl=document.querySelector("#scene-"+index);
+      const start=index===0?.18:scene.start+.08;
+      const anims=[...sceneEl.querySelectorAll(".anim")];
+      anims.forEach((el,itemIndex)=>{
+        const p=entrancePatterns[itemIndex%entrancePatterns.length];
+        tl.fromTo(el,{x:p.x,y:p.y,scale:p.scale,opacity:0},{x:0,y:0,scale:1,opacity:1,duration:p.duration,ease:p.ease,immediateRender:false},start+Math.min(itemIndex*.035,.42));
+      });
+      const grid=sceneEl.querySelector(".grid-drift");
+      const dotA=sceneEl.querySelector(".dot-a");
+      const dotB=sceneEl.querySelector(".dot-b");
+      const cycles=Math.max(1,Math.ceil(scene.duration/3.2)-1);
+      tl.fromTo(grid,{x:0,y:0},{x:22,y:14,duration:3.2,ease:"sine.inOut",repeat:cycles,yoyo:true,immediateRender:false},scene.start);
+      tl.fromTo(dotA,{rotation:45,scale:1},{rotation:135,scale:1.18,duration:2.4,ease:"sine.inOut",repeat:Math.max(1,Math.ceil(scene.duration/2.4)-1),yoyo:true,immediateRender:false},scene.start);
+      tl.fromTo(dotB,{y:0},{y:12,duration:2.8,ease:"sine.inOut",repeat:Math.max(1,Math.ceil(scene.duration/2.8)-1),yoyo:true,immediateRender:false},scene.start);
+      if(index<data.scenes.length-1){
+        const next=document.querySelector("#scene-"+(index+1));
+        const transitionStart=Math.max(scene.end, data.scenes[index+1].start-.28);
+        tl.to(sceneEl,{opacity:0,duration:.55,ease:"power2.inOut",overwrite:"auto"},transitionStart);
+        tl.fromTo(next,{opacity:0},{opacity:1,duration:.55,ease:"power2.inOut",overwrite:"auto",immediateRender:false},transitionStart);
+      }
+    });
+    data.captions.forEach((cue,index)=>{
+      const el="#caption-"+index;
+      tl.fromTo(el,{autoAlpha:0,y:8},{autoAlpha:1,y:0,duration:.12,ease:"power3.out",immediateRender:false},cue.start);
+      tl.to(el,{autoAlpha:0,y:-4,duration:.12,ease:"power2.in"},Math.max(cue.start,cue.end-.12));
+      tl.set(el,{autoAlpha:0,visibility:"hidden"},cue.end);
+    });
+    tl.to(".progress i",{scaleX:1,duration:data.duration,ease:"none"},0);
+    const lastScene=document.querySelector("#scene-"+(data.scenes.length-1));
+    tl.to(lastScene,{opacity:0,duration:.8,ease:"power1.in"},Math.max(0,data.duration-.8));
+    window.__timelines=window.__timelines||{};
+    window.__timelines["mybatis-video"]=tl;
+  </script>
+</body>
+</html>

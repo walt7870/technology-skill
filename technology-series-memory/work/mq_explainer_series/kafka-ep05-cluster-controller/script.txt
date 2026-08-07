@@ -1,0 +1,1 @@
+这一集看 Kafka 集群。Broker 是真正存数据和处理请求的节点，多个 Broker 组成 Cluster。Topic 的 Partition 会分布在不同 Broker 上，每个分区还有 Leader 和 Follower。Producer 和 Consumer 实际都和 Leader 交互。Controller 负责分区 Leader 选举、节点变更和元数据协调。早期 Kafka 依赖 ZooKeeper 管理元数据，新版本逐步转向 KRaft，让 Kafka 自己通过 Raft 管理控制面。理解这一层，才能看懂为什么 Broker 挂了以后，客户端还能继续读写。

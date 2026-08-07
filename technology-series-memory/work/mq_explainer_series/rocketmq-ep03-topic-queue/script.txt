@@ -1,0 +1,1 @@
+RocketMQ 里 Topic 也是消息分类，但真正承载并行的是 MessageQueue。一个 Topic 会有多个队列，队列分布在不同 Broker 上。Producer 发送消息时，会根据路由选择某个 MessageQueue；Consumer 消费时，也会分配到若干队列。这个结构和 Kafka 的 Topic 加 Partition 很像：Kafka 的 Partition 是存储、顺序和并行边界；RocketMQ 的 MessageQueue 也承担类似职责。差异在于 RocketMQ 的业务消息能力更多围绕队列展开，比如顺序消息会要求同一业务 Key 进入同一个队列，并由消费者按队列串行处理。

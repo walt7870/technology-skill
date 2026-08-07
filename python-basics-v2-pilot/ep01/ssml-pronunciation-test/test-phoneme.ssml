@@ -1,0 +1,7 @@
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="zh-CN">
+  <voice name="zh-CN-YunyangNeural">
+    如果你准备学 <phoneme alphabet="ipa" ph="ˈpaɪθɑːn">Python</phoneme>，第一件事不应该是马上背语法。
+    <break time="400ms"/>
+    <phoneme alphabet="ipa" ph="ˈpaɪθɑːn">Python</phoneme> 到底是什么？
+  </voice>
+</speak>

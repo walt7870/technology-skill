@@ -1,0 +1,1 @@
+这里先把三个概念分开。Pointcut 是匹配规则。它通常包含 ClassFilter 和 MethodMatcher，用来判断目标类与方法。Advice 是命中后要执行的行为，运行时常被适配成 MethodInterceptor。Advisor 把 Pointcut 和 Advice 组合成一个可排序单元。自动代理创建器不是看到某个注解就直接造代理，而是把注解等配置转换为 Advisor，再用统一模型判断它能否应用到当前 Bean。

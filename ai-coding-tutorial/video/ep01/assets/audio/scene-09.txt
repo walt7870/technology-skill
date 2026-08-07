@@ -1,0 +1,3 @@
+取消不是把 status 字段写成 CANCELLED。它有四种不同结果。CREATED 收到 cancel，产生 CANCELLED；CANCELLED 再次收到 cancel，保持原状态并返回成功；PAID 收到 cancel，抛出不能取消的业务冲突；未知 UUID 在查询阶段直接得到不存在。这个状态机同时决定 Domain、Service 和 Web 三层测试。
+
+幂等也必须精确定义。这里不仅要求第二次请求仍然返回二百和 CANCELLED，还要求不发生额外保存。因为 Order 是不可变 record，第一次转换返回新对象，第二次返回 this，Service 可以据此短路保存。真实生产也可以使用显式 Transition Result，不必照抄对象身份；关键是把可观察结果和副作用都写进契约。四百零九只是 PAID 冲突的 HTTP 表达，四百零四只是查询失败的协议表达，领域对象不应该依赖 Spring 的状态码。

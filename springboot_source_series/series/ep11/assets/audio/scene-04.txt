@@ -1,0 +1,1 @@
+ComponentScan 在这里有一个特殊点。普通配置模型稍后才由 Reader 写回，但扫描必须立即把找到的候选 BeanDefinition 登记进注册表。doScan 返回 BeanDefinitionHolder 集合后，Parser 会逐个检查这些定义。如果某个类自身又是配置类候选，它就被送回 parse 递归处理。于是，A 扫描到 B，B 上的 Import 又引入 C，这条链可以继续展开。注意，此时增加的仍是定义，不是 B 和 C 的业务实例。

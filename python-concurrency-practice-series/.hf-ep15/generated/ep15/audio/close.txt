@@ -1,0 +1,4 @@
+最后把这一集收回来。
+本地模型并发先要承认 GPU 和显存是硬边界。
+入口用有界队列保护系统，batcher 用 batch_size 和 max_wait_ms 平衡吞吐与延迟，显存水位决定能不能继续加 batch 或多开模型。
+排查时看 gpu_util、memory、queue_wait、batch_size 和 P95，才能知道问题在入口、预处理、batch 还是显存。

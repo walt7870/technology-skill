@@ -1,0 +1,1 @@
+先看完整流程。应用被判断为 Servlet Web 应用后，会使用 ServletWebServerApplicationContext。refresh 进入 onRefresh 时，上下文寻找唯一的 ServletWebServerFactory。默认实现通常是 TomcatServletWebServerFactory。工厂创建 Tomcat、Connector、Servlet Context 和 WebServer 包装。上下文再登记启动停止生命周期组件。refresh 收尾时，LifecycleProcessor 启动它，端口开始监听，随后发布 WebServer 初始化事件。

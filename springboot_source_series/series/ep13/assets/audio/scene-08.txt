@@ -1,0 +1,1 @@
+这里有一个重要边界。ConditionalOnMissingBean 只能看到当前已处理的 BeanDefinition。它不能预知未来还会登记什么。因此，Boot 的官方说明建议把它用于自动配置。如果另一个自动配置可能提供候选 Bean，就要确保提供者先运行。依赖 MissingBean 的配置应排在后面。上一集看到的 before、after 和排序元数据，在这里就产生实际意义。顺序错误可能让两个默认定义都误以为目标还不存在。

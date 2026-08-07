@@ -1,0 +1,148 @@
+export const episodeCards = [
+  {
+    id: "ep01", number: 1, title: "Kubernetes 为什么是一个分布式控制系统", subtitle: "从声明式 API、多级控制器到最终一致，建立整套进阶课程的核心模型",
+    sourceHint: "kube-controller-manager / controllers / workqueue；只说明模块职责与控制循环入口",
+    experiment: "删除一个 Deployment 管理的 Pod，连续观察 Deployment、ReplicaSet、Pod 与 Events",
+    beats: ["机器会坏，服务目标为什么还能保持", "对象只记录状态，不执行动作", "Spec 与 Status 分开表达意图和观察", "Deployment、ReplicaSet、Pod 多级控制", "控制器通过 API 间接产生副作用", "调谐是层级驱动而非一次性事件", "最终一致的时间窗口与失败重试", "kubectl 状态如何对应控制链", "用证据判断卡在哪一级"],
+  },
+  {
+    id: "ep02", number: 2, title: "一次 Kubernetes API 请求经历了什么", subtitle: "从 kubectl 到 etcd，拆开认证、授权、准入、校验和异步控制",
+    sourceHint: "kube-apiserver request pipeline；只给 Handler Chain 与 admission 模块地图",
+    experiment: "用 --v=8、kubectl auth can-i、审计日志与无效字段请求定位不同失败阶段",
+    beats: ["apply 成功不等于应用已经运行", "发现 API 与 REST 请求", "认证确认是谁", "授权判断能做什么", "Mutating Admission 修改对象", "Schema 与 Validating Admission 拒绝风险", "持久化与 resourceVersion", "控制器异步接手", "Webhook 超时如何放大成控制面故障"],
+  },
+  {
+    id: "ep03", number: 3, title: "etcd、resourceVersion 与 API 一致性", subtitle: "理解对象版本、Watch 水位、乐观并发和 Server-Side Apply",
+    sourceHint: "apiserver storage、watch cache、etcd MVCC；只说明调用边界",
+    experiment: "并发修改同一 ConfigMap，观察 409 Conflict、managedFields 与 Watch 事件",
+    beats: ["两个客户端同时修改为何不能后写覆盖", "etcd 保存 Kubernetes API 状态", "MVCC 修订与 resourceVersion", "resourceVersion 是不透明标识", "List 建立一致快照", "Watch 从水位继续变化", "压缩后出现 410 Gone", "PUT、Patch 与 409 冲突", "Server-Side Apply 的字段所有权"],
+  },
+  {
+    id: "ep04", number: 4, title: "控制器怎样持续发现变化", subtitle: "List、Watch、Informer、缓存、队列与 Reconcile 如何组成可靠控制循环",
+    sourceHint: "client-go Reflector、SharedInformer、DeltaFIFO、workqueue；不展开函数调用",
+    experiment: "编写最小 Watch 客户端并主动断开连接，观察重新 List 与资源版本恢复",
+    beats: ["只靠事件回调为什么会漏状态", "List 先建立完整快照", "Watch 只传输后续变化", "Reflector 维护连续水位", "Informer 更新共享缓存", "索引器降低查询成本", "WorkQueue 合并对象键", "Reconcile 重读当前状态", "断线、重复和陈旧缓存的处理"],
+  },
+  {
+    id: "ep05", number: 5, title: "Pod 从提交到运行的完整生命周期", subtitle: "沿 scheduler、kubelet、CRI、CNI、CSI 还原一个 Pod 的落地过程",
+    sourceHint: "scheduler framework、kubelet sync loop、PLEG、CRI；只给阶段地图",
+    experiment: "创建带 PVC 和就绪探针的 Pod，按时间查看 Events、PodConditions 与容器状态",
+    beats: ["Pod Pending 不是单一故障", "API 保存未绑定 Pod", "Scheduler Filter 排除节点", "Score 与 Bind 写入 nodeName", "kubelet 观察到本节点 Pod", "CRI 创建 Sandbox 和容器", "CNI 配网、CSI 挂卷", "探针与 Ready 条件", "终止、摘流与垃圾回收"],
+  },
+  {
+    id: "ep06", number: 6, title: "Kubernetes 网络数据面", subtitle: "从入口到 Pod，理解 Service、EndpointSlice、转发实现和排障证据",
+    sourceHint: "kube-proxy sync model、EndpointSlice controller、CNI interface；只讲数据路径",
+    experiment: "从集群内分别访问 Service IP 与 Pod IP，检查 EndpointSlice、DNS 和转发规则",
+    beats: ["Pod Running 为什么仍然访问失败", "每个 Pod 获得可路由地址", "Service 提供稳定虚拟入口", "EndpointSlice 保存后端集合", "kube-proxy 或 eBPF 编程数据面", "ClusterIP、NodePort、LoadBalancer 分层", "DNS 把服务名变成入口", "NetworkPolicy 改变允许关系", "沿 Ingress、Service、Endpoint、Pod 排查"],
+  },
+  {
+    id: "ep07", number: 7, title: "Kubernetes 存储数据面", subtitle: "拆开供应、调度、挂载、I/O 与备份的责任边界",
+    sourceHint: "CSI external-provisioner、attach/detach controller、kubelet volume manager",
+    experiment: "使用 WaitForFirstConsumer StorageClass，观察 PVC、PV、节点选择与 VolumeAttachment",
+    beats: ["PVC Bound 为什么应用仍可能无法启动", "PVC 是需求而不是磁盘", "StorageClass 决定供应策略", "WaitForFirstConsumer 协调拓扑", "CSI Provision 创建卷", "Attach 把卷连接到节点", "Mount 把卷交给容器", "扩容、快照与回收策略", "PVC 不等于备份与跨区容灾"],
+  },
+  {
+    id: "ep08", number: 8, title: "高可用不是简单增加副本", subtitle: "从故障域、容量余量、PDB 到恢复时间建立生产级可用性模型",
+    sourceHint: "node lifecycle、eviction、disruption controller；只讲状态与控制关系",
+    experiment: "三副本应用配置 topology spread 与 PDB，模拟 drain 和节点失联的差异",
+    beats: ["三个副本为何可能一起消失", "节点、机架、可用区是不同故障域", "反亲和与 topology spread", "PDB 只约束自愿中断", "真实节点故障不会等待 PDB", "滚动发布同时消耗冗余", "卷拓扑延长恢复时间", "控制面与工作负载分别高可用", "用剩余容量和恢复目标验收"],
+  },
+  {
+    id: "ep09", number: 9, title: "资源管理、弹性与容量规划", subtitle: "把 requests、limits、HPA、VPA、KEDA 和节点扩容连成一个反馈系统",
+    sourceHint: "resource quota、HPA controller、metrics APIs、node autoscaler interfaces",
+    experiment: "压测一个有 requests 和 HPA 的服务，记录利用率、Pending Pod、节点扩容与尾延迟",
+    beats: ["自动扩容为何仍会在流量峰值失效", "requests 决定调度与容量预留", "limits 带来节流与 OOM", "QoS 影响压力驱逐", "HPA 根据指标改变副本", "VPA 调整资源需求", "KEDA 把队列长度变成扩缩信号", "节点扩容响应不可调度 Pod", "用稳定吞吐、冷启动和冗余计算容量"],
+  },
+  {
+    id: "ep10", number: 10, title: "Kubernetes 版本是怎样产生的", subtitle: "读懂 KEP、SIG、Feature Gate、冻结阶段和特性成熟度",
+    sourceHint: "kubernetes/enhancements、sig-release；说明仓库和流程，不走读实现",
+    experiment: "选择一个 KEP，沿 issue、实现 PR、Feature Gate 和发布说明还原成熟路径",
+    beats: ["升级小版本不等于所有新能力都稳定", "SIG 定义领域责任", "KEP 描述问题、方案和毕业条件", "Alpha 默认风险边界", "Beta 的默认启用与兼容要求", "GA 稳定 API 与行为承诺", "Feature Gate 控制代码路径", "增强冻结、代码冻结与发布", "用特性阶段而不是版本号做决策"],
+  },
+  {
+    id: "ep11", number: 11, title: "生产集群的版本规划与升级", subtitle: "用兼容矩阵、弃用扫描、灰度和恢复验证控制升级风险",
+    sourceHint: "version skew policy、kubeadm upgrade phases、API deprecation metrics",
+    experiment: "建立相邻小版本 Kind 测试矩阵，扫描废弃 API 并验证 Webhook 与 CRD",
+    beats: ["升级失败通常不是二进制启动失败", "先确认支持窗口与目标补丁", "版本偏差决定升级顺序", "先升级控制面再升级节点", "API 弃用影响 YAML 与客户端", "Webhook、CNI、CSI、Operator 都要核对", "etcd 备份必须做恢复验证", "节点池灰度和工作负载验收", "回滚边界与不可逆数据迁移"],
+  },
+  {
+    id: "ep12", number: 12, title: "Kubernetes 的扩展体系", subtitle: "从替换实现、增加 API、拦截请求到持续自动化理解扩展边界",
+    sourceHint: "CRI/CNI/CSI specs、aggregation layer、admission、apiextensions",
+    experiment: "列出集群中的 APIService、CRD、Webhook、CSI Driver 和 RuntimeClass，建立扩展清单",
+    beats: ["安装一个插件可能改动哪条关键路径", "CRI 替换容器运行时", "CNI 实现 Pod 网络", "CSI 接入存储系统", "Device Plugin 与 DRA 暴露设备", "Admission 拦截 API 写请求", "API Aggregation 托管自定义服务", "CRD 注册通用新类型", "Operator 在扩展 API 上持续自动化"],
+  },
+  {
+    id: "ep13", number: 13, title: "如何设计一个真正可用的 CRD", subtitle: "从资源边界、Schema、CEL 到 Status 与 Conditions 设计平台 API",
+    sourceHint: "apiextensions v1 API、Kubernetes API conventions、CEL",
+    experiment: "定义 AppRelease CRD，验证未知字段裁剪、CEL 规则、status 与 scale 子资源",
+    beats: ["能被 kubectl 创建不代表 API 设计合格", "先判断问题是否适合声明式资源", "Group、Kind 与 Scope 定义边界", "结构化 Schema 防止脏数据", "默认值与校验尽量留在 API Server", "CEL 表达跨字段约束", "Spec 只表达用户意图", "Status、Conditions 与 observedGeneration", "打印列、scale 与长期兼容"],
+  },
+  {
+    id: "ep14", number: 14, title: "CRD 版本演进与兼容", subtitle: "served、storage、Conversion Webhook 和存储迁移如何共同工作",
+    sourceHint: "CRD versioning、storage version migrator、conversion webhook",
+    experiment: "让 AppRelease 从 v1alpha1 演进到 v1beta1，验证转换、存储版本和旧客户端",
+    beats: ["改 apiVersion 不能自动迁移历史对象", "served 决定哪些入口可访问", "storage 决定新写入的持久化形态", "多版本读取需要转换", "None 转换只适合同构 Schema", "Webhook 处理真实结构变化", "Hub/Spoke 降低转换组合", "storedVersions 揭示历史存储", "停止服务旧版本前的迁移顺序"],
+  },
+  {
+    id: "ep15", number: 15, title: "Operator 的运行模型", subtitle: "Manager、Cache、Watch、WorkQueue 与 Reconcile 如何组成持续自动化",
+    sourceHint: "controller-runtime Manager、Cache、Client、Builder、Reconcile；只讲流程与项目结构",
+    experiment: "运行最小 AppRelease Controller，重复修改和删除对象，观察队列、状态与 Leader Election",
+    beats: ["Operator 不是监听事件后执行脚本", "Manager 统一管理进程生命周期", "Scheme 让客户端理解对象类型", "Cache 通过 List/Watch 建立本地视图", "Watch 把变化映射成对象键", "WorkQueue 合并、退避和重试", "Reconcile 重读当前状态再决策", "Client 写入资源和 Status", "Leader Election 与水平扩展边界"],
+  },
+  {
+    id: "ep16", number: 16, title: "生产级 Reconcile 的设计", subtitle: "用幂等、状态机、Finalizer、Conditions 和退避应对真实故障",
+    sourceHint: "controller-runtime reconcile contract、client conflict handling、finalizers",
+    experiment: "注入外部 DNS 失败、API 冲突和进程重启，验证 AppRelease 最终收敛",
+    beats: ["第一次成功不代表控制器可运营", "每次调谐都从当前状态出发", "Create-or-Patch 保持幂等", "OwnerReference 处理集群内依赖", "Finalizer 处理外部清理", "Status 条件表达可解释状态", "冲突重试与指数退避", "缓存陈旧与强一致读取选择", "指标、事件和日志形成运行证据"],
+  },
+  {
+    id: "ep17", number: 17, title: "Operator 案例与生命周期管理", subtitle: "从 AppRelease 到 CloudNativePG、Strimzi，理解 Operator 的能力层级",
+    sourceHint: "Kubebuilder project layout、Operator SDK、OLM；只给工具职责",
+    experiment: "部署 AppRelease 样例，对比 Helm 渲染结果与 Operator 持续调谐行为",
+    beats: ["模板安装与持续运维是两类问题", "AppRelease 展开底层资源", "状态与域名形成平台反馈", "版本升级需要状态机", "CloudNativePG 管理数据库生命周期", "Strimzi 管理 Kafka 拓扑与升级", "Kubebuilder 提供 Go 工程骨架", "Operator SDK 扩展开发体验", "OLM 管理 Operator 自身生命周期"],
+  },
+  {
+    id: "ep18", number: 18, title: "Gateway API 与下一代流量入口", subtitle: "用角色化资源模型替代注解堆叠，并规划 Ingress 迁移",
+    sourceHint: "Gateway API resource model、conformance、ingress2gateway",
+    experiment: "把一条 Ingress 转换成 Gateway、HTTPRoute 与 ReferenceGrant，并验证跨命名空间授权",
+    beats: ["Ingress 为什么被注解拖成实现私有 API", "GatewayClass 表示实现能力", "Gateway 定义共享入口", "HTTPRoute 归应用团队管理", "ParentRef 明确绑定关系", "ReferenceGrant 控制跨命名空间引用", "标准与扩展能力分层", "Gateway API 也可服务 Mesh", "从 Ingress 双跑到切流的迁移路径"],
+  },
+  {
+    id: "ep19", number: 19, title: "Cilium、eBPF 与 Kubernetes 网络演进", subtitle: "理解内核钩子、Service 转发、身份策略和可观测能力的收益与代价",
+    sourceHint: "Cilium agent/datapath、BPF maps、Hubble flow；不走读内核代码",
+    experiment: "在测试集群观察 Cilium Service、BPF Map 与 Hubble Flow，记录替换 kube-proxy 前后路径",
+    beats: ["更换 CNI 实际上是在更换数据面", "eBPF 程序运行在内核钩子", "BPF Map 保存快速状态", "Cilium Agent 把 API 状态编程到节点", "Socket LB 与 Service 转发", "身份化策略减少 IP 依赖", "Hubble 输出流量证据", "内核、存储网络和现有连接风险", "何时没有必要迁移到 eBPF"],
+  },
+  {
+    id: "ep20", number: 20, title: "Istio 服务网格深入", subtitle: "从 xDS、Envoy 与 mTLS 到 Sidecar 和 Ambient 的数据面选择",
+    sourceHint: "Istiod、xDS、Envoy listener/cluster/route、ztunnel、waypoint",
+    experiment: "对同一服务比较无网格、Sidecar 与 Ambient 的流量路径、资源占用和策略范围",
+    beats: ["服务网格解决的是跨服务治理而非部署", "Istiod 计算并下发配置", "Envoy 执行 L7 数据面", "xDS 持续更新监听、路由与集群", "mTLS 建立工作负载身份", "Sidecar 把代理放进每个 Pod", "Ambient 用 ztunnel 提供 L4 覆盖", "Waypoint 按需增加 L7", "不使用、Sidecar、Ambient 的决策路径"],
+  },
+  {
+    id: "ep21", number: 21, title: "GitOps 与持续交付控制循环", subtitle: "理解 Argo CD、Flux、漂移修复、环境晋级与故障边界",
+    sourceHint: "Argo application controller、Flux source/kustomize/helm controllers；只讲控制关系",
+    experiment: "在 Git 修改副本并手工制造集群漂移，观察同步、健康评估、回滚和来源故障",
+    beats: ["kubectl apply 无法持续证明环境状态", "Git 或 OCI 保存期望状态", "控制器拉取并比较差异", "Sync 把差异应用到集群", "Health 与 Sync 是不同维度", "自动修复处理手工漂移", "ApplicationSet 管理环境和集群集合", "渐进式发布需要额外控制器", "Git、Registry 与密钥故障边界"],
+  },
+  {
+    id: "ep22", number: 22, title: "策略、安全与软件供应链", subtitle: "把身份、授权、准入、运行时和制品可信连成多层防线",
+    sourceHint: "authentication/authorization/admission chain、Pod Security、VAP CEL",
+    experiment: "建立最小 RBAC、Pod Security 与 ValidatingAdmissionPolicy，验证允许、拒绝和策略不可用场景",
+    beats: ["集群管理员权限不是唯一安全边界", "ServiceAccount 表示工作负载身份", "RBAC 控制 API 动作", "Pod Security 限制运行权限", "NetworkPolicy 限制网络关系", "CEL 适合内置声明式校验", "Webhook 承担复杂外部逻辑", "签名与 SBOM 验证制品来源", "fail-open 与 fail-close 的可用性取舍"],
+  },
+  {
+    id: "ep23", number: 23, title: "Kubernetes 可观测体系", subtitle: "用指标、日志、追踪、事件和审计建立跨层证据链",
+    sourceHint: "metrics/resource APIs、kube-state-metrics、OTel Collector deployment patterns",
+    experiment: "制造一次慢请求与 Pod 重启，从告警沿 Deployment、Pod、Node 和 Trace 还原原因",
+    beats: ["Pod 日志无法解释所有 Kubernetes 故障", "指标发现趋势和触发告警", "日志还原离散事件", "追踪连接跨服务延迟", "Events 解释近期控制决策", "审计记录谁改了 API", "Prometheus 抓取与规则计算", "OTel Collector 统一接收处理导出", "用共同资源属性串起证据链"],
+  },
+  {
+    id: "ep24", number: 24, title: "从 Kubernetes 集群到内部开发平台", subtitle: "组合 CRD、Operator、GitOps、Gateway、策略和观测，设计稳定的平台 API",
+    sourceHint: "Crossplane compositions、Cluster API controllers、multi-cluster fleet patterns",
+    experiment: "为订单服务设计一个平台资源，映射环境、发布、入口、策略、可观测和集群生命周期",
+    beats: ["平台不是给 Kubernetes 再套一层门户", "先定义开发者需要的稳定意图", "CRD 成为平台 API", "Composition 与 Operator 展开基础设施", "GitOps 管理变更和审计", "Gateway 与策略定义共享边界", "可观测反馈平台状态", "Cluster API 与多集群管理生命周期", "识别抽象泄漏并给出源码系列地图"],
+  },
+];
+
+export const cardById = new Map(episodeCards.map((episode) => [episode.id, episode]));

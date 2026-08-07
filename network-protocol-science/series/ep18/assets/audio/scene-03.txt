@@ -1,0 +1,1 @@
+未显式 bind 的客户端在 connect 时由内核选择源地址和临时端口。阻塞 connect 通常等待握手成功或失败。非阻塞 connect 返回 EINPROGRESS，应用通过可写事件和 SO_ERROR 获取最终结果。可写不自动等于成功，必须读取错误状态。

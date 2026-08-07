@@ -1,0 +1,1 @@
+接着明确关键语义：“MVCC 修订与 resourceVersion”。etcd MVCC 为键变化分配修订；Kubernetes 暴露 resourceVersion 作为并发与 Watch 水位，但不承诺它等于可计算整数。 这里最重要的是区分对象记录、控制器观察和真实副作用。对象字段、Conditions、Events 与日志回答的是不同问题，只有把它们放回时间顺序，才能判断系统仍在收敛还是已经停滞。 验证这一段时，还要记录本层输入、输出和等待时间，避免只凭最终结果判断。

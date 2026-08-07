@@ -1,0 +1,1 @@
+gRPC 利用 HTTP/2 多路复用，一条连接可并发多个 RPC Stream。消息前有压缩标志和四字节长度，之后才是 Protobuf Payload。最终业务状态常位于 Trailers 的 grpc-status，不能只看到 HTTP 二百就认为调用成功。

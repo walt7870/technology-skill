@@ -1,0 +1,1 @@
+控制器的关键边界是 API。Deployment 控制器不会远程调用 ReplicaSet 控制器，更不会直接连接某台节点启动容器。它创建 ReplicaSet 对象，新的状态经 API 被其他组件观察。调度器写入 Pod 的 nodeName，kubelet只关注绑定到本节点的 Pod。这样降低了组件之间的时序耦合，但代价是系统只能最终一致：缓存传播、队列等待、调度和节点执行都需要时间。Webhook 或 API Server 一旦变慢，也会同时拖慢许多看似无关的控制循环。

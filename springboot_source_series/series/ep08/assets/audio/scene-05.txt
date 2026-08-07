@@ -1,0 +1,1 @@
+第八个动作 initMessageSource 准备消息源。如果没有名为 messageSource 的 Bean，容器会提供一个可用的默认实现。第九个动作是 initApplicationEventMulticaster。它准备事件广播器。没有自定义实现时，就创建 SimpleApplicationEventMulticaster。第十个动作 onRefresh 是子类专属钩子。普通 Context 默认不做事，WebServer Context 会在这里进入服务器创建路径。第十一个动作 registerListeners 登记静态监听器和监听器 Bean 名称。然后把之前暂存的早期事件交给广播器。

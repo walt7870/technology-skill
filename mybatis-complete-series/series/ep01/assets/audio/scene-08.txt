@@ -1,0 +1,1 @@
+MyBatis-Spring 会创建会话工厂。这个工厂就是 SqlSessionFactory。它还管理线程安全的 SqlSessionTemplate。Mapper 也会被注册为 Spring Bean。MyBatis 因此可以参与 Spring 事务。持久层异常也能转换为 Spring 数据访问异常。Spring Boot Starter 负责识别数据源。它也会扫描 Mapper 并装配常用组件。

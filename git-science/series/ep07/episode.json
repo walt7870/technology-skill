@@ -1,0 +1,166 @@
+{
+  "number": 7,
+  "title": "撤销、恢复与 Reflog",
+  "chapters": [
+    "未提交修改",
+    "重置模型",
+    "公开撤销",
+    "数据恢复"
+  ],
+  "scenes": [
+    {
+      "kicker": "先辨认状态",
+      "title": "撤销前先确认要改变哪一层",
+      "text": "撤销可能针对工作区文件、暂存区、当前分支引用，或者已经共享的历史。不同命令影响范围不同。先用 status、diff 和 log 确认现状，再选择工具，能避免为了修复一个错误又丢掉另一层修改。",
+      "kind": "stack",
+      "items": [
+        "工作区",
+        "Index",
+        "HEAD",
+        "共享历史"
+      ],
+      "points": [
+        "先确定目标层",
+        "先留下可恢复入口"
+      ]
+    },
+    {
+      "kicker": "Restore 工作区",
+      "title": "恢复文件可能丢弃未提交修改",
+      "text": "git restore 文件默认用索引内容覆盖工作区。指定 --source 可以从某个提交取出文件版本。因为未提交修改通常没有对象保护，执行前要阅读 diff；有保留价值时先提交到临时分支或 stash。",
+      "kind": "flow",
+      "items": [
+        "Index 或 Commit",
+        "git restore",
+        "Working Tree"
+      ],
+      "points": [
+        "文件恢复不移动分支",
+        "未提交内容需要额外保护"
+      ]
+    },
+    {
+      "kicker": "Restore 暂存区",
+      "title": "--staged 把路径从提交候选中移出",
+      "text": "git restore --staged 路径会按 HEAD 恢复索引，工作区内容保持不变。它适合误暂存。加上 --worktree 会同时改变工作区，风险明显增加，因此应明确写出目标而不是凭习惯复制命令。",
+      "kind": "compare",
+      "items": [
+        "--staged：只改 Index",
+        "--staged --worktree：两层都改"
+      ],
+      "points": [
+        "取消暂存不等于丢弃修改",
+        "组合选项扩大影响范围"
+      ]
+    },
+    {
+      "kicker": "Reset 指针",
+      "title": "reset 首先改变当前分支位置",
+      "text": "带提交参数的 git reset 会把当前分支移动到目标提交。soft 只移动引用，mixed 还重置索引，hard 再覆盖工作区。三种模式对应逐层扩大影响范围，hard 可能直接丢弃尚未保存的修改。",
+      "kind": "stack",
+      "items": [
+        "--soft：HEAD",
+        "--mixed：HEAD + Index",
+        "--hard：再加 Working Tree"
+      ],
+      "points": [
+        "默认模式是 mixed",
+        "hard 前确认所有本地变化"
+      ]
+    },
+    {
+      "kicker": "Reset 路径",
+      "title": "指定路径时 reset 不移动 HEAD",
+      "text": "git reset 路径用于把指定路径的索引恢复到某个树，常见效果是取消暂存。它与 reset 提交的行为不同。看到同一个命令名称时，要先判断参数是提交模式还是路径模式。",
+      "kind": "compare",
+      "items": [
+        "reset <commit>：移动分支",
+        "reset -- <path>：更新索引"
+      ],
+      "points": [
+        "参数形态决定作用范围",
+        "可用 restore --staged 表达得更清楚"
+      ]
+    },
+    {
+      "kicker": "Revert",
+      "title": "公开历史用新提交反向抵消",
+      "text": "git revert 根据目标提交生成相反变化，并创建新的提交。旧历史仍然保留，其他开发者不需要重写本地分支。它适合撤销已经推送的普通提交，也是生产主线上更容易审计的恢复方式。",
+      "kind": "timeline",
+      "items": [
+        "错误 C3",
+        "历史保留",
+        "Revert C4",
+        "效果被抵消"
+      ],
+      "points": [
+        "新增历史，不改写旧提交",
+        "仍需处理可能出现的冲突"
+      ]
+    },
+    {
+      "kicker": "撤销合并",
+      "title": "Revert Merge 必须指定主线父节点",
+      "text": "合并提交有多个父节点，revert 时要用 -m 指定哪一侧视为主线。这个操作不仅反向应用内容，也会告诉未来合并逻辑该汇合曾被撤销。再次引入同一分支前，应分析提交图而不是重复 merge。",
+      "kind": "graph",
+      "items": [
+        "Parent 1",
+        "Merge M",
+        "Parent 2",
+        "revert -m 1"
+      ],
+      "points": [
+        "主线选择影响反向补丁",
+        "未来再次合并需要额外设计"
+      ]
+    },
+    {
+      "kicker": "Reflog",
+      "title": "引用移动记录是本地恢复地图",
+      "text": "reflog 记录 HEAD 和本地引用曾经指向的位置，包括 commit、reset、rebase 和分支切换。即使分支名移动或删除，只要对象尚未被清理，仍可能通过 reflog 找回提交并建立新分支。",
+      "kind": "timeline",
+      "items": [
+        "HEAD@{3}",
+        "HEAD@{2}",
+        "HEAD@{1}",
+        "HEAD@{0}"
+      ],
+      "points": [
+        "reflog 通常只存在本地",
+        "恢复后立即创建正式引用"
+      ]
+    },
+    {
+      "kicker": "找回提交",
+      "title": "先建立分支，再继续检查内容",
+      "text": "发现目标 reflog 记录后，可以用 git show 核对，再执行 git branch rescue 提交标识建立引用。不要直接在 detached HEAD 上继续大量工作。先固定对象，随后再决定 cherry-pick、merge 还是 reset。",
+      "kind": "flow",
+      "items": [
+        "reflog",
+        "git show",
+        "branch rescue",
+        "选择恢复方式"
+      ],
+      "points": [
+        "先验证再固定",
+        "恢复动作与业务处理分开"
+      ]
+    },
+    {
+      "kicker": "选择决策",
+      "title": "是否共享决定撤销方式",
+      "text": "未提交文件优先 restore 或 stash；本地未共享提交可以 reset 或 rebase；已经共享的主线通常 revert；引用误移动或分支误删时查看 reflog。选择命令前先回答数据在哪一层、历史是否共享、允许丢弃什么。",
+      "kind": "matrix",
+      "items": [
+        "文件：restore",
+        "本地历史：reset",
+        "共享历史：revert",
+        "丢失引用：reflog"
+      ],
+      "points": [
+        "三个问题决定工具",
+        "恢复后用测试验证结果"
+      ]
+    }
+  ]
+}

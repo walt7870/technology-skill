@@ -1,0 +1,1 @@
+回到开头的端口冲突。application.yml 给出八零八零，JVM 系统属性给出八零八二，命令行参数给出九零九零。commandLineArgs 位于更高优先级。Environment 查询 server.port 时，会先命中九零九零。启动日志和端口检查会给出相同结果。Actuator 的 env 端点还能帮助定位属性来源。现在我们已经知道 Config Data 在整个配置栈中的位置。下一步继续追踪 processAndApply。看看 application.yml 和外部配置怎样被找到。再看 Profile 文件如何加载和合并。

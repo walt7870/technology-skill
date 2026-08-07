@@ -1,0 +1,1 @@
+这条链可以简写为：Query 到 Retrieve，到 Context，到 Generate，再到 Cite。

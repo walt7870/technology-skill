@@ -1,0 +1,167 @@
+{
+  "number": 13,
+  "title": "Submodule、Subtree 与 Monorepo",
+  "chapters": [
+    "依赖边界",
+    "子模块",
+    "子树",
+    "单仓治理"
+  ],
+  "scenes": [
+    {
+      "kicker": "依赖问题",
+      "title": "仓库之间的关系需要显式版本边界",
+      "text": "项目依赖另一个源码仓库时，需要决定是记录外部仓库的某个提交、把代码复制进当前历史，还是把多个项目放入同一仓库。Submodule、Subtree 和 Monorepo 分别选择了不同所有权边界。",
+      "kind": "compare",
+      "items": [
+        "引用外部提交",
+        "复制历史进仓库",
+        "统一仓库"
+      ],
+      "points": [
+        "先确定代码所有权",
+        "再选择组织工具"
+      ]
+    },
+    {
+      "kicker": "Submodule 模型",
+      "title": "父仓库记录子仓库提交指针",
+      "text": "Submodule 在父仓库 tree 中保存一种 gitlink 条目，指向子仓库的特定提交；点 gitmodules 记录路径和地址。父仓库不会自动包含子仓库对象，因此克隆后还要初始化并获取子模块内容。",
+      "kind": "layers",
+      "items": [
+        "Superproject",
+        "gitlink commit",
+        "Submodule Repository"
+      ],
+      "points": [
+        "父仓库只记录提交位置",
+        "两个仓库拥有独立历史"
+      ]
+    },
+    {
+      "kicker": "克隆与更新",
+      "title": "子模块工作区需要显式同步",
+      "text": "clone --recurse-submodules 可以递归初始化。父仓库切换到新提交后，子模块目录可能仍停留在旧状态，需要 submodule update。看到子模块 modified 时，要区分指针变化、子仓库未提交修改和未跟踪文件。",
+      "kind": "command",
+      "items": [
+        "submodule status",
+        "update --init --recursive",
+        "foreach"
+      ],
+      "points": [
+        "父子状态分别检查",
+        "CI 必须明确递归策略"
+      ]
+    },
+    {
+      "kicker": "修改子模块",
+      "title": "先在子仓库提交，再更新父仓库指针",
+      "text": "修改子模块时，应进入子仓库选择分支并提交、推送，再回父仓库提交新的 gitlink。若父仓库先推送而子提交尚未到达共享远程，其他人会得到无法检出的指针。",
+      "kind": "flow",
+      "items": [
+        "子仓库 commit",
+        "子仓库 push",
+        "父仓库更新指针",
+        "父仓库 push"
+      ],
+      "points": [
+        "推送顺序保证对象可达",
+        "避免在 detached HEAD 中遗失提交"
+      ]
+    },
+    {
+      "kicker": "Subtree 模型",
+      "title": "子项目内容进入父仓库普通目录",
+      "text": "Subtree 把外部项目的内容合并到当前仓库目录，可以选择保留或压缩外部历史。使用者无需额外初始化，普通 clone 即可得到内容；代价是同步外部更新需要专门命令和清晰维护约定。",
+      "kind": "compare",
+      "items": [
+        "Submodule：外部指针",
+        "Subtree：内容进入当前仓库"
+      ],
+      "points": [
+        "使用体验更简单",
+        "上游同步责任转移到维护者"
+      ]
+    },
+    {
+      "kicker": "Subtree 同步",
+      "title": "Pull 与 Push 需要明确前缀和来源",
+      "text": "subtree add、pull、push 通过指定 prefix 和远程分支同步。若团队同时在 vendored 目录直接修改，又频繁回推上游，历史边界会变复杂。应明确该目录是只消费、维护分叉还是双向协作。",
+      "kind": "flow",
+      "items": [
+        "Upstream",
+        "subtree pull",
+        "prefix 目录",
+        "subtree push"
+      ],
+      "points": [
+        "记录同步命令与上游版本",
+        "避免无约束双向修改"
+      ]
+    },
+    {
+      "kicker": "Monorepo",
+      "title": "多个项目共享一个提交与权限边界",
+      "text": "Monorepo 把多个服务或库放在同一仓库，跨模块修改可以形成原子提交，重构更一致。它也会扩大工作区、CI 影响分析和权限边界，需要路径所有者、增量构建和大型仓库优化支撑。",
+      "kind": "matrix",
+      "items": [
+        "原子跨模块修改",
+        "统一工具链",
+        "增量 CI",
+        "路径权限"
+      ],
+      "points": [
+        "仓库统一不等于部署统一",
+        "构建系统决定可扩展性"
+      ]
+    },
+    {
+      "kicker": "Polyrepo",
+      "title": "独立仓库强化团队与发布边界",
+      "text": "每个组件独立仓库可以隔离权限、发布周期和历史规模，但跨仓变更需要协调版本与发布顺序。依赖管理、接口兼容和自动升级工具决定了多仓是否可维护。",
+      "kind": "compare",
+      "items": [
+        "独立权限",
+        "独立发布",
+        "跨仓版本协调"
+      ],
+      "points": [
+        "边界清晰但集成成本上升",
+        "接口契约必须稳定"
+      ]
+    },
+    {
+      "kicker": "选择判断",
+      "title": "仓库组织反映所有权和变更耦合",
+      "text": "经常原子修改、共享工具链和统一治理的组件适合考虑 Monorepo；独立团队与发布周期更适合多仓；只引用外部源码可选 Submodule；希望普通 clone 即可使用可考虑 Subtree。",
+      "kind": "matrix",
+      "items": [
+        "变更耦合",
+        "所有权",
+        "发布周期",
+        "使用者体验"
+      ],
+      "points": [
+        "没有无成本方案",
+        "用真实协作路径验证选择"
+      ]
+    },
+    {
+      "kicker": "治理闭环",
+      "title": "依赖关系必须能被构建和审计系统理解",
+      "text": "无论采用哪种方式，都要记录精确版本、来源、许可证、安全扫描和升级策略。CI 应验证依赖可取得，发布记录应能追溯每个组件版本。仓库目录结构只是入口，供应链治理才决定可靠性。",
+      "kind": "cycle",
+      "items": [
+        "Source",
+        "Version",
+        "Build",
+        "Scan",
+        "Release"
+      ],
+      "points": [
+        "依赖版本必须可复现",
+        "升级和回滚路径提前设计"
+      ]
+    }
+  ]
+}

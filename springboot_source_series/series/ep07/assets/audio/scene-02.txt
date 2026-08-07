@@ -1,0 +1,1 @@
+位置也要看清。prepareContext 先设置 Environment，执行 Initializer，并登记启动参数。普通 JVM 启动路径随后调用 getAllSources，收集主配置来源和额外来源。来源不能为空，接着进入 load。此时 refresh 还没有开始。load 的任务不是创建业务对象，而是把这些来源翻译成 BeanDefinition，放进当前上下文持有的注册表。等定义装载完成，监听器才收到 contextLoaded，主链再进入 refreshContext。

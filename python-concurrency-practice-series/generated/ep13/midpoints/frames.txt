@@ -1,0 +1,8 @@
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep13/midpoints/01-intro.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep13/midpoints/02-input.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep13/midpoints/03-command.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep13/midpoints/04-pool.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep13/midpoints/05-temp.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep13/midpoints/06-pipeline.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep13/midpoints/07-diagnose.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep13/midpoints/08-close.jpg'

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920,height=1080">
+    <title>Python 并发实战进阶 · 前半段预览</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./generated/preview-data.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      @font-face {
+        font-family: "PingFang SC";
+        src: local("PingFang SC");
+      }
+
+      @font-face {
+        font-family: "Noto Sans CJK SC";
+        src: local("Noto Sans CJK SC");
+      }
+
+      @font-face {
+        font-family: "Microsoft YaHei";
+        src: local("Microsoft YaHei");
+      }
+
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: local("JetBrains Mono");
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #162124;
+        color: #172126;
+        font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #f2f0ea;
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: 330px 1fr;
+        opacity: 0;
+      }
+
+      .rail {
+        position: relative;
+        padding: 54px 34px 48px;
+        background: #172126;
+        color: #f7f4ed;
+        border-right: 1px solid #385653;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 48px;
+      }
+
+      .brand-mark {
+        width: 20px;
+        height: 20px;
+        border-radius: 3px;
+        background: #d85b45;
+        transform: rotate(45deg);
+      }
+
+      .brand b {
+        display: block;
+        font-size: 22px;
+        letter-spacing: 0;
+      }
+
+      .brand small {
+        display: block;
+        margin-top: 6px;
+        color: #bfd8d4;
+        font-size: 15px;
+      }
+
+      .episode-list {
+        display: grid;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .episode-list li {
+        display: grid;
+        grid-template-columns: 58px 1fr;
+        align-items: center;
+        min-height: 43px;
+        padding: 0 10px;
+        border-left: 4px solid transparent;
+        color: #d6e1e2;
+        font-size: 17px;
+        line-height: 1.18;
+        overflow-wrap: normal;
+        word-break: normal;
+      }
+
+      .episode-list .episode-no {
+        color: #cde8e9;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .episode-list .episode-title {
+        min-width: 0;
+        color: inherit;
+      }
+
+      .episode-list li.active {
+        background: #24383b;
+        border-left-color: #e0ad45;
+        color: #fff;
+      }
+
+      .episode-list li.active .episode-no {
+        color: #ffe0a1;
+      }
+
+      .count {
+        position: absolute;
+        left: 42px;
+        bottom: 54px;
+        color: #e0ad45;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 46px;
+        font-weight: 800;
+      }
+
+      .count small {
+        color: #c8d6d7;
+        font-size: 18px;
+      }
+
+      .stage {
+        position: relative;
+        min-width: 0;
+        height: 1080px;
+        padding: 54px 78px 176px;
+        background-color: #f2f0ea;
+        background-image:
+          linear-gradient(#dcd8d0 1px, transparent 1px),
+          linear-gradient(90deg, #dcd8d0 1px, transparent 1px);
+        background-size: 54px 54px;
+        overflow: hidden;
+      }
+
+      .kicker {
+        color: #247b76;
+        font-size: 24px;
+        font-weight: 800;
+      }
+
+      h1 {
+        height: 118px;
+        margin: 14px 0 0;
+        color: #172126;
+        font-size: 54px;
+        line-height: 1.15;
+        letter-spacing: 0;
+      }
+
+      .opener {
+        width: 100%;
+        min-height: 78px;
+        margin: 0 0 24px;
+        padding: 18px 26px;
+        border-left: 6px solid #d85b45;
+        background: rgba(255, 255, 255, 0.74);
+        color: #27383b;
+        font-size: 25px;
+        line-height: 1.45;
+      }
+
+      .visual {
+        position: relative;
+        height: 410px;
+        padding: 38px 42px;
+        border: 2px solid #8da29e;
+        border-radius: 7px;
+        background: rgba(249, 248, 243, 0.98);
+        overflow: hidden;
+      }
+
+      .nodes {
+        display: grid;
+        width: 100%;
+        height: 100%;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .node {
+        display: grid;
+        place-items: center;
+        min-width: 0;
+        min-height: 76px;
+        padding: 18px;
+        border: 2px solid #63817c;
+        border-radius: 6px;
+        background: #edf3ef;
+        color: #172126;
+        text-align: center;
+        font-size: 24px;
+        font-weight: 800;
+        line-height: 1.22;
+        overflow-wrap: normal;
+        word-break: normal;
+      }
+
+      .node.hot {
+        border-color: #d85b45;
+        background: #fff0ea;
+      }
+
+      .map .nodes,
+      .queue .nodes,
+      .loop .nodes,
+      .block .nodes {
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+      }
+
+      .map .node:not(:last-child)::after,
+      .queue .node:not(:last-child)::after,
+      .loop .node:not(:last-child)::after,
+      .block .node:not(:last-child)::after {
+        content: "→";
+        position: absolute;
+        transform: translateX(88px);
+        color: #d85b45;
+        font-size: 30px;
+      }
+
+      .dashboard .nodes,
+      .matrix .nodes,
+      .states .nodes,
+      .processes .nodes {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .lanes .nodes,
+      .compare .nodes {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .lanes .node,
+      .compare .node {
+        min-height: 142px;
+      }
+
+      .points {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin: 24px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .points li {
+        min-height: 78px;
+        padding: 19px 22px 19px 48px;
+        border-left: 5px solid #e0ad45;
+        background: #1d3033;
+        color: #fff;
+        font-size: 24px;
+        line-height: 1.36;
+        overflow-wrap: normal;
+        word-break: normal;
+      }
+
+      .points li::before {
+        content: "";
+        position: absolute;
+        width: 9px;
+        height: 9px;
+        margin: 13px 0 0 -25px;
+        border-radius: 50%;
+        background: #e0ad45;
+      }
+
+      .next {
+        position: absolute;
+        left: 78px;
+        right: 78px;
+        bottom: 112px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 54px;
+        padding: 0 22px;
+        border-top: 2px solid #8fa5a0;
+        color: #2d5453;
+        font-size: 22px;
+        font-weight: 800;
+      }
+
+      .next span:last-child {
+        color: #d85b45;
+      }
+
+      .caption-safe {
+        position: absolute;
+        left: 330px;
+        right: 0;
+        bottom: 0;
+        z-index: 5;
+        height: 86px;
+        background: #172126;
+        border-top: 3px solid #385653;
+      }
+
+      .caption {
+        position: absolute;
+        left: 430px;
+        right: 100px;
+        bottom: 22px;
+        z-index: 40;
+        display: grid;
+        place-items: center;
+        min-height: 48px;
+        padding: 8px 24px;
+        border: 1px solid #52706e;
+        border-radius: 6px;
+        background: rgba(23, 33, 38, 0.96);
+        color: #fff;
+        text-align: center;
+        font-size: 26px;
+        font-weight: 650;
+        line-height: 1.35;
+        opacity: 0;
+        overflow-wrap: normal;
+        word-break: normal;
+      }
+
+      .en-token {
+        display: inline-block;
+        white-space: nowrap;
+        word-break: keep-all;
+        overflow-wrap: normal;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+      }
+
+      .text-flow {
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .progress {
+        position: absolute;
+        left: 330px;
+        right: 0;
+        top: 0;
+        height: 8px;
+        background: #c7ccc8;
+      }
+
+      .progress i {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: #d85b45;
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+
+      audio {
+        display: none;
+      }
+
+      #mount {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-9dx7" id="root" data-composition-id="python-concurrency-first-half" data-start="0" data-duration="277.926" data-width="1920" data-height="1080">
+      <div data-hf-id="hf-an5c" id="mount"></div>
+      <div data-hf-id="hf-31j5" class="progress"><i data-hf-id="hf-wt6k"></i></div>
+      <div data-hf-id="hf-yr6o" class="caption-safe"></div>
+      <audio id="narration" data-start="0" data-track-index="3" src="generated/narration.wav"></audio>
+    </div>
+
+    <script>
+      const episodes = window.PY_CONCURRENCY_EPISODES;
+      const timelineData = window.PY_CONCURRENCY_TIMELINE;
+      const mount = document.getElementById("mount");
+      const esc = (value) =>
+        String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      const richText = (value) =>
+        esc(value).replace(
+          /([A-Za-z_][A-Za-z0-9_.-]*)/g,
+          '<span class="en-token">$1</span>'
+        );
+
+      const episodeList = (active) =>
+        `<ol class="episode-list">${episodes
+          .map(
+            (episode, index) =>
+              `<li class="${index === active ? "active" : ""}"><span class="episode-no">${episode.no}</span><span class="episode-title">${richText(episode.title)}</span></li>`
+          )
+          .join("")}</ol>`;
+
+      mount.innerHTML = episodes
+        .map((episode, index) => {
+          const nodes = episode.nodes
+            .map((node, nodeIndex) => `<div class="node ${nodeIndex === 0 ? "hot" : ""}"><span class="text-flow">${richText(node)}</span></div>`)
+            .join("");
+          return `<section class="scene ${episode.visual}" id="scene-${index}">
+            <aside class="rail">
+              <div class="brand"><i class="brand-mark"></i><div><b>Python 并发实战进阶</b><small>前半段视频创作预览</small></div></div>
+              ${episodeList(index)}
+              <div class="count">${episode.no.replace("EP", "")}<small> / 09</small></div>
+            </aside>
+            <main class="stage">
+              <div class="kicker">${richText(episode.chapter)} · ${episode.no}</div>
+              <h1>${richText(episode.title)}</h1>
+              <p class="opener">${richText(episode.evidence)}</p>
+              <div class="visual"><div class="nodes">${nodes}</div></div>
+              <ul class="points"><li>${richText(episode.points[0])}</li><li>${richText(episode.points[1])}</li></ul>
+              <div class="next"><span>下一步</span><span>${richText(episode.next)} →</span></div>
+            </main>
+            ${timelineData.captions
+              .filter((caption) => caption.sceneIndex === index)
+              .map((caption) => `<div class="caption" id="caption-${caption.id}"><span class="text-flow">${richText(caption.text)}</span></div>`)
+              .join("")}
+          </section>`;
+        })
+        .join("");
+
+      document.getElementById("root").dataset.duration = String(timelineData.duration);
+      document.getElementById("narration").dataset.duration = String(timelineData.duration);
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set(".scene", { opacity: 0 });
+      gsap.set(".stage h1, .opener, .visual, .node, .points li, .next", { opacity: 0 });
+      gsap.set(".caption", { opacity: 0, y: 8 });
+
+      episodes.forEach((episode, index) => {
+        const sceneInfo = timelineData.scenes[index];
+        const start = sceneInfo.start;
+        const sceneDuration = sceneInfo.duration;
+        const scene = `#scene-${index}`;
+        tl.set(scene, { opacity: 1 }, start);
+        tl.fromTo(`${scene} h1`, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55 }, start + 0.2);
+        tl.fromTo(`${scene} .opener`, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55 }, start + 0.55);
+        tl.fromTo(`${scene} .visual`, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65 }, start + 0.9);
+        tl.fromTo(`${scene} .node`, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.08 }, start + 1.2);
+        tl.fromTo(`${scene} .points li`, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.12 }, start + 2.1);
+        tl.fromTo(`${scene} .next`, { opacity: 0 }, { opacity: 1, duration: 0.45 }, Math.max(start + 6, start + sceneDuration - 5.2));
+        timelineData.captions
+          .filter((caption) => caption.sceneIndex === index)
+          .forEach((caption) => {
+            tl.set(`#caption-${caption.id}`, { opacity: 1, y: 0 }, caption.start);
+            tl.set(`#caption-${caption.id}`, { opacity: 0, y: 0 }, caption.end);
+          });
+        const nextScene = timelineData.scenes[index + 1];
+        if (nextScene) {
+          tl.set(scene, { opacity: 0 }, nextScene.start);
+        }
+      });
+
+      tl.to(".progress i", { scaleX: 1, duration: timelineData.duration, ease: "none" }, 0);
+      window.__timelines["python-concurrency-first-half"] = tl;
+    </script>
+  </body>
+</html>

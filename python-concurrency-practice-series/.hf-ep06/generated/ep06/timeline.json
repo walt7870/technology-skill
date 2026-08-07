@@ -1,0 +1,702 @@
+{
+  "duration": 245.144,
+  "scenes": [
+    {
+      "id": "intro",
+      "sceneIndex": 0,
+      "start": 0,
+      "end": 31.138,
+      "duration": 31.138,
+      "audioDuration": 30.888
+    },
+    {
+      "id": "loop-model",
+      "sceneIndex": 1,
+      "start": 31.138,
+      "end": 54.644,
+      "duration": 23.506,
+      "audioDuration": 23.256
+    },
+    {
+      "id": "minimal-code",
+      "sceneIndex": 2,
+      "start": 54.644,
+      "end": 80.742,
+      "duration": 26.098,
+      "audioDuration": 25.848
+    },
+    {
+      "id": "not-thread",
+      "sceneIndex": 3,
+      "start": 80.742,
+      "end": 109.072,
+      "duration": 28.33,
+      "audioDuration": 28.08
+    },
+    {
+      "id": "good-fit",
+      "sceneIndex": 4,
+      "start": 109.072,
+      "end": 135.434,
+      "duration": 26.362,
+      "audioDuration": 26.112
+    },
+    {
+      "id": "bad-fit",
+      "sceneIndex": 5,
+      "start": 135.434,
+      "end": 162.684,
+      "duration": 27.25,
+      "audioDuration": 27
+    },
+    {
+      "id": "diagnose",
+      "sceneIndex": 6,
+      "start": 162.684,
+      "end": 191.374,
+      "duration": 28.69,
+      "audioDuration": 28.44
+    },
+    {
+      "id": "mental-model",
+      "sceneIndex": 7,
+      "start": 191.374,
+      "end": 215.264,
+      "duration": 23.89,
+      "audioDuration": 23.64
+    },
+    {
+      "id": "close",
+      "sceneIndex": 8,
+      "start": 215.264,
+      "end": 245.144,
+      "duration": 29.88,
+      "audioDuration": 29.88
+    }
+  ],
+  "captions": [
+    {
+      "id": "intro_0_0",
+      "sceneIndex": 0,
+      "start": 0.05,
+      "end": 4.141,
+      "text": "asyncio 不是让机器凭空多出 CPU，"
+    },
+    {
+      "id": "intro_0_1",
+      "sceneIndex": 0,
+      "start": 4.141,
+      "end": 5.815,
+      "text": "而是更会安排等待。"
+    },
+    {
+      "id": "intro_1_0",
+      "sceneIndex": 0,
+      "start": 5.815,
+      "end": 8.712,
+      "text": "一个协程发出 ASR 请求后，"
+    },
+    {
+      "id": "intro_1_1",
+      "sceneIndex": 0,
+      "start": 8.712,
+      "end": 11.223,
+      "text": "不需要占住线程原地等结果；"
+    },
+    {
+      "id": "intro_1_2",
+      "sceneIndex": 0,
+      "start": 11.223,
+      "end": 15.665,
+      "text": "它可以在 await 处把控制权交回事件循环。"
+    },
+    {
+      "id": "intro_2_0",
+      "sceneIndex": 0,
+      "start": 15.665,
+      "end": 20.23,
+      "text": "事件循环趁这段等待去推进别的任务。"
+    },
+    {
+      "id": "intro_3_0",
+      "sceneIndex": 0,
+      "start": 20.23,
+      "end": 21.612,
+      "text": "响应回来后，"
+    },
+    {
+      "id": "intro_3_1",
+      "sceneIndex": 0,
+      "start": 21.612,
+      "end": 24.605,
+      "text": "再把协程恢复到刚才的位置。"
+    },
+    {
+      "id": "intro_4_0",
+      "sceneIndex": 0,
+      "start": 24.605,
+      "end": 25.847,
+      "text": "理解这一点，"
+    },
+    {
+      "id": "intro_4_1",
+      "sceneIndex": 0,
+      "start": 25.847,
+      "end": 28.952,
+      "text": "asyncio 就不再像魔法，"
+    },
+    {
+      "id": "intro_4_2",
+      "sceneIndex": 0,
+      "start": 28.952,
+      "end": 30.815,
+      "text": "而是一种调度模型。"
+    },
+    {
+      "id": "loop-model_0_0",
+      "sceneIndex": 1,
+      "start": 31.188,
+      "end": 35.051,
+      "text": "事件循环可以理解成一个调度中心。"
+    },
+    {
+      "id": "loop-model_1_0",
+      "sceneIndex": 1,
+      "start": 35.051,
+      "end": 37.095,
+      "text": "它管理的不是线程数量，"
+    },
+    {
+      "id": "loop-model_1_1",
+      "sceneIndex": 1,
+      "start": 37.095,
+      "end": 39.697,
+      "text": "而是一批未完成的 Task。"
+    },
+    {
+      "id": "loop-model_2_0",
+      "sceneIndex": 1,
+      "start": 39.697,
+      "end": 42.121,
+      "text": "协程运行到 await，"
+    },
+    {
+      "id": "loop-model_2_1",
+      "sceneIndex": 1,
+      "start": 42.121,
+      "end": 44.95,
+      "text": "如果等待的是非阻塞 I/O，"
+    },
+    {
+      "id": "loop-model_2_2",
+      "sceneIndex": 1,
+      "start": 44.95,
+      "end": 47.374,
+      "text": "就把控制权交回事件循环。"
+    },
+    {
+      "id": "loop-model_3_0",
+      "sceneIndex": 1,
+      "start": 47.374,
+      "end": 49.021,
+      "text": "当 I/O 完成，"
+    },
+    {
+      "id": "loop-model_3_1",
+      "sceneIndex": 1,
+      "start": 49.021,
+      "end": 51.95,
+      "text": "这个 Task 再回到就绪队列，"
+    },
+    {
+      "id": "loop-model_3_2",
+      "sceneIndex": 1,
+      "start": 51.95,
+      "end": 54.33,
+      "text": "继续从刚才的位置往下执行。"
+    },
+    {
+      "id": "minimal-code_0_0",
+      "sceneIndex": 2,
+      "start": 54.694,
+      "end": 55.865,
+      "text": "看代码时，"
+    },
+    {
+      "id": "minimal-code_0_1",
+      "sceneIndex": 2,
+      "start": 55.865,
+      "end": 57.972,
+      "text": "可以先抓住四个点。"
+    },
+    {
+      "id": "minimal-code_1_0",
+      "sceneIndex": 2,
+      "start": 57.972,
+      "end": 60.588,
+      "text": "async def 定义的是协程函数，"
+    },
+    {
+      "id": "minimal-code_1_1",
+      "sceneIndex": 2,
+      "start": 60.588,
+      "end": 62.928,
+      "text": "调用它会得到 coroutine；"
+    },
+    {
+      "id": "minimal-code_1_2",
+      "sceneIndex": 2,
+      "start": 62.928,
+      "end": 66.094,
+      "text": "create_task 把 coroutine"
+    },
+    {
+      "id": "minimal-code_1_3",
+      "sceneIndex": 2,
+      "start": 66.094,
+      "end": 67.195,
+      "text": "包成 Task，"
+    },
+    {
+      "id": "minimal-code_1_4",
+      "sceneIndex": 2,
+      "start": 67.195,
+      "end": 68.434,
+      "text": "交给事件循环调度。"
+    },
+    {
+      "id": "minimal-code_2_0",
+      "sceneIndex": 2,
+      "start": 68.434,
+      "end": 71.385,
+      "text": "协程内部遇到 await upload 或"
+    },
+    {
+      "id": "minimal-code_2_1",
+      "sceneIndex": 2,
+      "start": 71.385,
+      "end": 73.914,
+      "text": "await poll_result，"
+    },
+    {
+      "id": "minimal-code_2_2",
+      "sceneIndex": 2,
+      "start": 73.914,
+      "end": 75.038,
+      "text": "就把等待交出去。"
+    },
+    {
+      "id": "minimal-code_3_0",
+      "sceneIndex": 2,
+      "start": 75.038,
+      "end": 78.881,
+      "text": "最后用 gather 等待一组任务完成，"
+    },
+    {
+      "id": "minimal-code_3_1",
+      "sceneIndex": 2,
+      "start": 78.881,
+      "end": 80.418,
+      "text": "拿到结果或异常。"
+    },
+    {
+      "id": "not-thread_0_0",
+      "sceneIndex": 3,
+      "start": 80.792,
+      "end": 82.78,
+      "text": "协程不是线程。"
+    },
+    {
+      "id": "not-thread_1_0",
+      "sceneIndex": 3,
+      "start": 82.78,
+      "end": 86.349,
+      "text": "它不会自动并行执行 CPU 计算，"
+    },
+    {
+      "id": "not-thread_1_1",
+      "sceneIndex": 3,
+      "start": 86.349,
+      "end": 89.709,
+      "text": "也不会在任意位置被事件循环抢占。"
+    },
+    {
+      "id": "not-thread_2_0",
+      "sceneIndex": 3,
+      "start": 89.709,
+      "end": 93.771,
+      "text": "协程要在 await 处主动让出控制权。"
+    },
+    {
+      "id": "not-thread_3_0",
+      "sceneIndex": 3,
+      "start": 93.771,
+      "end": 97.807,
+      "text": "如果一个协程里执行了很久的同步计算，"
+    },
+    {
+      "id": "not-thread_3_1",
+      "sceneIndex": 3,
+      "start": 97.807,
+      "end": 101.394,
+      "text": "事件循环就没有机会调度其它任务。"
+    },
+    {
+      "id": "not-thread_4_0",
+      "sceneIndex": 3,
+      "start": 101.394,
+      "end": 105.649,
+      "text": "所以 async def 只是声明协程函数，"
+    },
+    {
+      "id": "not-thread_4_1",
+      "sceneIndex": 3,
+      "start": 105.649,
+      "end": 108.744,
+      "text": "不代表里面所有操作都变成非阻塞。"
+    },
+    {
+      "id": "good-fit_0_0",
+      "sceneIndex": 4,
+      "start": 109.122,
+      "end": 112.264,
+      "text": "asyncio 适合大量非阻塞 I/O。"
+    },
+    {
+      "id": "good-fit_1_0",
+      "sceneIndex": 4,
+      "start": 112.264,
+      "end": 115.483,
+      "text": "比如调用 ASR 或 TTS API，"
+    },
+    {
+      "id": "good-fit_1_1",
+      "sceneIndex": 4,
+      "start": 115.483,
+      "end": 116.839,
+      "text": "访问异步数据库，"
+    },
+    {
+      "id": "good-fit_1_2",
+      "sceneIndex": 4,
+      "start": 116.839,
+      "end": 119.041,
+      "text": "处理 WebSocket，"
+    },
+    {
+      "id": "good-fit_1_3",
+      "sceneIndex": 4,
+      "start": 119.041,
+      "end": 120.566,
+      "text": "或者消费流式响应。"
+    },
+    {
+      "id": "good-fit_2_0",
+      "sceneIndex": 4,
+      "start": 120.566,
+      "end": 122.668,
+      "text": "这些场景共同点是："
+    },
+    {
+      "id": "good-fit_2_1",
+      "sceneIndex": 4,
+      "start": 122.668,
+      "end": 124.536,
+      "text": "连接多、等待多，"
+    },
+    {
+      "id": "good-fit_2_2",
+      "sceneIndex": 4,
+      "start": 124.536,
+      "end": 128.039,
+      "text": "但每个等待不需要占住一个线程。"
+    },
+    {
+      "id": "good-fit_3_0",
+      "sceneIndex": 4,
+      "start": 128.039,
+      "end": 130.31,
+      "text": "它们也有工程边界："
+    },
+    {
+      "id": "good-fit_3_1",
+      "sceneIndex": 4,
+      "start": 130.31,
+      "end": 135.104,
+      "text": "限流、超时、取消、重试和背压都要设计。"
+    },
+    {
+      "id": "bad-fit_0_0",
+      "sceneIndex": 5,
+      "start": 135.484,
+      "end": 137.127,
+      "text": "写了 async，"
+    },
+    {
+      "id": "bad-fit_0_1",
+      "sceneIndex": 5,
+      "start": 137.127,
+      "end": 138.953,
+      "text": "不代表系统真的异步。"
+    },
+    {
+      "id": "bad-fit_1_0",
+      "sceneIndex": 5,
+      "start": 138.953,
+      "end": 142.766,
+      "text": "如果协程内部调用同步 requests、大文件同"
+    },
+    {
+      "id": "bad-fit_1_1",
+      "sceneIndex": 5,
+      "start": 142.766,
+      "end": 145.149,
+      "text": "步读写、长时间 CPU 计算或"
+    },
+    {
+      "id": "bad-fit_1_2",
+      "sceneIndex": 5,
+      "start": 145.149,
+      "end": 146.896,
+      "text": "time.sleep，"
+    },
+    {
+      "id": "bad-fit_1_3",
+      "sceneIndex": 5,
+      "start": 146.896,
+      "end": 149.279,
+      "text": "事件循环没有机会切到其它任务。"
+    },
+    {
+      "id": "bad-fit_2_0",
+      "sceneIndex": 5,
+      "start": 149.279,
+      "end": 152.113,
+      "text": "外层 await 再多也没用，"
+    },
+    {
+      "id": "bad-fit_2_1",
+      "sceneIndex": 5,
+      "start": 152.113,
+      "end": 155.325,
+      "text": "因为真正耗时的地方没有让出控制权。"
+    },
+    {
+      "id": "bad-fit_3_0",
+      "sceneIndex": 5,
+      "start": 155.325,
+      "end": 159.791,
+      "text": "下一集会专门讲同步库和异步系统的边界，"
+    },
+    {
+      "id": "bad-fit_3_1",
+      "sceneIndex": 5,
+      "start": 159.791,
+      "end": 162.376,
+      "text": "这里先把危险点标出来。"
+    },
+    {
+      "id": "diagnose_0_0",
+      "sceneIndex": 6,
+      "start": 162.734,
+      "end": 164.371,
+      "text": "事件循环卡住时，"
+    },
+    {
+      "id": "diagnose_0_1",
+      "sceneIndex": 6,
+      "start": 164.371,
+      "end": 167.439,
+      "text": "不能只看创建了多少 Task。"
+    },
+    {
+      "id": "diagnose_1_0",
+      "sceneIndex": 6,
+      "start": 167.439,
+      "end": 169.966,
+      "text": "更重要的是看 loop lag、slow"
+    },
+    {
+      "id": "diagnose_1_1",
+      "sceneIndex": 6,
+      "start": 169.966,
+      "end": 172.746,
+      "text": "callback、pending Task、"
+    },
+    {
+      "id": "diagnose_1_2",
+      "sceneIndex": 6,
+      "start": 172.746,
+      "end": 175.02,
+      "text": "timeout、CPU 和队列水位。"
+    },
+    {
+      "id": "diagnose_2_0",
+      "sceneIndex": 6,
+      "start": 175.02,
+      "end": 177.864,
+      "text": "如果 loop lag 升高，"
+    },
+    {
+      "id": "diagnose_2_1",
+      "sceneIndex": 6,
+      "start": 177.864,
+      "end": 180.899,
+      "text": "说明事件循环可能被同步函数占住，"
+    },
+    {
+      "id": "diagnose_2_2",
+      "sceneIndex": 6,
+      "start": 180.899,
+      "end": 183.743,
+      "text": "或者任务压力已经超过处理能力。"
+    },
+    {
+      "id": "diagnose_3_0",
+      "sceneIndex": 6,
+      "start": 183.743,
+      "end": 187.831,
+      "text": "如果 timeout 和 qsize 一起上涨，"
+    },
+    {
+      "id": "diagnose_3_1",
+      "sceneIndex": 6,
+      "start": 187.831,
+      "end": 191.067,
+      "text": "就要继续往下游服务、限流和背压方向查。"
+    },
+    {
+      "id": "mental-model_0_0",
+      "sceneIndex": 7,
+      "start": 191.424,
+      "end": 193.758,
+      "text": "读 asyncio 代码时，"
+    },
+    {
+      "id": "mental-model_0_1",
+      "sceneIndex": 7,
+      "start": 193.758,
+      "end": 195.259,
+      "text": "可以盯住四个对象。"
+    },
+    {
+      "id": "mental-model_1_0",
+      "sceneIndex": 7,
+      "start": 195.259,
+      "end": 199.094,
+      "text": "coroutine 是可暂停的函数执行过程；"
+    },
+    {
+      "id": "mental-model_1_1",
+      "sceneIndex": 7,
+      "start": 199.094,
+      "end": 202.406,
+      "text": "Task 是被事件循环管理的协程任务。"
+    },
+    {
+      "id": "mental-model_2_0",
+      "sceneIndex": 7,
+      "start": 202.406,
+      "end": 205.178,
+      "text": "event loop 是调度中心，"
+    },
+    {
+      "id": "mental-model_2_1",
+      "sceneIndex": 7,
+      "start": 205.178,
+      "end": 206.645,
+      "text": "负责推进就绪任务；"
+    },
+    {
+      "id": "mental-model_2_2",
+      "sceneIndex": 7,
+      "start": 206.645,
+      "end": 209.58,
+      "text": "await 是协程交出控制权的位置。"
+    },
+    {
+      "id": "mental-model_3_0",
+      "sceneIndex": 7,
+      "start": 209.58,
+      "end": 211.364,
+      "text": "这四个对象分清楚，"
+    },
+    {
+      "id": "mental-model_3_1",
+      "sceneIndex": 7,
+      "start": 211.364,
+      "end": 214.933,
+      "text": "asyncio 的行为就会清楚很多。"
+    },
+    {
+      "id": "close_0_0",
+      "sceneIndex": 8,
+      "start": 215.314,
+      "end": 219.448,
+      "text": "这一集把 asyncio 的事件循环模型拆开了。"
+    },
+    {
+      "id": "close_1_0",
+      "sceneIndex": 8,
+      "start": 219.448,
+      "end": 222.895,
+      "text": "它的优势来自等待期间让出控制权："
+    },
+    {
+      "id": "close_1_1",
+      "sceneIndex": 8,
+      "start": 222.895,
+      "end": 225.264,
+      "text": "一个任务在等 I/O，"
+    },
+    {
+      "id": "close_1_2",
+      "sceneIndex": 8,
+      "start": 225.264,
+      "end": 228.28,
+      "text": "事件循环就推进其它就绪任务。"
+    },
+    {
+      "id": "close_2_0",
+      "sceneIndex": 8,
+      "start": 228.28,
+      "end": 230.688,
+      "text": "它适合大量非阻塞 I/O，"
+    },
+    {
+      "id": "close_2_1",
+      "sceneIndex": 8,
+      "start": 230.688,
+      "end": 233.652,
+      "text": "不适合直接塞 CPU 密集计算，"
+    },
+    {
+      "id": "close_2_2",
+      "sceneIndex": 8,
+      "start": 233.652,
+      "end": 235.875,
+      "text": "也怕同步阻塞函数混进来。"
+    },
+    {
+      "id": "close_3_0",
+      "sceneIndex": 8,
+      "start": 235.875,
+      "end": 238.536,
+      "text": "下一集继续看异步任务编排："
+    },
+    {
+      "id": "close_3_1",
+      "sceneIndex": 8,
+      "start": 238.536,
+      "end": 243.245,
+      "text": "多个 Task 同时成功、失败、超时和取消时，"
+    },
+    {
+      "id": "close_3_2",
+      "sceneIndex": 8,
+      "start": 243.245,
+      "end": 245.087,
+      "text": "系统应该怎么收束。"
+    }
+  ]
+}

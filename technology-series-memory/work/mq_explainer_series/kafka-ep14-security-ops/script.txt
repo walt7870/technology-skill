@@ -1,0 +1,1 @@
+Kafka 上线后，核心不只是能跑，还要可观测、可治理、可恢复。安全上通常会配置认证、授权和传输加密，限制谁能读写哪些 Topic。治理上要管理 Topic 命名、权限、保留策略和 Schema 演进，避免消息格式随意变化。运维上重点看 Broker 磁盘、网络、请求延迟、Under Replicated Partitions、ISR 抖动、Consumer Lag 和 Controller 状态。Consumer Lag 很重要，但它不是唯一指标。Lag 增加可能是消费者慢，也可能是上游突然放量、下游卡住或 Rebalance 频繁。要从整条链路看问题。

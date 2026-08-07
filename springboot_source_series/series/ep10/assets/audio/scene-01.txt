@@ -1,0 +1,1 @@
+整段流程可以分成四段。第一段，找到由 Context 直接加入以及由 BeanDefinition 声明的工厂处理器。第二段，优先调用能操作注册表的处理器，而且要重复发现新处理器，直到注册表稳定。第三段，ConfigurationClassPostProcessor 解析配置类，并把解析模型写回新的 BeanDefinition。第四段，再调用面向 BeanFactory 的回调，最后清理可能已经失效的合并元数据缓存。完成这些动作后，refresh 才会进入 BeanPostProcessor 的登记阶段。

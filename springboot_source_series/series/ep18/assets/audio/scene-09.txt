@@ -1,0 +1,1 @@
+现在把整条链收回来。事务属性源把注解转成 TransactionAttribute。事务 Advisor 用这些属性参与代理匹配。代理方法调用进入 TransactionInterceptor。invokeWithinTransaction 选择管理器并取得事务状态，再继续业务调用。返回和异常分别进入提交或按规则完成的路径，最后清理当前作用域。声明式事务因此不是一套脱离 AOP 的魔法，而是一个完整的 around advice。下一集回到启动阶段，追踪内嵌 WebServer 怎样监听端口。

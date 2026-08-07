@@ -1,0 +1,1 @@
+SQL 可以放在 Mapper XML 中。它也可以写在注解或 Provider 方法里。条件较多时，可以使用 if、choose 和 where。set 与 foreach 负责更新列和集合。MyBatis 还提供 SQL Builder。独立的 MyBatis Dynamic SQL 则提供类型安全 DSL。不同写法最终都会生成 SQL 文本和参数列表。

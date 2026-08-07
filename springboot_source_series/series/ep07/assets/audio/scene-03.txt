@@ -1,0 +1,1 @@
+SpringApplication.load 首先要拿到 BeanDefinitionRegistry。如果 ApplicationContext 自己实现了这个接口，就直接使用。否则，对于 AbstractApplicationContext，它会取出内部 BeanFactory，并把它作为注册表。常见的 DefaultListableBeanFactory 同时具备这项能力。如果上下文无法提供注册表，启动会直接失败。找到统一接口以后，Boot 创建 BeanDefinitionLoader。所有 sources 都会交给它。这样，上层启动流程不必关心定义最终存在哪一种具体容器里。

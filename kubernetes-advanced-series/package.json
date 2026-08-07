@@ -1,0 +1,29 @@
+{
+  "name": "kubernetes-advanced-series",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.7.54 preview",
+    "check": "npx --yes hyperframes@0.7.54 check",
+    "render": "npx --yes hyperframes@0.7.54 render",
+    "publish": "npx --yes hyperframes@0.7.54 publish",
+    "build": "node build-series.mjs",
+    "render:episodes": "node render-series.mjs",
+    "render:all": "node render-all.mjs",
+    "check:episode": "node check-episode.mjs",
+    "check:series": "node check-series.mjs",
+    "qa:samples": "node qa-samples.mjs",
+    "qa:series": "node qa-series.mjs",
+    "cards": "node generate-production-cards.mjs",
+    "validate:series": "node validate-series.mjs",
+    "validate:videos": "node validate-videos.mjs",
+    "prepare:bilibili": "node prepare-bilibili.mjs",
+    "publish:bilibili": "node publish-bilibili.mjs",
+    "edit:bilibili-desc": "node edit-bilibili-descriptions.mjs",
+    "verify:bilibili": "node verify-bilibili.mjs",
+    "season:bilibili": "node manage-bilibili-season.mjs",
+    "series:bilibili": "node manage-bilibili-series.mjs",
+    "report:bilibili": "node generate-bilibili-report.mjs",
+    "report": "node generate-delivery-report.mjs"
+  }
+}

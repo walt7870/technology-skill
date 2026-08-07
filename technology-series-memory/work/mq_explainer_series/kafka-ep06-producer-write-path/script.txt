@@ -1,0 +1,1 @@
+Producer 写入 Kafka 时，不是来一条就立刻发一条。客户端会先拿到 Topic 元数据，知道每个 Partition 的 Leader 在哪个 Broker。消息根据 Key、轮询或自定义分区器进入某个分区。然后 Producer 会在本地批量聚合，配合 linger.ms、batch.size 和 compression，把多条消息合并成更大的请求。真正发到 Broker 后，acks 决定等待到什么程度才算成功。acks 为零最快但不可靠，acks 为一等 Leader 写入，acks 为 all 会等待同步副本确认。吞吐、延迟和可靠性，就是在这里做权衡。

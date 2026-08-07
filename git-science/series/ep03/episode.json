@@ -1,0 +1,165 @@
+{
+  "number": 3,
+  "title": "暂存区、差异与提交边界",
+  "chapters": [
+    "变化来源",
+    "差异阅读",
+    "提交组装",
+    "文件规则"
+  ],
+  "scenes": [
+    {
+      "kicker": "变化来源",
+      "title": "同一个文件可以处于多种状态",
+      "text": "一个文件可能在 HEAD、索引和工作区里同时拥有不同内容。工作区继续修改后，即使之前执行过 add，也只暂存了当时的版本。理解这三份内容，才能看懂 status 中同时出现的 staged 和 unstaged。",
+      "kind": "stack",
+      "items": [
+        "HEAD 版本",
+        "Index 版本",
+        "Working Tree 版本"
+      ],
+      "points": [
+        "add 不是持续同步",
+        "同一文件可同时有两类变化"
+      ]
+    },
+    {
+      "kicker": "未暂存差异",
+      "title": "diff 默认比较工作区与索引",
+      "text": "直接执行 git diff，看到的是尚未进入暂存区的变化。它回答当前编辑相对下一次提交候选内容又改变了什么。没有输出不代表仓库没有变化，也可能只是所有变化都已经暂存。",
+      "kind": "compare",
+      "items": [
+        "Working Tree",
+        "git diff",
+        "Index"
+      ],
+      "points": [
+        "默认不比较 HEAD",
+        "无输出时继续检查 staged"
+      ]
+    },
+    {
+      "kicker": "已暂存差异",
+      "title": "diff --staged 比较索引与 HEAD",
+      "text": "git diff --staged 展示下一次提交准备包含的补丁。提交前应阅读这里，而不是只看文件列表。调试日志、无关格式化和意外删除往往能在这个步骤被发现。",
+      "kind": "compare",
+      "items": [
+        "Index",
+        "git diff --staged",
+        "HEAD"
+      ],
+      "points": [
+        "提交前阅读完整补丁",
+        "文件列表不能替代内容检查"
+      ]
+    },
+    {
+      "kicker": "交互暂存",
+      "title": "按变化块拆分混合修改",
+      "text": "git add -p 会把差异拆成多个 hunk，让同一文件中的不同目的分别进入提交。拆分前要确认代码在每个提交节点仍可构建和测试，不能为了历史好看而制造无法运行的中间状态。",
+      "kind": "flow",
+      "items": [
+        "混合修改",
+        "add -p",
+        "提交 A",
+        "提交 B"
+      ],
+      "points": [
+        "按意图拆分变化",
+        "每个中间提交仍应成立"
+      ]
+    },
+    {
+      "kicker": "取消暂存",
+      "title": "restore --staged 只改变索引",
+      "text": "git restore --staged 文件会把索引恢复为 HEAD 中的版本，工作区修改仍然保留。它适合误把文件加入暂存区的情况。取消暂存和丢弃修改是两件不同的事，执行前必须看清目标区域。",
+      "kind": "flow",
+      "items": [
+        "Index 已暂存",
+        "restore --staged",
+        "工作区仍保留"
+      ],
+      "points": [
+        "只撤销暂存状态",
+        "不会自动删除工作区修改"
+      ]
+    },
+    {
+      "kicker": "提交粒度",
+      "title": "一个提交表达一个可解释变化",
+      "text": "好的提交边界通常围绕一个修复、一个小功能或一次独立重构。过大的提交难以评审和回滚，过碎又会形成噪声。判断标准是能否用一句明确说明解释目的，并能独立验证结果。",
+      "kind": "matrix",
+      "items": [
+        "目的单一",
+        "可以验证",
+        "可以回滚",
+        "说明清楚"
+      ],
+      "points": [
+        "按工程意图组织历史",
+        "不按修改时长机械切分"
+      ]
+    },
+    {
+      "kicker": "修改提交",
+      "title": "amend 会创建一个新提交",
+      "text": "git commit --amend 可以用当前索引替换最近一次提交并更新说明。因为提交内容或元数据变化，标识也会变化。尚未共享时可以整理；已经推送并被他人使用时，改写会要求协调历史。",
+      "kind": "timeline",
+      "items": [
+        "旧 C3",
+        "amend",
+        "新 C3'"
+      ],
+      "points": [
+        "原提交不会被原地修改",
+        "共享历史改写需要协调"
+      ]
+    },
+    {
+      "kicker": "忽略优先级",
+      "title": "忽略规则可以来自多个位置",
+      "text": "仓库的点 gitignore 适合团队规则，点 git info exclude 适合当前仓库的个人规则，全局 excludesFile 适合编辑器和系统产生的通用文件。git check-ignore -v 可以解释具体规则来源。",
+      "kind": "stack",
+      "items": [
+        ".gitignore",
+        ".git/info/exclude",
+        "global excludesFile"
+      ],
+      "points": [
+        "团队规则进入版本库",
+        "用 check-ignore 定位匹配规则"
+      ]
+    },
+    {
+      "kicker": "属性规则",
+      "title": "gitattributes 控制内容处理方式",
+      "text": "点 gitattributes 可以声明文本识别、换行规范、合并驱动和导出行为。它与 ignore 不同：ignore 决定未跟踪路径是否参与版本控制，attributes 决定已跟踪内容怎样规范化和处理。",
+      "kind": "compare",
+      "items": [
+        ".gitignore：是否跟踪",
+        ".gitattributes：如何处理"
+      ],
+      "points": [
+        "统一跨平台换行",
+        "规则变化要评估仓库影响"
+      ]
+    },
+    {
+      "kicker": "提交前检查",
+      "title": "状态、补丁、测试组成最小门禁",
+      "text": "稳定的提交前流程是先看 status，再看 diff --staged，运行与改动相关的测试，最后提交。提交之后再用 show 复核实际快照。这个闭环能在进入远程评审前消除大量低级错误。",
+      "kind": "cycle",
+      "items": [
+        "status",
+        "diff --staged",
+        "test",
+        "commit",
+        "show"
+      ],
+      "points": [
+        "检查实际快照",
+        "让错误停在本地"
+      ]
+    }
+  ]
+}

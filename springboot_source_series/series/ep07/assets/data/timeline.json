@@ -1,0 +1,899 @@
+{
+  "episode": {
+    "id": "ep07",
+    "number": 7,
+    "title": "BeanDefinition 加载入口",
+    "subtitle": "看懂主配置类如何在 Bean 创建前进入容器注册表",
+    "coverTitle": "Bean 还没创建，容器先登记了什么",
+    "coverSubtitle": "BeanDefinition 加载入口"
+  },
+  "sourceBaseline": {
+    "springBoot": "4.1.0",
+    "springFramework": "7.0.8",
+    "java": "25"
+  },
+  "scenes": [
+    {
+      "kicker": "对象尚未创建，信息先被登记",
+      "heading": "ApplicationContext 刚准备好，Spring 为什么不立刻 new 出所有 Bean",
+      "summary": "容器先保存创建对象所需的定义，等 refresh 推进到合适阶段再统一实例化",
+      "visual": {
+        "type": "layers",
+        "layers": [
+          [
+            "BeanDefinition",
+            "类型 · 作用域 · 懒加载 · 依赖等创建信息"
+          ],
+          [
+            "Bean instance",
+            "运行期真正存在的 UserService 等对象"
+          ]
+        ],
+        "active": 0
+      },
+      "text": "上一集创建好的 ApplicationContext，此时还只是一副等待填充的容器骨架。Spring 已经知道启动入口是 UserApplication。它没有马上 new 出 UserService、Controller 和其他业务对象，而是先登记一批 BeanDefinition。可以把 BeanDefinition 理解成对象的创建档案。里面记录类型、作用域、懒加载等信息。Bean 则是以后按这份档案创建出来的运行时对象。先登记定义、再统一创建对象，让 Spring 有机会在实例化之前检查并改写整张配置图。",
+      "index": 0,
+      "start": 0,
+      "end": 44.64,
+      "duration": 44.64
+    },
+    {
+      "kicker": "定义、注册表与实例",
+      "heading": "BeanDefinition 是创建档案，Registry 是目录，BeanFactory 才负责后续生产",
+      "summary": "三个角色分开以后，加载阶段与实例化阶段就不会再混为一谈",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "source",
+          "definition",
+          "registry",
+          "BeanFactory",
+          "Bean instance"
+        ],
+        "active": 2
+      },
+      "text": "先建立三个角色。BeanDefinition 保存怎样创建一个 Bean。BeanDefinitionRegistry 是定义注册表，负责按名称保存和查询这些档案。BeanFactory 在后面的 refresh 中读取定义，解决依赖并创建实例。比如主配置类被登记后，注册表里会出现一个名称和一份定义。但这不代表主配置对象已经存在。注册表像目录，BeanDefinition 像建造图纸，最终 Bean 才是按图纸建成的对象。这样就能分清 load 和实例化的边界。",
+      "index": 1,
+      "start": 44.86,
+      "end": 85.876,
+      "duration": 41.016
+    },
+    {
+      "kicker": "回到启动主链",
+      "heading": "prepareContext 收集 sources，load 把配置来源交给定义注册表",
+      "summary": "这一步发生在 refresh 之前，是空容器从有外壳到拥有初始定义的转折点",
+      "visual": {
+        "type": "code",
+        "title": "SpringApplication.prepareContext",
+        "lines": [
+          "Set<Object> sources = getAllSources();",
+          "load(context, sources.toArray());",
+          "listeners.contextLoaded(context);",
+          "refreshContext(context);"
+        ],
+        "active": 1
+      },
+      "text": "位置也要看清。prepareContext 先设置 Environment，执行 Initializer，并登记启动参数。普通 JVM 启动路径随后调用 getAllSources，收集主配置来源和额外来源。来源不能为空，接着进入 load。此时 refresh 还没有开始。load 的任务不是创建业务对象，而是把这些来源翻译成 BeanDefinition，放进当前上下文持有的注册表。等定义装载完成，监听器才收到 contextLoaded，主链再进入 refreshContext。",
+      "index": 2,
+      "start": 86.096,
+      "end": 126.632,
+      "duration": 40.536
+    },
+    {
+      "kicker": "先找到真正的注册表",
+      "heading": "SpringApplication.load 从 Context 取出 BeanDefinitionRegistry，再创建统一加载器",
+      "summary": "不同 ApplicationContext 外形各异，但加载过程最终都落到同一种定义注册能力",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "Context",
+          "BeanFactory",
+          "Registry",
+          "Loader",
+          "load sources"
+        ],
+        "active": 2
+      },
+      "text": "SpringApplication.load 首先要拿到 BeanDefinitionRegistry。如果 ApplicationContext 自己实现了这个接口，就直接使用。否则，对于 AbstractApplicationContext，它会取出内部 BeanFactory，并把它作为注册表。常见的 DefaultListableBeanFactory 同时具备这项能力。如果上下文无法提供注册表，启动会直接失败。找到统一接口以后，Boot 创建 BeanDefinitionLoader。所有 sources 都会交给它。这样，上层启动流程不必关心定义最终存在哪一种具体容器里。",
+      "index": 3,
+      "start": 126.852,
+      "end": 170.508,
+      "duration": 43.656
+    },
+    {
+      "kicker": "一个门面，多种来源",
+      "heading": "BeanDefinitionLoader 根据来源类型，分派给注解、扫描、XML 或 Groovy 读取器",
+      "summary": "主配置 Class 只是最常见入口，统一门面还兼容资源、包名和字符串来源",
+      "visual": {
+        "type": "modules",
+        "items": [
+          [
+            "Class",
+            "AnnotatedBeanDefinitionReader"
+          ],
+          [
+            "Package",
+            "ClassPathBeanDefinitionScanner"
+          ],
+          [
+            "Resource",
+            "XML / Groovy reader"
+          ],
+          [
+            "String",
+            "Class → Resource → Package"
+          ]
+        ],
+        "active": 0
+      },
+      "text": "BeanDefinitionLoader 是一个分派门面。来源是 Class，就交给 AnnotatedBeanDefinitionReader。来源是 Package，就让 ClassPathBeanDefinitionScanner 扫描包。来源是 Resource，可以按文件类型使用 XML 或 Groovy 读取器。字符串来源会先解析占位符，再依次尝试把它当成类名、资源位置或包名。Spring Boot 因而能用一条 load 主链容纳多种配置形式。常见应用传入的 primary source 是启动主类，所以接下来聚焦 Class 这条路径。",
+      "index": 4,
+      "start": 170.728,
+      "end": 211.84,
+      "duration": 41.112
+    },
+    {
+      "kicker": "主类走注解注册路径",
+      "heading": "UserApplication.class 被包装成 AnnotatedGenericBeanDefinition，而不是被实例化",
+      "summary": "读取器从 Class 提取注解元数据，形成一份可继续加工的定义",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "main class",
+          "reader.register",
+          "annotated definition",
+          "metadata checks",
+          "definition holder"
+        ],
+        "active": 2
+      },
+      "text": "对 UserApplication.class，加载器先判断它是否适合注册。然后调用注解定义读取器的 register 方法。读取器进入 doRegisterBean，创建 AnnotatedGenericBeanDefinition。这份定义保留了主类以及它的注解元数据。ConditionEvaluator 会判断条件是否要求跳过。随后解析作用域，生成 Bean 名称，并处理 Lazy、Primary 等通用注解。到这里仍然只有元数据和定义对象。构造方法没有被调用，UserApplication 实例也没有产生。",
+      "index": 5,
+      "start": 212.06,
+      "end": 254.54,
+      "duration": 42.48
+    },
+    {
+      "kicker": "定义怎样真正落表",
+      "heading": "BeanDefinitionReaderUtils 把名称与定义交给 Registry，DefaultListableBeanFactory 保存结果",
+      "summary": "注册阶段完成校验、重名策略与映射更新，不执行 Bean 的创建逻辑",
+      "visual": {
+        "type": "code",
+        "title": "definition registration",
+        "lines": [
+          "holder = new BeanDefinitionHolder(definition, beanName);",
+          "holder = applyScopedProxyMode(...);",
+          "BeanDefinitionReaderUtils.registerBeanDefinition(holder, registry);",
+          "beanDefinitionMap.put(beanName, definition);"
+        ],
+        "active": 2
+      },
+      "text": "读取器把 Bean 名称和定义组合成 BeanDefinitionHolder，需要时再应用作用域代理。BeanDefinitionReaderUtils 随后调用注册表的 registerBeanDefinition。以 DefaultListableBeanFactory 为例，它会校验定义，检查同名定义能否覆盖，再更新内部映射和名称列表。这里发生的是登记，不是生产。注册成功只说明容器可以按名称找到主配置类的创建档案。真正调用构造方法、填充属性和执行生命周期回调，都在后续阶段。",
+      "index": 6,
+      "start": 254.76,
+      "end": 295.464,
+      "duration": 40.704
+    },
+    {
+      "kicker": "读取器先登记基础设施",
+      "heading": "AnnotatedBeanDefinitionReader 创建时，已经预约了配置类解析与依赖注入处理器",
+      "summary": "基础设施 BeanDefinition 先进入注册表，等 refresh 时才被调用或实例化",
+      "visual": {
+        "type": "modules",
+        "items": [
+          [
+            "ConfigurationClassPostProcessor",
+            "稍后解析配置类"
+          ],
+          [
+            "AutowiredAnnotationBeanPostProcessor",
+            "稍后处理注入注解"
+          ],
+          [
+            "EventListenerMethodProcessor",
+            "稍后识别事件监听方法"
+          ],
+          [
+            "DefaultEventListenerFactory",
+            "提供监听器创建策略"
+          ]
+        ],
+        "active": 0
+      },
+      "text": "还有一个容易忽略的动作。注解定义读取器构造时，会调用注解配置工具注册处理器。它向注册表补充配置类处理器、自动注入处理器和事件方法处理器等基础设施定义。它们的完整类名显示在画面中。注意，这里只是把处理器的 BeanDefinition 先登记进去。配置类处理器要等 refresh 推进到后处理阶段才会工作。那时才会解析 SpringBootApplication 背后的配置类、组件扫描和导入。现在只是把解析器预约好。",
+      "index": 7,
+      "start": 295.684,
+      "end": 339.316,
+      "duration": 43.632
+    },
+    {
+      "kicker": "此刻到底有什么",
+      "heading": "load 结束后有主类和基础设施定义，但业务 Bean 与单例池仍未完整生成",
+      "summary": "区分 definitionNames 与 singletonNames，能准确判断容器当前走到哪一步",
+      "visual": {
+        "type": "evidence",
+        "items": [
+          [
+            "definition",
+            "userApplication"
+          ],
+          [
+            "definition",
+            "configurationClassPostProcessor"
+          ],
+          [
+            "definition",
+            "autowiredAnnotationBeanPostProcessor"
+          ],
+          [
+            "not yet",
+            "UserService / Controller instances"
+          ]
+        ]
+      },
+      "text": "所以 load 刚结束时，注册表里通常已经能看到 userApplication。配置类处理器、自动注入处理器等基础设施定义也已经出现。但主类上的组件扫描还没有展开，UserService 和 Controller 也不能因此被说成已经创建。Spring Boot 还会在 prepareContext 较早位置登记 springApplicationArguments。Banner 也可能作为早期单例加入。这和主配置类的 BeanDefinition 加载是两条不同动作。判断进度时，要分别观察定义名称和单例名称，不能只看一个 containsBean。",
+      "index": 8,
+      "start": 339.536,
+      "end": 384.08,
+      "duration": 44.544
+    },
+    {
+      "kicker": "用断点验证边界",
+      "heading": "在 refresh 前查看定义与单例，就能亲眼确认先登记、后解析、再实例化",
+      "summary": "下一步进入 refresh 十三步总览，把注册表里的档案逐渐变成可运行的容器",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "before load",
+            "空 Context",
+            "少量早期对象"
+          ],
+          [
+            "after load",
+            "主类定义",
+            "基础设施定义"
+          ],
+          [
+            "after refresh",
+            "配置已展开",
+            "单例已创建"
+          ]
+        ],
+        "active": 1
+      },
+      "text": "验证这条边界，可以在 SpringApplication.load 返回处打断点。查看 BeanDefinition 名称列表，会发现主配置类和基础设施定义已经出现。再看单例名称列表，会发现两份列表并不相等。继续执行 refresh，配置类解析、BeanPostProcessor 注册、单例创建才会依次发生。到这里，空容器已经拿到第一批创建档案，却还没有成为完整可用的应用。接下来进入 AbstractApplicationContext.refresh。我们用一张全局地图，看清容器启动的十三个关键步骤。",
+      "index": 9,
+      "start": 384.3,
+      "end": 429.444,
+      "duration": 45.144
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 7.776,
+      "text": "上一集创建好的 ApplicationContext，此时还只是一副等待填充的容器骨架。",
+      "lines": [
+        "上一集创建好的 ApplicationContext，",
+        "此时还只是一副等待填充的容器骨架。"
+      ]
+    },
+    {
+      "start": 7.776,
+      "end": 12.601,
+      "text": "Spring 已经知道启动入口是 UserApplication。",
+      "lines": [
+        "Spring 已经知道启动入口是 UserApplication。"
+      ]
+    },
+    {
+      "start": 12.601,
+      "end": 20.741,
+      "text": "它没有马上 new 出 UserService、Controller 和其他业务对象，而是先登记一批 BeanDefinition。",
+      "lines": [
+        "它没有马上 new 出 UserService、Controller",
+        "和其他业务对象，而是先登记一批 BeanDefinition。"
+      ]
+    },
+    {
+      "start": 20.741,
+      "end": 25.072,
+      "text": "可以把 BeanDefinition 理解成对象的创建档案。",
+      "lines": [
+        "可以把 BeanDefinition 理解成对象的创建档案。"
+      ]
+    },
+    {
+      "start": 25.072,
+      "end": 29.854,
+      "text": "里面记录类型、作用域、懒加载等信息。",
+      "lines": [
+        "里面记录类型、作用域、懒加载等信息。"
+      ]
+    },
+    {
+      "start": 29.854,
+      "end": 34.97,
+      "text": "Bean 则是以后按这份档案创建出来的运行时对象。",
+      "lines": [
+        "Bean 则是以后按这份档案创建出来的运行时对象。"
+      ]
+    },
+    {
+      "start": 34.97,
+      "end": 44.578,
+      "text": "先登记定义、再统一创建对象，让 Spring 有机会在实例化之前检查并改写整张配置图。",
+      "lines": [
+        "先登记定义、再统一创建对象，让 Spring",
+        "有机会在实例化之前检查并改写整张配置图。"
+      ]
+    },
+    {
+      "start": 44.91,
+      "end": 47.214,
+      "text": "先建立三个角色。",
+      "lines": [
+        "先建立三个角色。"
+      ]
+    },
+    {
+      "start": 47.214,
+      "end": 50.761,
+      "text": "BeanDefinition 保存怎样创建一个 Bean。",
+      "lines": [
+        "BeanDefinition 保存怎样创建一个 Bean。"
+      ]
+    },
+    {
+      "start": 50.761,
+      "end": 57.519,
+      "text": "BeanDefinitionRegistry 是定义注册表，负责按名称保存和查询这些档案。",
+      "lines": [
+        "BeanDefinitionRegistry 是定义注册表，",
+        "负责按名称保存和查询这些档案。"
+      ]
+    },
+    {
+      "start": 57.519,
+      "end": 63.871,
+      "text": "BeanFactory 在后面的 refresh 中读取定义，解决依赖并创建实例。",
+      "lines": [
+        "BeanFactory 在后面的 refresh 中读取定义，",
+        "解决依赖并创建实例。"
+      ]
+    },
+    {
+      "start": 63.871,
+      "end": 70.426,
+      "text": "比如主配置类被登记后，注册表里会出现一个名称和一份定义。",
+      "lines": [
+        "比如主配置类被登记后，注册表里会出现一个名称和一份定义。"
+      ]
+    },
+    {
+      "start": 70.426,
+      "end": 74.104,
+      "text": "但这不代表主配置对象已经存在。",
+      "lines": [
+        "但这不代表主配置对象已经存在。"
+      ]
+    },
+    {
+      "start": 74.104,
+      "end": 81.691,
+      "text": "注册表像目录，BeanDefinition 像建造图纸，最终 Bean 才是按图纸建成的对象。",
+      "lines": [
+        "注册表像目录，BeanDefinition 像建造图纸，最终 Bean",
+        "才是按图纸建成的对象。"
+      ]
+    },
+    {
+      "start": 81.691,
+      "end": 85.804,
+      "text": "这样就能分清 load 和实例化的边界。",
+      "lines": [
+        "这样就能分清 load 和实例化的边界。"
+      ]
+    },
+    {
+      "start": 86.146,
+      "end": 88.348,
+      "text": "位置也要看清。",
+      "lines": [
+        "位置也要看清。"
+      ]
+    },
+    {
+      "start": 88.348,
+      "end": 95.267,
+      "text": "prepareContext 先设置 Environment，执行 Initializer，并登记启动参数。",
+      "lines": [
+        "prepareContext 先设置 Environment，执行",
+        "Initializer，并登记启动参数。"
+      ]
+    },
+    {
+      "start": 95.267,
+      "end": 102.782,
+      "text": "普通 JVM 启动路径随后调用 getAllSources，收集主配置来源和额外来源。",
+      "lines": [
+        "普通 JVM 启动路径随后调用 getAllSources，",
+        "收集主配置来源和额外来源。"
+      ]
+    },
+    {
+      "start": 102.782,
+      "end": 106.066,
+      "text": "来源不能为空，接着进入 load。",
+      "lines": [
+        "来源不能为空，接着进入 load。"
+      ]
+    },
+    {
+      "start": 106.066,
+      "end": 109.119,
+      "text": "此时 refresh 还没有开始。",
+      "lines": [
+        "此时 refresh 还没有开始。"
+      ]
+    },
+    {
+      "start": 109.119,
+      "end": 118.45,
+      "text": "load 的任务不是创建业务对象，而是把这些来源翻译成 BeanDefinition，放进当前上下文持有的注册表。",
+      "lines": [
+        "load 的任务不是创建业务对象，而是把这些来源翻译成",
+        "BeanDefinition，放进当前上下文持有的注册表。"
+      ]
+    },
+    {
+      "start": 118.45,
+      "end": 126.575,
+      "text": "等定义装载完成，监听器才收到 contextLoaded，主链再进入 refreshContext。",
+      "lines": [
+        "等定义装载完成，监听器才收到 contextLoaded，主链再进入",
+        "refreshContext。"
+      ]
+    },
+    {
+      "start": 126.902,
+      "end": 131.852,
+      "text": "SpringApplication.load 首先要拿到 BeanDefinitionRegistry。",
+      "lines": [
+        "SpringApplication.load 首先要拿到",
+        "BeanDefinitionRegistry。"
+      ]
+    },
+    {
+      "start": 131.852,
+      "end": 137.462,
+      "text": "如果 ApplicationContext 自己实现了这个接口，就直接使用。",
+      "lines": [
+        "如果 ApplicationContext 自己实现了这",
+        "个接口，就直接使用。"
+      ]
+    },
+    {
+      "start": 137.462,
+      "end": 145.311,
+      "text": "否则，对于 AbstractApplicationContext，它会取出内部 BeanFactory，并把它作为注册表。",
+      "lines": [
+        "否则，对于 AbstractApplicationContext，",
+        "它会取出内部 BeanFactory，并把它作为注册表。"
+      ]
+    },
+    {
+      "start": 145.311,
+      "end": 150.427,
+      "text": "常见的 DefaultListableBeanFactory 同时具备这项能力。",
+      "lines": [
+        "常见的 DefaultListableBeanFactory",
+        "同时具备这项能力。"
+      ]
+    },
+    {
+      "start": 150.427,
+      "end": 155.442,
+      "text": "如果上下文无法提供注册表，启动会直接失败。",
+      "lines": [
+        "如果上下文无法提供注册表，启动会直接失败。"
+      ]
+    },
+    {
+      "start": 155.442,
+      "end": 160.107,
+      "text": "找到统一接口以后，Boot 创建 BeanDefinitionLoader。",
+      "lines": [
+        "找到统一接口以后，Boot 创建",
+        "BeanDefinitionLoader。"
+      ]
+    },
+    {
+      "start": 160.107,
+      "end": 163.058,
+      "text": "所有 sources 都会交给它。",
+      "lines": [
+        "所有 sources 都会交给它。"
+      ]
+    },
+    {
+      "start": 163.058,
+      "end": 170.456,
+      "text": "这样，上层启动流程不必关心定义最终存在哪一种具体容器里。",
+      "lines": [
+        "这样，上层启动流程不必关心定义最终存在哪一种具体容器里。"
+      ]
+    },
+    {
+      "start": 170.778,
+      "end": 174.361,
+      "text": "BeanDefinitionLoader 是一个分派门面。",
+      "lines": [
+        "BeanDefinitionLoader 是一个分派门面。"
+      ]
+    },
+    {
+      "start": 174.361,
+      "end": 179.041,
+      "text": "来源是 Class，就交给 AnnotatedBeanDefinitionReader。",
+      "lines": [
+        "来源是 Class，就交给",
+        "AnnotatedBeanDefinitionReader。"
+      ]
+    },
+    {
+      "start": 179.041,
+      "end": 184.027,
+      "text": "来源是 Package，就让 ClassPathBeanDefinitionScanner 扫描包。",
+      "lines": [
+        "来源是 Package，就让",
+        "ClassPathBeanDefinitionScanner 扫描包。"
+      ]
+    },
+    {
+      "start": 184.027,
+      "end": 190.146,
+      "text": "来源是 Resource，可以按文件类型使用 XML 或 Groovy 读取器。",
+      "lines": [
+        "来源是 Resource，可以按文件类型使用 XML 或",
+        "Groovy读取器。"
+      ]
+    },
+    {
+      "start": 190.146,
+      "end": 198.518,
+      "text": "字符串来源会先解析占位符，再依次尝试把它当成类名、资源位置或包名。",
+      "lines": [
+        "字符串来源会先解析占位符，再依次尝试把它当成类名、资源位置或包名。"
+      ]
+    },
+    {
+      "start": 198.518,
+      "end": 203.634,
+      "text": "Spring Boot 因而能用一条 load 主链容纳多种配置形式。",
+      "lines": [
+        "Spring Boot 因而能用一条 load 主链容纳多种配置形式。"
+      ]
+    },
+    {
+      "start": 203.634,
+      "end": 211.774,
+      "text": "常见应用传入的 primary source 是启动主类，所以接下来聚焦 Class 这条路径。",
+      "lines": [
+        "常见应用传入的 primary source 是启动主类，",
+        "所以接下来聚焦 Class 这条路径。"
+      ]
+    },
+    {
+      "start": 212.11,
+      "end": 217.917,
+      "text": "对 UserApplication.class，加载器先判断它是否适合注册。",
+      "lines": [
+        "对 UserApplication.class，",
+        "加载器先判断它是否适合注册。"
+      ]
+    },
+    {
+      "start": 217.917,
+      "end": 222.626,
+      "text": "然后调用注解定义读取器的 register 方法。",
+      "lines": [
+        "然后调用注解定义读取器的 register 方法。"
+      ]
+    },
+    {
+      "start": 222.626,
+      "end": 228.222,
+      "text": "读取器进入 doRegisterBean，创建 AnnotatedGenericBeanDefinition。",
+      "lines": [
+        "读取器进入 doRegisterBean，创建",
+        "AnnotatedGenericBeanDefinition。"
+      ]
+    },
+    {
+      "start": 228.222,
+      "end": 233.077,
+      "text": "这份定义保留了主类以及它的注解元数据。",
+      "lines": [
+        "这份定义保留了主类以及它的注解元数据。"
+      ]
+    },
+    {
+      "start": 233.077,
+      "end": 237.583,
+      "text": "ConditionEvaluator 会判断条件是否要求跳过。",
+      "lines": [
+        "ConditionEvaluator 会判断条件是否要求跳过。"
+      ]
+    },
+    {
+      "start": 237.583,
+      "end": 244.676,
+      "text": "随后解析作用域，生成 Bean 名称，并处理 Lazy、Primary 等通用注解。",
+      "lines": [
+        "随后解析作用域，生成 Bean 名称，并处理 Lazy、",
+        "Primary等通用注解。"
+      ]
+    },
+    {
+      "start": 244.676,
+      "end": 248.949,
+      "text": "到这里仍然只有元数据和定义对象。",
+      "lines": [
+        "到这里仍然只有元数据和定义对象。"
+      ]
+    },
+    {
+      "start": 248.949,
+      "end": 254.487,
+      "text": "构造方法没有被调用，UserApplication 实例也没有产生。",
+      "lines": [
+        "构造方法没有被调用，UserApplication 实例也没有产生。"
+      ]
+    },
+    {
+      "start": 254.81,
+      "end": 261.983,
+      "text": "读取器把 Bean 名称和定义组合成 BeanDefinitionHolder，需要时再应用作用域代理。",
+      "lines": [
+        "读取器把 Bean 名称和定义组合成",
+        "BeanDefinitionHolder，需要时再应用作用域代理。"
+      ]
+    },
+    {
+      "start": 261.983,
+      "end": 267.579,
+      "text": "BeanDefinitionReaderUtils 随后调用注册表的 registerBeanDefinition。",
+      "lines": [
+        "BeanDefinitionReaderUtils 随后调用注册表的",
+        "registerBeanDefinition。"
+      ]
+    },
+    {
+      "start": 267.579,
+      "end": 277.419,
+      "text": "以 DefaultListableBeanFactory 为例，它会校验定义，检查同名定义能否覆盖，再更新内部映射和名称列表。",
+      "lines": [
+        "以 DefaultListableBeanFactory 为例，",
+        "它会校验定义，检查同名定义能否覆盖，再更新内部映射和名称列表。"
+      ]
+    },
+    {
+      "start": 277.419,
+      "end": 280.733,
+      "text": "这里发生的是登记，不是生产。",
+      "lines": [
+        "这里发生的是登记，不是生产。"
+      ]
+    },
+    {
+      "start": 280.733,
+      "end": 287.187,
+      "text": "注册成功只说明容器可以按名称找到主配置类的创建档案。",
+      "lines": [
+        "注册成功只说明容器可以按名称找到主配置类的创建档案。"
+      ]
+    },
+    {
+      "start": 287.187,
+      "end": 295.414,
+      "text": "真正调用构造方法、填充属性和执行生命周期回调，都在后续阶段。",
+      "lines": [
+        "真正调用构造方法、填充属性和执行生命周期回调，都在后续阶段。"
+      ]
+    },
+    {
+      "start": 295.734,
+      "end": 298.605,
+      "text": "还有一个容易忽略的动作。",
+      "lines": [
+        "还有一个容易忽略的动作。"
+      ]
+    },
+    {
+      "start": 298.605,
+      "end": 305.146,
+      "text": "注解定义读取器构造时，会调用注解配置工具注册处理器。",
+      "lines": [
+        "注解定义读取器构造时，会调用注解配置工具注册处理器。"
+      ]
+    },
+    {
+      "start": 305.146,
+      "end": 313.838,
+      "text": "它向注册表补充配置类处理器、自动注入处理器和事件方法处理器等基础设施定义。",
+      "lines": [
+        "它向注册表补充配置类处理器、自动注入处理器和事件方法处理",
+        "器等基础设施定义。"
+      ]
+    },
+    {
+      "start": 313.838,
+      "end": 317.559,
+      "text": "它们的完整类名显示在画面中。",
+      "lines": [
+        "它们的完整类名显示在画面中。"
+      ]
+    },
+    {
+      "start": 317.559,
+      "end": 323.024,
+      "text": "注意，这里只是把处理器的 BeanDefinition 先登记进去。",
+      "lines": [
+        "注意，这里只是把处理器的 BeanDefinition 先登记进去。"
+      ]
+    },
+    {
+      "start": 323.024,
+      "end": 328.997,
+      "text": "配置类处理器要等 refresh 推进到后处理阶段才会工作。",
+      "lines": [
+        "配置类处理器要等 refresh 推进到后处理阶段才会工作。"
+      ]
+    },
+    {
+      "start": 328.997,
+      "end": 335.756,
+      "text": "那时才会解析 SpringBootApplication 背后的配置类、组件扫描和导入。",
+      "lines": [
+        "那时才会解析 SpringBootApplication 背后的配置",
+        "类、组件扫描和导入。"
+      ]
+    },
+    {
+      "start": 335.756,
+      "end": 339.259,
+      "text": "现在只是把解析器预约好。",
+      "lines": [
+        "现在只是把解析器预约好。"
+      ]
+    },
+    {
+      "start": 339.586,
+      "end": 345.771,
+      "text": "所以 load 刚结束时，注册表里通常已经能看到 userApplication。",
+      "lines": [
+        "所以 load 刚结束时，注册表里通常已经能看到",
+        "userApplication。"
+      ]
+    },
+    {
+      "start": 345.771,
+      "end": 352.094,
+      "text": "配置类处理器、自动注入处理器等基础设施定义也已经出现。",
+      "lines": [
+        "配置类处理器、自动注入处理器等基础设施定义也已经出现。"
+      ]
+    },
+    {
+      "start": 352.094,
+      "end": 360.567,
+      "text": "但主类上的组件扫描还没有展开，UserService 和 Controller 也不能因此被说成已经创建。",
+      "lines": [
+        "但主类上的组件扫描还没有展开，UserService 和",
+        "Controller 也不能因此被说成已经创建。"
+      ]
+    },
+    {
+      "start": 360.567,
+      "end": 367.065,
+      "text": "Spring Boot 还会在 prepareContext 较早位置登记 springApplicationArguments。",
+      "lines": [
+        "Spring Boot 还会在 prepareContext",
+        "较早位置登记 springApplicationArguments。"
+      ]
+    },
+    {
+      "start": 367.065,
+      "end": 370.64,
+      "text": "Banner 也可能作为早期单例加入。",
+      "lines": [
+        "Banner 也可能作为早期单例加入。"
+      ]
+    },
+    {
+      "start": 370.64,
+      "end": 375.931,
+      "text": "这和主配置类的 BeanDefinition 加载是两条不同动作。",
+      "lines": [
+        "这和主配置类的 BeanDefinition 加载是两条不同动作。"
+      ]
+    },
+    {
+      "start": 375.931,
+      "end": 384.012,
+      "text": "判断进度时，要分别观察定义名称和单例名称，不能只看一个 containsBean。",
+      "lines": [
+        "判断进度时，要分别观察定义名称和单例名称，不能只看一个",
+        "containsBean。"
+      ]
+    },
+    {
+      "start": 384.35,
+      "end": 390.055,
+      "text": "验证这条边界，可以在 SpringApplication.load 返回处打断点。",
+      "lines": [
+        "验证这条边界，可以在",
+        "SpringApplication.load返回处打断点。"
+      ]
+    },
+    {
+      "start": 390.055,
+      "end": 397.265,
+      "text": "查看 BeanDefinition 名称列表，会发现主配置类和基础设施定义已经出现。",
+      "lines": [
+        "查看 BeanDefinition 名称列表，",
+        "会发现主配置类和基础设施定义已经出现。"
+      ]
+    },
+    {
+      "start": 397.265,
+      "end": 402.948,
+      "text": "再看单例名称列表，会发现两份列表并不相等。",
+      "lines": [
+        "再看单例名称列表，会发现两份列表并不相等。"
+      ]
+    },
+    {
+      "start": 402.948,
+      "end": 410.956,
+      "text": "继续执行 refresh，配置类解析、BeanPostProcessor 注册、单例创建才会依次发生。",
+      "lines": [
+        "继续执行 refresh，配置类解析、",
+        "BeanPostProcessor 注册、单例创建才会依次发生。"
+      ]
+    },
+    {
+      "start": 410.956,
+      "end": 418.791,
+      "text": "到这里，空容器已经拿到第一批创建档案，却还没有成为完整可用的应用。",
+      "lines": [
+        "到这里，空容器已经拿到第一批创建档案，却还没有成为完整可用的应用。"
+      ]
+    },
+    {
+      "start": 418.791,
+      "end": 423.166,
+      "text": "接下来进入 AbstractApplicationContext.refresh。",
+      "lines": [
+        "接下来进入",
+        "AbstractApplicationContext.refresh。"
+      ]
+    },
+    {
+      "start": 423.166,
+      "end": 429.372,
+      "text": "我们用一张全局地图，看清容器启动的十三个关键步骤。",
+      "lines": [
+        "我们用一张全局地图，看清容器启动的十三个关键步骤。"
+      ]
+    }
+  ],
+  "duration": 431.344,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

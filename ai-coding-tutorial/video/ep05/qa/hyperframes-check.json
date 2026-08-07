@@ -1,0 +1,800 @@
+{
+  "ok": true,
+  "strict": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 681 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/niu/project/AI/技术科普/ai-coding-tutorial/video/ep05/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 9,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 270.4,
+        "selector": "div.register.register-left",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 338.39,
+          "top": 22.66,
+          "right": 617.3,
+          "bottom": 43.71,
+          "width": 278.91,
+          "height": 21.05
+        },
+        "containerSelector": "div.register.register-left",
+        "text": "MCP / TOOL ENGINEERING 05",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 338.39,
+          "y": 22.66,
+          "width": 278.91,
+          "height": 21.05
+        },
+        "firstSeen": 270.4,
+        "lastSeen": 270.4,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 270.4,
+        "selector": "div.register.register-right",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1473,
+          "top": 22.66,
+          "right": 1852.31,
+          "bottom": 43.71,
+          "width": 379.31,
+          "height": 21.05
+        },
+        "containerSelector": "div.register.register-right",
+        "text": "CONTROLLED CAPABILITY · 2026-07-20",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1473,
+          "y": 22.66,
+          "width": 379.31,
+          "height": 21.05
+        },
+        "firstSeen": 270.4,
+        "lastSeen": 270.4,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 270.4,
+        "selector": "div.brand.anim > div:nth-of-type(1) > b:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 56.63,
+          "top": 57.75,
+          "right": 258.85,
+          "bottom": 112.89,
+          "width": 202.23,
+          "height": 55.14
+        },
+        "containerSelector": "div.brand.anim > div:nth-of-type(1) > b:nth-of-type(1)",
+        "text": "AI 编程 / MCP 工具工程",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 56.63,
+          "y": 57.75,
+          "width": 202.23,
+          "height": 55.14
+        },
+        "firstSeen": 270.4,
+        "lastSeen": 270.4,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 270.4,
+        "selector": "div.brand.anim > div:nth-of-type(1) > small:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 56.63,
+          "top": 126.93,
+          "right": 261.16,
+          "bottom": 163.02,
+          "width": 204.53,
+          "height": 36.09
+        },
+        "containerSelector": "div.brand.anim > div:nth-of-type(1) > small:nth-of-type(1)",
+        "text": "HOST · CLIENT · SERVER · SYSTEM",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 56.63,
+          "y": 126.93,
+          "width": 204.53,
+          "height": 36.09
+        },
+        "firstSeen": 270.4,
+        "lastSeen": 270.4,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 270.4,
+        "selector": "div.scene-count.anim > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 101.6,
+          "top": 999.19,
+          "right": 146.23,
+          "bottom": 1020.25,
+          "width": 44.63,
+          "height": 21.05
+        },
+        "containerSelector": "div.scene-count.anim > span:nth-of-type(1)",
+        "text": "/ 19",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 101.6,
+          "y": 999.19,
+          "width": 44.63,
+          "height": 21.05
+        },
+        "firstSeen": 270.4,
+        "lastSeen": 270.4,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 270.4,
+        "selector": "div.kicker",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 368.47,
+          "top": 65.77,
+          "right": 456.69,
+          "bottom": 87.83,
+          "width": 88.23,
+          "height": 22.06
+        },
+        "containerSelector": "div.kicker",
+        "text": "结果契约",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 368.47,
+          "y": 65.77,
+          "width": 88.23,
+          "height": 22.06
+        },
+        "firstSeen": 270.4,
+        "lastSeen": 270.4,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 270.4,
+        "selector": "header.scene-header.anim > h2:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 368.47,
+          "top": 110.89,
+          "right": 1571.59,
+          "bottom": 161.02,
+          "width": 1203.12,
+          "height": 50.13
+        },
+        "containerSelector": "header.scene-header.anim > h2:nth-of-type(1)",
+        "text": "结构化结果要区分状态、摘要、标识、重试与敏感字段",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 368.47,
+          "y": 110.89,
+          "width": 1203.12,
+          "height": 50.13
+        },
+        "firstSeen": 270.4,
+        "lastSeen": 270.4,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 270.4,
+        "selector": "div.anim",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 421.6,
+          "top": 891.91,
+          "right": 730.17,
+          "bottom": 912.97,
+          "width": 308.57,
+          "height": 21.05
+        },
+        "containerSelector": "div.anim",
+        "text": "只返回发生错误会逼 Agent 猜测",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 421.6,
+          "y": 891.91,
+          "width": 308.57,
+          "height": 21.05
+        },
+        "firstSeen": 270.4,
+        "lastSeen": 270.4,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 270.4,
+        "selector": "div.anim",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1172.55,
+          "top": 891.91,
+          "right": 1507.56,
+          "bottom": 912.97,
+          "width": 335.01,
+          "height": 21.05
+        },
+        "containerSelector": "div.anim",
+        "text": "完整堆栈和 Secret 又会污染上下文",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1172.55,
+          "y": 891.91,
+          "width": 335.01,
+          "height": 21.05
+        },
+        "firstSeen": 270.4,
+        "lastSeen": 270.4,
+        "occurrences": 1
+      }
+    ],
+    "duration": 973.44,
+    "samples": [
+      54.08,
+      162.24,
+      270.4,
+      378.56,
+      486.72,
+      594.88,
+      703.04,
+      811.2,
+      919.36
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 9,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 20,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.36:1; WCAG AA requires 4.5:1.",
+        "text": "02",
+        "fg": "rgb(127,162,162)",
+        "bg": "rgb(47,56,54)",
+        "ratio": 4.36,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(131,165,165)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > aside > ol > li:nth-of-type(2) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 47.63402557373047,
+          "y": 333.4643859863281,
+          "width": 21.08592987060547,
+          "height": 20.052001953125
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.46:1; WCAG AA requires 4.5:1.",
+        "text": "TOOL-RESULT.JSON",
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(130,140,139)",
+        "ratio": 3.46,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(35,35,35)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > main > div:nth-of-type(1) > div > div:nth-of-type(1) > b",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 438.64801025390625,
+          "y": 267.29278564453125,
+          "width": 168.5777587890625,
+          "height": 20.052001953125
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.9:1; WCAG AA requires 4.5:1.",
+        "text": "JAVA / REAL DIFF",
+        "fg": "rgb(158,200,196)",
+        "bg": "rgb(130,140,139)",
+        "ratio": 1.9,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(29,37,36)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > main > div:nth-of-type(1) > div > div:nth-of-type(1) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.55419921875,
+          "y": 267.29278564453125,
+          "width": 168.5777587890625,
+          "height": 20.052001953125
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.88:1; WCAG AA requires 4.5:1.",
+        "text": "01",
+        "fg": "rgb(172,197,194)",
+        "bg": "rgb(141,139,125)",
+        "ratio": 1.88,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(32,37,37)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > main > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(1) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 460.7052001953125,
+          "y": 344.9942932128906,
+          "width": 54.140380859375,
+          "height": 18.046783447265625
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.68:1; WCAG AA requires 4.5:1.",
+        "text": "status: CONFLICT",
+        "fg": "rgb(217,229,225)",
+        "bg": "rgb(141,138,124)",
+        "ratio": 2.68,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(34,36,35)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > main > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(1) > code",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 514.8455810546875,
+          "y": 339.73065185546875,
+          "width": 1249.2396240234375,
+          "height": 28.5740966796875
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.88:1; WCAG AA requires 4.5:1.",
+        "text": "02",
+        "fg": "rgb(172,197,194)",
+        "bg": "rgb(141,139,125)",
+        "ratio": 1.88,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(32,37,37)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > main > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(2) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 460.7052001953125,
+          "y": 391.1138916015625,
+          "width": 54.140380859375,
+          "height": 18.046783447265625
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.65:1; WCAG AA requires 4.5:1.",
+        "text": "retryable: false",
+        "fg": "rgb(217,229,225)",
+        "bg": "rgb(141,139,125)",
+        "ratio": 2.65,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(34,36,35)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > main > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(2) > code",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 514.8455810546875,
+          "y": 385.8502502441406,
+          "width": 1249.2396240234375,
+          "height": 28.5740966796875
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.88:1; WCAG AA requires 4.5:1.",
+        "text": "03",
+        "fg": "rgb(172,197,194)",
+        "bg": "rgb(141,139,125)",
+        "ratio": 1.88,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(32,37,37)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > main > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(3) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 460.7052001953125,
+          "y": 437.2334899902344,
+          "width": 54.140380859375,
+          "height": 18.046783447265625
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.88:1; WCAG AA requires 4.5:1.",
+        "text": "resourceId: order-7f3a",
+        "fg": "rgb(217,229,225)",
+        "bg": "rgb(133,133,122)",
+        "ratio": 2.88,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(27,29,28)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > main > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(3) > code",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 514.8455810546875,
+          "y": 431.9698486328125,
+          "width": 1249.2396240234375,
+          "height": 28.5740966796875
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.88:1; WCAG AA requires 4.5:1.",
+        "text": "04",
+        "fg": "rgb(172,197,194)",
+        "bg": "rgb(141,139,125)",
+        "ratio": 1.88,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(32,37,37)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > main > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(4) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 460.7052001953125,
+          "y": 483.35308837890625,
+          "width": 54.140380859375,
+          "height": 18.046783447265625
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.71:1; WCAG AA requires 4.5:1.",
+        "text": "summary: paid order cannot be cancelled",
+        "fg": "rgb(217,229,225)",
+        "bg": "rgb(141,137,124)",
+        "ratio": 2.71,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(33,35,34)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > main > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(4) > code",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 514.8455810546875,
+          "y": 478.0894470214844,
+          "width": 1249.2396240234375,
+          "height": 28.5740966796875
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.88:1; WCAG AA requires 4.5:1.",
+        "text": "05",
+        "fg": "rgb(172,197,194)",
+        "bg": "rgb(141,139,125)",
+        "ratio": 1.88,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(32,37,37)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > main > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(5) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 460.7052001953125,
+          "y": 529.47265625,
+          "width": 54.140380859375,
+          "height": 18.04681396484375
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.65:1; WCAG AA requires 4.5:1.",
+        "text": "currentState: PAID",
+        "fg": "rgb(217,229,225)",
+        "bg": "rgb(141,139,125)",
+        "ratio": 2.65,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(34,36,35)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > main > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(5) > code",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 514.8455810546875,
+          "y": 524.2090454101562,
+          "width": 1249.2396240234375,
+          "height": 28.5740966796875
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.88:1; WCAG AA requires 4.5:1.",
+        "text": "06",
+        "fg": "rgb(172,197,194)",
+        "bg": "rgb(141,139,125)",
+        "ratio": 1.88,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(32,37,37)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > main > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(6) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 460.7052001953125,
+          "y": 575.59228515625,
+          "width": 54.140380859375,
+          "height": 18.04681396484375
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.72:1; WCAG AA requires 4.5:1.",
+        "text": "nextAction: request refund workflow decision",
+        "fg": "rgb(217,229,225)",
+        "bg": "rgb(140,137,123)",
+        "ratio": 2.72,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(33,35,34)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > main > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(6) > code",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 514.8455810546875,
+          "y": 570.32861328125,
+          "width": 1249.2396240234375,
+          "height": 28.5740966796875
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.88:1; WCAG AA requires 4.5:1.",
+        "text": "07",
+        "fg": "rgb(172,197,194)",
+        "bg": "rgb(141,139,125)",
+        "ratio": 1.88,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(32,37,37)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > main > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(7) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 460.7052001953125,
+          "y": 621.7118530273438,
+          "width": 54.140380859375,
+          "height": 18.04681396484375
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.79:1; WCAG AA requires 4.5:1.",
+        "text": "sensitiveFields: omitted",
+        "fg": "rgb(217,229,225)",
+        "bg": "rgb(138,135,122)",
+        "ratio": 2.79,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(31,32,32)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > main > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(7) > code",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 514.8455810546875,
+          "y": 616.4482421875,
+          "width": 1249.2396240234375,
+          "height": 28.5740966796875
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.88:1; WCAG AA requires 4.5:1.",
+        "text": "08",
+        "fg": "rgb(172,197,194)",
+        "bg": "rgb(141,139,125)",
+        "ratio": 1.88,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(32,37,37)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > main > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(8) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 460.7052001953125,
+          "y": 667.8314819335938,
+          "width": 54.140380859375,
+          "height": 18.04681396484375
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.65:1; WCAG AA requires 4.5:1.",
+        "text": "auditId: call-20260720-0042",
+        "fg": "rgb(217,229,225)",
+        "bg": "rgb(142,139,125)",
+        "ratio": 2.65,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(35,37,36)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > main > div:nth-of-type(1) > div > div:nth-of-type(2) > div:nth-of-type(8) > code",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 514.8455810546875,
+          "y": 662.5678100585938,
+          "width": 1249.2396240234375,
+          "height": 28.5740966796875
+        },
+        "time": 270.4
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.48:1; WCAG AA requires 4.5:1.",
+        "text": "01",
+        "fg": "rgb(127,162,162)",
+        "bg": "rgb(39,55,59)",
+        "ratio": 4.48,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(128,163,163)",
+        "large": false,
+        "selector": "div > section:nth-of-type(6) > aside > ol > li:nth-of-type(1) > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 71.38499450683594,
+          "y": 258.76800537109375,
+          "width": 20.537017822265625,
+          "height": 19.529998779296875
+        },
+        "time": 270.4
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      54.08,
+      270.4,
+      486.72,
+      703.04,
+      919.36
+    ],
+    "checked": 174,
+    "passed": 154
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "_meta": {
+    "version": "0.7.54",
+    "latestVersion": "0.7.64",
+    "updateAvailable": true
+  }
+}

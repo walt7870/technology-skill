@@ -1,0 +1,4 @@
+伪异步排查要把 loop lag、慢回调和 py-spy 放在一起看。
+开启 asyncio debug，记录 slow callback，先确认事件循环什么时候被拖住。
+再用 py-spy 看 Python 栈，判断是 requests、文件 I/O、CPU 计算，还是某个同步库在占住 loop。
+如果 timeout 和 qsize 也在涨，说明阻塞已经传导到上下游。

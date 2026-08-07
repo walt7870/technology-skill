@@ -1,0 +1,1 @@
+这时再看 Spring Boot 和 Spring Framework 的分工。Spring Boot 负责组织启动过程。它决定先做什么，选择适合当前应用的默认实现，并把各个阶段串起来。Spring Framework 提供底层容器机制。它登记对象说明书、创建 Bean、连接依赖、管理生命周期，并支持请求分派。Boot 没有替代 Framework。它更像启动总调度，让 Framework 的能力按照一个可直接运行的顺序协同工作。

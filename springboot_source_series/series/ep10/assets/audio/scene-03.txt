@@ -1,0 +1,1 @@
+PostProcessorRegistrationDelegate 没有把所有处理器一次取出再统一排序。它先执行 PriorityOrdered，再执行 Ordered，最后处理没有顺序接口的注册表处理器。普通组使用循环。某个处理器如果又登记了新的 RegistryPostProcessor，下一轮就把新成员找出来并执行。循环直到不再出现新处理器。查询类型时 allowEagerInit 为 false，避免为了识别处理器而初始化普通 FactoryBean。源码中的多轮扫描是执行契约，不是可以随意合并的重复代码。

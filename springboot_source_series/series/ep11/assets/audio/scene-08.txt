@@ -1,0 +1,1 @@
+ConfigurationClass 是这个阶段的中间模型。它保存配置类来源、Bean 方法、导入资源、Registrar、导入者以及已知父类等信息。Reader 之后会依靠这些数据生成或补充 BeanDefinition。Parser 还使用 ImportStack 记录当前导入链。如果 A 导入 B，B 又沿同一链导回 A，循环会被检测并报告，而不是让递归无限继续。解析结束后还会 validate，在写回注册表前阻止不符合配置规则的模型。

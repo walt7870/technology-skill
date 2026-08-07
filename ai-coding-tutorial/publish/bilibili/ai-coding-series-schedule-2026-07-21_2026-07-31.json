@@ -1,0 +1,81 @@
+{
+  "name": "AI 编程深度系列",
+  "timezone": "Asia/Shanghai",
+  "generated_at": "2026-07-20",
+  "local_only": true,
+  "scheduling_policy": "每天 1 集；在 08:00–23:00 内随机选时，并避开账号已有 09:00、19:00 档至少 4 小时",
+  "upload_policy": "本地串行上传；每次提交成功后暂停 120000 ms；失败即停止，不自动重试",
+  "partition": {
+    "tid": 231,
+    "intended_name": "计算机技术",
+    "verify_before_submit": true
+  },
+  "slots": [
+    {
+      "episode": "ep01",
+      "planned_at": "2026-07-21 14:17:00",
+      "title": "AI 编程实战：让 Codex 从需求走到可验证交付",
+      "config": "publish/bilibili/posts/ep01.json"
+    },
+    {
+      "episode": "ep02",
+      "planned_at": "2026-07-22 13:42:00",
+      "title": "Coding Agent 到底怎样工作：模型、工具与验证闭环",
+      "config": "publish/bilibili/posts/ep02.json"
+    },
+    {
+      "episode": "ep03",
+      "planned_at": "2026-07-23 14:53:00",
+      "title": "Context Engineering 实战：让 Agent 读到正确的信息",
+      "config": "publish/bilibili/posts/ep03.json"
+    },
+    {
+      "episode": "ep04",
+      "planned_at": "2026-07-24 13:18:00",
+      "title": "Vibe、Agentic 与 Spec-Driven：AI 编程到底该用哪种方法",
+      "config": "publish/bilibili/posts/ep04.json"
+    },
+    {
+      "episode": "ep05",
+      "planned_at": "2026-07-25 14:36:00",
+      "title": "MCP 与工具工程：给 Agent 能力，也要给它边界",
+      "config": "publish/bilibili/posts/ep05.json"
+    },
+    {
+      "episode": "ep06",
+      "planned_at": "2026-07-26 13:57:00",
+      "title": "AI 编程进入 Agent 时代：从代码建议到可验证交付",
+      "config": "publish/bilibili/posts/ep06.json"
+    },
+    {
+      "episode": "ep07",
+      "planned_at": "2026-07-27 14:09:00",
+      "title": "2026 AI 编程工具生态：不要找最强，先找最合适",
+      "config": "publish/bilibili/posts/ep07.json"
+    },
+    {
+      "episode": "ep08",
+      "planned_at": "2026-07-28 13:31:00",
+      "title": "Agent 可执行的任务契约：把需求写成可验证交付",
+      "config": "publish/bilibili/posts/ep08.json"
+    },
+    {
+      "episode": "ep09",
+      "planned_at": "2026-07-29 14:48:00",
+      "title": "Cloud Agent、Worktree 与多 Agent：并行不是复制任务",
+      "config": "publish/bilibili/posts/ep09.json"
+    },
+    {
+      "episode": "ep10",
+      "planned_at": "2026-07-30 13:12:00",
+      "title": "AI 编程安全与团队治理：从 Prompt 到真实副作用",
+      "config": "publish/bilibili/posts/ep10.json"
+    },
+    {
+      "episode": "ep11",
+      "planned_at": "2026-07-31 14:24:00",
+      "title": "AI 编程到底有没有提效：从研究数字到团队净收益",
+      "config": "publish/bilibili/posts/ep11.json"
+    }
+  ]
+}

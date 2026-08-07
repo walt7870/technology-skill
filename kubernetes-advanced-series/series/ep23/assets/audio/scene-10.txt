@@ -1,0 +1,1 @@
+最后用“用共同资源属性串起证据链”形成生产判断。排障用 cluster、namespace、workload、pod、node、service 与 trace_id 串联告警、状态、日志和 Trace。 适用条件是问题规模和团队能力确实需要这套机制；不适用条件是复杂度大于收益，或关键依赖没有高可用与回退方案。源码阅读只定位到 metrics/resource APIs、kube-state-metrics、OTel Collector deployment patterns，函数级调用链留给后续源码系列。 验证这一段时，还要记录本层输入、输出和等待时间，避免只凭最终结果判断。

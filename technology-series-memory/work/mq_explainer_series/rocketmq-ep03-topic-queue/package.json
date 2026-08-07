@@ -1,0 +1,9 @@
+{
+  "name": "rocketmq-ep03-topic-queue",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "npx --yes hyperframes@0.6.119 lint && npx --yes hyperframes@0.6.119 validate && npx --yes hyperframes@0.6.119 inspect --samples 12",
+    "render": "npx --yes hyperframes@0.6.119 render"
+  }
+}

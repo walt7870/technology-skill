@@ -1,0 +1,1 @@
+先看完整流程。Spring Boot 的组合注解启用 EnableAutoConfiguration。它通过 Import 接入 AutoConfigurationImportSelector。因为这个 Selector 是延迟导入选择器，所以首批配置解析完后才集中处理。Selector 从各个依赖包读取 imports 资源，得到候选类名。随后依次去重、处理排除项、执行快速预筛，并发布导入事件。延迟导入组再合并结果、排序，最后把类名送回 Spring Framework 的配置解析链。

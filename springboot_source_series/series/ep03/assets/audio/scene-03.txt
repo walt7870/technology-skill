@@ -1,0 +1,1 @@
+run 方法拿到的不是单个监听器，而是 SpringApplicationRunListeners 集合。每个启动阶段，最终都会进入 doWithListeners。它会按顺序调用每个启动监听器。同时，ApplicationStartup 会记录对应的启动步骤。这样，扩展通知和启动耗时观测共用同一组阶段边界。某个阶段为什么慢，也就可以落到具体的 startup step，而不只是看到总启动时间。

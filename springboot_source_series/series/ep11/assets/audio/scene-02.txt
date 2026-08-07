@@ -1,0 +1,1 @@
+processConfigurationClass 先调用条件评估器。如果候选在 PARSE_CONFIGURATION 阶段应该跳过，就不再向下展开。如果同一配置类之前已被扫描或导入发现，Parser 会根据新的发现方式决定是合并来源、替换模型，还是直接返回。它然后将类转成 SourceClass。源码优先使用元数据读取，尽量避免为了看注解就提前加载类。doProcessConfigurationClass 返回父类时，外层循环继续用同一流程解析。

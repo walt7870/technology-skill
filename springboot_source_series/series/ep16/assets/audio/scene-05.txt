@@ -1,0 +1,1 @@
+initializeBean 先调用 Aware 方法。随后，只要定义不是 synthetic，就进入 postProcessBeforeInitialization。此时属性已经填好，对象可以使用依赖。InitializingBean 和自定义 init 还没有执行。生命周期注解处理器会提前缓存相关元数据。对应源码类是 InitDestroy 注解处理器。它在初始化前回调中执行检测到的初始化方法。常见的 PostConstruct 就沿着这类机制进入生命周期。可见，初始化前增强不等于创建代理。它也可以完成一次有明确时序的普通回调。

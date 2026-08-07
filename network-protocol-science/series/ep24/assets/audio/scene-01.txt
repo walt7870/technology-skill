@@ -1,0 +1,1 @@
+浏览器常在 TLS ClientHello 中通过 ALPN 提议 h2。握手后客户端发送连接前言，双方交换 SETTINGS。设置可以声明最大并发流、初始窗口、帧大小和 Header 表参数。SETTINGS 作用于整个连接，不应与某个具体请求混淆。

@@ -1,0 +1,3 @@
+MockMvc 通过之后，我们把应用真实启动在本地一八零八一端口，用网络请求走完整路径。创建订单实际返回二零一，Location 指向新 UUID，状态是 CREATED。第一次调用 cancel 返回二百和 CANCELLED；对同一地址再次调用，仍然返回二百和 CANCELLED；对随机不存在 UUID 请求，返回四百零四和稳定代码 ORDER NOT FOUND。完成后进程被正常停止。
+
+这比 MockMvc 多证明了一层：应用能够启动，真实网络栈、路由、序列化和内存 Repository 组合成立。它仍然不是部署验证，没有 TLS、网关、认证、数据库和并发流量。因为公开 API 没有把订单变成 PAID 的入口，PAID 拒绝由 Domain 和 Service 测试覆盖，但没有真实 PAID HTTP 端到端观察。把这项差异写出来，不是在削弱演示，而是在保持证据与声明一致。

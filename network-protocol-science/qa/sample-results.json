@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ep01",
+    "file": "/Users/niu/project/AI/技术科普/network-protocol-science/series/ep01/output/network-protocol-ep01-full-request-path.mp4",
+    "duration": 327.786667,
+    "timelineDuration": 327.756,
+    "size": 24225246,
+    "bitrate": 591244,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "sampleRate": "48000",
+    "channels": 2,
+    "scenes": 10,
+    "captions": 61,
+    "maxCaption": 37,
+    "cueCrossings": 0,
+    "black": 0,
+    "silence": 0,
+    "sha256": "f8437ff33a0c4a8dd5adfbfc4fc0e148f5b896ef32b4c8ec353d22f98cd5dded"
+  },
+  {
+    "id": "ep13",
+    "file": "/Users/niu/project/AI/技术科普/network-protocol-science/series/ep13/output/network-protocol-ep13-tcp-three-way-handshake.mp4",
+    "duration": 317.333333,
+    "timelineDuration": 317.292,
+    "size": 23989914,
+    "bitrate": 604787,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "sampleRate": "48000",
+    "channels": 2,
+    "scenes": 10,
+    "captions": 57,
+    "maxCaption": 38,
+    "cueCrossings": 0,
+    "black": 0,
+    "silence": 0,
+    "sha256": "43695f5f85adc0c6ee51665531cd50f76226c1276ecb915244a6b35a8ef5bcd6"
+  }
+]

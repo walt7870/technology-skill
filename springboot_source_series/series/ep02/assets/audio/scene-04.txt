@@ -1,0 +1,1 @@
+环境准备完成后，run 打印 Banner，再通过 ApplicationContextFactory 创建上下文。Servlet Web 应用需要能启动 Servlet WebServer 的上下文。Reactive 应用使用另一套实现，非 Web 程序则不需要服务器容器。上下文创建后，ApplicationStartup 也会被设置进去，为 refresh 阶段记录启动步骤。

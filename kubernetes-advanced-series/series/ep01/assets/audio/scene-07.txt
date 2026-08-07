@@ -1,0 +1,1 @@
+同一个对象往往不只有一个写入者。用户修改 Deployment 的镜像，HPA 修改 scale 子资源的副本数，Deployment 控制器更新 Status，准入插件还可能补默认字段。Kubernetes 用 resourceVersion 提供乐观并发：客户端基于旧版本执行 Update，会收到四零九冲突，必须重新读取再计算；Server-Side Apply 再用 managedFields 记录字段所有权，避免不同管理者无声覆盖。好的控制器只写自己负责的字段，并在冲突后重算，而不是粗暴覆盖整份对象。

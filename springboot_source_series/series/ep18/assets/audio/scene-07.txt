@@ -1,0 +1,1 @@
+业务方法正常返回，标准路径提交事务。方法抛出异常时，异常完成逻辑不会机械地全部回滚。DefaultTransactionAttribute 默认只对 RuntimeException 和 Error 返回 true。受检异常默认按提交处理，因为它通常被视为声明过的业务结果。rollbackFor 和 noRollbackFor 等规则可以覆盖默认判断。事务也可能被参与者标记 rollback-only，外层提交时最终转为回滚。

@@ -1,0 +1,885 @@
+{
+  "duration": 304.122,
+  "scenes": [
+    {
+      "id": "intro",
+      "sceneIndex": 0,
+      "start": 0,
+      "end": 29.506,
+      "duration": 29.506,
+      "audioDuration": 29.256
+    },
+    {
+      "id": "wait-model",
+      "sceneIndex": 1,
+      "start": 29.506,
+      "end": 57.908,
+      "duration": 28.402,
+      "audioDuration": 28.152
+    },
+    {
+      "id": "basic-code",
+      "sceneIndex": 2,
+      "start": 57.908,
+      "end": 88.734,
+      "duration": 30.826,
+      "audioDuration": 30.576
+    },
+    {
+      "id": "exception",
+      "sceneIndex": 3,
+      "start": 88.734,
+      "end": 120.424,
+      "duration": 31.69,
+      "audioDuration": 31.44
+    },
+    {
+      "id": "max-workers",
+      "sceneIndex": 4,
+      "start": 120.424,
+      "end": 152.714,
+      "duration": 32.29,
+      "audioDuration": 32.04
+    },
+    {
+      "id": "bounded-submit",
+      "sceneIndex": 5,
+      "start": 152.714,
+      "end": 179.988,
+      "duration": 27.274,
+      "audioDuration": 27.024
+    },
+    {
+      "id": "shared-state",
+      "sceneIndex": 6,
+      "start": 179.988,
+      "end": 214.414,
+      "duration": 34.426,
+      "audioDuration": 34.176
+    },
+    {
+      "id": "cpu-boundary",
+      "sceneIndex": 7,
+      "start": 214.414,
+      "end": 243.08,
+      "duration": 28.666,
+      "audioDuration": 28.416
+    },
+    {
+      "id": "diagnostic-loop",
+      "sceneIndex": 8,
+      "start": 243.08,
+      "end": 270.354,
+      "duration": 27.274,
+      "audioDuration": 27.024
+    },
+    {
+      "id": "close",
+      "sceneIndex": 9,
+      "start": 270.354,
+      "end": 304.122,
+      "duration": 33.768,
+      "audioDuration": 33.768
+    }
+  ],
+  "captions": [
+    {
+      "id": "intro_0_0",
+      "sceneIndex": 0,
+      "start": 0.05,
+      "end": 3.437,
+      "text": "这一期进入线程和线程池实战。"
+    },
+    {
+      "id": "intro_1_0",
+      "sceneIndex": 0,
+      "start": 3.437,
+      "end": 7.739,
+      "text": "线程池之所以常是 Python 并发的第一站，"
+    },
+    {
+      "id": "intro_1_1",
+      "sceneIndex": 0,
+      "start": 7.739,
+      "end": 9.422,
+      "text": "不是因为它最高级，"
+    },
+    {
+      "id": "intro_1_2",
+      "sceneIndex": 0,
+      "start": 9.422,
+      "end": 12.228,
+      "text": "而是因为很多工程脚本慢在等待。"
+    },
+    {
+      "id": "intro_2_0",
+      "sceneIndex": 0,
+      "start": 12.228,
+      "end": 16.991,
+      "text": "批量请求接口、读取小文件、等待外部命令返回，"
+    },
+    {
+      "id": "intro_2_1",
+      "sceneIndex": 0,
+      "start": 16.991,
+      "end": 18.939,
+      "text": "这些任务在等待时，"
+    },
+    {
+      "id": "intro_2_2",
+      "sceneIndex": 0,
+      "start": 18.939,
+      "end": 22.187,
+      "text": "线程池可以让别的任务继续推进。"
+    },
+    {
+      "id": "intro_3_0",
+      "sceneIndex": 0,
+      "start": 22.187,
+      "end": 24.595,
+      "text": "但这集也会反复强调："
+    },
+    {
+      "id": "intro_3_1",
+      "sceneIndex": 0,
+      "start": 24.595,
+      "end": 26.522,
+      "text": "线程池能叠等待，"
+    },
+    {
+      "id": "intro_3_2",
+      "sceneIndex": 0,
+      "start": 26.522,
+      "end": 29.171,
+      "text": "不能凭空制造计算能力。"
+    },
+    {
+      "id": "wait-model_0_0",
+      "sceneIndex": 1,
+      "start": 29.556,
+      "end": 31.132,
+      "text": "线程池有效时，"
+    },
+    {
+      "id": "wait-model_0_1",
+      "sceneIndex": 1,
+      "start": 31.132,
+      "end": 33.609,
+      "text": "CPU 通常不是主角。"
+    },
+    {
+      "id": "wait-model_1_0",
+      "sceneIndex": 1,
+      "start": 33.609,
+      "end": 36.301,
+      "text": "你先跑一个顺序 baseline，"
+    },
+    {
+      "id": "wait-model_1_1",
+      "sceneIndex": 1,
+      "start": 36.301,
+      "end": 40.101,
+      "text": "用 perf_counter 记录每个阶段耗时，"
+    },
+    {
+      "id": "wait-model_1_2",
+      "sceneIndex": 1,
+      "start": 40.101,
+      "end": 42.318,
+      "text": "再看 CPU 是否长期很低。"
+    },
+    {
+      "id": "wait-model_2_0",
+      "sceneIndex": 1,
+      "start": 42.318,
+      "end": 47.427,
+      "text": "如果单个任务大部分时间在等网络、等磁盘、等外部命"
+    },
+    {
+      "id": "wait-model_2_1",
+      "sceneIndex": 1,
+      "start": 47.427,
+      "end": 48.278,
+      "text": "令返回，"
+    },
+    {
+      "id": "wait-model_2_2",
+      "sceneIndex": 1,
+      "start": 48.278,
+      "end": 51.897,
+      "text": "线程池就有机会把这些等待重叠起来。"
+    },
+    {
+      "id": "wait-model_3_0",
+      "sceneIndex": 1,
+      "start": 51.897,
+      "end": 52.712,
+      "text": "反过来，"
+    },
+    {
+      "id": "wait-model_3_1",
+      "sceneIndex": 1,
+      "start": 52.712,
+      "end": 55.158,
+      "text": "如果 CPU 已经打满，"
+    },
+    {
+      "id": "wait-model_3_2",
+      "sceneIndex": 1,
+      "start": 55.158,
+      "end": 57.603,
+      "text": "线程池通常不是第一选择。"
+    },
+    {
+      "id": "basic-code_0_0",
+      "sceneIndex": 2,
+      "start": 57.958,
+      "end": 58.499,
+      "text": "实战里，"
+    },
+    {
+      "id": "basic-code_0_1",
+      "sceneIndex": 2,
+      "start": 58.499,
+      "end": 61.612,
+      "text": "优先用 ThreadPoolExecutor，"
+    },
+    {
+      "id": "basic-code_0_2",
+      "sceneIndex": 2,
+      "start": 61.612,
+      "end": 63.913,
+      "text": "而不是手动创建一堆 Thread。"
+    },
+    {
+      "id": "basic-code_1_0",
+      "sceneIndex": 2,
+      "start": 63.913,
+      "end": 65.956,
+      "text": "线程池帮你控制线程数量，"
+    },
+    {
+      "id": "basic-code_1_1",
+      "sceneIndex": 2,
+      "start": 65.956,
+      "end": 68.341,
+      "text": "submit 负责提交任务，"
+    },
+    {
+      "id": "basic-code_1_2",
+      "sceneIndex": 2,
+      "start": 68.341,
+      "end": 71.576,
+      "text": "返回的 Future 代表任务的结果。"
+    },
+    {
+      "id": "basic-code_2_0",
+      "sceneIndex": 2,
+      "start": 71.576,
+      "end": 76.172,
+      "text": "as_completed 适合谁先完成就先处理谁"
+    },
+    {
+      "id": "basic-code_2_1",
+      "sceneIndex": 2,
+      "start": 76.172,
+      "end": 76.363,
+      "text": "，"
+    },
+    {
+      "id": "basic-code_2_2",
+      "sceneIndex": 2,
+      "start": 76.363,
+      "end": 79.81,
+      "text": "特别适合批量接口请求和批量文件处理。"
+    },
+    {
+      "id": "basic-code_3_0",
+      "sceneIndex": 2,
+      "start": 79.81,
+      "end": 81.133,
+      "text": "最关键的一点是："
+    },
+    {
+      "id": "basic-code_3_1",
+      "sceneIndex": 2,
+      "start": 81.133,
+      "end": 84.441,
+      "text": "future.result 必须被读取，"
+    },
+    {
+      "id": "basic-code_3_2",
+      "sceneIndex": 2,
+      "start": 84.441,
+      "end": 88.41,
+      "text": "因为 worker 里的异常会在这里重新抛出来。"
+    },
+    {
+      "id": "exception_0_0",
+      "sceneIndex": 3,
+      "start": 88.784,
+      "end": 91.882,
+      "text": "线程池最容易被低估的问题，"
+    },
+    {
+      "id": "exception_0_1",
+      "sceneIndex": 3,
+      "start": 91.882,
+      "end": 93.312,
+      "text": "是异常收集。"
+    },
+    {
+      "id": "exception_1_0",
+      "sceneIndex": 3,
+      "start": 93.312,
+      "end": 95.72,
+      "text": "如果只 submit 任务，"
+    },
+    {
+      "id": "exception_1_1",
+      "sceneIndex": 3,
+      "start": 95.72,
+      "end": 98.645,
+      "text": "却从不读取 Future 的结果，"
+    },
+    {
+      "id": "exception_1_2",
+      "sceneIndex": 3,
+      "start": 98.645,
+      "end": 100.193,
+      "text": "程序可能表面跑完，"
+    },
+    {
+      "id": "exception_1_3",
+      "sceneIndex": 3,
+      "start": 100.193,
+      "end": 102.429,
+      "text": "但失败任务已经被你错过了。"
+    },
+    {
+      "id": "exception_2_0",
+      "sceneIndex": 3,
+      "start": 102.429,
+      "end": 106.429,
+      "text": "更稳的写法是保存 future_to_item，"
+    },
+    {
+      "id": "exception_2_1",
+      "sceneIndex": 3,
+      "start": 106.429,
+      "end": 109.762,
+      "text": "future 完成后读取 result，"
+    },
+    {
+      "id": "exception_2_2",
+      "sceneIndex": 3,
+      "start": 109.762,
+      "end": 112.429,
+      "text": "异常发生时能知道是哪条输入失败。"
+    },
+    {
+      "id": "exception_3_0",
+      "sceneIndex": 3,
+      "start": 112.429,
+      "end": 116.979,
+      "text": "工程里还要把失败任务写入日志或状态表，"
+    },
+    {
+      "id": "exception_3_1",
+      "sceneIndex": 3,
+      "start": 116.979,
+      "end": 120.092,
+      "text": "后面才有重试和恢复的基础。"
+    },
+    {
+      "id": "max-workers_0_0",
+      "sceneIndex": 4,
+      "start": 120.474,
+      "end": 123.872,
+      "text": "max_workers 是资源上限，"
+    },
+    {
+      "id": "max-workers_0_1",
+      "sceneIndex": 4,
+      "start": 123.872,
+      "end": 125.193,
+      "text": "不是加速按钮。"
+    },
+    {
+      "id": "max-workers_1_0",
+      "sceneIndex": 4,
+      "start": 125.193,
+      "end": 127.781,
+      "text": "网络请求可以把并发调高一些，"
+    },
+    {
+      "id": "max-workers_1_1",
+      "sceneIndex": 4,
+      "start": 127.781,
+      "end": 132.217,
+      "text": "但要看 429、timeout 和重试次数有没有"
+    },
+    {
+      "id": "max-workers_1_2",
+      "sceneIndex": 4,
+      "start": 132.217,
+      "end": 133.141,
+      "text": "一起上升。"
+    },
+    {
+      "id": "max-workers_2_0",
+      "sceneIndex": 4,
+      "start": 133.141,
+      "end": 137.714,
+      "text": "磁盘任务、外部命令和本机内存都有自己的边界，"
+    },
+    {
+      "id": "max-workers_2_1",
+      "sceneIndex": 4,
+      "start": 137.714,
+      "end": 141.039,
+      "text": "worker 太多会让系统抖动，"
+    },
+    {
+      "id": "max-workers_2_2",
+      "sceneIndex": 4,
+      "start": 141.039,
+      "end": 142.91,
+      "text": "甚至让失败率上升。"
+    },
+    {
+      "id": "max-workers_3_0",
+      "sceneIndex": 4,
+      "start": 142.91,
+      "end": 146.319,
+      "text": "实战调参应该画一条吞吐曲线："
+    },
+    {
+      "id": "max-workers_3_1",
+      "sceneIndex": 4,
+      "start": 146.319,
+      "end": 150.215,
+      "text": "并发增加、吞吐提升、错误率可控，"
+    },
+    {
+      "id": "max-workers_3_2",
+      "sceneIndex": 4,
+      "start": 150.215,
+      "end": 152.407,
+      "text": "直到收益开始变平。"
+    },
+    {
+      "id": "bounded-submit_0_0",
+      "sceneIndex": 5,
+      "start": 152.764,
+      "end": 153.816,
+      "text": "任务很多时，"
+    },
+    {
+      "id": "bounded-submit_0_1",
+      "sceneIndex": 5,
+      "start": 153.816,
+      "end": 158.026,
+      "text": "不要一次性把所有任务都 submit 进线程池。"
+    },
+    {
+      "id": "bounded-submit_1_0",
+      "sceneIndex": 5,
+      "start": 158.026,
+      "end": 162.118,
+      "text": "十万条输入会变成十万个 Future，"
+    },
+    {
+      "id": "bounded-submit_1_1",
+      "sceneIndex": 5,
+      "start": 162.118,
+      "end": 163.195,
+      "text": "内存会涨，"
+    },
+    {
+      "id": "bounded-submit_1_2",
+      "sceneIndex": 5,
+      "start": 163.195,
+      "end": 165.349,
+      "text": "失败恢复也会变复杂。"
+    },
+    {
+      "id": "bounded-submit_2_0",
+      "sceneIndex": 5,
+      "start": 165.349,
+      "end": 169.17,
+      "text": "更稳的做法是控制 pending 数量，"
+    },
+    {
+      "id": "bounded-submit_2_1",
+      "sceneIndex": 5,
+      "start": 169.17,
+      "end": 170.507,
+      "text": "边完成边补充，"
+    },
+    {
+      "id": "bounded-submit_2_2",
+      "sceneIndex": 5,
+      "start": 170.507,
+      "end": 171.844,
+      "text": "结果尽早落盘。"
+    },
+    {
+      "id": "bounded-submit_3_0",
+      "sceneIndex": 5,
+      "start": 171.844,
+      "end": 175.422,
+      "text": "这其实已经接近生产者消费者模型："
+    },
+    {
+      "id": "bounded-submit_3_1",
+      "sceneIndex": 5,
+      "start": 175.422,
+      "end": 177.21,
+      "text": "线程池负责执行，"
+    },
+    {
+      "id": "bounded-submit_3_2",
+      "sceneIndex": 5,
+      "start": 177.21,
+      "end": 179.67,
+      "text": "有界提交负责压力边界。"
+    },
+    {
+      "id": "shared-state_0_0",
+      "sceneIndex": 6,
+      "start": 180.038,
+      "end": 182.948,
+      "text": "线程池里还有一个隐藏问题："
+    },
+    {
+      "id": "shared-state_0_1",
+      "sceneIndex": 6,
+      "start": 182.948,
+      "end": 184.514,
+      "text": "任务都完成了，"
+    },
+    {
+      "id": "shared-state_0_2",
+      "sceneIndex": 6,
+      "start": 184.514,
+      "end": 186.305,
+      "text": "结果不一定正确。"
+    },
+    {
+      "id": "shared-state_1_0",
+      "sceneIndex": 6,
+      "start": 186.305,
+      "end": 191.118,
+      "text": "多个线程同时写 list、dict、计数器、文件"
+    },
+    {
+      "id": "shared-state_1_1",
+      "sceneIndex": 6,
+      "start": 191.118,
+      "end": 192.923,
+      "text": "句柄或数据库连接，"
+    },
+    {
+      "id": "shared-state_1_2",
+      "sceneIndex": 6,
+      "start": 192.923,
+      "end": 197.134,
+      "text": "可能出现顺序混乱、覆盖写入或连接复用错误。"
+    },
+    {
+      "id": "shared-state_2_0",
+      "sceneIndex": 6,
+      "start": 197.134,
+      "end": 198.676,
+      "text": "一个实用原则是："
+    },
+    {
+      "id": "shared-state_2_1",
+      "sceneIndex": 6,
+      "start": 198.676,
+      "end": 201.375,
+      "text": "worker 尽量返回结果，"
+    },
+    {
+      "id": "shared-state_2_2",
+      "sceneIndex": 6,
+      "start": 201.375,
+      "end": 202.918,
+      "text": "主线程集中汇总；"
+    },
+    {
+      "id": "shared-state_2_3",
+      "sceneIndex": 6,
+      "start": 202.918,
+      "end": 204.46,
+      "text": "必须共享写入时，"
+    },
+    {
+      "id": "shared-state_2_4",
+      "sceneIndex": 6,
+      "start": 204.46,
+      "end": 208.316,
+      "text": "再考虑 Lock 或线程安全的数据结构。"
+    },
+    {
+      "id": "shared-state_3_0",
+      "sceneIndex": 6,
+      "start": 208.316,
+      "end": 211.685,
+      "text": "线程安全会在下一集单独展开，"
+    },
+    {
+      "id": "shared-state_3_1",
+      "sceneIndex": 6,
+      "start": 211.685,
+      "end": 214.091,
+      "text": "这里先把风险标出来。"
+    },
+    {
+      "id": "cpu-boundary_0_0",
+      "sceneIndex": 7,
+      "start": 214.464,
+      "end": 215.935,
+      "text": "线程池的边界，"
+    },
+    {
+      "id": "cpu-boundary_0_1",
+      "sceneIndex": 7,
+      "start": 215.935,
+      "end": 219.087,
+      "text": "最典型就是 CPU 密集任务。"
+    },
+    {
+      "id": "cpu-boundary_1_0",
+      "sceneIndex": 7,
+      "start": 219.087,
+      "end": 221.248,
+      "text": "默认 CPython 下，"
+    },
+    {
+      "id": "cpu-boundary_1_1",
+      "sceneIndex": 7,
+      "start": 221.248,
+      "end": 225.238,
+      "text": "多个线程通常不能让纯 Python 字节码同时跑"
+    },
+    {
+      "id": "cpu-boundary_1_2",
+      "sceneIndex": 7,
+      "start": 225.238,
+      "end": 226.9,
+      "text": "满多个 CPU 核。"
+    },
+    {
+      "id": "cpu-boundary_2_0",
+      "sceneIndex": 7,
+      "start": 226.9,
+      "end": 229.707,
+      "text": "所以不要看到任务慢就先加线程，"
+    },
+    {
+      "id": "cpu-boundary_2_1",
+      "sceneIndex": 7,
+      "start": 229.707,
+      "end": 234.199,
+      "text": "先用 py-spy 或系统监控确认它是不是在忙算"
+    },
+    {
+      "id": "cpu-boundary_2_2",
+      "sceneIndex": 7,
+      "start": 234.199,
+      "end": 234.386,
+      "text": "。"
+    },
+    {
+      "id": "cpu-boundary_3_0",
+      "sceneIndex": 7,
+      "start": 234.386,
+      "end": 237.248,
+      "text": "如果证据指向 CPU 密集，"
+    },
+    {
+      "id": "cpu-boundary_3_1",
+      "sceneIndex": 7,
+      "start": 237.248,
+      "end": 241.338,
+      "text": "再考虑进程池、会释放 GIL 的原生库，"
+    },
+    {
+      "id": "cpu-boundary_3_2",
+      "sceneIndex": 7,
+      "start": 241.338,
+      "end": 242.769,
+      "text": "或者外部命令。"
+    },
+    {
+      "id": "diagnostic-loop_0_0",
+      "sceneIndex": 8,
+      "start": 243.13,
+      "end": 245.779,
+      "text": "线程池优化要一边调参，"
+    },
+    {
+      "id": "diagnostic-loop_0_1",
+      "sceneIndex": 8,
+      "start": 245.779,
+      "end": 247.224,
+      "text": "一边留证据。"
+    },
+    {
+      "id": "diagnostic-loop_1_0",
+      "sceneIndex": 8,
+      "start": 247.224,
+      "end": 249.01,
+      "text": "固定同一批输入，"
+    },
+    {
+      "id": "diagnostic-loop_1_1",
+      "sceneIndex": 8,
+      "start": 249.01,
+      "end": 250.574,
+      "text": "先跑顺序版本，"
+    },
+    {
+      "id": "diagnostic-loop_1_2",
+      "sceneIndex": 8,
+      "start": 250.574,
+      "end": 252.36,
+      "text": "再从低并发开始，"
+    },
+    {
+      "id": "diagnostic-loop_1_3",
+      "sceneIndex": 8,
+      "start": 252.36,
+      "end": 254.37,
+      "text": "每次只改一个参数。"
+    },
+    {
+      "id": "diagnostic-loop_2_0",
+      "sceneIndex": 8,
+      "start": 254.37,
+      "end": 259.515,
+      "text": "你要同时记录吞吐、P95 延迟、错误率、CPU、"
+    },
+    {
+      "id": "diagnostic-loop_2_1",
+      "sceneIndex": 8,
+      "start": 259.515,
+      "end": 262.088,
+      "text": "RSS 和外部服务状态。"
+    },
+    {
+      "id": "diagnostic-loop_3_0",
+      "sceneIndex": 8,
+      "start": 262.088,
+      "end": 263.715,
+      "text": "当吞吐不再提升，"
+    },
+    {
+      "id": "diagnostic-loop_3_1",
+      "sceneIndex": 8,
+      "start": 263.715,
+      "end": 267.174,
+      "text": "或者错误率和资源占用开始明显上升，"
+    },
+    {
+      "id": "diagnostic-loop_3_2",
+      "sceneIndex": 8,
+      "start": 267.174,
+      "end": 270.022,
+      "text": "就不要继续加 worker。"
+    },
+    {
+      "id": "close_0_0",
+      "sceneIndex": 9,
+      "start": 270.404,
+      "end": 275.26,
+      "text": "这一集我们把线程池从 API 名字拉回到工程用法"
+    },
+    {
+      "id": "close_0_1",
+      "sceneIndex": 9,
+      "start": 275.26,
+      "end": 275.462,
+      "text": "。"
+    },
+    {
+      "id": "close_1_0",
+      "sceneIndex": 9,
+      "start": 275.462,
+      "end": 276.943,
+      "text": "它擅长叠等待："
+    },
+    {
+      "id": "close_1_1",
+      "sceneIndex": 9,
+      "start": 276.943,
+      "end": 280.327,
+      "text": "网络、磁盘和外部命令都可能受益；"
+    },
+    {
+      "id": "close_1_2",
+      "sceneIndex": 9,
+      "start": 280.327,
+      "end": 282.231,
+      "text": "它不擅长制造算力，"
+    },
+    {
+      "id": "close_1_3",
+      "sceneIndex": 9,
+      "start": 282.231,
+      "end": 284.769,
+      "text": "CPU 密集任务要谨慎。"
+    },
+    {
+      "id": "close_2_0",
+      "sceneIndex": 9,
+      "start": 284.769,
+      "end": 288.202,
+      "text": "实战里要控制 max_workers，"
+    },
+    {
+      "id": "close_2_1",
+      "sceneIndex": 9,
+      "start": 288.202,
+      "end": 291.454,
+      "text": "读取 Future 里的结果和异常，"
+    },
+    {
+      "id": "close_2_2",
+      "sceneIndex": 9,
+      "start": 291.454,
+      "end": 293.623,
+      "text": "避免一次性提交过多任务，"
+    },
+    {
+      "id": "close_2_3",
+      "sceneIndex": 9,
+      "start": 293.623,
+      "end": 295.068,
+      "text": "并减少共享状态。"
+    },
+    {
+      "id": "close_3_0",
+      "sceneIndex": 9,
+      "start": 295.068,
+      "end": 297.253,
+      "text": "下一集继续往下走，"
+    },
+    {
+      "id": "close_3_1",
+      "sceneIndex": 9,
+      "start": 297.253,
+      "end": 301.622,
+      "text": "专门处理线程池里最容易被低估的问题："
+    },
+    {
+      "id": "close_3_2",
+      "sceneIndex": 9,
+      "start": 301.622,
+      "end": 304.049,
+      "text": "线程安全和共享状态。"
+    }
+  ]
+}

@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920,height=1080">
+  <title>MyBatis 是什么：能力、组成与学习地图</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    @font-face{font-family:PF;src:local("PingFang SC")}
+    @font-face{font-family:Mono;src:local("SF Mono")}
+    @font-face{font-family:"Microsoft YaHei";src:local("Microsoft YaHei")}
+    *{box-sizing:border-box}
+    html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#172126;font-family:PF,"Microsoft YaHei",sans-serif;color:#172126}
+    #mybatis-video{position:relative;width:1920px;height:1080px;overflow:hidden;background:#F2F0EA}
+    .scene{position:absolute;inset:0;display:grid;grid-template-columns:330px 1fr;overflow:hidden;background-color:#F2F0EA;opacity:0}
+    #scene-0{opacity:1}
+    .grid-drift{position:absolute;inset:-80px;background-image:linear-gradient(rgba(40,126,121,.16) 2px,rgba(40,126,121,0) 2px),linear-gradient(90deg,rgba(40,126,121,.16) 2px,rgba(40,126,121,0) 2px);background-size:54px 54px;opacity:.48}
+    .watermark{position:absolute;z-index:0;right:28px;top:130px;width:1320px;color:#287E79;font:900 150px/1 Mono,monospace;letter-spacing:-.06em;text-align:right;opacity:.12;white-space:nowrap}
+    .registration{position:absolute;z-index:2;color:#287E79;font:800 20px Mono,monospace;letter-spacing:.06em}
+    .registration.top-left{left:368px;top:28px}.registration.bottom-right{right:136px;top:28px}
+    .ambient-dot{position:absolute;z-index:1;width:18px;height:18px;border:4px solid #B84A3A;transform:rotate(45deg)}
+    .dot-a{right:68px;top:72px}.dot-b{right:116px;top:72px;border-color:#E7B64D}
+    .rail{position:relative;z-index:5;padding:58px 38px;background:#172126;color:#F2F0EA;border-right:2px solid #365056}
+    .brand{display:flex;gap:16px;align-items:center;margin-bottom:70px}
+    .brand i{width:20px;height:20px;background:#B84A3A;transform:rotate(45deg);border-radius:2px}
+    .brand b{font-size:24px;letter-spacing:-.02em}.brand small{display:block;margin-top:8px;color:#9EC8C4;font-size:17px}
+    .rail ol{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+    .rail li{display:flex;align-items:center;gap:18px;min-height:64px;padding:0 16px;border-left:4px solid rgba(40,126,121,0);color:#B7C3C4;font-size:24px}
+    .rail li span{font:18px Mono,monospace;color:#7FA2A2}
+    .rail li.active{background:#263B3E;border-left-color:#E7B64D;color:#F2F0EA}
+    .rail li.active span{color:#E7B64D}
+    .count{position:absolute;left:50px;bottom:66px;color:#E7B64D;font:900 54px Mono,monospace;font-variant-numeric:tabular-nums}
+    .count span{font-size:19px;color:#AAB8B9}
+    .stage{position:relative;z-index:4;padding:58px 76px 214px;overflow:hidden}
+    .stage header{height:172px}.kicker{color:#287E79;font-size:24px;font-weight:800}
+    .stage h2{max-width:1320px;margin:15px 0 0;font-size:50px;line-height:1.18;letter-spacing:-.035em}
+    .visual-shell{position:relative;height:500px;padding:38px 44px;border:2px solid #91A39F;border-radius:7px;background:rgba(248,247,242,.96);overflow:hidden;box-shadow:0 14px 0 rgba(23,33,38,.08)}
+    .points{position:absolute;left:76px;right:76px;bottom:176px;display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:0;padding:0;list-style:none}
+    .points li{position:relative;min-height:66px;padding:17px 22px 17px 50px;background:#1D3033;border-left:5px solid #E7B64D;color:#F2F0EA;font-size:22px;line-height:1.4}
+    .points li:before{content:"";position:absolute;left:22px;top:27px;width:10px;height:10px;border-radius:50%;background:#E7B64D}
+    .node{position:relative;display:grid;place-items:center;min-width:160px;min-height:96px;padding:13px;border:2px solid #688580;border-radius:7px;background:#EEF3EF;text-align:center;font-size:25px;font-weight:900;line-height:1.2}
+    .node small{font-size:17px;font-weight:500;color:#5D706E}.node.mapper{border-color:#B84A3A;background:#FFF0EA}.node.jdbc-node{border-color:#4D72A8;background:#EAF0F8}.node.yellow{border-color:#E7B64D;background:#FFF7D9}.node.database{background:#172126;color:#F2F0EA}.node.database small{color:#F2F0EA}
+    code{font-family:Mono,monospace;font-variant-ligatures:none}
+    .caption-band{position:absolute;z-index:30;left:330px;right:0;bottom:0;height:146px;background:#172126;border-top:3px solid #385653}
+    .caption-stage{position:absolute;z-index:31;left:410px;right:80px;bottom:25px;height:92px;display:grid;place-items:center}
+    .caption{position:absolute;max-width:1360px;padding:15px 32px;border:2px solid #52706E;border-radius:7px;background:#223338;color:#F7F4ED;text-align:center;font-size:34px;line-height:1.38;font-weight:650;opacity:0;visibility:hidden}
+    .progress{position:absolute;z-index:40;left:330px;right:0;top:0;height:8px;background:#C7CCC8}.progress i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#B84A3A,#E7B64D,#287E79,#4D72A8);transform-origin:left;transform:scaleX(0)}
+    .hook-flow{height:310px;display:grid;grid-template-columns:1.45fr 100px .65fr 100px 1.65fr;align-items:center;gap:16px}
+    .code-card,.sql-card{position:relative;min-height:170px;padding:28px;border:2px solid #688580;background:#172126;color:#F2F0EA}
+    .code-card span,.sql-card span,.sql-template span,.bound-sql>span,.prepared>span,.method-card span,.statement-id span,.object-card>span{display:block;margin-bottom:24px;color:#9EC8C4;font:700 18px Mono,monospace;letter-spacing:.08em}
+    .code-card code,.sql-card code{font-size:24px;line-height:1.55}.sql-card{border-color:#4D72A8}.sql-card i{position:absolute;right:24px;bottom:-24px;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#E7B64D;color:#172126;font:900 28px Mono,monospace}
+    .flow-arrow,.route-arrow{color:#B84A3A;text-align:center;font:800 19px Mono,monospace}.flow-arrow:after,.route-arrow:after{content:"→";display:block;margin-top:10px;font-size:38px}
+    .mystery{display:grid;place-items:center;gap:8px}.mystery b{display:grid;place-items:center;width:110px;height:110px;border:4px dashed #B84A3A;border-radius:50%;color:#B84A3A;font:900 58px Mono,monospace}.mystery span{font-size:20px;font-weight:800}
+    .trace-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}.trace-strip span{padding:17px;border-top:4px solid #287E79;background:#E7ECE8;text-align:center;font:700 18px Mono,monospace}
+    .position-grid{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:34px}.compare-column{padding:26px 32px;border:2px solid #78908C;background:#F9F8F3}.compare-column h3{margin:0 0 25px;font-size:30px}.compare-column.jdbc h3{color:#4D72A8}.compare-column.mybatis{border-color:#B84A3A}.compare-column.mybatis h3{color:#B84A3A}
+    .step-list{display:grid;gap:10px}.step-list span{position:relative;padding:13px 18px;background:#E7ECE8;font-size:21px}.step-list span:not(:last-child):after{content:"↓";position:absolute;right:20px;color:#4D72A8}
+    .compact-flow{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;align-items:center;gap:8px;margin-top:54px}.compact-flow code{padding:28px 12px;border:2px solid #688580;background:#EEF3EF;text-align:center;font-size:21px}.compact-flow b{text-align:center;color:#B84A3A;font-size:30px}.stamp{margin:55px auto 0;width:88%;padding:18px;border:4px double #B84A3A;color:#B84A3A;text-align:center;font:900 21px Mono,monospace;transform:rotate(-2deg)}
+    .pipeline-main,.execution-line,.summary-chain{display:flex;align-items:center;justify-content:space-between;gap:18px}.pipeline-main{height:250px}.pipeline-main .node{flex:1}.pipeline-main .node:not(:last-child):after,.execution-line .node:not(:last-child):after,.summary-chain .node:not(:last-child):after{content:"→";position:absolute;right:-29px;z-index:3;color:#B84A3A;font-size:29px}
+    .handler-row{display:grid;grid-template-columns:1fr 1fr;gap:28px}.handler{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;border:2px solid #287E79;background:#E8F0ED}.handler b{font:800 21px Mono,monospace}.handler span{font-size:20px}
+    .config-flow{height:330px;display:grid;grid-template-columns:1.15fr 110px 1.2fr 110px 1.25fr;align-items:center;gap:12px}.source-stack,.mapped-stack{display:grid;gap:13px}.source-stack div,.mapped-stack div{padding:18px;border:2px solid #78908C;background:#FFF;font:700 19px Mono,monospace}.source-stack div:nth-child(2){transform:translateX(20px);border-color:#B84A3A}.source-stack div:nth-child(3){transform:translateX(40px)}
+    .wide-arrow{color:#B84A3A;text-align:center;font:800 22px Mono,monospace}.configuration{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:28px;border:3px solid #287E79;background:#E8F0ED}.configuration b{grid-column:1/-1;font-size:28px}.configuration span{padding:12px;background:#FFF;text-align:center;font:700 17px Mono,monospace}.mapped-stack div{border-color:#4D72A8}.mapped-stack b,.mapped-stack small{display:block}.mapped-stack small{margin-top:7px;color:#4D72A8;font-size:17px}.index-key{display:flex;align-items:center;gap:24px;padding:18px 24px;background:#172126;color:#F2F0EA}.index-key span{color:#E7B64D;font:800 18px Mono,monospace}.index-key code{font-size:22px}
+    .proxy-route{height:315px;display:grid;grid-template-columns:1.35fr 100px .9fr 100px 1.65fr;align-items:center;gap:16px}.method-card,.statement-id{padding:28px;border:2px solid #688580;background:#172126;color:#F2F0EA}.method-card code,.statement-id code{font-size:22px;line-height:1.5}.statement-id{border-color:#B84A3A}.proxy-box{display:grid;gap:12px;padding:28px;border:3px solid #B84A3A;background:#FFF0EA;text-align:center}.proxy-box b{font-size:27px}.proxy-box span{padding:10px;background:#FFF;font-size:18px}.delegate-bar{display:flex;align-items:center;justify-content:space-between;padding:21px 28px;background:#263B3E;color:#F2F0EA}.delegate-bar b{font:800 22px Mono,monospace}.delegate-bar span{font-size:20px}
+    .sql-assembly{height:325px;display:grid;grid-template-columns:1.05fr 1.15fr .9fr;gap:24px}.sql-template,.bound-sql,.prepared{position:relative;padding:25px;border:2px solid #78908C;background:#172126;color:#F2F0EA}.sql-template code,.bound-sql code{font-size:20px;line-height:1.72}.bound-sql{border-color:#E7B64D}.prepared{border-color:#4D72A8}.token{position:absolute;right:22px;bottom:20px;padding:10px 16px;background:#E7B64D;color:#172126;font:900 18px Mono,monospace}.bind-row{display:grid;gap:20px;margin-top:58px}.bind-row code{padding:18px;background:#EAF0F8;color:#172126;font-size:21px}.bind-row b{color:#9EC8C4;font:800 20px Mono,monospace}.parameter-rules{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}.parameter-rules>div{display:flex;align-items:center;gap:25px;padding:16px 22px;border:2px solid #287E79;background:#E8F0ED}.parameter-rules b{font:900 23px Mono,monospace}.parameter-rules span{font-size:20px}.parameter-rules .danger{border-color:#B7463E;background:#FFF0EA;color:#8F302A}
+    .executor-strategies{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.strategy{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border:2px solid #78908C;background:#FFF}.strategy b{color:#B84A3A;font:900 22px Mono,monospace}.strategy span{font-size:19px}.execution-line{height:265px}.execution-line .node{flex:1}.execution-line .phase{min-width:130px}.execution-line .yellow{border-color:#E7B64D}.execution-line .blue{border-color:#4D72A8}.driver-label{padding:17px;background:#4D72A8;color:#FFF;text-align:center;font:800 20px Mono,monospace;letter-spacing:.05em}
+    .result-flow{height:330px;display:grid;grid-template-columns:1.2fr .95fr 1fr;gap:24px}.result-table{align-self:center;border:2px solid #78908C;background:#FFF}.tr{display:grid;grid-template-columns:.8fr 1.2fr 1fr}.tr span{padding:16px;border-right:1px solid #AAB7B4;border-bottom:1px solid #AAB7B4;font:700 18px Mono,monospace}.tr.head{background:#263B3E;color:#FFF}.mapping-rules{display:grid;align-content:center;gap:13px;padding:24px;border:2px solid #287E79;background:#E8F0ED}.mapping-rules b{font-size:28px;color:#287E79}.mapping-rules span{padding:12px;background:#FFF;font:700 18px Mono,monospace}.object-card{padding:26px;border:2px solid #B84A3A;background:#172126;color:#F2F0EA}.object-card code{font-size:20px;line-height:1.55}.result-note{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:#263B3E;color:#F2F0EA}.result-note b{color:#E7B64D;font:900 21px Mono,monospace}.result-note span{font-size:20px}
+    .session-lanes{display:grid;gap:22px}.lane{display:grid;grid-template-columns:280px 1fr;align-items:center;gap:24px}.lane>b{color:#4D72A8;font:800 18px Mono,monospace}.tx{display:grid;grid-template-columns:120px 1fr 140px;align-items:center;border:2px solid #287E79;background:#E8F0ED}.tx span,.tx strong{padding:20px;text-align:center}.tx span{background:#263B3E;color:#FFF;font:800 18px Mono,monospace}.tx strong{font-size:23px}.session-choice{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;margin-top:42px}.session-choice>div{display:flex;align-items:center;justify-content:space-between;min-height:104px;padding:24px 28px}.wrong{border:3px solid #B7463E;background:#FFF0EA}.wrong span{padding:10px;background:#B7463E;color:#FFF;font:900 17px Mono,monospace}.right{border:3px solid #287E79;background:#E8F0ED}.right span{font-size:20px}.session-choice b{font-size:24px}
+    .cache-stack{display:grid;gap:22px}.cache-layer{display:grid;grid-template-columns:260px 1fr 180px;align-items:center;min-height:110px;padding:20px 26px;border:3px solid #287E79;background:#E8F0ED}.cache-layer.namespace{margin-left:80px;border-color:#B84A3A;background:#FFF0EA}.cache-layer div span,.cache-layer div b{display:block}.cache-layer div span{font:800 16px Mono,monospace}.cache-layer div b{margin-top:8px;font-size:26px}.cache-layer code{font-size:19px}.cache-layer i{padding:12px;background:#172126;color:#FFF;text-align:center;font:700 17px Mono,monospace}.cache-events{display:grid;grid-template-columns:.75fr 1.15fr 1.45fr;gap:18px;margin-top:30px}.event{display:flex;align-items:center;gap:18px;padding:18px;border:2px solid #78908C;background:#FFF}.event b{color:#B84A3A;font:900 20px Mono,monospace}.event span{font-size:18px}.event.flush b{color:#B7463E}.event.boundary b{color:#287E79}
+    .risk-board{height:335px;display:grid;grid-template-columns:1fr 1.2fr 1fr;grid-template-rows:1fr 1fr;gap:18px}.risk-card{display:grid;grid-template-columns:130px 1fr;align-items:center;padding:22px;border:2px solid #78908C;background:#FFF}.risk-card b{color:#B7463E;font:900 28px Mono,monospace}.risk-card span{font-size:20px}.risk-card strong{grid-column:1/-1;margin-top:12px;padding-top:12px;border-top:2px solid #D4D9D5;color:#697977;font:800 17px Mono,monospace}.risk-card.injection{grid-row:1/3;border-color:#B7463E;background:#FFF0EA}.risk-card.nplus{grid-column:2}.risk-card.rows{grid-column:2}.risk-card.plan{grid-column:3;grid-row:1/3;border-color:#4D72A8;background:#EAF0F8}.diagnostic-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}.diagnostic-strip span{padding:16px;background:#263B3E;color:#FFF;text-align:center;font-size:20px}
+    .summary-chain{height:265px}.summary-chain .node{flex:1}.summary-boundaries{display:grid;grid-template-columns:1fr 1fr;gap:26px}.summary-boundaries>div{display:grid;grid-template-columns:110px 1fr;align-items:center;min-height:112px;padding:22px 26px;border:3px solid #287E79;background:#E8F0ED}.summary-boundaries .not-fit{border-color:#B7463E;background:#FFF0EA}.summary-boundaries b{font-size:26px}.summary-boundaries span{font-size:21px;line-height:1.4}
+    .definition-layout{height:330px;display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:center;gap:28px}.definition-side{min-height:210px;padding:28px;border:2px solid #78908C;background:#FFF}.definition-side span{color:#4B6EA3;font:800 17px Mono,monospace}.definition-side b{display:block;margin:30px 0 22px;font-size:31px}.definition-side code{font-size:18px}.definition-side.db{border-color:#4D72A8;background:#EAF0F8}.definition-core{min-height:280px;padding:28px;border:4px solid #B84A3A;background:#172126;color:#FFF;text-align:center}.definition-core i{color:#E7B64D;font:800 17px Mono,monospace}.definition-core h3{margin:20px 0 24px;font-size:36px}.definition-core div{display:grid;grid-template-columns:1fr 1fr;gap:12px}.definition-core span{padding:12px;background:#263B3E;font-size:18px}.definition-rule{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;background:#E8F0ED;border-left:5px solid #287E79}.definition-rule b{font-size:23px;color:#B84A3A}.definition-rule span{font-size:20px}
+    .layer-stack{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;height:325px;align-items:center}.layer{position:relative;min-height:190px;padding:23px 16px;border:2px solid #78908C;background:#FFF;text-align:center}.layer:not(:last-child):after{content:"→";position:absolute;right:-23px;top:76px;z-index:3;color:#B84A3A;font-size:30px}.layer span{font:800 15px Mono,monospace;color:#6A817D}.layer b{display:block;margin:27px 0 18px;font-size:25px}.layer small{font-size:17px}.layer.mybatis-layer{min-height:250px;border:4px solid #B84A3A;background:#FFF0EA}.layer.jdbc-layer{border-color:#4D72A8;background:#EAF0F8}.layer.db-layer{background:#172126;color:#FFF}.layer-boundary{display:grid;grid-template-columns:1fr 260px 1fr;align-items:center;padding:18px;background:#263B3E;color:#FFF;text-align:center}.layer-boundary b{color:#E7B64D;font:900 18px Mono,monospace}.layer-boundary span{font-size:19px}
+    .component-map{height:370px;display:grid;grid-template-columns:1fr 1.1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:16px}.component{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border:2px solid #78908C;background:#FFF}.component b{font:800 21px Mono,monospace}.component span{font-size:17px}.config-c{grid-column:2;grid-row:1/3;display:grid;align-content:center;text-align:center;border:4px solid #287E79;background:#E8F0ED}.config-c b{font-size:28px}.session-c{grid-column:2;grid-row:3;border-color:#B84A3A;background:#FFF0EA}.executor-c{grid-column:3;grid-row:1}.handlers-c{grid-column:3;grid-row:2}.type-c{grid-column:3;grid-row:3}.component-spine{display:flex;align-items:center;gap:18px;margin-top:22px;color:#6A817D}.component-spine i{height:3px;flex:1;background:linear-gradient(90deg,#287E79,#B84A3A,#4D72A8)}.component-spine span{font:800 18px Mono,monospace}
+    .operation-board{height:350px;display:grid;grid-template-columns:1.15fr 1fr;gap:35px}.crud-ring{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:22px;border:4px solid #B84A3A;background:#FFF0EA}.crud-ring div,.op{display:flex;align-items:center;justify-content:space-between;padding:22px;background:#FFF;border:2px solid #78908C}.crud-ring b,.op b{font:900 21px Mono,monospace;color:#B84A3A}.crud-ring span,.op span{font-size:19px}.operation-extended{display:grid;grid-template-columns:1fr 1fr;gap:16px}.op{border-color:#4D72A8;background:#EAF0F8}.op b{color:#4D72A8}.mapping-range{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;margin-top:26px;padding:17px;background:#263B3E;color:#FFF;text-align:center;font-size:20px}.mapping-range i{color:#E7B64D;font-size:30px}
+    .authoring-sources{height:360px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:16px}.author-source{padding:20px;border:2px solid #78908C;background:#FFF}.author-source b{display:block;margin-bottom:20px;font-size:21px}.author-source code{font-size:17px;color:#287E79}.author-target{grid-column:3;grid-row:1/3;display:grid;align-content:center;gap:18px;padding:30px;border:4px solid #B84A3A;background:#172126;color:#FFF;text-align:center}.author-target span{color:#E7B64D;font:800 17px Mono,monospace}.author-target b{padding:17px;background:#263B3E;font-size:26px}.author-target i{font-size:26px;color:#E7B64D}.dynamic-tags{display:flex;justify-content:center;gap:18px;margin-top:25px}.dynamic-tags span{padding:11px 24px;background:#E8F0ED;border:2px solid #287E79;font:800 18px Mono,monospace}
+    .overview-flow{height:330px;display:flex;align-items:center;justify-content:space-between;gap:14px}.overview-node{position:relative;flex:1;min-height:180px;padding:24px 15px;border:2px solid #78908C;background:#FFF;text-align:center}.overview-node:not(:last-child):after{content:"→";position:absolute;right:-23px;top:72px;z-index:3;color:#B84A3A;font-size:30px}.overview-node span{display:grid;place-items:center;margin:auto;width:42px;height:42px;border-radius:50%;background:#172126;color:#FFF;font:800 17px Mono,monospace}.overview-node b{display:block;margin:25px 0 16px;font-size:22px}.overview-node small{font-size:17px}.proxy-o,.bound-o{border-color:#B84A3A;background:#FFF0EA}.jdbc-o,.db-o{border-color:#4D72A8;background:#EAF0F8}.object-o{border-color:#287E79;background:#E8F0ED}.overview-handlers{display:flex;justify-content:center;align-items:center;gap:25px;padding:18px;background:#263B3E;color:#FFF}.overview-handlers span{font:800 19px Mono,monospace}.overview-handlers i{color:#E7B64D;font-size:19px}
+    .mapping-scope{height:345px;display:grid;grid-template-columns:1.15fr .95fr .9fr;gap:25px}.source-table{align-self:center;border:2px solid #78908C;background:#FFF}.source-table>div{display:grid;grid-template-columns:1fr 1.3fr 1fr}.source-table span{padding:16px;border-right:1px solid #BCC6C2;border-bottom:1px solid #BCC6C2;font:700 17px Mono,monospace}.source-table .thead{background:#263B3E;color:#FFF}.mapping-engine{display:grid;align-content:center;gap:10px;padding:22px;border:4px solid #287E79;background:#E8F0ED}.mapping-engine b{font-size:29px;color:#287E79}.mapping-engine span{padding:10px;background:#FFF;font-size:17px}.object-tree{padding:25px;border:2px solid #B84A3A;background:#172126;color:#FFF}.object-tree b{color:#E7B64D;font:900 26px Mono,monospace}.object-tree ul{margin:23px 0 0;padding-left:24px;font:19px/1.7 Mono,monospace}.mapping-footer{display:grid;grid-template-columns:1fr 160px 1fr;align-items:center;margin-top:25px;padding:18px;background:#263B3E;color:#FFF;text-align:center;font-size:20px}.mapping-footer i{color:#E7B64D}
+    .runtime-layout{height:355px;display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:18px}.runtime-core{grid-row:1/3;display:grid;align-content:center;padding:32px;border:4px solid #B84A3A;background:#172126;color:#FFF}.runtime-core span{color:#E7B64D;font:800 18px Mono,monospace}.runtime-core b{margin:28px 0;font-size:36px}.runtime-core i{font-size:19px;line-height:1.5}.runtime-item{padding:24px;border:2px solid #78908C;background:#FFF}.runtime-item b{display:block;margin-bottom:24px;color:#287E79;font:900 20px Mono,monospace}.runtime-item span{font-size:19px}.executor-r{border-color:#4D72A8;background:#EAF0F8}.plugin-r{border-color:#B84A3A;background:#FFF0EA}.runtime-warning{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding:18px 26px;background:#263B3E;color:#FFF}.runtime-warning b{color:#E7B64D;font-size:22px}.runtime-warning span{font-size:20px}
+    .spring-map{height:350px;display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:18px}.spring-container{grid-row:1/3;padding:26px;border:4px solid #287E79;background:#E8F0ED}.spring-container>span{font:800 18px Mono,monospace;color:#267873}.spring-container div{display:grid;gap:15px;margin-top:30px}.spring-container b{padding:18px;background:#FFF;text-align:center;font-size:20px}.spring-factory,.spring-template,.spring-mapper{display:grid;align-content:center;padding:24px;border:2px solid #78908C;background:#FFF}.spring-factory b,.spring-template b,.spring-mapper b{margin-bottom:16px;font:800 22px Mono,monospace}.spring-template{border-color:#B84A3A;background:#FFF0EA}.spring-mapper{grid-column:3;grid-row:1/3;border-color:#4D72A8;background:#EAF0F8}.boot-strip{display:flex;align-items:center;gap:30px;margin-top:25px;padding:18px 24px;background:#172126;color:#FFF}.boot-strip b{color:#E7B64D;font:800 20px Mono,monospace}.boot-strip span{padding-left:25px;border-left:2px solid #52696A;font-size:19px}
+    .ecosystem-map{height:355px;position:relative}.ecosystem-core{position:absolute;left:50%;top:50%;width:280px;height:190px;transform:translate(-50%,-50%);display:grid;place-items:center;align-content:center;border:4px solid #B84A3A;background:#172126;color:#FFF;z-index:2}.ecosystem-core span{color:#E7B64D;font:800 17px Mono,monospace}.ecosystem-core b{margin:18px 0;font-size:31px}.ecosystem-core small{font-size:17px}.ecosystem-arm{position:absolute;width:300px;padding:22px;border:2px solid #78908C;background:#FFF}.ecosystem-arm b{display:block;margin-bottom:15px;font:800 20px Mono,monospace}.ecosystem-arm span{font-size:18px}.spring-e{left:90px;top:28px}.boot-e{right:90px;top:28px}.generator-e{left:90px;bottom:28px}.dynamic-e{right:90px;bottom:28px}.ecosystem-rule{display:flex;justify-content:center;gap:22px;padding:18px;background:#263B3E;color:#FFF;font-size:20px}.ecosystem-rule i{color:#E7B64D;font-size:23px}
+    .boundary-layout{height:350px;display:grid;grid-template-columns:1fr 120px 1.25fr;gap:22px}.inside{display:grid;align-content:center;grid-template-columns:1fr 1fr;gap:14px;padding:25px;border:4px solid #B84A3A;background:#FFF0EA}.inside span{grid-column:1/-1;color:#B84A3A;font:900 18px Mono,monospace}.inside b{padding:18px;background:#FFF;text-align:center;font-size:19px}.boundary-line{display:grid;place-items:center;grid-template-rows:1fr auto 1fr;color:#B7463E}.boundary-line i{width:3px;height:100%;background:#B7463E}.boundary-line b{writing-mode:vertical-rl;font-size:20px}.outside{display:grid;grid-template-columns:1fr 1fr;gap:16px}.outside-item{padding:22px;border:2px solid #78908C;background:#FFF}.outside-item b{display:block;margin-bottom:20px;color:#4D72A8;font:900 20px Mono,monospace}.outside-item span{font-size:18px}.boundary-risk{display:flex;justify-content:center;gap:16px;margin-top:24px}.boundary-risk span{padding:12px 25px;background:#B7463E;color:#FFF;font:800 18px Mono,monospace}
+    .roadmap-track{height:310px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:center}.roadmap-stage{position:relative;min-height:220px;padding:28px 20px;border:2px solid #78908C;background:#FFF;text-align:center}.roadmap-stage:not(:last-child):after{content:"→";position:absolute;right:-26px;top:90px;color:#B84A3A;font-size:32px;z-index:3}.roadmap-stage span{font:900 18px Mono,monospace;color:#B74A3A}.roadmap-stage b{display:block;margin:28px 0 20px;font-size:25px}.roadmap-stage small{font-size:18px;line-height:1.5}.mapping-rm{border-color:#287E79;background:#E8F0ED}.kernel-rm{border-color:#4D72A8;background:#EAF0F8}.engineering-rm{border-color:#B84A3A;background:#FFF0EA}.roadmap-count{display:grid;grid-template-columns:110px 240px 1fr;align-items:center;margin-top:24px;padding:16px 25px;background:#172126;color:#FFF}.roadmap-count b{color:#E7B64D;font:900 42px Mono,monospace}.roadmap-count span{font-size:22px}.roadmap-count i{text-align:right;color:#9EC8C4;font-size:19px}
+  </style>
+</head>
+<body>
+  <div id="mybatis-video" data-composition-id="mybatis-video" data-width="1920" data-height="1080" data-start="0" data-duration="328.512">
+    <section class="scene" id="scene-0">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-ignore data-layout-allow-occlusion data-layout-allow-overlap>DEFINITION</div>
+    <div class="registration top-left anim">MYBATIS / OVERVIEW 01</div>
+    <div class="registration bottom-right anim">EP01 · PERSISTENCE FRAMEWORK</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 全链路</b><small>第 01 集 · 框架全景</small></div></div>
+      <ol><li class="active anim"><span>01</span>定义与位置</li><li class=" anim"><span>02</span>能力与组成</li><li class=" anim"><span>03</span>集成与边界</li><li class=" anim"><span>04</span>系列学习地图</li></ol>
+      <div class="count anim">01<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">框架定义</div><h2>MyBatis 连接 Java 业务对象与关系型数据库</h2></header>
+      <div class="visual-shell definition">
+      <div class="definition-layout">
+        <div class="definition-side java anim"><span>JAVA APPLICATION</span><b>业务对象</b><code>User · Order · Product</code></div>
+        <div class="definition-core anim"><i>MYBATIS</i><h3>持久层框架</h3><div><span>参数绑定</span><span>语句执行</span><span>结果映射</span><span>会话协作</span></div></div>
+        <div class="definition-side db anim"><span>RELATIONAL DATABASE</span><b>表、行与 SQL</b><code>SELECT · INSERT · UPDATE</code></div>
+      </div>
+      <div class="definition-rule anim"><b>开发者控制 SQL</b><span>MyBatis 集中管理 SQL 与 Java 代码之间的转换</span></div></div>
+      <ul class="points"><li class="anim">开发者继续编写并控制 SQL</li><li class="anim">框架统一映射、执行与会话协作</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-1">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-ignore data-layout-allow-occlusion data-layout-allow-overlap>LAYERS</div>
+    <div class="registration top-left anim">MYBATIS / OVERVIEW 02</div>
+    <div class="registration bottom-right anim">EP01 · PERSISTENCE FRAMEWORK</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 全链路</b><small>第 01 集 · 框架全景</small></div></div>
+      <ol><li class="active anim"><span>01</span>定义与位置</li><li class=" anim"><span>02</span>能力与组成</li><li class=" anim"><span>03</span>集成与边界</li><li class=" anim"><span>04</span>系列学习地图</li></ol>
+      <div class="count anim">02<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">系统位置</div><h2>它位于 Mapper 与 JDBC 之间</h2></header>
+      <div class="visual-shell layers">
+      <div class="layer-stack">
+        <div class="layer request anim"><span>WEB</span><b>Controller</b><small>接收请求</small></div>
+        <div class="layer service anim"><span>BUSINESS</span><b>Service</b><small>编排业务</small></div>
+        <div class="layer mapper-layer anim"><span>DATA ACCESS</span><b>Mapper</b><small>Java 方法入口</small></div>
+        <div class="layer mybatis-layer anim"><span>PERSISTENCE</span><b>MyBatis</b><small>映射与执行</small></div>
+        <div class="layer jdbc-layer anim"><span>DRIVER</span><b>JDBC</b><small>连接与语句</small></div>
+        <div class="layer db-layer anim"><span>DATABASE</span><b>RDBMS</b><small>计划、索引、事务</small></div>
+      </div>
+      <div class="layer-boundary anim"><span>向上接收 Java 方法和参数</span><b>MYBATIS POSITION</b><span>向下调用 JDBC 与数据库</span></div></div>
+      <ul class="points"><li class="anim">向上接收 Java 方法和参数</li><li class="anim">向下使用 JDBC 连接数据库</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-2">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-ignore data-layout-allow-occlusion data-layout-allow-overlap>COMPONENTS</div>
+    <div class="registration top-left anim">MYBATIS / OVERVIEW 03</div>
+    <div class="registration bottom-right anim">EP01 · PERSISTENCE FRAMEWORK</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 全链路</b><small>第 01 集 · 框架全景</small></div></div>
+      <ol><li class=" anim"><span>01</span>定义与位置</li><li class="active anim"><span>02</span>能力与组成</li><li class=" anim"><span>03</span>集成与边界</li><li class=" anim"><span>04</span>系列学习地图</li></ol>
+      <div class="count anim">03<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">核心组成</div><h2>接口、映射配置、会话、执行器与处理器协同工作</h2></header>
+      <div class="visual-shell components">
+      <div class="component-map">
+        <div class="component mapper-c anim"><b>Mapper</b><span>调用入口</span></div>
+        <div class="component sql-c anim"><b>XML / 注解 / DSL</b><span>SQL 描述</span></div>
+        <div class="component config-c anim"><b>Configuration</b><span>设置与映射注册表</span></div>
+        <div class="component session-c anim"><b>SqlSession</b><span>执行与事务入口</span></div>
+        <div class="component executor-c anim"><b>Executor</b><span>查询与更新策略</span></div>
+        <div class="component handlers-c anim"><b>Handlers</b><span>语句 · 参数 · 结果</span></div>
+        <div class="component type-c anim"><b>TypeHandler</b><span>Java ↔ JDBC 类型</span></div>
+      </div>
+      <div class="component-spine anim"><span>配置期</span><i></i><span>运行期</span></div></div>
+      <ul class="points"><li class="anim">Configuration 保存设置和映射信息</li><li class="anim">多个 Handler 分别处理语句、参数和结果</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-3">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-ignore data-layout-allow-occlusion data-layout-allow-overlap>OPERATIONS</div>
+    <div class="registration top-left anim">MYBATIS / OVERVIEW 04</div>
+    <div class="registration bottom-right anim">EP01 · PERSISTENCE FRAMEWORK</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 全链路</b><small>第 01 集 · 框架全景</small></div></div>
+      <ol><li class=" anim"><span>01</span>定义与位置</li><li class="active anim"><span>02</span>能力与组成</li><li class=" anim"><span>03</span>集成与边界</li><li class=" anim"><span>04</span>系列学习地图</li></ol>
+      <div class="count anim">04<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">数据操作</div><h2>从 CRUD 到存储过程、批处理与游标读取</h2></header>
+      <div class="visual-shell operations">
+      <div class="operation-board">
+        <div class="crud-ring anim"><div><b>SELECT</b><span>查询</span></div><div><b>INSERT</b><span>插入</span></div><div><b>UPDATE</b><span>更新</span></div><div><b>DELETE</b><span>删除</span></div></div>
+        <div class="operation-extended">
+          <div class="op anim"><b>CALL</b><span>存储过程</span></div>
+          <div class="op anim"><b>KEY</b><span>生成主键</span></div>
+          <div class="op anim"><b>BATCH</b><span>批量更新</span></div>
+          <div class="op anim"><b>CURSOR</b><span>流式读取</span></div>
+        </div>
+      </div>
+      <div class="mapping-range anim"><span>基础类型 / Map / 普通对象</span><i>→</i><span>一对一 / 一对多 / 多层对象</span></div></div>
+      <ul class="points"><li class="anim">支持查询、插入、更新和删除</li><li class="anim">结果可映射为基础类型、对象和复杂关系</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-4">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-ignore data-layout-allow-occlusion data-layout-allow-overlap>AUTHORING</div>
+    <div class="registration top-left anim">MYBATIS / OVERVIEW 05</div>
+    <div class="registration bottom-right anim">EP01 · PERSISTENCE FRAMEWORK</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 全链路</b><small>第 01 集 · 框架全景</small></div></div>
+      <ol><li class=" anim"><span>01</span>定义与位置</li><li class="active anim"><span>02</span>能力与组成</li><li class=" anim"><span>03</span>集成与边界</li><li class=" anim"><span>04</span>系列学习地图</li></ol>
+      <div class="count anim">05<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">SQL 编写</div><h2>XML、注解、Provider、Builder 与类型安全 DSL</h2></header>
+      <div class="visual-shell authoring">
+      <div class="authoring-sources">
+        <div class="author-source xml anim"><b>Mapper XML</b><code>&lt;select id="find"&gt;</code></div>
+        <div class="author-source annotation anim"><b>Annotation</b><code>@Select("...")</code></div>
+        <div class="author-source provider anim"><b>Provider</b><code>@SelectProvider</code></div>
+        <div class="author-source builder anim"><b>SQL Builder</b><code>new SQL()...</code></div>
+        <div class="author-source dsl anim"><b>Dynamic SQL</b><code>select(...).from(...)</code></div>
+        <div class="author-target anim"><span data-layout-allow-overflow>RUNTIME OUTPUT</span><b>SQL 文本</b><i>+</i><b>参数列表</b></div>
+      </div>
+      <div class="dynamic-tags anim"><span>if</span><span>choose</span><span>where</span><span>set</span><span>foreach</span></div></div>
+      <ul class="points"><li class="anim">动态标签根据条件选择 SQL 片段</li><li class="anim">不同写法最终生成 SQL 文本与参数列表</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-5">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-ignore data-layout-allow-occlusion data-layout-allow-overlap>OVERVIEW_FLOW</div>
+    <div class="registration top-left anim">MYBATIS / OVERVIEW 06</div>
+    <div class="registration bottom-right anim">EP01 · PERSISTENCE FRAMEWORK</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 全链路</b><small>第 01 集 · 框架全景</small></div></div>
+      <ol><li class=" anim"><span>01</span>定义与位置</li><li class="active anim"><span>02</span>能力与组成</li><li class=" anim"><span>03</span>集成与边界</li><li class=" anim"><span>04</span>系列学习地图</li></ol>
+      <div class="count anim">06<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">调用全景</div><h2>一次 Mapper 调用怎样到达数据库并返回对象</h2></header>
+      <div class="visual-shell overview_flow">
+      <div class="overview-flow">
+        <div class="overview-node anim"><span>01</span><b>Mapper 方法</b><small>Java 调用</small></div>
+        <div class="overview-node proxy-o anim"><span>02</span><b>动态代理</b><small>定位映射语句</small></div>
+        <div class="overview-node bound-o anim"><span>03</span><b>BoundSql</b><small>SQL + 参数</small></div>
+        <div class="overview-node jdbc-o anim"><span>04</span><b>JDBC</b><small>绑定并执行</small></div>
+        <div class="overview-node db-o anim"><span>05</span><b>Database</b><small>返回结果集</small></div>
+        <div class="overview-node object-o anim"><span>06</span><b>Java Object</b><small>ResultMap 创建</small></div>
+      </div>
+      <div class="overview-handlers anim"><span>ParameterHandler</span><i>TypeHandler</i><span>ResultSetHandler</span></div></div>
+      <ul class="points"><li class="anim">动态代理定位映射语句并生成 BoundSql</li><li class="anim">JDBC 执行后由 ResultMap 创建 Java 对象</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-6">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-ignore data-layout-allow-occlusion data-layout-allow-overlap>MAPPING_SCOPE</div>
+    <div class="registration top-left anim">MYBATIS / OVERVIEW 07</div>
+    <div class="registration bottom-right anim">EP01 · PERSISTENCE FRAMEWORK</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 全链路</b><small>第 01 集 · 框架全景</small></div></div>
+      <ol><li class=" anim"><span>01</span>定义与位置</li><li class="active anim"><span>02</span>能力与组成</li><li class=" anim"><span>03</span>集成与边界</li><li class=" anim"><span>04</span>系列学习地图</li></ol>
+      <div class="count anim">07<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">结果映射</div><h2>把数据库的行与列转换成对象、关联和集合</h2></header>
+      <div class="visual-shell mapping_scope">
+      <div class="mapping-scope">
+        <div class="source-table anim"><div class="thead"><span>user_id</span><span>user_name</span><span>role_id</span></div><div><span>7</span><span>Ada</span><span>2</span></div><div><span>8</span><span>Linus</span><span>1</span></div></div>
+        <div class="mapping-engine anim"><b>ResultMap</b><span>自动匹配</span><span>构造器</span><span>association</span><span>collection</span><span>discriminator</span></div>
+        <div class="object-tree anim"><b>User</b><ul><li>id: 7</li><li>name: Ada</li><li>role: Role</li><li>orders: List</li></ul></div>
+      </div>
+      <div class="mapping-footer anim"><span>数据库：行与列</span><i>结构转换</i><span>Java：对象与集合</span></div></div>
+      <ul class="points"><li class="anim">简单列名可以自动匹配</li><li class="anim">复杂结构通过 ResultMap 明确描述</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-7">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-ignore data-layout-allow-occlusion data-layout-allow-overlap>RUNTIME</div>
+    <div class="registration top-left anim">MYBATIS / OVERVIEW 08</div>
+    <div class="registration bottom-right anim">EP01 · PERSISTENCE FRAMEWORK</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 全链路</b><small>第 01 集 · 框架全景</small></div></div>
+      <ol><li class=" anim"><span>01</span>定义与位置</li><li class=" anim"><span>02</span>能力与组成</li><li class="active anim"><span>03</span>集成与边界</li><li class=" anim"><span>04</span>系列学习地图</li></ol>
+      <div class="count anim">08<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">运行期能力</div><h2>缓存、执行策略、插件与日志围绕会话运行</h2></header>
+      <div class="visual-shell runtime">
+      <div class="runtime-layout">
+        <div class="runtime-core anim"><span>RUNTIME</span><b>SqlSession</b><i>事务范围内的执行上下文</i></div>
+        <div class="runtime-item cache-r anim"><b>L1 / L2 CACHE</b><span>会话级与 namespace 级</span></div>
+        <div class="runtime-item executor-r anim"><b>EXECUTOR</b><span>SIMPLE · REUSE · BATCH</span></div>
+        <div class="runtime-item plugin-r anim"><b>PLUGIN</b><span>拦截核心执行点</span></div>
+        <div class="runtime-item log-r anim"><b>LOGGING</b><span>语句 · 参数 · 结果数量</span></div>
+      </div>
+      <div class="runtime-warning anim"><b>一致性边界</b><span>缓存、批处理和插件都必须服从事务语义</span></div></div>
+      <ul class="points"><li class="anim">Executor 提供 SIMPLE、REUSE 与 BATCH</li><li class="anim">缓存和插件必须服从事务与一致性边界</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-8">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-ignore data-layout-allow-occlusion data-layout-allow-overlap>SPRING</div>
+    <div class="registration top-left anim">MYBATIS / OVERVIEW 09</div>
+    <div class="registration bottom-right anim">EP01 · PERSISTENCE FRAMEWORK</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 全链路</b><small>第 01 集 · 框架全景</small></div></div>
+      <ol><li class=" anim"><span>01</span>定义与位置</li><li class=" anim"><span>02</span>能力与组成</li><li class="active anim"><span>03</span>集成与边界</li><li class=" anim"><span>04</span>系列学习地图</li></ol>
+      <div class="count anim">09<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">Spring 集成</div><h2>MyBatis-Spring 把会话、Mapper 与事务接入容器</h2></header>
+      <div class="visual-shell spring">
+      <div class="spring-map">
+        <div class="spring-container anim"><span>SPRING CONTAINER</span><div><b>DataSource</b><b>TransactionManager</b><b>Mapper Bean</b></div></div>
+        <div class="spring-factory anim"><b>SqlSessionFactory</b><span>由 MyBatis-Spring 创建</span></div>
+        <div class="spring-template anim"><b>SqlSessionTemplate</b><span>线程安全 · 绑定当前事务</span></div>
+        <div class="spring-mapper anim"><b>UserMapper</b><span>注入 Service</span></div>
+      </div>
+      <div class="boot-strip anim"><b>Spring Boot Starter</b><span>识别 DataSource</span><span>扫描 Mapper</span><span>装配常用组件</span></div></div>
+      <ul class="points"><li class="anim">SqlSessionTemplate 绑定当前 Spring 事务</li><li class="anim">Boot Starter 完成扫描和常用自动装配</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-9">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-ignore data-layout-allow-occlusion data-layout-allow-overlap>ECOSYSTEM</div>
+    <div class="registration top-left anim">MYBATIS / OVERVIEW 10</div>
+    <div class="registration bottom-right anim">EP01 · PERSISTENCE FRAMEWORK</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 全链路</b><small>第 01 集 · 框架全景</small></div></div>
+      <ol><li class=" anim"><span>01</span>定义与位置</li><li class=" anim"><span>02</span>能力与组成</li><li class="active anim"><span>03</span>集成与边界</li><li class=" anim"><span>04</span>系列学习地图</li></ol>
+      <div class="count anim">10<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">生态工具</div><h2>核心框架、Spring 集成、Generator 与 Dynamic SQL 各司其职</h2></header>
+      <div class="visual-shell ecosystem">
+      <div class="ecosystem-map">
+        <div class="ecosystem-core anim"><span>CORE</span><b>MyBatis 3</b><small>映射与执行内核</small></div>
+        <div class="ecosystem-arm spring-e anim"><b>MyBatis-Spring</b><span>事务与容器集成</span></div>
+        <div class="ecosystem-arm boot-e anim"><b>Boot Starter</b><span>自动装配</span></div>
+        <div class="ecosystem-arm generator-e anim"><b>Generator</b><span>生成模型与基础 CRUD</span></div>
+        <div class="ecosystem-arm dynamic-e anim"><b>Dynamic SQL</b><span>Java / Kotlin 类型安全 DSL</span></div>
+      </div>
+      <div class="ecosystem-rule anim"><span>核心框架</span><i>≠</i><span>Spring 集成</span><i>≠</i><span>代码生成与 DSL 工具</span></div></div>
+      <ul class="points"><li class="anim">Generator 减少重复模型和 CRUD 代码</li><li class="anim">Dynamic SQL 提供 Java 与 Kotlin 类型安全 DSL</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-10">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-ignore data-layout-allow-occlusion data-layout-allow-overlap>BOUNDARIES</div>
+    <div class="registration top-left anim">MYBATIS / OVERVIEW 11</div>
+    <div class="registration bottom-right anim">EP01 · PERSISTENCE FRAMEWORK</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 全链路</b><small>第 01 集 · 框架全景</small></div></div>
+      <ol><li class=" anim"><span>01</span>定义与位置</li><li class=" anim"><span>02</span>能力与组成</li><li class="active anim"><span>03</span>集成与边界</li><li class=" anim"><span>04</span>系列学习地图</li></ol>
+      <div class="count anim">11<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">责任边界</div><h2>MyBatis 管理映射链路，但不替代数据库工程</h2></header>
+      <div class="visual-shell boundaries">
+      <div class="boundary-layout">
+        <div class="inside anim"><span>MYBATIS 负责</span><b>SQL 映射</b><b>参数绑定</b><b>语句执行</b><b>结果转换</b></div>
+        <div class="boundary-line anim"><i></i><b>责任边界</b><i></i></div>
+        <div class="outside">
+          <div class="outside-item anim"><b>INDEX</b><span>索引与执行计划</span></div>
+          <div class="outside-item anim"><b>TX MODEL</b><span>事务边界设计</span></div>
+          <div class="outside-item anim"><b>SECURITY</b><span>输入约束与注入防护</span></div>
+          <div class="outside-item anim"><b>OBSERVE</b><span>容量、慢 SQL 与监控</span></div>
+        </div>
+      </div>
+      <div class="boundary-risk anim"><span>全表扫描</span><span>SQL 注入</span><span>N + 1</span><span>长事务</span></div></div>
+      <ul class="points"><li class="anim">它不会自动选择索引或优化低效 SQL</li><li class="anim">事务、安全、容量和观测仍需工程治理</li></ul>
+    </main>
+  </section>
+<section class="scene" id="scene-11">
+    <div class="grid-drift" data-layout-ignore data-layout-allow-overflow></div>
+    <div class="watermark anim" data-layout-ignore data-layout-allow-occlusion data-layout-allow-overlap>ROADMAP</div>
+    <div class="registration top-left anim">MYBATIS / OVERVIEW 12</div>
+    <div class="registration bottom-right anim">EP01 · PERSISTENCE FRAMEWORK</div>
+    <div class="ambient-dot dot-a"></div><div class="ambient-dot dot-b"></div>
+    <aside class="rail">
+      <div class="brand anim"><i></i><div><b>MYBATIS / 全链路</b><small>第 01 集 · 框架全景</small></div></div>
+      <ol><li class=" anim"><span>01</span>定义与位置</li><li class=" anim"><span>02</span>能力与组成</li><li class=" anim"><span>03</span>集成与边界</li><li class="active anim"><span>04</span>系列学习地图</li></ol>
+      <div class="count anim">12<span>/ 12</span></div>
+    </aside>
+    <main class="stage">
+      <header class="anim"><div class="kicker">学习地图</div><h2>后续 27 集沿四层路径逐步深入</h2></header>
+      <div class="visual-shell roadmap">
+      <div class="roadmap-track">
+        <div class="roadmap-stage basics anim"><span>01</span><b>配置与语句</b><small>参数 · 动态 SQL</small></div>
+        <div class="roadmap-stage mapping-rm anim"><span>02</span><b>结果映射</b><small>关联 · 集合 · 游标</small></div>
+        <div class="roadmap-stage kernel-rm anim"><span>03</span><b>执行内核</b><small>代理 · BoundSql · Handler</small></div>
+        <div class="roadmap-stage engineering-rm anim"><span>04</span><b>工程实践</b><small>缓存 · 插件 · Spring · 生态</small></div>
+      </div>
+      <div class="roadmap-count anim"><b>28</b><span>集完整学习路线</span><i>从会用，到理解，再到生产落地</i></div></div>
+      <ul class="points"><li class="anim">先掌握配置、语句、参数和结果映射</li><li class="anim">再进入执行内核、工程实践与生态集成</li></ul>
+    </main>
+  </section>
+    <div class="progress"><i></i></div>
+    <div class="caption-band"></div>
+    <div class="caption-stage"><div class="caption" id="caption-0">MyBatis 是 Java 应用中的持久层框架。</div>
+<div class="caption" id="caption-1">它连接业务对象与关系型数据库。</div>
+<div class="caption" id="caption-2">开发者继续编写和控制 SQL。</div>
+<div class="caption" id="caption-3">框架统一参数绑定、语句执行、结果映射、会话与事务协作。</div>
+<div class="caption" id="caption-4">它不隐藏数据库，而是集中管理 SQL 与 Java 代码的转换。</div>
+<div class="caption" id="caption-5">在常见 Java 应用中，Controller 接收请求。</div>
+<div class="caption" id="caption-6">Service 编排业务，Mapper 负责数据访问。</div>
+<div class="caption" id="caption-7">MyBatis 位于 Mapper 与 JDBC 之间。</div>
+<div class="caption" id="caption-8">向上，它接收 Java 方法和参数。</div>
+<div class="caption" id="caption-9">向下，它使用 JDBC 连接数据库。</div>
+<div class="caption" id="caption-10">数据库仍负责解析 SQL、选择计划、读取索引和执行事务。</div>
+<div class="caption" id="caption-11">Mapper 接口提供 Java 调用入口。</div>
+<div class="caption" id="caption-12">XML、注解或 Java DSL 描述 SQL。</div>
+<div class="caption" id="caption-13">Configuration 保存框架设置和映射信息。</div>
+<div class="caption" id="caption-14">SqlSession 提供执行与事务入口。</div>
+<div class="caption" id="caption-15">Executor 组织查询和更新。</div>
+<div class="caption" id="caption-16">多个 Handler 分别处理语句、参数和结果。</div>
+<div class="caption" id="caption-17">TypeHandler 转换 Java 类型与 JDBC 类型。</div>
+<div class="caption" id="caption-18">MyBatis 可以执行查询、插入、更新和删除。</div>
+<div class="caption" id="caption-19">它也能调用存储过程、读取生成主键和处理批量更新。</div>
+<div class="caption" id="caption-20">大量结果可以使用游标或结果处理器逐步读取。</div>
+<div class="caption" id="caption-21">简单查询可映射为基础类型、Map 或普通对象。</div>
+<div class="caption" id="caption-22">复杂查询可组装一对一、一对多和多层对象结构。</div>
+<div class="caption" id="caption-23">SQL 可以放在 Mapper XML 中。</div>
+<div class="caption" id="caption-24">它也可以写在注解或 Provider 方法里。</div>
+<div class="caption" id="caption-25">条件较多时，可以使用 if、choose 和 where。</div>
+<div class="caption" id="caption-26">set 与 foreach 负责更新列和集合。</div>
+<div class="caption" id="caption-27">MyBatis 还提供 SQL Builder。</div>
+<div class="caption" id="caption-28">独立的 MyBatis Dynamic SQL 则提供类型安全 DSL。</div>
+<div class="caption" id="caption-29">不同写法最终都会生成 SQL 文本和参数列表。</div>
+<div class="caption" id="caption-30">业务代码调用 Mapper 方法后，动态代理先定位映射语句。</div>
+<div class="caption" id="caption-31">映射配置根据参数生成 BoundSql。</div>
+<div class="caption" id="caption-32">参数处理器把 Java 值绑定到预编译语句。</div>
+<div class="caption" id="caption-33">Executor 通过 JDBC 发起查询或更新。</div>
+<div class="caption" id="caption-34">数据库返回结果后，结果处理器按 ResultMap 创建对象。</div>
+<div class="caption" id="caption-35">TypeHandler 完成其中的类型转换。</div>
+<div class="caption" id="caption-36">数据库结果由行和列组成。</div>
+<div class="caption" id="caption-37">Java 代码使用对象、属性、集合和枚举。</div>
+<div class="caption" id="caption-38">MyBatis 可以自动匹配简单列名。</div>
+<div class="caption" id="caption-39">ResultMap 可明确指定构造器、属性、关联对象和集合。</div>
+<div class="caption" id="caption-40">它还支持分支映射、多结果集和输出参数。</div>
+<div class="caption" id="caption-41">复杂数据库结果因此可以进入清晰的 Java 模型。</div>
+<div class="caption" id="caption-42">MyBatis 提供会话级一级缓存。</div>
+<div class="caption" id="caption-43">它也支持按 Mapper namespace 配置二级缓存。</div>
+<div class="caption" id="caption-44">三种 Executor 对应普通执行、语句复用和批处理。</div>
+<div class="caption" id="caption-45">插件可以拦截执行器与几个核心 Handler。</div>
+<div class="caption" id="caption-46">日志能够输出语句、参数和结果数量。</div>
+<div class="caption" id="caption-47">使用这些能力时，仍要明确事务和一致性边界。</div>
+<div class="caption" id="caption-48">MyBatis-Spring 会创建会话工厂。</div>
+<div class="caption" id="caption-49">这个工厂就是 SqlSessionFactory。</div>
+<div class="caption" id="caption-50">它还管理线程安全的 SqlSessionTemplate。</div>
+<div class="caption" id="caption-51">Mapper 也会被注册为 Spring Bean。</div>
+<div class="caption" id="caption-52">MyBatis 因此可以参与 Spring 事务。</div>
+<div class="caption" id="caption-53">持久层异常也能转换为 Spring 数据访问异常。</div>
+<div class="caption" id="caption-54">Spring Boot Starter 负责识别数据源。</div>
+<div class="caption" id="caption-55">它也会扫描 Mapper 并装配常用组件。</div>
+<div class="caption" id="caption-56">MyBatis Generator 可根据数据库表生成模型和基础代码。</div>
+<div class="caption" id="caption-57">它主要减少重复 CRUD。</div>
+<div class="caption" id="caption-58">MyBatis Dynamic SQL 提供类型安全 DSL。</div>
+<div class="caption" id="caption-59">DSL 会生成完整语句和参数。</div>
+<div class="caption" id="caption-60">它同时支持 Java 与 Kotlin。</div>
+<div class="caption" id="caption-61">社区还提供脚本语言驱动和框架集成。</div>
+<div class="caption" id="caption-62">核心框架、Spring 集成与这些工具各有职责。</div>
+<div class="caption" id="caption-63">MyBatis 不会自动选择索引，也不会把低效 SQL 变快。</div>
+<div class="caption" id="caption-64">它同样不会替应用决定事务边界。</div>
+<div class="caption" id="caption-65">错误的动态 SQL 仍会产生全表扫描。</div>
+<div class="caption" id="caption-66">文本替换仍可能造成注入。</div>
+<div class="caption" id="caption-67">嵌套查询也可能形成 N 加一。</div>
+<div class="caption" id="caption-68">数据库设计、SQL 质量和生产观测仍属于工程责任。</div>
+<div class="caption" id="caption-69">完整理解 MyBatis 可以分成四层。</div>
+<div class="caption" id="caption-70">第一层是配置、语句和参数。</div>
+<div class="caption" id="caption-71">第二层是动态 SQL 与结果映射。</div>
+<div class="caption" id="caption-72">第三层沿代理和 BoundSql 进入执行内核。</div>
+<div class="caption" id="caption-73">这里还包括 Executor 与多个 Handler。</div>
+<div class="caption" id="caption-74">第四层处理缓存、插件、性能和安全。</div>
+<div class="caption" id="caption-75">Spring 事务与生态工具也位于这一层。</div>
+<div class="caption" id="caption-76">后续内容会沿这条路径逐层展开。</div></div>
+    <audio class="clip" id="narration" data-start="0" data-duration="328.512" data-track-index="3" src="assets/audio/narration.wav"></audio>
+  </div>
+  <script>
+    const data={"scenes":[{"index":0,"heading":"MyBatis 是什么","text":"MyBatis 是 Java 应用中的持久层框架。它连接业务对象与关系型数据库。开发者继续编写和控制 SQL。框架统一参数绑定、语句执行、结果映射、会话与事务协作。它不隐藏数据库，而是集中管理 SQL 与 Java 代码的转换。","chapter":0,"kicker":"框架定义","title":"MyBatis 连接 Java 业务对象与关系型数据库","type":"definition","points":["开发者继续编写并控制 SQL","框架统一映射、执行与会话协作"],"start":0,"end":23.952,"duration":23.952},{"index":1,"heading":"它位于系统哪一层","text":"在常见 Java 应用中，Controller 接收请求。Service 编排业务，Mapper 负责数据访问。MyBatis 位于 Mapper 与 JDBC 之间。向上，它接收 Java 方法和参数。向下，它使用 JDBC 连接数据库。数据库仍负责解析 SQL、选择计划、读取索引和执行事务。","chapter":0,"kicker":"系统位置","title":"它位于 Mapper 与 JDBC 之间","type":"layers","points":["向上接收 Java 方法和参数","向下使用 JDBC 连接数据库"],"start":24.192,"end":49.992,"duration":25.8},{"index":2,"heading":"它包含哪些核心部分","text":"Mapper 接口提供 Java 调用入口。XML、注解或 Java DSL 描述 SQL。Configuration 保存框架设置和映射信息。SqlSession 提供执行与事务入口。Executor 组织查询和更新。多个 Handler 分别处理语句、参数和结果。TypeHandler 转换 Java 类型与 JDBC 类型。","chapter":1,"kicker":"核心组成","title":"接口、映射配置、会话、执行器与处理器协同工作","type":"components","points":["Configuration 保存设置和映射信息","多个 Handler 分别处理语句、参数和结果"],"start":50.232,"end":77.184,"duration":26.952},{"index":3,"heading":"它能完成哪些数据操作","text":"MyBatis 可以执行查询、插入、更新和删除。它也能调用存储过程、读取生成主键和处理批量更新。大量结果可以使用游标或结果处理器逐步读取。简单查询可映射为基础类型、Map 或普通对象。复杂查询可组装一对一、一对多和多层对象结构。","chapter":1,"kicker":"数据操作","title":"从 CRUD 到存储过程、批处理与游标读取","type":"operations","points":["支持查询、插入、更新和删除","结果可映射为基础类型、对象和复杂关系"],"start":77.424,"end":103.224,"duration":25.8},{"index":4,"heading":"SQL 可以怎样编写","text":"SQL 可以放在 Mapper XML 中。它也可以写在注解或 Provider 方法里。条件较多时，可以使用 if、choose 和 where。set 与 foreach 负责更新列和集合。MyBatis 还提供 SQL Builder。独立的 MyBatis Dynamic SQL 则提供类型安全 DSL。不同写法最终都会生成 SQL 文本和参数列表。","chapter":1,"kicker":"SQL 编写","title":"XML、注解、Provider、Builder 与类型安全 DSL","type":"authoring","points":["动态标签根据条件选择 SQL 片段","不同写法最终生成 SQL 文本与参数列表"],"start":103.464,"end":130.728,"duration":27.264},{"index":5,"heading":"一次调用大致怎样运行","text":"业务代码调用 Mapper 方法后，动态代理先定位映射语句。映射配置根据参数生成 BoundSql。参数处理器把 Java 值绑定到预编译语句。Executor 通过 JDBC 发起查询或更新。数据库返回结果后，结果处理器按 ResultMap 创建对象。TypeHandler 完成其中的类型转换。","chapter":1,"kicker":"调用全景","title":"一次 Mapper 调用怎样到达数据库并返回对象","type":"overview_flow","points":["动态代理定位映射语句并生成 BoundSql","JDBC 执行后由 ResultMap 创建 Java 对象"],"start":130.968,"end":158.496,"duration":27.528},{"index":6,"heading":"映射能力解决什么问题","text":"数据库结果由行和列组成。Java 代码使用对象、属性、集合和枚举。MyBatis 可以自动匹配简单列名。ResultMap 可明确指定构造器、属性、关联对象和集合。它还支持分支映射、多结果集和输出参数。复杂数据库结果因此可以进入清晰的 Java 模型。","chapter":1,"kicker":"结果映射","title":"把数据库的行与列转换成对象、关联和集合","type":"mapping_scope","points":["简单列名可以自动匹配","复杂结构通过 ResultMap 明确描述"],"start":158.736,"end":184.872,"duration":26.136},{"index":7,"heading":"运行期还有哪些能力","text":"MyBatis 提供会话级一级缓存。它也支持按 Mapper namespace 配置二级缓存。三种 Executor 对应普通执行、语句复用和批处理。插件可以拦截执行器与几个核心 Handler。日志能够输出语句、参数和结果数量。使用这些能力时，仍要明确事务和一致性边界。","chapter":2,"kicker":"运行期能力","title":"缓存、执行策略、插件与日志围绕会话运行","type":"runtime","points":["Executor 提供 SIMPLE、REUSE 与 BATCH","缓存和插件必须服从事务与一致性边界"],"start":185.112,"end":212.232,"duration":27.12},{"index":8,"heading":"它怎样进入 Spring 应用","text":"MyBatis-Spring 会创建会话工厂。这个工厂就是 SqlSessionFactory。它还管理线程安全的 SqlSessionTemplate。Mapper 也会被注册为 Spring Bean。MyBatis 因此可以参与 Spring 事务。持久层异常也能转换为 Spring 数据访问异常。Spring Boot Starter 负责识别数据源。它也会扫描 Mapper 并装配常用组件。","chapter":2,"kicker":"Spring 集成","title":"MyBatis-Spring 把会话、Mapper 与事务接入容器","type":"spring","points":["SqlSessionTemplate 绑定当前 Spring 事务","Boot Starter 完成扫描和常用自动装配"],"start":212.472,"end":242.04,"duration":29.568},{"index":9,"heading":"它的生态还包括什么","text":"MyBatis Generator 可根据数据库表生成模型和基础代码。它主要减少重复 CRUD。MyBatis Dynamic SQL 提供类型安全 DSL。DSL 会生成完整语句和参数。它同时支持 Java 与 Kotlin。社区还提供脚本语言驱动和框架集成。核心框架、Spring 集成与这些工具各有职责。","chapter":2,"kicker":"生态工具","title":"核心框架、Spring 集成、Generator 与 Dynamic SQL 各司其职","type":"ecosystem","points":["Generator 减少重复模型和 CRUD 代码","Dynamic SQL 提供 Java 与 Kotlin 类型安全 DSL"],"start":242.28,"end":270.456,"duration":28.176},{"index":10,"heading":"它不替代哪些工作","text":"MyBatis 不会自动选择索引，也不会把低效 SQL 变快。它同样不会替应用决定事务边界。错误的动态 SQL 仍会产生全表扫描。文本替换仍可能造成注入。嵌套查询也可能形成 N 加一。数据库设计、SQL 质量和生产观测仍属于工程责任。","chapter":2,"kicker":"责任边界","title":"MyBatis 管理映射链路，但不替代数据库工程","type":"boundaries","points":["它不会自动选择索引或优化低效 SQL","事务、安全、容量和观测仍需工程治理"],"start":270.696,"end":296.664,"duration":25.968},{"index":11,"heading":"后续内容怎样展开","text":"完整理解 MyBatis 可以分成四层。第一层是配置、语句和参数。第二层是动态 SQL 与结果映射。第三层沿代理和 BoundSql 进入执行内核。这里还包括 Executor 与多个 Handler。第四层处理缓存、插件、性能和安全。Spring 事务与生态工具也位于这一层。后续内容会沿这条路径逐层展开。","chapter":3,"kicker":"学习地图","title":"后续 27 集沿四层路径逐步深入","type":"roadmap","points":["先掌握配置、语句、参数和结果映射","再进入执行内核、工程实践与生态集成"],"start":296.904,"end":328.512,"duration":31.608}],"captions":[{"start":0.05,"end":3.953,"text":"MyBatis 是 Java 应用中的持久层框架。","lines":["MyBatis 是 Java 应用中的持久层框架。"]},{"start":3.953,"end":7.472,"text":"它连接业务对象与关系型数据库。","lines":["它连接业务对象与关系型数据库。"]},{"start":7.472,"end":10.91,"text":"开发者继续编写和控制 SQL。","lines":["开发者继续编写和控制 SQL。"]},{"start":10.91,"end":17.744,"text":"框架统一参数绑定、语句执行、结果映射、会话与事务协作。","lines":["框架统一参数绑定、语句执行、结果映射、会话与事务协作。"]},{"start":17.744,"end":23.885,"text":"它不隐藏数据库，而是集中管理 SQL 与 Java 代码的转换。","lines":["它不隐藏数据库，而是集中管理 SQL 与 Java 代码的转换。"]},{"start":24.242,"end":28.308,"text":"在常见 Java 应用中，Controller 接收请求。","lines":["在常见 Java 应用中，Controller 接收请求。"]},{"start":28.308,"end":32.235,"text":"Service 编排业务，Mapper 负责数据访问。","lines":["Service 编排业务，Mapper 负责数据访问。"]},{"start":32.235,"end":35.808,"text":"MyBatis 位于 Mapper 与 JDBC 之间。","lines":["MyBatis 位于 Mapper 与 JDBC 之间。"]},{"start":35.808,"end":39.11,"text":"向上，它接收 Java 方法和参数。","lines":["向上，它接收 Java 方法和参数。"]},{"start":39.11,"end":43.186,"text":"向下，它使用 JDBC 连接数据库。","lines":["向下，它使用 JDBC 连接数据库。"]},{"start":43.186,"end":49.939,"text":"数据库仍负责解析 SQL、选择计划、读取索引和执行事务。","lines":["数据库仍负责解析 SQL、选择计划、读取索引和执行事务。"]},{"start":50.282,"end":53.506,"text":"Mapper 接口提供 Java 调用入口。","lines":["Mapper 接口提供 Java 调用入口。"]},{"start":53.506,"end":57.677,"text":"XML、注解或 Java DSL 描述 SQL。","lines":["XML、注解或 Java DSL 描述 SQL。"]},{"start":57.677,"end":61.808,"text":"Configuration 保存框架设置和映射信息。","lines":["Configuration 保存框架设置和映射信息。"]},{"start":61.808,"end":65.327,"text":"SqlSession 提供执行与事务入口。","lines":["SqlSession 提供执行与事务入口。"]},{"start":65.327,"end":68.261,"text":"Executor 组织查询和更新。","lines":["Executor 组织查询和更新。"]},{"start":68.261,"end":72.65,"text":"多个 Handler 分别处理语句、参数和结果。","lines":["多个 Handler 分别处理语句、参数和结果。"]},{"start":72.65,"end":77.12,"text":"TypeHandler 转换 Java 类型与 JDBC 类型。","lines":["TypeHandler 转换 Java 类型与 JDBC 类型。"]},{"start":77.474,"end":82.016,"text":"MyBatis 可以执行查询、插入、更新和删除。","lines":["MyBatis 可以执行查询、插入、更新和删除。"]},{"start":82.016,"end":87.451,"text":"它也能调用存储过程、读取生成主键和处理批量更新。","lines":["它也能调用存储过程、读取生成主键和处理批量更新。"]},{"start":87.451,"end":92.519,"text":"大量结果可以使用游标或结果处理器逐步读取。","lines":["大量结果可以使用游标或结果处理器逐步读取。"]},{"start":92.519,"end":97.519,"text":"简单查询可映射为基础类型、Map 或普通对象。","lines":["简单查询可映射为基础类型、Map 或普通对象。"]},{"start":97.519,"end":103.171,"text":"复杂查询可组装一对一、一对多和多层对象结构。","lines":["复杂查询可组装一对一、一对多和多层对象结构。"]},{"start":103.514,"end":106.738,"text":"SQL 可以放在 Mapper XML 中。","lines":["SQL 可以放在 Mapper XML 中。"]},{"start":106.738,"end":110.175,"text":"它也可以写在注解或 Provider 方法里。","lines":["它也可以写在注解或 Provider 方法里。"]},{"start":110.175,"end":114.51,"text":"条件较多时，可以使用 if、choose 和 where。","lines":["条件较多时，可以使用 if、choose 和 where。"]},{"start":114.51,"end":117.92,"text":"set 与 foreach 负责更新列和集合。","lines":["set 与 foreach 负责更新列和集合。"]},{"start":117.92,"end":120.692,"text":"MyBatis 还提供 SQL Builder。","lines":["MyBatis 还提供 SQL Builder。"]},{"start":120.692,"end":125.325,"text":"独立的 MyBatis Dynamic SQL 则提供类型安全 DSL。","lines":["独立的 MyBatis Dynamic SQL 则提供类型安全 DSL。"]},{"start":125.325,"end":130.665,"text":"不同写法最终都会生成 SQL 文本和参数列表。","lines":["不同写法最终都会生成 SQL 文本和参数列表。"]},{"start":131.018,"end":136.416,"text":"业务代码调用 Mapper 方法后，动态代理先定位映射语句。","lines":["业务代码调用 Mapper 方法后，动态代理先定位映射语句。"]},{"start":136.416,"end":140.383,"text":"映射配置根据参数生成 BoundSql。","lines":["映射配置根据参数生成 BoundSql。"]},{"start":140.383,"end":144.881,"text":"参数处理器把 Java 值绑定到预编译语句。","lines":["参数处理器把 Java 值绑定到预编译语句。"]},{"start":144.881,"end":149.242,"text":"Executor 通过 JDBC 发起查询或更新。","lines":["Executor 通过 JDBC 发起查询或更新。"]},{"start":149.242,"end":154.609,"text":"数据库返回结果后，结果处理器按 ResultMap 创建对象。","lines":["数据库返回结果后，结果处理器按 ResultMap 创建对象。"]},{"start":154.609,"end":158.427,"text":"TypeHandler 完成其中的类型转换。","lines":["TypeHandler 完成其中的类型转换。"]},{"start":158.786,"end":161.928,"text":"数据库结果由行和列组成。","lines":["数据库结果由行和列组成。"]},{"start":161.928,"end":166.507,"text":"Java 代码使用对象、属性、集合和枚举。","lines":["Java 代码使用对象、属性、集合和枚举。"]},{"start":166.507,"end":169.999,"text":"MyBatis 可以自动匹配简单列名。","lines":["MyBatis 可以自动匹配简单列名。"]},{"start":169.999,"end":175.434,"text":"ResultMap 可明确指定构造器、属性、关联对象和集合。","lines":["ResultMap 可明确指定构造器、属性、关联对象和集合。"]},{"start":175.434,"end":179.877,"text":"它还支持分支映射、多结果集和输出参数。","lines":["它还支持分支映射、多结果集和输出参数。"]},{"start":179.877,"end":184.822,"text":"复杂数据库结果因此可以进入清晰的 Java 模型。","lines":["复杂数据库结果因此可以进入清晰的 Java 模型。"]},{"start":185.162,"end":188.794,"text":"MyBatis 提供会话级一级缓存。","lines":["MyBatis 提供会话级一级缓存。"]},{"start":188.794,"end":192.584,"text":"它也支持按 Mapper namespace 配置二级缓存。","lines":["它也支持按 Mapper namespace 配置二级缓存。"]},{"start":192.584,"end":197.897,"text":"三种 Executor 对应普通执行、语句复用和批处理。","lines":["三种 Executor 对应普通执行、语句复用和批处理。"]},{"start":197.897,"end":202.027,"text":"插件可以拦截执行器与几个核心 Handler。","lines":["插件可以拦截执行器与几个核心 Handler。"]},{"start":202.027,"end":206.579,"text":"日志能够输出语句、参数和结果数量。","lines":["日志能够输出语句、参数和结果数量。"]},{"start":206.579,"end":212.163,"text":"使用这些能力时，仍要明确事务和一致性边界。","lines":["使用这些能力时，仍要明确事务和一致性边界。"]},{"start":212.522,"end":215.936,"text":"MyBatis-Spring 会创建会话工厂。","lines":["MyBatis-Spring 会创建会话工厂。"]},{"start":215.936,"end":219.238,"text":"这个工厂就是 SqlSessionFactory。","lines":["这个工厂就是 SqlSessionFactory。"]},{"start":219.238,"end":223.097,"text":"它还管理线程安全的 SqlSessionTemplate。","lines":["它还管理线程安全的 SqlSessionTemplate。"]},{"start":223.097,"end":226.33,"text":"Mapper 也会被注册为 Spring Bean。","lines":["Mapper 也会被注册为 Spring Bean。"]},{"start":226.33,"end":229.808,"text":"MyBatis 因此可以参与 Spring 事务。","lines":["MyBatis 因此可以参与 Spring 事务。"]},{"start":229.808,"end":234.482,"text":"持久层异常也能转换为 Spring 数据访问异常。","lines":["持久层异常也能转换为 Spring 数据访问异常。"]},{"start":234.482,"end":237.798,"text":"Spring Boot Starter 负责识别数据源。","lines":["Spring Boot Starter 负责识别数据源。"]},{"start":237.798,"end":241.982,"text":"它也会扫描 Mapper 并装配常用组件。","lines":["它也会扫描 Mapper 并装配常用组件。"]},{"start":242.33,"end":247.741,"text":"MyBatis Generator 可根据数据库表生成模型和基础代码。","lines":["MyBatis Generator 可根据数据库表生成模型和基础代码。"]},{"start":247.741,"end":250.269,"text":"它主要减少重复 CRUD。","lines":["它主要减少重复 CRUD。"]},{"start":250.269,"end":254.304,"text":"MyBatis Dynamic SQL 提供类型安全 DSL。","lines":["MyBatis Dynamic SQL 提供类型安全 DSL。"]},{"start":254.304,"end":257.674,"text":"DSL 会生成完整语句和参数。","lines":["DSL 会生成完整语句和参数。"]},{"start":257.674,"end":260.785,"text":"它同时支持 Java 与 Kotlin。","lines":["它同时支持 Java 与 Kotlin。"]},{"start":260.785,"end":265.282,"text":"社区还提供脚本语言驱动和框架集成。","lines":["社区还提供脚本语言驱动和框架集成。"]},{"start":265.282,"end":270.404,"text":"核心框架、Spring 集成与这些工具各有职责。","lines":["核心框架、Spring 集成与这些工具各有职责。"]},{"start":270.746,"end":275.967,"text":"MyBatis 不会自动选择索引，也不会把低效 SQL 变快。","lines":["MyBatis 不会自动选择索引，也不会把低效 SQL 变快。"]},{"start":275.967,"end":279.541,"text":"它同样不会替应用决定事务边界。","lines":["它同样不会替应用决定事务边界。"]},{"start":279.541,"end":284.051,"text":"错误的动态 SQL 仍会产生全表扫描。","lines":["错误的动态 SQL 仍会产生全表扫描。"]},{"start":284.051,"end":287.312,"text":"文本替换仍可能造成注入。","lines":["文本替换仍可能造成注入。"]},{"start":287.312,"end":290.723,"text":"嵌套查询也可能形成 N 加一。","lines":["嵌套查询也可能形成 N 加一。"]},{"start":290.723,"end":296.606,"text":"数据库设计、SQL 质量和生产观测仍属于工程责任。","lines":["数据库设计、SQL 质量和生产观测仍属于工程责任。"]},{"start":296.954,"end":300.327,"text":"完整理解 MyBatis 可以分成四层。","lines":["完整理解 MyBatis 可以分成四层。"]},{"start":300.327,"end":303.493,"text":"第一层是配置、语句和参数。","lines":["第一层是配置、语句和参数。"]},{"start":303.493,"end":307.216,"text":"第二层是动态 SQL 与结果映射。","lines":["第二层是动态 SQL 与结果映射。"]},{"start":307.216,"end":311.7,"text":"第三层沿代理和 BoundSql 进入执行内核。","lines":["第三层沿代理和 BoundSql 进入执行内核。"]},{"start":311.7,"end":315.423,"text":"这里还包括 Executor 与多个 Handler。","lines":["这里还包括 Executor 与多个 Handler。"]},{"start":315.423,"end":320.164,"text":"第四层处理缓存、插件、性能和安全。","lines":["第四层处理缓存、插件、性能和安全。"]},{"start":320.164,"end":324.105,"text":"Spring 事务与生态工具也位于这一层。","lines":["Spring 事务与生态工具也位于这一层。"]},{"start":324.105,"end":328.452,"text":"后续内容会沿这条路径逐层展开。","lines":["后续内容会沿这条路径逐层展开。"]}],"duration":328.512};
+    const tl=gsap.timeline({paused:true});
+    const entrancePatterns=[
+      {x:-24,y:0,scale:1,opacity:0,ease:"power3.out",duration:.58},
+      {x:22,y:0,scale:1,opacity:0,ease:"expo.out",duration:.52},
+      {x:0,y:18,scale:.98,opacity:0,ease:"back.out(1.25)",duration:.62},
+      {x:0,y:-14,scale:1,opacity:0,ease:"sine.out",duration:.48}
+    ];
+    data.scenes.forEach((scene,index)=>{
+      const sceneEl=document.querySelector("#scene-"+index);
+      const start=index===0?.18:scene.start+.08;
+      const anims=[...sceneEl.querySelectorAll(".anim")];
+      anims.forEach((el,itemIndex)=>{
+        const p=entrancePatterns[itemIndex%entrancePatterns.length];
+        tl.fromTo(el,{x:p.x,y:p.y,scale:p.scale,opacity:0},{x:0,y:0,scale:1,opacity:1,duration:p.duration,ease:p.ease,immediateRender:false},start+Math.min(itemIndex*.035,.42));
+      });
+      const grid=sceneEl.querySelector(".grid-drift");
+      const dotA=sceneEl.querySelector(".dot-a");
+      const dotB=sceneEl.querySelector(".dot-b");
+      const cycles=Math.max(1,Math.ceil(scene.duration/3.2)-1);
+      tl.fromTo(grid,{x:0,y:0},{x:22,y:14,duration:3.2,ease:"sine.inOut",repeat:cycles,yoyo:true,immediateRender:false},scene.start);
+      tl.fromTo(dotA,{rotation:45,scale:1},{rotation:135,scale:1.18,duration:2.4,ease:"sine.inOut",repeat:Math.max(1,Math.ceil(scene.duration/2.4)-1),yoyo:true,immediateRender:false},scene.start);
+      tl.fromTo(dotB,{y:0},{y:12,duration:2.8,ease:"sine.inOut",repeat:Math.max(1,Math.ceil(scene.duration/2.8)-1),yoyo:true,immediateRender:false},scene.start);
+      if(index<data.scenes.length-1){
+        const next=document.querySelector("#scene-"+(index+1));
+        const transitionStart=Math.max(scene.end, data.scenes[index+1].start-.28);
+        tl.to(sceneEl,{opacity:0,duration:.55,ease:"power2.inOut",overwrite:"auto"},transitionStart);
+        tl.fromTo(next,{opacity:0},{opacity:1,duration:.55,ease:"power2.inOut",overwrite:"auto",immediateRender:false},transitionStart);
+      }
+    });
+    data.captions.forEach((cue,index)=>{
+      const el="#caption-"+index;
+      tl.fromTo(el,{autoAlpha:0,y:8},{autoAlpha:1,y:0,duration:.12,ease:"power3.out",immediateRender:false},cue.start);
+      tl.to(el,{autoAlpha:0,y:-4,duration:.12,ease:"power2.in"},Math.max(cue.start,cue.end-.12));
+      tl.set(el,{autoAlpha:0,visibility:"hidden"},cue.end);
+    });
+    tl.to(".progress i",{scaleX:1,duration:data.duration,ease:"none"},0);
+    const lastScene=document.querySelector("#scene-"+(data.scenes.length-1));
+    tl.to(lastScene,{opacity:0,duration:.8,ease:"power1.in"},Math.max(0,data.duration-.8));
+    window.__timelines=window.__timelines||{};
+    window.__timelines["mybatis-video"]=tl;
+  </script>
+</body>
+</html>

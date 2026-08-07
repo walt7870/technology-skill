@@ -1,0 +1,1 @@
+把全局顺序连起来就清楚了。构造 SpringApplication 时，Boot 先根据类路径推导 WebApplicationType。run 开始后，它准备 Environment，并把 spring.main 配置绑定回来，所以显式设置仍有机会改变应用类型。接着 createApplicationContext 把最终类型交给上下文工厂。工厂只负责选择并创建合适的空容器。SpringApplication 随后执行 prepareContext。Environment、Initializer 和主配置来源会在这里放进容器。真正创建 Bean 和启动服务器，要等后面的 refresh。

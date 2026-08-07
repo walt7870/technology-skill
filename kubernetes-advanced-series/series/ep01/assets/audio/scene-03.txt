@@ -1,0 +1,1 @@
+Deployment 到 Pod 不是一个控制器包办到底。Deployment 控制器维护发布策略和目标 ReplicaSet；ReplicaSet 控制器维护匹配标签的 Pod 数量；调度器为未绑定 Pod 选择节点；节点上的 kubelet 再通过容器运行时创建 Sandbox 和容器。OwnerReference 和标签选择器把这些对象关系串起来。每一级只负责一个相对简单的不变量，因此它能独立失败、重试和扩展。排障时也必须沿对象链检查，而不是看到 Deployment 可用就直接跳到容器日志。

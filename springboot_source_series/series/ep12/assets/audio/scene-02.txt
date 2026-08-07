@@ -1,0 +1,1 @@
+常见启动类上的 SpringBootApplication 间接启用了 EnableAutoConfiguration。这个注解同时负责登记自动配置包，并通过 Import 引入 AutoConfigurationImportSelector。Selector 实现 DeferredImportSelector，所以它不是异步执行，也不是遇到主配置类就立即展开。它沿用上一集看到的延迟导入机制，等首批配置候选解析完成后，再进入分组处理。这样 Boot 能在较完整的配置集合上统一选择自动配置。

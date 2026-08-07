@@ -1,0 +1,8 @@
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep15/midpoints/01-intro.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep15/midpoints/02-incident.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep15/midpoints/03-queue.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep15/midpoints/04-batch.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep15/midpoints/05-memory.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep15/midpoints/06-offline-online.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep15/midpoints/07-diagnose.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep15/midpoints/08-close.jpg'

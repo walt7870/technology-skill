@@ -1,0 +1,1 @@
+人们常说 JPA 框架。更准确的名字是 Jakarta Persistence。它定义实体映射、EntityManager、查询和生命周期等标准接口。Hibernate 是常见的持久化提供者，负责把规范落实成 SQL。Spring Data JPA 位于这些能力之上。它提供 Repository 等更高层抽象。

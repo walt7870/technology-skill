@@ -1,0 +1,1 @@
+DefaultSingletonBeanRegistry 有三个关键存储角色。singletonObjects 保存已完成单例。earlySingletonObjects 保存已经生成的早期引用。singletonFactories 保存可以生成早期引用的 ObjectFactory。doCreateBean 在原始单例出现后、属性填充前登记这个工厂。B 回头请求 A 时，容器允许工厂调用 getEarlyBeanReference。Smart 实例化感知处理器因此能参与早期暴露。生成的引用再进入早期缓存，后续请求可以复用同一引用。

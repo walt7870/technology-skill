@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="#287E79" stroke-width="1" opacity="0.12"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#B84A3A"/></marker>
+    <marker id="arrowInk" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#172126"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="#F2F0EA"/>
+  <rect x="250" width="1350" height="900" fill="url(#grid)"/>
+  <rect width="250" height="900" fill="#172126"/>
+  <rect x="0" y="0" width="9" height="900" fill="#287E79"/>
+  <rect x="28" y="48" width="17" height="17" fill="#B84A3A" transform="rotate(45 36.5 56.5)"/>
+  <text x="62" y="64" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" letter-spacing="0"><tspan x="62" dy="0">AI CODING / 工程</tspan></text>
+  <text x="36" y="130" text-anchor="start" fill="#9EC8C4" font-family="SF Mono, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">第 15 篇</tspan></text>
+  <text x="36" y="172" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">执行循环</tspan></text>
+  <rect x="28" y="214" width="194" height="3" fill="#E7B64D"/>
+  <text x="36" y="790" text-anchor="start" fill="#E7B64D" font-family="SF Mono, Menlo, monospace" font-size="56" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">10</tspan></text>
+  <text x="112" y="788" text-anchor="start" fill="#AAB8B9" font-family="SF Mono, Menlo, monospace" font-size="20" font-weight="700" letter-spacing="0"><tspan x="112" dy="0">/ 11</tspan></text>
+  <text x="1540" y="175" text-anchor="end" fill="#287E79" opacity="0.13" font-family="SF Mono, Menlo, monospace" font-size="88" font-weight="900" letter-spacing="0"><tspan x="1540" dy="0">AGENT LOOP</tspan></text>
+  <text x="315" y="58" text-anchor="start" fill="#287E79" font-family="SF Mono, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="0"><tspan x="315" dy="0">LAYERS</tspan></text>
+  <text x="315" y="112" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="44" font-weight="700" letter-spacing="0"><tspan x="315" dy="0">长任务包含多个嵌套循环</tspan></text>
+  
+  <rect x="295" y="200" width="1265" height="545" rx="10" fill="#F9F8F3" stroke="#91A39F" stroke-width="2"/>
+  <g>
+      <rect x="315" y="257" width="1225" height="78" rx="8" fill="#E5EFEB" stroke="#B84A3A" stroke-width="3"/>
+      <rect x="315" y="257" width="10" height="78" rx="4" fill="#B84A3A"/>
+      <text x="349" y="304" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="349" dy="0">任务循环</tspan></text>
+      <text x="1512" y="303" text-anchor="end" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="500" letter-spacing="0"><tspan x="1512" dy="0">理解到交付</tspan></text>
+    </g><g>
+      <rect x="370" y="347" width="1115" height="78" rx="8" fill="#E8EEF6" stroke="#287E79" stroke-width="3"/>
+      <rect x="370" y="347" width="10" height="78" rx="4" fill="#287E79"/>
+      <text x="404" y="394" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="404" dy="0">计划循环</tspan></text>
+      <text x="1457" y="393" text-anchor="end" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="500" letter-spacing="0"><tspan x="1457" dy="0">拆分与重排</tspan></text>
+    </g><g>
+      <rect x="425" y="437" width="1005" height="78" rx="8" fill="#FFF5CF" stroke="#287E79" stroke-width="3"/>
+      <rect x="425" y="437" width="10" height="78" rx="4" fill="#287E79"/>
+      <text x="459" y="484" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="459" dy="0">工具循环</tspan></text>
+      <text x="1402" y="483" text-anchor="end" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="500" letter-spacing="0"><tspan x="1402" dy="0">调用与反馈</tspan></text>
+    </g><g>
+      <rect x="480" y="527" width="895" height="78" rx="8" fill="#F8E6E1" stroke="#287E79" stroke-width="3"/>
+      <rect x="480" y="527" width="10" height="78" rx="4" fill="#287E79"/>
+      <text x="514" y="574" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="514" dy="0">验证循环</tspan></text>
+      <text x="1347" y="573" text-anchor="end" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="500" letter-spacing="0"><tspan x="1347" dy="0">测试与修正</tspan></text>
+    </g><g>
+      <rect x="535" y="617" width="785" height="78" rx="8" fill="#E5EFEB" stroke="#4D72A8" stroke-width="3"/>
+      <rect x="535" y="617" width="10" height="78" rx="4" fill="#4D72A8"/>
+      <text x="569" y="664" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="569" dy="0">审查循环</tspan></text>
+      <text x="1292" y="663" text-anchor="end" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="500" letter-spacing="0"><tspan x="1292" dy="0">反例与交接</tspan></text>
+    </g>
+  <rect x="295" y="772" width="1265" height="86" rx="6" fill="#172126"/>
+  <circle cx="332" cy="815" r="8" fill="#E7B64D"/>
+  <text x="356" y="823" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="650" letter-spacing="0"><tspan x="356" dy="0">嵌套循环要共享证据，但不应共享全部噪声。</tspan></text>
+  <text x="1540" y="46" text-anchor="end" fill="#5D706E" font-family="SF Mono, Menlo, monospace" font-size="15">1600 × 900 · STRUCTURE FIGURE</text>
+</svg>

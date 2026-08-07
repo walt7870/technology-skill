@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #111712; color: #f5f1e8; font-family: sans-serif; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #111712; }
+.grid { position: absolute; inset: 0; opacity: .18; background-image: linear-gradient(rgba(245,241,232,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(245,241,232,.08) 1px, transparent 1px); background-size: 96px 96px; }
+.wash { position: absolute; width: 820px; height: 820px; border-radius: 50%; filter: blur(105px); opacity: .20; }
+.wash.spring { left: -270px; bottom: -260px; background: #6DB33F; }
+.wash.gold { right: -280px; top: -300px; background: #D6A64F; }
+.wash.blue { right: 260px; bottom: -420px; background: #587B95; opacity: .12; }
+.meta { position: absolute; left: 72px; right: 72px; top: 48px; height: 54px; display: flex; justify-content: space-between; align-items: center; z-index: 30; color: #bfb8aa; font-size: 23px; }
+.meta b { color: #f5f1e8; font-weight: 900; }
+.scene { position: absolute; inset: 0; padding: 136px 80px 76px; opacity: 0; filter: blur(14px); }
+#s1 { opacity: 1; filter: blur(0); }
+.scene-content { width: 100%; height: 100%; display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: stretch; }
+.copy { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.eyebrow { color: #D6A64F; font-size: 26px; font-weight: 900; letter-spacing: 0; }
+h1 { margin: 0; max-width: 820px; font-size: 70px; line-height: 1.10; letter-spacing: 0; font-weight: 900; }
+.lead { margin: 0; max-width: 820px; color: #ded7ca; font-size: 29px; line-height: 1.48; font-weight: 360; }
+.stage { position: relative; min-height: 760px; padding: 52px; background: rgba(25,34,29,.82); border: 3px solid rgba(245,241,232,.14); overflow: hidden; }
+.stage::after { content: ""; position: absolute; inset: 20px; border: 1px solid rgba(245,241,232,.08); pointer-events: none; }
+.viz { position: relative; z-index: 2; width: 100%; height: 100%; min-height: 632px; display: flex; align-items: center; justify-content: center; }
+.flow { gap: 14px; }
+.node { min-width: 145px; max-width: 230px; min-height: 86px; padding: 14px 15px; background: #212c25; border: 2px solid rgba(245,241,232,.17); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px; text-align: center; font-size: 20px; line-height: 1.22; font-weight: 850; overflow-wrap: anywhere; }
+.node > span:first-child { white-space: normal; overflow-wrap: anywhere; }
+.node .sub { color: #beb7a8; font-size: 18px; font-weight: 720; }
+.green { border-color: rgba(109,179,63,.78); }
+.gold { border-color: rgba(214,166,79,.78); }
+.blue { border-color: rgba(88,123,149,.84); }
+.red { border-color: rgba(219,91,71,.82); }
+.arrow { flex: 0 0 36px; height: 4px; background: #6DB33F; position: relative; }
+.arrow::after { content: ""; position: absolute; right: -2px; top: -8px; border-left: 15px solid #6DB33F; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+.grid-viz { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-content: center; }
+.grid-viz.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card { min-height: 138px; padding: 21px 22px; background: #212c25; border: 2px solid rgba(245,241,232,.16); display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.card strong { color: #74C04A; font-size: 26px; line-height: 1.18; overflow-wrap: anywhere; }
+.card span { color: #ded7ca; font-size: 22px; line-height: 1.34; }
+.layers { flex-direction: column; gap: 15px; align-items: stretch; padding: 34px 70px; }
+.layer { min-height: 76px; padding: 15px 20px; display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: center; background: #212c25; border: 2px solid rgba(245,241,232,.16); }
+.layer strong { color: #D6A64F; font-size: 23px; line-height: 1.15; overflow-wrap: anywhere; }
+.layer span { color: #ded7ca; font-size: 22px; line-height: 1.33; }
+.compare { flex-direction: column; gap: 15px; align-items: stretch; padding: 24px 44px; }
+.compare-head, .compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.compare-head div { height: 58px; display: flex; align-items: center; justify-content: center; background: #D6A64F; color: #111712; font-size: 25px; font-weight: 900; }
+.compare-cell { min-height: 76px; padding: 16px 18px; display: flex; align-items: center; justify-content: center; text-align: center; background: #212c25; border: 2px solid rgba(245,241,232,.16); color: #ded7ca; font-size: 22px; line-height: 1.32; }
+.code-viz { flex-direction: column; align-items: stretch; gap: 16px; padding: 32px 54px; }
+.code-line { min-height: 58px; padding: 14px 18px; background: #101812; border-left: 6px solid #6DB33F; color: #ded7ca; font-size: 22px; line-height: 1.28; display: flex; align-items: center; }
+.code-line b { color: #D6A64F; margin-right: 14px; font-weight: 900; }
+audio { display: none; }
+</style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="303" data-width="1920" data-height="1080">
+    <div class="grid"></div><div class="wash spring"></div><div class="wash gold"></div><div class="wash blue"></div>
+    <div class="meta mono"><span><b>Spring Boot 深入原理 / 第03集</b> 自动配置为什么能少写配置</span><span>Starter、条件注解与用户优先</span></div>
+    <audio id="narration" data-start="0" data-duration="303" data-track-index="0" src="assets/narration.wav" data-volume="1"></audio>
+    <section id="s1" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">定位</div>
+      <h1>Starter 带来能力候选</h1>
+      <p class="lead">依赖进入类路径后，自动配置才判断是否启用。</p>
+    </div>
+    <div class="stage"><div class="viz flow"><div class="node green"><span>Starter</span></div><div class="arrow"></div><div class="node gold"><span>依赖类路径</span></div><div class="arrow"></div><div class="node blue"><span>自动配置类</span></div><div class="arrow"></div><div class="node red"><span>条件判断</span></div><div class="arrow"></div><div class="node green"><span>Bean</span></div></div></div>
+  </div>
+</section>
+<section id="s2" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">导入</div>
+      <h1>自动配置通过 Import 进入</h1>
+      <p class="lead">imports 文件列出候选类，条件系统决定最终是否注册。</p>
+    </div>
+    <div class="stage"><div class="viz layers"><div class="layer"><strong>AutoConfiguration.imports</strong><span>声明候选配置类</span></div><div class="layer"><strong>Import Selector</strong><span>读取并导入</span></div><div class="layer"><strong>Condition</strong><span>逐项过滤</span></div><div class="layer"><strong>BeanDefinition</strong><span>留下有效定义</span></div></div></div>
+  </div>
+</section>
+<section id="s3" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">条件</div>
+      <h1>条件注解是核心开关</h1>
+      <p class="lead">类、属性、已有 Bean 和运行环境都会参与判断。</p>
+    </div>
+    <div class="stage"><div class="viz grid-viz"><div class="card"><strong>OnClass</strong><span>依赖存在</span></div><div class="card"><strong>OnProperty</strong><span>配置打开</span></div><div class="card"><strong>OnMissingBean</strong><span>用户未定义</span></div><div class="card"><strong>OnWebApplication</strong><span>Web 环境</span></div></div></div>
+  </div>
+</section>
+<section id="s4" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">退让</div>
+      <h1>默认配置必须让位</h1>
+      <p class="lead">自定义 Bean 出现后，框架默认 Bean 通常不再创建。</p>
+    </div>
+    <div class="stage"><div class="viz compare"><div class="compare-head"><div>场景</div><div>结果</div></div><div class="compare-row"><div class="compare-cell">没有自定义</div><div class="compare-cell">Boot 创建默认 Bean</div></div><div class="compare-row"><div class="compare-cell">已有自定义</div><div class="compare-cell">默认配置退让</div></div><div class="compare-row"><div class="compare-cell">快速启动</div><div class="compare-cell">保留控制权</div></div></div></div>
+  </div>
+</section>
+<section id="s5" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">绑定</div>
+      <h1>配置属性变成强类型对象</h1>
+      <p class="lead">Binder 负责层级绑定、类型转换、默认值和校验。</p>
+    </div>
+    <div class="stage"><div class="viz flow"><div class="node green"><span>application.yml</span></div><div class="arrow"></div><div class="node gold"><span>PropertySource</span></div><div class="arrow"></div><div class="node blue"><span>Binder</span></div><div class="arrow"></div><div class="node red"><span>Properties 对象</span></div><div class="arrow"></div><div class="node green"><span>自动配置</span></div></div></div>
+  </div>
+</section>
+<section id="s6" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">例子</div>
+      <h1>一个 DataSource 的装配判断</h1>
+      <p class="lead">有连接池依赖、有 URL 配置、没有用户 Bean，默认数据源才会出现。</p>
+    </div>
+    <div class="stage"><div class="viz code-viz"><div class="code-line"><b>OnClass</b><span>HikariDataSource 存在</span></div><div class="code-line"><b>OnProperty</b><span>spring.datasource.*</span></div><div class="code-line"><b>MissingBean</b><span>没有 DataSource</span></div><div class="code-line"><b>Create</b><span>构造连接池</span></div></div></div>
+  </div>
+</section>
+<section id="s7" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">可观测</div>
+      <h1>条件报告能解释结果</h1>
+      <p class="lead">打开自动配置报告，可以看到生效与未生效的具体原因。</p>
+    </div>
+    <div class="stage"><div class="viz grid-viz"><div class="card"><strong>matched</strong><span>条件满足</span></div><div class="card"><strong>not matched</strong><span>条件失败</span></div><div class="card"><strong>excluded</strong><span>显式排除</span></div><div class="card"><strong>unconditional</strong><span>无条件配置</span></div></div></div>
+  </div>
+</section>
+<section id="s8" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">边界</div>
+      <h1>自动配置不是系统设计</h1>
+      <p class="lead">它提供基础设施默认组合，业务边界仍要应用自己定义。</p>
+    </div>
+    <div class="stage"><div class="viz grid-viz"><div class="card"><strong>适合</strong><span>通用基础设施</span></div><div class="card"><strong>谨慎</strong><span>核心业务对象</span></div><div class="card"><strong>排查</strong><span>看条件报告</span></div><div class="card"><strong>覆盖</strong><span>提供自定义 Bean</span></div></div></div>
+  </div>
+</section>
+<section id="s9" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">设计</div>
+      <h1>约定优于配置，不等于不可控</h1>
+      <p class="lead">常见路径默认化，关键决策显式化。</p>
+    </div>
+    <div class="stage"><div class="viz flow"><div class="node green"><span>约定</span></div><div class="arrow"></div><div class="node gold"><span>条件</span></div><div class="arrow"></div><div class="node blue"><span>默认</span></div><div class="arrow"></div><div class="node red"><span>用户优先</span></div><div class="arrow"></div><div class="node green"><span>可诊断</span></div></div></div>
+  </div>
+</section>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const scenes = ["#s1","#s2","#s3","#s4","#s5","#s6","#s7","#s8","#s9"];
+    const starts = [0,33.666666666666664,67.33333333333333,101,134.66666666666666,168.33333333333331,202,235.66666666666666,269.3333333333333];
+    const dur = 303;
+    tl.to(".grid", { x: -110, y: 110, duration: 24, ease: "none", repeat: 18, yoyo: true }, 0);
+    tl.to(".wash.spring", { scale: 1.10, x: 58, y: -34, duration: 10, ease: "sine.inOut", repeat: 42, yoyo: true }, 0);
+    tl.to(".wash.gold", { scale: 1.07, x: -54, y: 44, duration: 12, ease: "sine.inOut", repeat: 35, yoyo: true }, 0);
+    tl.to(".wash.blue", { scale: 1.06, x: -42, y: -36, duration: 14, ease: "sine.inOut", repeat: 30, yoyo: true }, 0);
+    function safeFromTo(selector, fromVars, toVars, at) {
+      const targets = gsap.utils.toArray(selector);
+      if (targets.length) tl.fromTo(targets, fromVars, toVars, at);
+    }
+    function enter(sel, t) {
+      safeFromTo(sel + " .eyebrow", { x: -54, opacity: 0 }, { x: 0, opacity: 1, duration: .46, ease: "expo.out" }, t + .18);
+      safeFromTo(sel + " h1", { y: 66, opacity: 0, scale: .97 }, { y: 0, opacity: 1, scale: 1, duration: .76, ease: "power3.out" }, t + .30);
+      safeFromTo(sel + " .lead", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .64, ease: "power2.out" }, t + .62);
+      safeFromTo(sel + " .stage", { x: 82, opacity: 0, scale: .985 }, { x: 0, opacity: 1, scale: 1, duration: .84, ease: "back.out(1.10)" }, t + .34);
+      safeFromTo(sel + " .node, " + sel + " .card, " + sel + " .compare-head, " + sel + " .compare-row, " + sel + " .layer, " + sel + " .code-line", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .52, ease: "power4.out", stagger: .052 }, t + .90);
+      safeFromTo(sel + " .arrow", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: .56, ease: "circ.out", stagger: .055 }, t + 1.02);
+    }
+    starts.forEach((t, i) => enter(scenes[i], t));
+    for (let i = 0; i < scenes.length - 1; i++) {
+      const t = starts[i + 1] - .62;
+      tl.to(scenes[i], { opacity: 0, filter: "blur(14px)", duration: .62, ease: "power2.inOut" }, t);
+      tl.to(scenes[i + 1], { opacity: 1, filter: "blur(0px)", duration: .62, ease: "power2.inOut" }, t);
+    }
+    tl.to(scenes[scenes.length - 1], { opacity: 0, filter: "blur(10px)", duration: 1, ease: "sine.inOut" }, dur - 1);
+    window.__timelines["main"] = tl;
+  </script>
+</body>
+</html>

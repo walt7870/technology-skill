@@ -1,0 +1,1 @@
+上一集看到，初始化后处理器可以替换当前引用。AbstractAutoProxyCreator 就实现了这个入口。postProcessAfterInitialization 先生成缓存键，并协调上一集提到的早期引用。如果没有已经建立的早期包装，就进入 wrapIfNecessary。基础设施类和明确跳过的对象直接返回。其余对象查询专属拦截器和 Advisor。结果不是 DO_NOT_PROXY 时才创建代理，否则记录无需代理并返回原 Bean。

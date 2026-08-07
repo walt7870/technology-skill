@@ -1,0 +1,1 @@
+DefaultAopProxyFactory 读取 advised 配置。如果要求代理目标类、启用优化，或没有用户提供的接口，它通常进入类代理分支。目标确实是普通类时，会创建 CGLIB 代理。目标本身是接口、已有 JDK 代理或 lambda 时，仍选择 JDK 代理。其他配置下使用 JDK 动态代理。JDK 代理围绕接口工作。CGLIB 创建目标类子类，因此 final 类不能被继承，final 方法也不能通过覆盖来拦截。

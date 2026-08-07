@@ -1,0 +1,1 @@
+现在看 doCreateBean 的骨架。拿到原始实例后，它先调用合并定义后处理器。这类处理器的接口名是 MergedBeanDefinitionPostProcessor。对允许循环引用、且正在创建的单例，还会登记一个早期引用工厂。然后 populateBean 填充属性和依赖，initializeBean 执行初始化链。完成后再校验最终暴露引用，并根据定义登记销毁适配器。早期引用的缓存细节和边界，下一集再展开。

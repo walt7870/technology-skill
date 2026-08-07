@@ -1,0 +1,1 @@
+先看完整流程。refresh 前半段先从 BeanDefinition 中找到 BeanPostProcessor。容器按规则排序，再把它们注册到 BeanFactory。之后创建普通 Bean。构造完成得到原始对象，属性填充解决依赖。进入 initializeBean 后，容器先执行 Aware。然后调用初始化前处理器，接着执行初始化方法，最后调用初始化后处理器。每一站的返回对象都会传给下一站。链尾的引用，才是容器准备对外暴露的 Bean。

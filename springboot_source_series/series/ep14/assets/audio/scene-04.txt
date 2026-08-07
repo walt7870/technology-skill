@@ -1,0 +1,1 @@
+单例分支会把实际创建动作交给 createBean。createBean 先解析 Bean 类。然后，实例化感知处理器获得一个前置扩展点。如果处理器直接返回对象，默认的 doCreateBean 不再执行，这是一条短路。只有处理器返回 null，才进入标准创建流程。所以 createBean 和 doCreateBean 不是两个可随意互换的名字。前者保留整体拦截点，后者才负责标准生命周期。

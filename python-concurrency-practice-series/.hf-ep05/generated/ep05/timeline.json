@@ -1,0 +1,828 @@
+{
+  "duration": 257.504,
+  "scenes": [
+    {
+      "id": "intro",
+      "sceneIndex": 0,
+      "start": 0,
+      "end": 30.802,
+      "duration": 30.802,
+      "audioDuration": 30.552
+    },
+    {
+      "id": "shared-risk",
+      "sceneIndex": 1,
+      "start": 30.802,
+      "end": 60.812,
+      "duration": 30.01,
+      "audioDuration": 29.76
+    },
+    {
+      "id": "strategy",
+      "sceneIndex": 2,
+      "start": 60.812,
+      "end": 86.31,
+      "duration": 25.498,
+      "audioDuration": 25.248
+    },
+    {
+      "id": "single-writer",
+      "sceneIndex": 3,
+      "start": 86.31,
+      "end": 114.4,
+      "duration": 28.09,
+      "audioDuration": 27.84
+    },
+    {
+      "id": "lock-boundary",
+      "sceneIndex": 4,
+      "start": 114.4,
+      "end": 142.154,
+      "duration": 27.754,
+      "audioDuration": 27.504
+    },
+    {
+      "id": "diagnose",
+      "sceneIndex": 5,
+      "start": 142.154,
+      "end": 173.892,
+      "duration": 31.738,
+      "audioDuration": 31.488
+    },
+    {
+      "id": "audio-case",
+      "sceneIndex": 6,
+      "start": 173.892,
+      "end": 200.35,
+      "duration": 26.458,
+      "audioDuration": 26.208
+    },
+    {
+      "id": "wrong-fixes",
+      "sceneIndex": 7,
+      "start": 200.35,
+      "end": 224.888,
+      "duration": 24.538,
+      "audioDuration": 24.288
+    },
+    {
+      "id": "close",
+      "sceneIndex": 8,
+      "start": 224.888,
+      "end": 257.504,
+      "duration": 32.616,
+      "audioDuration": 32.616
+    }
+  ],
+  "captions": [
+    {
+      "id": "intro_0_0",
+      "sceneIndex": 0,
+      "start": 0.05,
+      "end": 2.253,
+      "text": "想象一个批量转写任务："
+    },
+    {
+      "id": "intro_0_1",
+      "sceneIndex": 0,
+      "start": 2.253,
+      "end": 5.256,
+      "text": "一万个音频文件都显示处理完成，"
+    },
+    {
+      "id": "intro_0_2",
+      "sceneIndex": 0,
+      "start": 5.256,
+      "end": 8.26,
+      "text": "但 JSONL 结果少了几行。"
+    },
+    {
+      "id": "intro_1_0",
+      "sceneIndex": 0,
+      "start": 8.26,
+      "end": 9.43,
+      "text": "你重跑一次，"
+    },
+    {
+      "id": "intro_1_1",
+      "sceneIndex": 0,
+      "start": 9.43,
+      "end": 11.186,
+      "text": "少的又不是同几行；"
+    },
+    {
+      "id": "intro_1_2",
+      "sceneIndex": 0,
+      "start": 11.186,
+      "end": 13.527,
+      "text": "再加几个 worker，"
+    },
+    {
+      "id": "intro_1_3",
+      "sceneIndex": 0,
+      "start": 13.527,
+      "end": 15.087,
+      "text": "速度没明显变快，"
+    },
+    {
+      "id": "intro_1_4",
+      "sceneIndex": 0,
+      "start": 15.087,
+      "end": 16.453,
+      "text": "结果反而更飘。"
+    },
+    {
+      "id": "intro_2_0",
+      "sceneIndex": 0,
+      "start": 16.453,
+      "end": 19.25,
+      "text": "这类问题通常不是算法错了，"
+    },
+    {
+      "id": "intro_2_1",
+      "sceneIndex": 0,
+      "start": 19.25,
+      "end": 22.907,
+      "text": "而是线程池里的共享状态没有设计好。"
+    },
+    {
+      "id": "intro_3_0",
+      "sceneIndex": 0,
+      "start": 22.907,
+      "end": 26.224,
+      "text": "线程安全的重点不是到处加锁，"
+    },
+    {
+      "id": "intro_3_1",
+      "sceneIndex": 0,
+      "start": 26.224,
+      "end": 28.594,
+      "text": "而是让数据流更清楚，"
+    },
+    {
+      "id": "intro_3_2",
+      "sceneIndex": 0,
+      "start": 28.594,
+      "end": 30.489,
+      "text": "让结果能被核对。"
+    },
+    {
+      "id": "shared-risk_0_0",
+      "sceneIndex": 1,
+      "start": 30.852,
+      "end": 32.488,
+      "text": "共享状态危险，"
+    },
+    {
+      "id": "shared-risk_0_1",
+      "sceneIndex": 1,
+      "start": 32.488,
+      "end": 35.761,
+      "text": "是因为多个线程的操作会交错。"
+    },
+    {
+      "id": "shared-risk_1_0",
+      "sceneIndex": 1,
+      "start": 35.761,
+      "end": 37.483,
+      "text": "一个计数器自增，"
+    },
+    {
+      "id": "shared-risk_1_1",
+      "sceneIndex": 1,
+      "start": 37.483,
+      "end": 39.42,
+      "text": "看起来是一行代码，"
+    },
+    {
+      "id": "shared-risk_1_2",
+      "sceneIndex": 1,
+      "start": 39.42,
+      "end": 42.649,
+      "text": "底层可能包含读取、计算和写回。"
+    },
+    {
+      "id": "shared-risk_2_0",
+      "sceneIndex": 1,
+      "start": 42.649,
+      "end": 48.283,
+      "text": "多个线程写同一个列表、字典、文件句柄或数据库连接"
+    },
+    {
+      "id": "shared-risk_2_1",
+      "sceneIndex": 1,
+      "start": 48.283,
+      "end": 48.518,
+      "text": "，"
+    },
+    {
+      "id": "shared-risk_2_2",
+      "sceneIndex": 1,
+      "start": 48.518,
+      "end": 52.744,
+      "text": "也会让顺序、覆盖和完整性变得不可控。"
+    },
+    {
+      "id": "shared-risk_3_0",
+      "sceneIndex": 1,
+      "start": 52.744,
+      "end": 54.168,
+      "text": "更麻烦的是，"
+    },
+    {
+      "id": "shared-risk_3_1",
+      "sceneIndex": 1,
+      "start": 54.168,
+      "end": 56.304,
+      "text": "它不一定每次复现。"
+    },
+    {
+      "id": "shared-risk_4_0",
+      "sceneIndex": 1,
+      "start": 56.304,
+      "end": 60.503,
+      "text": "所以排查时第一步要做输入输出对账。"
+    },
+    {
+      "id": "strategy_0_0",
+      "sceneIndex": 2,
+      "start": 60.862,
+      "end": 64.616,
+      "text": "处理共享状态可以按三个优先级来。"
+    },
+    {
+      "id": "strategy_1_0",
+      "sceneIndex": 2,
+      "start": 64.616,
+      "end": 65.492,
+      "text": "第一，"
+    },
+    {
+      "id": "strategy_1_1",
+      "sceneIndex": 2,
+      "start": 65.492,
+      "end": 66.953,
+      "text": "避免共享。"
+    },
+    {
+      "id": "strategy_2_0",
+      "sceneIndex": 2,
+      "start": 66.953,
+      "end": 70.585,
+      "text": "让每个 worker 返回自己的结果，"
+    },
+    {
+      "id": "strategy_2_1",
+      "sceneIndex": 2,
+      "start": 70.585,
+      "end": 72.306,
+      "text": "由主线程统一收集。"
+    },
+    {
+      "id": "strategy_3_0",
+      "sceneIndex": 2,
+      "start": 72.306,
+      "end": 73.141,
+      "text": "第二，"
+    },
+    {
+      "id": "strategy_3_1",
+      "sceneIndex": 2,
+      "start": 73.141,
+      "end": 74.534,
+      "text": "队列汇聚。"
+    },
+    {
+      "id": "strategy_4_0",
+      "sceneIndex": 2,
+      "start": 74.534,
+      "end": 77.448,
+      "text": "worker 只把结果放进 Queue，"
+    },
+    {
+      "id": "strategy_4_1",
+      "sceneIndex": 2,
+      "start": 77.448,
+      "end": 79.779,
+      "text": "单独的 writer 负责落盘。"
+    },
+    {
+      "id": "strategy_5_0",
+      "sceneIndex": 2,
+      "start": 79.779,
+      "end": 80.421,
+      "text": "第三，"
+    },
+    {
+      "id": "strategy_5_1",
+      "sceneIndex": 2,
+      "start": 80.421,
+      "end": 82.776,
+      "text": "必要时才加 Lock，"
+    },
+    {
+      "id": "strategy_5_2",
+      "sceneIndex": 2,
+      "start": 82.776,
+      "end": 85.988,
+      "text": "而且要让被锁住的关键区尽量小。"
+    },
+    {
+      "id": "single-writer_0_0",
+      "sceneIndex": 3,
+      "start": 86.36,
+      "end": 89.444,
+      "text": "在批量文件和语音转写任务里，"
+    },
+    {
+      "id": "single-writer_0_1",
+      "sceneIndex": 3,
+      "start": 89.444,
+      "end": 91.867,
+      "text": "单写入者模式非常实用。"
+    },
+    {
+      "id": "single-writer_1_0",
+      "sceneIndex": 3,
+      "start": 91.867,
+      "end": 94.9,
+      "text": "不要让二十个 worker 同时写一个"
+    },
+    {
+      "id": "single-writer_1_1",
+      "sceneIndex": 3,
+      "start": 94.9,
+      "end": 96.337,
+      "text": "JSONL 文件。"
+    },
+    {
+      "id": "single-writer_2_0",
+      "sceneIndex": 3,
+      "start": 96.337,
+      "end": 98.246,
+      "text": "让 worker 处理任务，"
+    },
+    {
+      "id": "single-writer_2_1",
+      "sceneIndex": 3,
+      "start": 98.246,
+      "end": 99.883,
+      "text": "把结果放进 Queue。"
+    },
+    {
+      "id": "single-writer_3_0",
+      "sceneIndex": 3,
+      "start": 99.883,
+      "end": 102.808,
+      "text": "writer 从队列取结果，"
+    },
+    {
+      "id": "single-writer_3_1",
+      "sceneIndex": 3,
+      "start": 102.808,
+      "end": 106.568,
+      "text": "顺序写文件、写数据库或写任务状态表。"
+    },
+    {
+      "id": "single-writer_4_0",
+      "sceneIndex": 3,
+      "start": 106.568,
+      "end": 108.217,
+      "text": "这样写入逻辑集中，"
+    },
+    {
+      "id": "single-writer_4_1",
+      "sceneIndex": 3,
+      "start": 108.217,
+      "end": 109.683,
+      "text": "失败记录也集中，"
+    },
+    {
+      "id": "single-writer_4_2",
+      "sceneIndex": 3,
+      "start": 109.683,
+      "end": 114.081,
+      "text": "后面做 checkpoint 和恢复会简单很多。"
+    },
+    {
+      "id": "lock-boundary_0_0",
+      "sceneIndex": 4,
+      "start": 114.45,
+      "end": 116.903,
+      "text": "Lock 能保护共享对象，"
+    },
+    {
+      "id": "lock-boundary_0_1",
+      "sceneIndex": 4,
+      "start": 116.903,
+      "end": 118.978,
+      "text": "但它也会制造新的瓶颈。"
+    },
+    {
+      "id": "lock-boundary_1_0",
+      "sceneIndex": 4,
+      "start": 118.978,
+      "end": 120.986,
+      "text": "如果锁住整个任务，"
+    },
+    {
+      "id": "lock-boundary_1_1",
+      "sceneIndex": 4,
+      "start": 120.986,
+      "end": 122.993,
+      "text": "并发就退化成串行；"
+    },
+    {
+      "id": "lock-boundary_1_2",
+      "sceneIndex": 4,
+      "start": 122.993,
+      "end": 125.224,
+      "text": "如果多个锁交叉使用，"
+    },
+    {
+      "id": "lock-boundary_1_3",
+      "sceneIndex": 4,
+      "start": 125.224,
+      "end": 127.008,
+      "text": "就可能出现死锁。"
+    },
+    {
+      "id": "lock-boundary_2_0",
+      "sceneIndex": 4,
+      "start": 127.008,
+      "end": 129.588,
+      "text": "锁里还要避免做慢 I/O，"
+    },
+    {
+      "id": "lock-boundary_2_1",
+      "sceneIndex": 4,
+      "start": 129.588,
+      "end": 131.572,
+      "text": "否则一个线程等网络，"
+    },
+    {
+      "id": "lock-boundary_2_2",
+      "sceneIndex": 4,
+      "start": 131.572,
+      "end": 133.557,
+      "text": "其他线程都跟着等锁。"
+    },
+    {
+      "id": "lock-boundary_3_0",
+      "sceneIndex": 4,
+      "start": 133.557,
+      "end": 137.938,
+      "text": "如果一个系统需要很多锁才能正确工作，"
+    },
+    {
+      "id": "lock-boundary_3_1",
+      "sceneIndex": 4,
+      "start": 137.938,
+      "end": 141.832,
+      "text": "往往说明数据流本身应该重新设计。"
+    },
+    {
+      "id": "diagnose_0_0",
+      "sceneIndex": 5,
+      "start": 142.204,
+      "end": 144.18,
+      "text": "线程安全问题排查，"
+    },
+    {
+      "id": "diagnose_0_1",
+      "sceneIndex": 5,
+      "start": 144.18,
+      "end": 145.936,
+      "text": "第一步不是猜锁，"
+    },
+    {
+      "id": "diagnose_0_2",
+      "sceneIndex": 5,
+      "start": 145.936,
+      "end": 148.132,
+      "text": "而是证明结果不守恒。"
+    },
+    {
+      "id": "diagnose_1_0",
+      "sceneIndex": 5,
+      "start": 148.132,
+      "end": 149.487,
+      "text": "输入多少条，"
+    },
+    {
+      "id": "diagnose_1_1",
+      "sceneIndex": 5,
+      "start": 149.487,
+      "end": 150.843,
+      "text": "成功多少条，"
+    },
+    {
+      "id": "diagnose_1_2",
+      "sceneIndex": 5,
+      "start": 150.843,
+      "end": 152.198,
+      "text": "失败多少条，"
+    },
+    {
+      "id": "diagnose_1_3",
+      "sceneIndex": 5,
+      "start": 152.198,
+      "end": 153.553,
+      "text": "跳过多少条，"
+    },
+    {
+      "id": "diagnose_1_4",
+      "sceneIndex": 5,
+      "start": 153.553,
+      "end": 154.908,
+      "text": "输出多少行，"
+    },
+    {
+      "id": "diagnose_1_5",
+      "sceneIndex": 5,
+      "start": 154.908,
+      "end": 157.167,
+      "text": "这些数字必须能对上。"
+    },
+    {
+      "id": "diagnose_2_0",
+      "sceneIndex": 5,
+      "start": 157.167,
+      "end": 160.474,
+      "text": "每条任务都应该有 item_id，"
+    },
+    {
+      "id": "diagnose_2_1",
+      "sceneIndex": 5,
+      "start": 160.474,
+      "end": 163.198,
+      "text": "结果里也带 item_id，"
+    },
+    {
+      "id": "diagnose_2_2",
+      "sceneIndex": 5,
+      "start": 163.198,
+      "end": 166.311,
+      "text": "这样才能查重复、缺失和重试覆盖。"
+    },
+    {
+      "id": "diagnose_3_0",
+      "sceneIndex": 5,
+      "start": 166.311,
+      "end": 167.715,
+      "text": "如果用了锁，"
+    },
+    {
+      "id": "diagnose_3_1",
+      "sceneIndex": 5,
+      "start": 167.715,
+      "end": 170.056,
+      "text": "还要观察锁等待时间，"
+    },
+    {
+      "id": "diagnose_3_2",
+      "sceneIndex": 5,
+      "start": 170.056,
+      "end": 173.567,
+      "text": "因为锁等待升高会直接限制吞吐。"
+    },
+    {
+      "id": "audio-case_0_0",
+      "sceneIndex": 6,
+      "start": 173.942,
+      "end": 176.022,
+      "text": "放到语音批处理里，"
+    },
+    {
+      "id": "audio-case_0_1",
+      "sceneIndex": 6,
+      "start": 176.022,
+      "end": 179.72,
+      "text": "共享状态通常出现在落盘和状态表。"
+    },
+    {
+      "id": "audio-case_1_0",
+      "sceneIndex": 6,
+      "start": 179.72,
+      "end": 184.286,
+      "text": "扫描阶段不要让多个线程同时改全局任务列表，"
+    },
+    {
+      "id": "audio-case_1_1",
+      "sceneIndex": 6,
+      "start": 184.286,
+      "end": 186.677,
+      "text": "先把任务清单稳定下来。"
+    },
+    {
+      "id": "audio-case_2_0",
+      "sceneIndex": 6,
+      "start": 186.677,
+      "end": 189.765,
+      "text": "ASR 转写阶段要按 item_id 写状态，"
+    },
+    {
+      "id": "audio-case_2_1",
+      "sceneIndex": 6,
+      "start": 189.765,
+      "end": 192.316,
+      "text": "区分 pending、running、"
+    },
+    {
+      "id": "audio-case_2_2",
+      "sceneIndex": 6,
+      "start": 192.316,
+      "end": 194.598,
+      "text": "success 和 failed。"
+    },
+    {
+      "id": "audio-case_3_0",
+      "sceneIndex": 6,
+      "start": 194.598,
+      "end": 196.41,
+      "text": "结果落盘用单写入者，"
+    },
+    {
+      "id": "audio-case_3_1",
+      "sceneIndex": 6,
+      "start": 196.41,
+      "end": 200.033,
+      "text": "checkpoint 要能支持断点续跑。"
+    },
+    {
+      "id": "wrong-fixes_0_0",
+      "sceneIndex": 7,
+      "start": 200.4,
+      "end": 204.127,
+      "text": "不要把所有并发错误都修成一个大锁。"
+    },
+    {
+      "id": "wrong-fixes_1_0",
+      "sceneIndex": 7,
+      "start": 204.127,
+      "end": 205.091,
+      "text": "结果少行，"
+    },
+    {
+      "id": "wrong-fixes_1_1",
+      "sceneIndex": 7,
+      "start": 205.091,
+      "end": 206.055,
+      "text": "先做对账，"
+    },
+    {
+      "id": "wrong-fixes_1_2",
+      "sceneIndex": 7,
+      "start": 206.055,
+      "end": 210.105,
+      "text": "再看是不是多个 worker 同时写文件。"
+    },
+    {
+      "id": "wrong-fixes_2_0",
+      "sceneIndex": 7,
+      "start": 210.105,
+      "end": 211.207,
+      "text": "顺序混乱，"
+    },
+    {
+      "id": "wrong-fixes_2_1",
+      "sceneIndex": 7,
+      "start": 211.207,
+      "end": 213.631,
+      "text": "不一定要控制线程顺序，"
+    },
+    {
+      "id": "wrong-fixes_2_2",
+      "sceneIndex": 7,
+      "start": 213.631,
+      "end": 215.614,
+      "text": "可以让结果带序号，"
+    },
+    {
+      "id": "wrong-fixes_2_3",
+      "sceneIndex": 7,
+      "start": 215.614,
+      "end": 217.157,
+      "text": "由主线程排序。"
+    },
+    {
+      "id": "wrong-fixes_3_0",
+      "sceneIndex": 7,
+      "start": 217.157,
+      "end": 218.389,
+      "text": "重复写入，"
+    },
+    {
+      "id": "wrong-fixes_3_1",
+      "sceneIndex": 7,
+      "start": 218.389,
+      "end": 220.852,
+      "text": "也不要直接关闭重试，"
+    },
+    {
+      "id": "wrong-fixes_3_2",
+      "sceneIndex": 7,
+      "start": 220.852,
+      "end": 224.548,
+      "text": "而要用状态表和幂等键保护落盘。"
+    },
+    {
+      "id": "close_0_0",
+      "sceneIndex": 8,
+      "start": 224.938,
+      "end": 226.711,
+      "text": "线程安全的核心，"
+    },
+    {
+      "id": "close_0_1",
+      "sceneIndex": 8,
+      "start": 226.711,
+      "end": 228.263,
+      "text": "不是到处加锁，"
+    },
+    {
+      "id": "close_0_2",
+      "sceneIndex": 8,
+      "start": 228.263,
+      "end": 229.814,
+      "text": "而是减少共享，"
+    },
+    {
+      "id": "close_0_3",
+      "sceneIndex": 8,
+      "start": 229.814,
+      "end": 232.917,
+      "text": "把结果收集变成清晰的数据流。"
+    },
+    {
+      "id": "close_1_0",
+      "sceneIndex": 8,
+      "start": 232.917,
+      "end": 234.668,
+      "text": "先做输入输出对账，"
+    },
+    {
+      "id": "close_1_1",
+      "sceneIndex": 8,
+      "start": 234.668,
+      "end": 236.03,
+      "text": "再定位共享点；"
+    },
+    {
+      "id": "close_1_2",
+      "sceneIndex": 8,
+      "start": 236.03,
+      "end": 238.948,
+      "text": "能让 worker 返回结果，"
+    },
+    {
+      "id": "close_1_3",
+      "sceneIndex": 8,
+      "start": 238.948,
+      "end": 241.477,
+      "text": "就不要让它直接改全局状态。"
+    },
+    {
+      "id": "close_2_0",
+      "sceneIndex": 8,
+      "start": 241.477,
+      "end": 242.934,
+      "text": "需要集中落盘时，"
+    },
+    {
+      "id": "close_2_1",
+      "sceneIndex": 8,
+      "start": 242.934,
+      "end": 245.485,
+      "text": "用 Queue 和单写入者；"
+    },
+    {
+      "id": "close_2_2",
+      "sceneIndex": 8,
+      "start": 245.485,
+      "end": 247.489,
+      "text": "必须共享同一个对象时，"
+    },
+    {
+      "id": "close_2_3",
+      "sceneIndex": 8,
+      "start": 247.489,
+      "end": 250.404,
+      "text": "再用 Lock 保护最小关键区。"
+    },
+    {
+      "id": "close_3_0",
+      "sceneIndex": 8,
+      "start": 250.404,
+      "end": 253.141,
+      "text": "线程池这条线到这里基本站稳，"
+    },
+    {
+      "id": "close_3_1",
+      "sceneIndex": 8,
+      "start": 253.141,
+      "end": 257.442,
+      "text": "下一集进入 asyncio 的事件循环模型。"
+    }
+  ]
+}

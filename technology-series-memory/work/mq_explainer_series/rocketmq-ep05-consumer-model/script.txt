@@ -1,0 +1,1 @@
+RocketMQ Consumer 也有 Consumer Group。常见模式有集群消费和广播消费。集群消费下，同一个 Group 内的多个 Consumer 共同分摊队列，一条消息通常只被组内一个实例处理。广播消费下，组内每个 Consumer 都会收到一份消息，适合本地缓存刷新这类场景。RocketMQ 的 PushConsumer 不是 Broker 主动推到客户端，本质上仍然是客户端长轮询拉取，只是 API 形态像推送。对比 Kafka，Kafka 的 Consumer Group 也是分区分配模型；RocketMQ 这里对应的是队列分配模型。理解消费模式，才能避免重复消费和并行度误判。

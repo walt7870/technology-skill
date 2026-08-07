@@ -1,0 +1,1 @@
+第十二个动作是完成 BeanFactory 初始化。这是定义大规模变成对象的关键点。它先准备单例启动边界，接入可选的转换服务和默认嵌入值解析器。它还会提前初始化少量特殊组件，然后清除临时 ClassLoader。接着，BeanFactory 冻结配置元数据，表示常规定义注册已经完成。最后调用 preInstantiateSingletons，创建剩余的非懒加载单例。构造、依赖注入、初始化和 BeanPostProcessor 回调，都从这里沿着 getBean 链路真正展开。懒加载 Bean 仍然可以留到第一次使用时创建。

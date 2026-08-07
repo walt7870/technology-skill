@@ -1,0 +1,1 @@
+这里先区分两个容易混在一起的概念。SpringApplicationRunListener 是 run 方法内部使用的生命周期回调接口。它的方法名直接对应启动阶段，例如 starting、environmentPrepared 和 ready。ApplicationEvent 则是发布给 ApplicationListener 的事件对象。默认实现 EventPublishingRunListener 会把前一种回调翻译成后一种事件。可以把它理解为：run 方法先报告阶段变化，再由事件发布器把消息送给真正关心这个阶段的监听器。

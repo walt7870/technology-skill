@@ -1,0 +1,1 @@
+现在回到开头的例子。包内 application.yml 先提供八零八零。外部 config 目录的 application.yml 处在更高优先级，覆盖成九零九零。prod 激活后，同一外部位置又加载 application-prod.yml，它再覆盖成八零八八。最终这些有效文档作为有序 PropertySource 写回 Environment。后续查询 server.port 时，从高优先级向下查找，第一个命中值就是八零八八。注意，如果命令行还传了 server.port，它仍会在 Config Data 之上继续覆盖这个结果。

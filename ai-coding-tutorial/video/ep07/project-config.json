@@ -1,0 +1,227 @@
+{
+  "title": "2026 AI 编程工具生态：不要找最强，先找最合适",
+  "outputFile": "output/ai-coding-tool-landscape-2026.mp4",
+  "compositionId": "ai-coding-tool-landscape-2026",
+  "brand": "AI 编程 / 工具生态",
+  "subbrand": "ENTRY · HARNESS · RUNTIME · GOVERNANCE",
+  "registerLeft": "TOOL SELECTION BY WORKFLOW",
+  "registerRight": "OFFICIAL SOURCES · VERIFIED 2026-07-20",
+  "chapters": ["入口与拓扑", "产品定位", "选型方法", "团队验证"],
+  "scenes": [
+    {
+      "chapter": 0,
+      "kicker": "全章地图",
+      "title": "工具选型先看工作流，再看产品能力与团队约束",
+      "type": "prompt",
+      "promptLabel": "TOOL LANDSCAPE / 2026",
+      "prompt": "同样叫 Agent，入口、运行位置、工具、上下文和治理方式可能完全不同",
+      "promptNote": "本章不做静态排行榜",
+      "responseLabel": "SELECTION MODEL",
+      "response": "Fit > Rank",
+      "questions": ["代码在哪里", "任务有多长", "结果怎样验"],
+      "responseNote": "最后用真实任务试点而不是演示印象决策",
+      "stamp": "最强 ≠ 最适合",
+      "points": ["先建立入口与运行拓扑，再定位各产品的工程重心", "易变能力标注日期，稳定流程进入团队规范"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "产品入口",
+      "title": "IDE、终端、桌面、Web、Issue 与 PR 是不同控制面",
+      "type": "figure",
+      "asset": "ep03/fig-01.png",
+      "points": ["入口决定人在何时看到搜索、命令与 Diff", "同一产品的多个入口也不代表行为完全相同"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "比较维度",
+      "title": "五个稳定维度比模型名称更能解释真实差异",
+      "type": "figure",
+      "asset": "ep03/fig-02.png",
+      "points": ["比较 Harness、上下文、工具、运行环境和治理", "价格、模型和额度作为核验日期下的配置记录"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "运行拓扑",
+      "title": "本地、IDE 与云端改变的是延迟、隔离和控制方式",
+      "type": "figure",
+      "asset": "ep03/fig-03.png",
+      "points": ["本地靠近代码与凭据，云端依赖可重建环境", "拓扑选择必须同时考虑等待成本和风险边界"]
+    },
+    {
+      "chapter": 0,
+      "kicker": "选型坐标",
+      "title": "先把团队任务放进坐标，再把产品能力映射上去",
+      "type": "metric",
+      "label": "WORKFLOW COORDINATES",
+      "metrics": [["L", "LOCAL PAIR"], ["C", "CLOUD TASK"], ["R", "PR REVIEW"], ["E", "ENTERPRISE"]],
+      "lines": ["latency + context", "isolation + handoff", "policy + audit"],
+      "points": ["低延迟结对与长时异步需要不同入口", "企业适配还取决于身份、数据、审计和退出能力"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "GitHub Copilot",
+      "title": "GitHub 中心型工作流把 Issue、分支、Actions 与 PR 串起来",
+      "type": "figure",
+      "asset": "ep03/fig-04.png",
+      "points": ["适合任务入口和交付已经围绕 GitHub 组织的团队", "云端执行仍需要审查、分支保护和环境配置"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "Claude Code",
+      "title": "终端优先让搜索、命令、规则、Hooks 与 MCP 靠近工程现场",
+      "type": "terminal",
+      "label": "CLAUDE CODE / VERIFIED SURFACES",
+      "lines": [
+        "surfaces: terminal / IDE / desktop / browser",
+        "actions: read code / edit files / run commands",
+        "context: CLAUDE.md + project settings",
+        "extensions: skills / hooks / MCP",
+        "parallel: sub-agents / agent teams / background",
+        "control: permissions + sandbox + review",
+        "verify package, region and policy at purchase time"
+      ],
+      "points": ["终端入口适合复杂仓库和真实命令链", "产品能力要和团队权限策略一起评估"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "OpenAI Codex",
+      "title": "CLI、IDE、Desktop 与 Web 连接本地协作和云端委托",
+      "type": "terminal",
+      "label": "OPENAI CODEX / OFFICIAL ENTRY MAP",
+      "lines": [
+        "CLI: coding agent running on local computer",
+        "IDE: editor context + visual diff workflow",
+        "Desktop: task and session control surface",
+        "Web: cloud-based agent entry",
+        "shared core: repository instructions + Git evidence",
+        "tutorial focus: inspect -> edit -> test -> review",
+        "do not infer identical capability across surfaces"
+      ],
+      "points": ["多入口的价值是让任务在不同控制面之间流动", "教程主线应保持在可迁移的工程阶段上"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "终端工作流",
+      "title": "终端型 Agent 的优势来自复用成熟 CLI 与退出码",
+      "type": "figure",
+      "asset": "ep03/fig-05.png",
+      "points": ["构建、测试、Git 和静态分析本身就是高质量工具接口", "命令可运行不等于可以授予无限 Shell 权限"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "Cursor",
+      "title": "AI 原生 IDE 把编辑、Checkpoint 与浏览器验证放在一个交互面",
+      "type": "code",
+      "label": "CURSOR AGENT / WORKFLOW FIT",
+      "code": [
+        "instructions -> model + task rules",
+        "tools -> search + edit + terminal + browser",
+        "checkpoints -> local session snapshots",
+        "browser -> interact + screenshot + visual verify",
+        "cloud agents -> background execution",
+        "security -> approvals + network restrictions",
+        "Git remains permanent version history",
+        "evaluate UI-heavy tasks with real browser evidence"
+      ],
+      "focus": [1, 2, 3, 4, 5, 6, 7, 8],
+      "points": ["IDE 内闭环适合频繁查看局部 Diff 和 UI 变化", "Checkpoint 是会话恢复，不应替代 Git"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "Gemini 与 Devin",
+      "title": "开源终端扩展与异步批量委托代表两种不同重心",
+      "type": "metric",
+      "label": "DIFFERENT PRODUCT CENTERS",
+      "metrics": [["G", "GEMINI CLI"], ["D", "DEVIN"], ["M", "MCP EXTEND"], ["A", "ASYNC BATCH"]],
+      "lines": ["terminal + shell + search", "cloud task + handoff", "validate with same task set"],
+      "points": ["Gemini CLI 官方列出文件、Shell、Search grounding 与 MCP", "异步产品更依赖任务独立性、环境和 Review 吞吐"]
+    },
+    {
+      "chapter": 1,
+      "kicker": "国内产品",
+      "title": "中文团队还要把网络、数据地域、采购和生态纳入选型",
+      "type": "figure",
+      "asset": "ep03/fig-06.png",
+      "points": ["产品列表会变化，组织约束比品牌记忆更稳定", "验证中文上下文、私有化、账号与审计的真实可用性"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "决策树",
+      "title": "从代码位置、任务长度和验证方式反推入口",
+      "type": "figure",
+      "asset": "ep03/fig-07.png",
+      "points": ["先选工作模式，再比较候选产品在该模式下的表现", "高风险任务优先考虑控制和审计而不是最高自治"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "可迁移试点",
+      "title": "用同一组真实任务比较结果，而不是比较宣传页",
+      "type": "code",
+      "label": "SELECTION PILOT / FIXED TASK SET",
+      "code": [
+        "T1: known bug with failing regression test",
+        "T2: small cross-layer endpoint change",
+        "T3: dependency upgrade with migration notes",
+        "T4: UI fix with browser evidence",
+        "record: elapsed time + active human time",
+        "record: first-pass tests + review corrections",
+        "record: token/tool/cloud cost + policy events",
+        "repeat across tools with same repository baseline"
+      ],
+      "focus": [1, 2, 3, 4, 5, 6, 7, 8],
+      "points": ["真实仓库试点才能暴露上下文、环境和治理差异", "同一基线和任务集让比较结果可解释"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "稳定与易变",
+      "title": "把易变产品事实放进短周期附录，把稳定流程留在主规范",
+      "type": "figure",
+      "asset": "ep03/fig-08.png",
+      "points": ["价格、额度、默认模型和品牌名称需要频繁核验", "Git、测试、任务契约、MCP 与权限边界更耐久"]
+    },
+    {
+      "chapter": 2,
+      "kicker": "能力映射",
+      "title": "不同工具可以映射到同一组工程阶段",
+      "type": "figure",
+      "asset": "ep03/fig-09.png",
+      "points": ["读取、计划、编辑、测试、审查与交付是共同语言", "保留可迁移工件能降低供应商锁定"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "总拥有成本",
+      "title": "订阅费只是成本的一部分，返工和治理往往更大",
+      "type": "metric",
+      "label": "TCO / TEAM DELIVERY",
+      "metrics": [["S", "SEATS"], ["C", "COMPUTE"], ["R", "REVIEW"], ["G", "GOVERNANCE"]],
+      "lines": ["include failed tasks", "include migration and training", "measure maintainability"],
+      "points": ["低价格工具如果增加 Review 和返工，净成本可能更高", "采购评估要覆盖培训、策略、审计和退出成本"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "失败模式",
+      "title": "排行榜、一次演示和统一入口都会制造错误确定性",
+      "type": "terminal",
+      "label": "SELECTION ANTI-PATTERNS",
+      "tone": "danger",
+      "lines": [
+        "choose by leaderboard only ................. NO CONTEXT",
+        "measure subscription price only ........... INCOMPLETE",
+        "one entry for every role ................... LOW FIT",
+        "one successful demo decides purchase ...... BIASED",
+        "ignore data region and audit ............... RISK",
+        "no export path for rules and evidence ...... LOCK-IN",
+        "product claims treated as permanent ........ STALE"
+      ],
+      "points": ["选型应由任务、团队和风险共同约束", "所有易变结论都要带版本、区域、套餐和日期"]
+    },
+    {
+      "chapter": 3,
+      "kicker": "本章总结",
+      "title": "一套可持续的选型流程，比一次工具冠军更有价值",
+      "type": "figure",
+      "asset": "ep03/fig-07.png",
+      "points": ["先从代码位置、任务长度、验证和治理选择工作模式", "再用同一真实任务集试点，并定期复核易变能力"]
+    }
+  ]
+}

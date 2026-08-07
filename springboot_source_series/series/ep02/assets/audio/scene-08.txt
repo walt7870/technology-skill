@@ -1,0 +1,1 @@
+run 的主流程被异常处理包围。环境准备、上下文刷新或 Runner 执行失败，都会进入 handleRunFailure。Boot 会尝试关闭已经创建的上下文，并发布 ApplicationFailedEvent。FailureAnalyzer 会把常见故障转换成更具体的描述和行动建议。端口占用就是典型例子。失败路径也是启动协议的一部分。

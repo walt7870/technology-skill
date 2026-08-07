@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-composition-variables="[{&quot;id&quot;:&quot;sceneIndex&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Scene&quot;,&quot;default&quot;:1},{&quot;id&quot;:&quot;sceneDuration&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Duration&quot;,&quot;default&quot;:180},{&quot;id&quot;:&quot;cuesJson&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Cues&quot;,&quot;default&quot;:&quot;[]&quot;}]">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="compositions/shared.css">
+  <style>
+    .memory-grid{position:absolute;left:0;right:0;top:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:42px}
+    .memory{height:410px;padding:32px;border:3px solid var(--ink);background:var(--canvas);position:relative}
+    .memory h2{margin:14px 0 20px;font-size:40px}.memory p{font-size:25px;line-height:1.5;color:var(--ink-secondary)}
+    .sealed{position:absolute;left:32px;right:32px;bottom:34px;height:72px;border:3px solid var(--structure);display:grid;place-items:center;font-size:20px;color:var(--ink-secondary)}
+    .context-window{position:absolute;left:32px;right:32px;bottom:34px;height:118px;border:3px solid var(--evidence);padding:18px}
+    .external-tabs{position:absolute;left:32px;right:32px;bottom:32px;display:flex;gap:10px;align-items:flex-end}
+    .tab{width:62px;border:3px solid var(--structure);height:70px}.tab.active{height:116px;border-color:var(--evidence)}
+    .augment-route{position:absolute;left:980px;top:530px;width:220px;border-top:4px solid var(--evidence);color:var(--evidence);font-size:21px;text-align:center;padding-top:12px}
+    .boundary{position:absolute;left:0;top:610px;font-size:26px;font-weight:800;color:var(--evidence)}
+  </style>
+</head>
+<body>
+  <div data-hf-id="hf-9m2w" id="scene-01" data-composition-id="scene-01" data-start="0" data-duration="180" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-cn5c" class="scene-content">
+      <div data-hf-id="hf-46f0" class="trace-rail"><div data-hf-id="hf-tz00" class="trace-id">Q-001 / MEMORY SURFACES</div><div data-hf-id="hf-lizl" class="scene-index">01 / WHAT RAG ADDS</div></div>
+      <div data-hf-id="hf-31a5" class="camera-frame">
+        <div data-hf-id="hf-qc2b" class="ghost-label finite-ambient" data-layout-allow-overlap="" style="position:absolute;left:0;top:24px">PARAMETER / CONTEXT / EXTERNAL</div>
+        <div data-hf-id="hf-p8iu" class="memory-grid">
+          <section data-hf-id="hf-48a2" class="memory" data-animate="" data-cue-action="reveal-three-memory-layers seal-parameter-memory"><div data-hf-id="hf-s03s" class="eyebrow">01 / PARAMETER</div><h2 data-hf-id="hf-1wpn">参数记忆</h2><p data-hf-id="hf-b3bp">训练形成的模式与知识，不会因一次请求自动写入新制度。</p><div data-hf-id="hf-g2uz" class="sealed mono">SEALED / NOT MUTATED</div></section>
+          <section data-hf-id="hf-vmpt" class="memory" data-animate="" data-cue-action="route-question-to-context move-evidence-into-context stamp-not-retraining"><div data-hf-id="hf-qs8p" class="eyebrow">02 / CONTEXT</div><h2 data-hf-id="hf-tlel">当前上下文</h2><p data-hf-id="hf-brsk">这一轮真正交给模型的指令、问题与证据。</p><div data-hf-id="hf-mvbm" class="context-window"><span data-hf-id="hf-b9bb" class="evidence-chip">Q-001 + §3.2</span></div></section>
+          <section data-hf-id="hf-gmel" class="memory" data-animate="" data-cue-action="open-external-index"><div data-hf-id="hf-y82s" class="eyebrow">03 / EXTERNAL</div><h2 data-hf-id="hf-wf12">外部知识</h2><p data-hf-id="hf-83ny">可更新、可检索，并保留来源身份的证据集合。</p><div data-hf-id="hf-9dum" class="external-tabs"><span data-hf-id="hf-g2ga" class="tab"></span><span data-hf-id="hf-4704" class="tab active"></span><span data-hf-id="hf-b4tq" class="tab"></span><span data-hf-id="hf-bj4r" class="tab"></span></div></section>
+        </div>
+        <div data-hf-id="hf-o9ll" class="augment-route" data-animate="">augment input →</div>
+        <div data-hf-id="hf-ex3d" class="boundary" data-animate="" data-cue-action="contrast-original-rag broaden-modern-rag">RAG 增强当前输入，不等于重新训练参数。</div>
+      </div>
+    </div>
+  </div>
+  <script src="compositions/scene-runtime.js"></script>
+</body>
+</html>

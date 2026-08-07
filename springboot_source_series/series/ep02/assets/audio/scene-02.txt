@@ -1,0 +1,1 @@
+接着创建 DefaultBootstrapContext。它服务于正式 ApplicationContext 出现之前的早期阶段。BootstrapRegistryInitializer 可以向其中注册对象。然后 run 获取启动监听器集合。对应的类型是 SpringApplicationRunListeners。随后调用 starting。此时 Environment 和 ApplicationContext 都还没有准备好，所以最早期监听器不能依赖普通 Bean。

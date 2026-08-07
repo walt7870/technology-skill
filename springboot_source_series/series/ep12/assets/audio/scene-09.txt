@@ -1,0 +1,1 @@
+现在把整条链收回来。EnableAutoConfiguration 接入延迟 Selector。ImportCandidates 从类路径上的 imports 资源汇总候选类名。Selector 按顺序去重、处理显式排除，并执行快速预筛。AutoConfigurationGroup 再合并结果、移除排除项并按依赖元数据排序。最终类名回到 Framework 的 processImports，作为配置候选继续解析。到这里，候选只是进入了赛道，并不代表一定生效。下一集进入条件判断，看一个自动配置为什么命中、退让或被跳过。

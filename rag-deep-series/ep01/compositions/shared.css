@@ -1,0 +1,250 @@
+:root {
+  --canvas: #FFFCF2;
+  --ink: #252422;
+  --ink-secondary: #403D39;
+  --structure: #CCC5B9;
+  --evidence: #EB5E28;
+  --evidence-text: #C64F22;
+}
+
+@font-face {
+  font-family: "PingFang SC";
+  src: local("PingFang SC");
+  font-style: normal;
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: "Microsoft YaHei";
+  src: local("Microsoft YaHei");
+  font-style: normal;
+  font-weight: 100 900;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.mono,
+.trace-id,
+.metadata,
+code {
+  font-family: "SF Mono", "Menlo", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.scene-content {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--canvas);
+}
+
+.trace-rail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 84px;
+  border-bottom: 3px solid var(--structure);
+  background: var(--canvas);
+}
+
+.trace-rail .trace-id {
+  position: absolute;
+  left: 140px;
+  top: 25px;
+  color: var(--ink-secondary);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.scene-index {
+  position: absolute;
+  right: 140px;
+  top: 25px;
+  color: var(--ink-secondary);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.camera-frame {
+  position: absolute;
+  left: 140px;
+  top: 112px;
+  width: 1640px;
+  height: 738px;
+  overflow: hidden;
+}
+
+.camera-world {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.eyebrow {
+  color: var(--evidence-text);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  margin: 12px 0 0;
+  max-width: 1400px;
+  font-size: 78px;
+  font-weight: 820;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.body-copy {
+  color: var(--ink-secondary);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.document-sheet {
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  background: var(--canvas);
+  box-shadow: 14px 14px 0 var(--structure);
+}
+
+.evidence-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 14px;
+  border: 3px solid var(--evidence);
+  border-radius: 6px;
+  background: var(--canvas);
+  color: var(--evidence-text);
+  font-family: "SF Mono", "Menlo", monospace;
+  font-size: 21px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.evidence-chip.rejected {
+  border-color: var(--structure);
+  color: var(--ink-secondary);
+}
+
+.system-rail {
+  position: absolute;
+  height: 4px;
+  background: var(--structure);
+  transform-origin: left center;
+}
+
+.system-node {
+  position: absolute;
+  min-width: 150px;
+  padding: 16px 18px;
+  border: 3px solid var(--structure);
+  background: var(--canvas);
+  color: var(--ink-secondary);
+  font-size: 21px;
+  font-weight: 650;
+  text-align: center;
+}
+
+.system-node.active {
+  border-color: var(--evidence);
+  color: var(--ink);
+}
+
+.rule {
+  height: 3px;
+  background: var(--structure);
+}
+
+.marker {
+  color: var(--evidence-text);
+  font-weight: 800;
+}
+
+.caption-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 146px;
+  border-top: 3px solid var(--structure);
+  background: var(--canvas);
+  z-index: 90;
+}
+
+.caption-cue {
+  position: absolute;
+  left: 220px;
+  right: 220px;
+  top: 24px;
+  min-height: 98px;
+  color: var(--ink);
+  font-size: 38px;
+  font-weight: 650;
+  line-height: 1.28;
+  letter-spacing: -0.018em;
+  text-align: center;
+}
+
+.caption-inner {
+  position: relative;
+  visibility: hidden;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.caption-inner span {
+  display: block;
+}
+
+.caption-inner::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 6px;
+  bottom: 6px;
+  width: 6px;
+  background: var(--evidence);
+}
+
+.ghost-label {
+  color: var(--ink-secondary);
+  font-family: "SF Mono", "Menlo", monospace;
+  font-size: 120px;
+  font-weight: 750;
+  letter-spacing: -0.08em;
+  line-height: 0.9;
+  user-select: none;
+}
+
+.finite-ambient {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finite-ambient {
+    transform: none;
+  }
+}

@@ -1,0 +1,1 @@
+普通 ImportSelector 的作用，是根据当前注解元数据选出一组类名。Parser 还会取它提供的排除过滤器，然后把选中的类重新交给 processImports。因此 Selector 返回的不是 Bean 实例，而是新的配置候选。ImportBeanDefinitionRegistrar 则不同。Parser 会使用框架提供的实例化策略创建 Registrar，并把它与当前导入元数据一起保存在配置模型中。等 Reader 消费配置模型时，Registrar 才开始工作。它会向注册表写入自定义定义。

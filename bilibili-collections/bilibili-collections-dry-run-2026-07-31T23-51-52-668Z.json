@@ -1,0 +1,163 @@
+{
+  "mode": "dry-run",
+  "updatedAt": "2026-07-31T23:51:52.668Z",
+  "updatedAtAsiaShanghai": "2026/8/1 07:51:52",
+  "mid": "181407346",
+  "source": {
+    "cookiePath": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/cookies.json",
+    "archivesEndpoint": "https://member.bilibili.com/x/web/archives",
+    "seasonsEndpoint": "https://member.bilibili.com/x2/creative/web/seasons"
+  },
+  "results": [
+    {
+      "key": "git",
+      "title": "Git 从原理到协作",
+      "desiredCount": 18,
+      "matchedCount": 18,
+      "missing": [],
+      "season": null,
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_create"
+    },
+    {
+      "key": "springboot-source",
+      "title": "Spring Boot 源码全流程",
+      "desiredCount": 20,
+      "matchedCount": 20,
+      "missing": [],
+      "season": null,
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_create"
+    },
+    {
+      "key": "kubernetes-advanced",
+      "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+      "desiredCount": 24,
+      "matchedCount": 24,
+      "missing": [],
+      "season": null,
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_create"
+    },
+    {
+      "key": "ai-coding",
+      "title": "AI 编程深度系列",
+      "desiredCount": 11,
+      "matchedCount": 11,
+      "missing": [],
+      "season": null,
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_create"
+    },
+    {
+      "key": "independent-cognition",
+      "title": "独立认知心法",
+      "desiredCount": 84,
+      "matchedCount": 80,
+      "missing": [
+        {
+          "order": 51,
+          "title": "不会休息的人，不是真的上进，而是不敢停下来",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/independent-cognition-51-rest-without-guilt.json"
+        },
+        {
+          "order": 52,
+          "title": "不会独处的人，不是害怕孤独，而是害怕听见自己",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/independent-cognition-52-alone-with-yourself.json"
+        },
+        {
+          "order": 53,
+          "title": "你不是缺自律，是奖励节奏被训练坏了",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/independent-cognition-53-reward-system-reset.json"
+        },
+        {
+          "order": 53,
+          "title": "你以为你在忍，其实是在把人生系统交给别人",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/independent-cognition-53-attention-still-yours.json"
+        }
+      ],
+      "season": null,
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_create"
+    },
+    {
+      "key": "dao-de-jing",
+      "title": "道德经现实启发",
+      "desiredCount": 20,
+      "matchedCount": 12,
+      "missing": [
+        {
+          "order": 13,
+          "title": "《道德经》13：失而复得的影子｜宠辱若惊的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep13-shi-er-fu-de-ying-zi.json"
+        },
+        {
+          "order": 14,
+          "title": "《道德经》14：无声的乐师｜大音希声的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep14-wu-sheng-de-yue-shi.json"
+        },
+        {
+          "order": 15,
+          "title": "《道德经》15：草鞋皇榜｜以无事取天下的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep15-cao-xie-huang-bang.json"
+        },
+        {
+          "order": 16,
+          "title": "《道德经》16：抱着石头过河｜知足不辱，知止不殆的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep16-bao-zhe-shi-tou-guo-he.json"
+        },
+        {
+          "order": 17,
+          "title": "《道德经》17：最好的城门｜太上，下知有之的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep17-zui-hao-de-cheng-men.json"
+        },
+        {
+          "order": 18,
+          "title": "《道德经》18：小碗的过度关心｜大道废，有仁义的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep18-xiao-wan-de-guo-du-guan-xin.json"
+        },
+        {
+          "order": 19,
+          "title": "《道德经》19：小碗的慢慢指南｜见素抱朴，少私寡欲的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep19-xiao-wan-de-man-man-zhi-nan.json"
+        },
+        {
+          "order": 20,
+          "title": "《道德经》20：凌晨三点的KPI｜绝学无忧的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep20-ling-chen-san-dian-de-kpi.json"
+        }
+      ],
+      "season": null,
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_create"
+    },
+    {
+      "key": "su-shu",
+      "title": "素书处世心法",
+      "desiredCount": 5,
+      "matchedCount": 5,
+      "missing": [],
+      "season": null,
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_create"
+    },
+    {
+      "key": "psychology-books",
+      "title": "心理成长书单拆解",
+      "desiredCount": 5,
+      "matchedCount": 5,
+      "missing": [],
+      "season": null,
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_create"
+    }
+  ]
+}

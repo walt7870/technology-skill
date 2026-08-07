@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="#287E79" stroke-width="1" opacity="0.12"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#B84A3A"/></marker>
+    <marker id="arrowInk" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#172126"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="#F2F0EA"/>
+  <rect x="250" width="1350" height="900" fill="url(#grid)"/>
+  <rect width="250" height="900" fill="#172126"/>
+  <rect x="0" y="0" width="9" height="900" fill="#287E79"/>
+  <rect x="28" y="48" width="17" height="17" fill="#B84A3A" transform="rotate(45 36.5 56.5)"/>
+  <text x="62" y="64" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" letter-spacing="0"><tspan x="62" dy="0">AI CODING / 工程</tspan></text>
+  <text x="36" y="130" text-anchor="start" fill="#9EC8C4" font-family="SF Mono, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">第 15 篇</tspan></text>
+  <text x="36" y="172" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">执行循环</tspan></text>
+  <rect x="28" y="214" width="194" height="3" fill="#E7B64D"/>
+  <text x="36" y="790" text-anchor="start" fill="#E7B64D" font-family="SF Mono, Menlo, monospace" font-size="56" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">03</tspan></text>
+  <text x="112" y="788" text-anchor="start" fill="#AAB8B9" font-family="SF Mono, Menlo, monospace" font-size="20" font-weight="700" letter-spacing="0"><tspan x="112" dy="0">/ 11</tspan></text>
+  <text x="1540" y="175" text-anchor="end" fill="#287E79" opacity="0.13" font-family="SF Mono, Menlo, monospace" font-size="88" font-weight="900" letter-spacing="0"><tspan x="1540" dy="0">AGENT LOOP</tspan></text>
+  <text x="315" y="58" text-anchor="start" fill="#287E79" font-family="SF Mono, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="0"><tspan x="315" dy="0">STATE</tspan></text>
+  <text x="315" y="112" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="44" font-weight="700" letter-spacing="0"><tspan x="315" dy="0">生产级 Agent Loop 状态机</tspan></text>
+  
+  <rect x="295" y="200" width="1265" height="545" rx="10" fill="#F9F8F3" stroke="#91A39F" stroke-width="2"/>
+  <path d="M 927.5 285 L 1285.1879032291235 356.53693764684067" fill="none" stroke="#B84A3A" stroke-width="4"  marker-end="url(#arrow)"/><path d="M 1285.1879032291235 356.53693764684067 L 1373.5295198231843 517.2789774516997" fill="none" stroke="#B84A3A" stroke-width="4"  marker-end="url(#arrow)"/><path d="M 1373.5295198231843 517.2789774516997 L 1126.0018106462828 646.1840849014596" fill="none" stroke="#B84A3A" stroke-width="4"  marker-end="url(#arrow)"/><path d="M 1126.0018106462828 646.1840849014596 L 728.9981893537172 646.1840849014596" fill="none" stroke="#B84A3A" stroke-width="4"  marker-end="url(#arrow)"/><path d="M 728.9981893537172 646.1840849014596 L 481.47048017681567 517.2789774516998" fill="none" stroke="#B84A3A" stroke-width="4"  marker-end="url(#arrow)"/><path d="M 481.47048017681567 517.2789774516998 L 569.8120967708763 356.53693764684067" fill="none" stroke="#B84A3A" stroke-width="4"  marker-end="url(#arrow)"/><path d="M 569.8120967708763 356.53693764684067 L 927.5 285" fill="none" stroke="#E7B64D" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#arrow)"/><g>
+    <rect x="817.5" y="227" width="220" height="116" rx="8" fill="#E5EFEB" stroke="#287E79" stroke-width="3"/>
+    <rect x="817.5" y="227" width="10" height="116" rx="4" fill="#287E79"/>
+    <text x="932.5" y="275" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" letter-spacing="0"><tspan x="932.5" dy="0">Receive</tspan></text>
+    <text x="932.5" y="313" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="932.5" dy="0">接收目标与约束</tspan></text>
+  </g><g>
+    <rect x="1175.1879032291235" y="298.53693764684067" width="220" height="116" rx="8" fill="#E8EEF6" stroke="#4D72A8" stroke-width="3"/>
+    <rect x="1175.1879032291235" y="298.53693764684067" width="10" height="116" rx="4" fill="#4D72A8"/>
+    <text x="1290.1879032291235" y="346.53693764684067" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" letter-spacing="0"><tspan x="1290.1879032291235" dy="0">Observe</tspan></text>
+    <text x="1290.1879032291235" y="384.53693764684067" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="1290.1879032291235" dy="0">读取状态和证据</tspan></text>
+  </g><g>
+    <rect x="1263.5295198231843" y="459.2789774516997" width="220" height="116" rx="8" fill="#FFF5CF" stroke="#E7B64D" stroke-width="3"/>
+    <rect x="1263.5295198231843" y="459.2789774516997" width="10" height="116" rx="4" fill="#E7B64D"/>
+    <text x="1378.5295198231843" y="507.2789774516997" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" letter-spacing="0"><tspan x="1378.5295198231843" dy="0">Decide</tspan></text>
+    <text x="1378.5295198231843" y="545.2789774516997" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="1378.5295198231843" dy="0">选择下一动作</tspan></text>
+  </g><g>
+    <rect x="1016.0018106462828" y="588.1840849014596" width="220" height="116" rx="8" fill="#F8E6E1" stroke="#B84A3A" stroke-width="3"/>
+    <rect x="1016.0018106462828" y="588.1840849014596" width="10" height="116" rx="4" fill="#B84A3A"/>
+    <text x="1131.0018106462828" y="636.1840849014596" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" letter-spacing="0"><tspan x="1131.0018106462828" dy="0">Act</tspan></text>
+    <text x="1131.0018106462828" y="674.1840849014596" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="1131.0018106462828" dy="0">执行工具</tspan></text>
+  </g><g>
+    <rect x="618.9981893537172" y="588.1840849014596" width="220" height="116" rx="8" fill="#E5EFEB" stroke="#287E79" stroke-width="3"/>
+    <rect x="618.9981893537172" y="588.1840849014596" width="10" height="116" rx="4" fill="#287E79"/>
+    <text x="733.9981893537172" y="636.1840849014596" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" letter-spacing="0"><tspan x="733.9981893537172" dy="0">Collect</tspan></text>
+    <text x="733.9981893537172" y="674.1840849014596" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="733.9981893537172" dy="0">整理工具结果</tspan></text>
+  </g><g>
+    <rect x="371.47048017681567" y="459.2789774516998" width="220" height="116" rx="8" fill="#E8EEF6" stroke="#4D72A8" stroke-width="3"/>
+    <rect x="371.47048017681567" y="459.2789774516998" width="10" height="116" rx="4" fill="#4D72A8"/>
+    <text x="486.47048017681567" y="507.2789774516998" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" letter-spacing="0"><tspan x="486.47048017681567" dy="0">Verify</tspan></text>
+    <text x="486.47048017681567" y="545.2789774516998" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="486.47048017681567" dy="0">判断进展</tspan></text>
+  </g><g>
+    <rect x="459.81209677087634" y="298.53693764684067" width="220" height="116" rx="8" fill="#FFF5CF" stroke="#E7B64D" stroke-width="3"/>
+    <rect x="459.81209677087634" y="298.53693764684067" width="10" height="116" rx="4" fill="#E7B64D"/>
+    <text x="574.8120967708763" y="346.53693764684067" text-anchor="middle" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" letter-spacing="0"><tspan x="574.8120967708763" dy="0">Stop / Recover</tspan></text>
+    <text x="574.8120967708763" y="384.53693764684067" text-anchor="middle" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="574.8120967708763" dy="0">完成或恢复</tspan></text>
+  </g>
+  <rect x="295" y="772" width="1265" height="86" rx="6" fill="#172126"/>
+  <circle cx="332" cy="815" r="8" fill="#E7B64D"/>
+  <text x="356" y="823" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="650" letter-spacing="0"><tspan x="356" dy="0">每一轮必须让环境事实进入下一次决策。</tspan></text>
+  <text x="1540" y="46" text-anchor="end" fill="#5D706E" font-family="SF Mono, Menlo, monospace" font-size="15">1600 × 900 · STRUCTURE FIGURE</text>
+</svg>

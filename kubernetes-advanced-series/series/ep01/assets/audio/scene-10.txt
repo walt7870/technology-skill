@@ -1,0 +1,1 @@
+最后形成一条稳定排障路径。先看 Deployment 的 generation、observedGeneration 和 Conditions，判断发布控制器是否处理最新意图；再看 ReplicaSet 的期望与实际副本；随后看 Pod 是否创建、是否调度、是否通过探针；最后检查节点、运行时、网络和存储事件。当前系列到这里为止，只给源码阅读入口：kube-controller-manager 的控制器注册、Deployment 与 ReplicaSet 模块，以及 client-go 的队列和 Informer。函数级调用链留给后续源码系列。

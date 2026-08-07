@@ -1,0 +1,4 @@
+com/niuwancheng/springexamples/order/application/IncompleteObjectGraphTest.class
+com/niuwancheng/springexamples/order/config/PaymentConfigurationTest.class
+com/niuwancheng/springexamples/order/web/OrderApiIntegrationTest.class
+com/niuwancheng/springexamples/order/application/OrderServiceTest.class

@@ -1,0 +1,10 @@
+{
+  "name": "ai-coding-three-methods",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build-video.mjs",
+    "check": "npx --yes hyperframes@0.7.54 check --json",
+    "inspect": "npx --yes hyperframes@0.7.54 inspect --json --samples 22",
+    "render": "npx --yes hyperframes@0.7.54 render --output output/vibe-agentic-spec-driven.mp4 --fps 30 --quality high --crf 18 --workers auto --strict"
+  }
+}

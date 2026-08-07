@@ -1,0 +1,844 @@
+{
+  "episode": {
+    "id": "ep19",
+    "number": 19,
+    "title": "WebServer 启动源码",
+    "subtitle": "从创建内嵌 Tomcat 到端口监听",
+    "coverTitle": "8080 是怎样监听起来的",
+    "coverSubtitle": "创建、初始化与真正启动"
+  },
+  "sourceBaseline": {
+    "springBoot": "4.1.0",
+    "springFramework": "7.0.8",
+    "java": "25"
+  },
+  "scenes": [
+    {
+      "kicker": "先分清两个时刻",
+      "heading": "创建内嵌 Tomcat，不等于端口已经开始接收请求",
+      "summary": "Spring Boot 先准备服务器对象，容器刷新收尾时才真正启动 Connector",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "create",
+            "server object"
+          ],
+          [
+            "initialize",
+            "servlet context"
+          ],
+          [
+            "register",
+            "lifecycle bean"
+          ],
+          [
+            "start",
+            "connector listen"
+          ],
+          [
+            "event",
+            "actual port"
+          ]
+        ],
+        "active": 0
+      },
+      "text": "启动日志里先出现 Tomcat initialized，稍后才出现 Tomcat started。它们不是一句话的两种写法。Spring Boot 先创建并初始化内嵌服务器，让 Servlet 上下文和应用组件准备好。等 ApplicationContext 即将完成 refresh，再通过生命周期组件真正启动 Connector。端口从这时才进入监听状态。所以本集要追踪的是两段相连但职责不同的源码。",
+      "index": 0,
+      "start": 0,
+      "end": 35.112,
+      "duration": 35.112
+    },
+    {
+      "kicker": "先看完整地图",
+      "heading": "Web 上下文找工厂，工厂造 Tomcat，生命周期组件再启动端口",
+      "summary": "ApplicationContext 负责组织时序，ServletWebServerFactory 隔离具体容器实现",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "web context",
+          "onRefresh",
+          "server factory",
+          "Tomcat setup",
+          "WebServer",
+          "lifecycle",
+          "start connector",
+          "ready event"
+        ],
+        "active": 1
+      },
+      "text": "先看完整流程。应用被判断为 Servlet Web 应用后，会使用 ServletWebServerApplicationContext。refresh 进入 onRefresh 时，上下文寻找唯一的 ServletWebServerFactory。默认实现通常是 TomcatServletWebServerFactory。工厂创建 Tomcat、Connector、Servlet Context 和 WebServer 包装。上下文再登记启动停止生命周期组件。refresh 收尾时，LifecycleProcessor 启动它，端口开始监听，随后发布 WebServer 初始化事件。",
+      "index": 1,
+      "start": 35.332,
+      "end": 76.348,
+      "duration": 41.016
+    },
+    {
+      "kicker": "入口仍在 refresh",
+      "heading": "onRefresh 调用 createWebServer 创建内嵌服务器",
+      "summary": "WebServer 的创建嵌在通用容器刷新流程里，但由 Web 上下文实现专属动作",
+      "visual": {
+        "type": "code",
+        "title": "ServletWebServerApplicationContext",
+        "lines": [
+          "refresh()",
+          "AbstractApplicationContext.refresh()",
+          "onRefresh()",
+          "createWebServer()",
+          "register lifecycle singletons"
+        ],
+        "active": 3
+      },
+      "text": "EP08 看过，refresh 为子类保留 onRefresh。Servlet Web 上下文覆盖这个方法。它先调用父类实现，再进入 createWebServer。如果这一步失败，会包装成 Unable to start web server。通用 ApplicationContext 因此不必知道 Tomcat。Web 上下文则把服务器创建安排在 BeanFactory 后处理器完成之后、普通单例预实例化之前。",
+      "index": 2,
+      "start": 76.568,
+      "end": 108.248,
+      "duration": 31.68
+    },
+    {
+      "kicker": "工厂必须唯一",
+      "heading": "getWebServerFactory 要求 BeanFactory 里只有一个工厂",
+      "summary": "没有工厂无法创建服务器，多个工厂又无法判断该选哪一个",
+      "visual": {
+        "type": "evidence",
+        "items": [
+          [
+            "zero factory",
+            "missing bean"
+          ],
+          [
+            "one factory",
+            "use it"
+          ],
+          [
+            "many factories",
+            "ambiguous"
+          ],
+          [
+            "Tomcat starter",
+            "default factory"
+          ]
+        ]
+      },
+      "text": "createWebServer 先从当前 BeanFactory 按类型查找 ServletWebServerFactory。数量为零，说明应用被当成 Servlet Web 应用，却没有可用的服务器实现。数量大于一，框架也不会随便挑选，而是直接报告多个工厂。只有恰好一个时才取出 Bean。常见 Tomcat 依赖会通过自动配置提供 TomcatServletWebServerFactory。替换 Jetty 等实现，本质上就是换掉这层工厂。",
+      "index": 3,
+      "start": 108.468,
+      "end": 144.732,
+      "duration": 36.264
+    },
+    {
+      "kicker": "工厂负责具体容器",
+      "heading": "Tomcat 工厂创建 Connector、Context，再返回 TomcatWebServer",
+      "summary": "端口、协议、SSL 和压缩等配置在这一层落到 Tomcat 对象",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "settings",
+            "port + protocol"
+          ],
+          [
+            "Tomcat",
+            "server + service"
+          ],
+          [
+            "Connector",
+            "HTTP endpoint"
+          ],
+          [
+            "Context",
+            "web application"
+          ],
+          [
+            "WebServer",
+            "Boot wrapper"
+          ]
+        ],
+        "active": 2
+      },
+      "text": "工厂的 getWebServer 先创建临时目录和 Tomcat。createTomcat 新建默认 Connector，设置协议，并把 server.port 等配置写入 Connector。接着 prepareContext 创建 Web 应用 Context，加入 ServletContextInitializer。最后工厂返回 TomcatWebServer。Spring 上层只依赖 WebServer 接口，Tomcat 的配置细节被收在工厂和包装对象里。",
+      "index": 4,
+      "start": 144.952,
+      "end": 177.256,
+      "duration": 32.304
+    },
+    {
+      "kicker": "初始化阶段暂不接流量",
+      "heading": "TomcatWebServer 初始化容器时，会暂时移除 Connector",
+      "summary": "先触发 Servlet 初始化监听器，避免端口过早绑定和接收请求",
+      "visual": {
+        "type": "sequence",
+        "actors": [
+          "factory",
+          "TomcatWebServer",
+          "Tomcat",
+          "Context",
+          "Connector"
+        ],
+        "messages": [
+          [
+            0,
+            1,
+            "new wrapper"
+          ],
+          [
+            1,
+            2,
+            "initialize"
+          ],
+          [
+            2,
+            3,
+            "start context"
+          ],
+          [
+            3,
+            1,
+            "remove connectors"
+          ],
+          [
+            1,
+            4,
+            "not listening yet"
+          ]
+        ],
+        "focus": 3
+      },
+      "text": "这里最容易误解。TomcatWebServer 的构造方法会调用 initialize，内部甚至执行 tomcat.start。但 Context 的启动监听器会先把 Service Connector 移除，并把 bindOnInit 设为 false。这样可以触发 Servlet Context 初始化和启动异常检查，却不会让 HTTP Connector 提前绑定端口。也就是说，Tomcat 的内部容器已经做过初始化，不代表对外端口已经开放。",
+      "index": 5,
+      "start": 177.476,
+      "end": 211.46,
+      "duration": 33.984
+    },
+    {
+      "kicker": "上下文登记生命周期组件",
+      "heading": "createWebServer 把启动停止职责注册为 SmartLifecycle 单例",
+      "summary": "服务器对象创建完成后，是否启动交回 ApplicationContext 的统一生命周期",
+      "visual": {
+        "type": "layers",
+        "layers": [
+          [
+            "application context",
+            "owns refresh lifecycle"
+          ],
+          [
+            "start stop lifecycle",
+            "start + stop WebServer"
+          ],
+          [
+            "graceful shutdown",
+            "refuse + drain traffic"
+          ],
+          [
+            "TomcatWebServer",
+            "container implementation"
+          ]
+        ],
+        "active": 1
+      },
+      "text": "工厂返回 WebServer 后，createWebServer 不直接在原地调用 start。它把 WebServer 保存到上下文，并向 BeanFactory 注册两个单例。一个负责优雅停机，另一个 WebServerStartStopLifecycle 负责启动和停止。它实现 SmartLifecycle，并声明专用 phase。这样 WebServer 能和其他生命周期 Bean 一起按阶段启动，也能在关闭时按相反顺序停止。",
+      "index": 6,
+      "start": 211.68,
+      "end": 244.344,
+      "duration": 32.664
+    },
+    {
+      "kicker": "finishRefresh 真正启动",
+      "heading": "LifecycleProcessor 在 refresh 收尾阶段调用 WebServer 的 start",
+      "summary": "TomcatWebServer 重新加入 Connector，检查启动状态，端口由此开始监听",
+      "visual": {
+        "type": "code",
+        "title": "finishRefresh → WebServer.start",
+        "lines": [
+          "initLifecycleProcessor()",
+          "lifecycleProcessor.onRefresh()",
+          "start SmartLifecycle beans",
+          "webServer.start()",
+          "add previously removed connectors",
+          "check connector state"
+        ],
+        "active": 4
+      },
+      "text": "普通非懒加载单例创建完成后，refresh 进入 finishRefresh。它初始化 LifecycleProcessor，并调用 onRefresh。处理器按 phase 启动可自动启动的 SmartLifecycle。WebServerStartStopLifecycle.start 随即调用 webServer.start。TomcatWebServer 会把先前移除的 Connector 加回 Service，完成延迟加载并检查 Connector 状态。到这里，配置端口才真正开始监听。",
+      "index": 7,
+      "start": 244.564,
+      "end": 279.004,
+      "duration": 34.44
+    },
+    {
+      "kicker": "启动结果和失败边界",
+      "heading": "端口启动成功后发布事件，绑定失败则沿 refresh 失败链回收服务器",
+      "summary": "随机端口要从已启动 WebServer 读取，端口占用会转成明确异常",
+      "visual": {
+        "type": "evidence",
+        "items": [
+          [
+            "started",
+            "publish event"
+          ],
+          [
+            "port zero",
+            "read actual port"
+          ],
+          [
+            "port in use",
+            "binding failure"
+          ],
+          [
+            "refresh error",
+            "stop + destroy"
+          ],
+          [
+            "close",
+            "graceful shutdown"
+          ]
+        ]
+      },
+      "text": "生命周期组件在 start 成功后，才发布 ServletWebServerInitializedEvent。监听者可以从已经运行的 WebServer 读取实际端口，这对 server.port 等于零的随机端口尤其重要。如果 Connector 绑定失败，TomcatWebServer 会识别端口占用并抛出异常。异常继续让 refresh 失败，Servlet Web 上下文会尝试 stop 和 destroy，避免留下半启动资源。",
+      "index": 8,
+      "start": 279.224,
+      "end": 310.88,
+      "duration": 31.656
+    },
+    {
+      "kicker": "把两段启动连起来",
+      "heading": "onRefresh 创建服务器，finishRefresh 启动并公布实际端口",
+      "summary": "下一集从已监听的 Connector 出发，追踪一次请求怎样进入 Controller",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "onRefresh",
+            "create server"
+          ],
+          [
+            "factory",
+            "build Tomcat"
+          ],
+          [
+            "initialize",
+            "prepare context"
+          ],
+          [
+            "lifecycle",
+            "start connector"
+          ],
+          [
+            "event",
+            "actual port"
+          ],
+          [
+            "request",
+            "next episode"
+          ]
+        ],
+        "active": 4
+      },
+      "text": "现在把主线收回来。Servlet Web 上下文在 onRefresh 中取得唯一工厂。Tomcat 工厂建立 Connector 和 Context，并返回 WebServer。构造阶段先初始化 Servlet 容器，但移除 Connector，防止过早接流量。上下文把 WebServer 交给 SmartLifecycle。finishRefresh 再统一调用 start，恢复 Connector、监听端口并发布事件。下一集从这个已监听入口继续，追踪一次 HTTP 请求怎样穿过 Servlet 链并进入 Controller。",
+      "index": 9,
+      "start": 311.1,
+      "end": 352.332,
+      "duration": 41.232
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 6.366,
+      "text": "启动日志里先出现 Tomcat initialized，稍后才出现 Tomcat started。",
+      "lines": [
+        "启动日志里先出现 Tomcat initialized，稍后才出现",
+        "Tomcat started。"
+      ]
+    },
+    {
+      "start": 6.366,
+      "end": 9.549,
+      "text": "它们不是一句话的两种写法。",
+      "lines": [
+        "它们不是一句话的两种写法。"
+      ]
+    },
+    {
+      "start": 9.549,
+      "end": 17.238,
+      "text": "Spring Boot 先创建并初始化内嵌服务器，让 Servlet 上下文和应用组件准备好。",
+      "lines": [
+        "Spring Boot 先创建并初始化内嵌服务器，让 Servlet",
+        "上下文和应用组件准备好。"
+      ]
+    },
+    {
+      "start": 17.238,
+      "end": 25.261,
+      "text": "等 ApplicationContext 即将完成 refresh，再通过生命周期组件真正启动 Connector。",
+      "lines": [
+        "等 ApplicationContext 即将完成 refresh，",
+        "再通过生命周期组件真正启动 Connector。"
+      ]
+    },
+    {
+      "start": 25.261,
+      "end": 28.997,
+      "text": "端口从这时才进入监听状态。",
+      "lines": [
+        "端口从这时才进入监听状态。"
+      ]
+    },
+    {
+      "start": 28.997,
+      "end": 35.043,
+      "text": "所以本集要追踪的是两段相连但职责不同的源码。",
+      "lines": [
+        "所以本集要追踪的是两段相连但职责不同的源码。"
+      ]
+    },
+    {
+      "start": 35.382,
+      "end": 37.628,
+      "text": "先看完整流程。",
+      "lines": [
+        "先看完整流程。"
+      ]
+    },
+    {
+      "start": 37.628,
+      "end": 44.416,
+      "text": "应用被判断为 Servlet Web 应用后，会使用 ServletWebServerApplicationContext。",
+      "lines": [
+        "应用被判断为 Servlet Web 应用后，会使用",
+        "ServletWebServerApplicationContext。"
+      ]
+    },
+    {
+      "start": 44.416,
+      "end": 51.189,
+      "text": "refresh 进入 onRefresh 时，上下文寻找唯一的 ServletWebServerFactory。",
+      "lines": [
+        "refresh 进入 onRefresh 时，上下文寻找唯一的",
+        "ServletWebServerFactory。"
+      ]
+    },
+    {
+      "start": 51.189,
+      "end": 56.015,
+      "text": "默认实现通常是 TomcatServletWebServerFactory。",
+      "lines": [
+        "默认实现通常是",
+        "TomcatServletWebServerFactory。"
+      ]
+    },
+    {
+      "start": 56.015,
+      "end": 62.526,
+      "text": "工厂创建 Tomcat、Connector、Servlet Context 和 WebServer 包装。",
+      "lines": [
+        "工厂创建 Tomcat、Connector、Servlet",
+        "Context 和 WebServer 包装。"
+      ]
+    },
+    {
+      "start": 62.526,
+      "end": 66.974,
+      "text": "上下文再登记启动停止生命周期组件。",
+      "lines": [
+        "上下文再登记启动停止生命周期组件。"
+      ]
+    },
+    {
+      "start": 66.974,
+      "end": 76.291,
+      "text": "refresh 收尾时，LifecycleProcessor 启动它，端口开始监听，随后发布 WebServer 初始化事件。",
+      "lines": [
+        "refresh 收尾时，LifecycleProcessor 启动它，",
+        "端口开始监听，随后发布 WebServer 初始化事件。"
+      ]
+    },
+    {
+      "start": 76.618,
+      "end": 81.262,
+      "text": "EP08 看过，refresh 为子类保留 onRefresh。",
+      "lines": [
+        "EP08 看过，refresh 为子类保留 onRefresh。"
+      ]
+    },
+    {
+      "start": 81.262,
+      "end": 84.693,
+      "text": "Servlet Web 上下文覆盖这个方法。",
+      "lines": [
+        "Servlet Web 上下文覆盖这个方法。"
+      ]
+    },
+    {
+      "start": 84.693,
+      "end": 89.14,
+      "text": "它先调用父类实现，再进入 createWebServer。",
+      "lines": [
+        "它先调用父类实现，再进入 createWebServer。"
+      ]
+    },
+    {
+      "start": 89.14,
+      "end": 94.416,
+      "text": "如果这一步失败，会包装成 Unable to start web server。",
+      "lines": [
+        "如果这一步失败，会包装成 Unable to start",
+        "webserver。"
+      ]
+    },
+    {
+      "start": 94.416,
+      "end": 98.937,
+      "text": "通用 ApplicationContext 因此不必知道 Tomcat。",
+      "lines": [
+        "通用 ApplicationContext 因此不必知道 Tomcat。"
+      ]
+    },
+    {
+      "start": 98.937,
+      "end": 108.195,
+      "text": "Web 上下文则把服务器创建安排在 BeanFactory 后处理器完成之后、普通单例预实例化之前。",
+      "lines": [
+        "Web 上下文则把服务器创建安排在 BeanFactory",
+        "后处理器完成之后、普通单例预实例化之前。"
+      ]
+    },
+    {
+      "start": 108.518,
+      "end": 115.081,
+      "text": "createWebServer 先从当前 BeanFactory 按类型查找 ServletWebServerFactory。",
+      "lines": [
+        "createWebServer 先从当前 BeanFactory",
+        "按类型查找 ServletWebServerFactory。"
+      ]
+    },
+    {
+      "start": 115.081,
+      "end": 122.232,
+      "text": "数量为零，说明应用被当成 Servlet Web 应用，却没有可用的服务器实现。",
+      "lines": [
+        "数量为零，说明应用被当成 Servlet Web 应用，",
+        "却没有可用的服务器实现。"
+      ]
+    },
+    {
+      "start": 122.232,
+      "end": 129.427,
+      "text": "数量大于一，框架也不会随便挑选，而是直接报告多个工厂。",
+      "lines": [
+        "数量大于一，框架也不会随便挑选，而是直接报告多个工厂。"
+      ]
+    },
+    {
+      "start": 129.427,
+      "end": 132.639,
+      "text": "只有恰好一个时才取出 Bean。",
+      "lines": [
+        "只有恰好一个时才取出 Bean。"
+      ]
+    },
+    {
+      "start": 132.639,
+      "end": 139.369,
+      "text": "常见 Tomcat 依赖会通过自动配置提供 TomcatServletWebServerFactory。",
+      "lines": [
+        "常见 Tomcat 依赖会通过自动配置提供",
+        "TomcatServletWebServerFactory。"
+      ]
+    },
+    {
+      "start": 139.369,
+      "end": 144.659,
+      "text": "替换 Jetty 等实现，本质上就是换掉这层工厂。",
+      "lines": [
+        "替换 Jetty 等实现，本质上就是换掉这层工厂。"
+      ]
+    },
+    {
+      "start": 145.002,
+      "end": 149.69,
+      "text": "工厂的 getWebServer 先创建临时目录和 Tomcat。",
+      "lines": [
+        "工厂的 getWebServer 先创建临时目录和 Tomcat。"
+      ]
+    },
+    {
+      "start": 149.69,
+      "end": 157.8,
+      "text": "createTomcat 新建默认 Connector，设置协议，并把 server.port 等配置写入 Connector。",
+      "lines": [
+        "createTomcat 新建默认 Connector，设置协议，并把",
+        "server.port 等配置写入 Connector。"
+      ]
+    },
+    {
+      "start": 157.8,
+      "end": 165.155,
+      "text": "接着 prepareContext 创建 Web 应用 Context，加入 ServletContextInitializer。",
+      "lines": [
+        "接着 prepareContext 创建 Web 应用 Context，",
+        "加入 ServletContextInitializer。"
+      ]
+    },
+    {
+      "start": 165.155,
+      "end": 168.716,
+      "text": "最后工厂返回 TomcatWebServer。",
+      "lines": [
+        "最后工厂返回 TomcatWebServer。"
+      ]
+    },
+    {
+      "start": 168.716,
+      "end": 177.19,
+      "text": "Spring 上层只依赖 WebServer 接口，Tomcat 的配置细节被收在工厂和包装对象里。",
+      "lines": [
+        "Spring 上层只依赖 WebServer 接口，Tomcat",
+        "的配置细节被收在工厂和包装对象里。"
+      ]
+    },
+    {
+      "start": 177.526,
+      "end": 179.787,
+      "text": "这里最容易误解。",
+      "lines": [
+        "这里最容易误解。"
+      ]
+    },
+    {
+      "start": 179.787,
+      "end": 186.894,
+      "text": "TomcatWebServer 的构造方法会调用 initialize，内部甚至执行 tomcat.start。",
+      "lines": [
+        "TomcatWebServer 的构造方法会调用 initialize，",
+        "内部甚至执行 tomcat.start。"
+      ]
+    },
+    {
+      "start": 186.894,
+      "end": 194.22,
+      "text": "但 Context 的启动监听器会先把 Service Connector 移除，并把 bindOnInit 设为 false。",
+      "lines": [
+        "但 Context 的启动监听器会先把 Service",
+        "Connector 移除，并把 bindOnInit 设为 false。"
+      ]
+    },
+    {
+      "start": 194.22,
+      "end": 203.725,
+      "text": "这样可以触发 Servlet Context 初始化和启动异常检查，却不会让 HTTP Connector 提前绑定端口。",
+      "lines": [
+        "这样可以触发 Servlet Context 初始化和启动异常检查，",
+        "却不会让 HTTP Connector 提前绑定端口。"
+      ]
+    },
+    {
+      "start": 203.726,
+      "end": 211.4,
+      "text": "也就是说，Tomcat 的内部容器已经做过初始化，不代表对外端口已经开放。",
+      "lines": [
+        "也就是说，Tomcat 的内部容器已经做过初始化，",
+        "不代表对外端口已经开放。"
+      ]
+    },
+    {
+      "start": 211.73,
+      "end": 217.813,
+      "text": "工厂返回 WebServer 后，createWebServer 不直接在原地调用 start。",
+      "lines": [
+        "工厂返回 WebServer 后，createWebServer",
+        "不直接在原地调用 start。"
+      ]
+    },
+    {
+      "start": 217.813,
+      "end": 223.918,
+      "text": "它把 WebServer 保存到上下文，并向 BeanFactory 注册两个单例。",
+      "lines": [
+        "它把 WebServer 保存到上下文，并向",
+        "BeanFactory注册两个单例。"
+      ]
+    },
+    {
+      "start": 223.918,
+      "end": 230.575,
+      "text": "一个负责优雅停机，另一个 WebServerStartStopLifecycle 负责启动和停止。",
+      "lines": [
+        "一个负责优雅停机，另一个",
+        "WebServerStartStopLifecycle 负责启动和停止。"
+      ]
+    },
+    {
+      "start": 230.575,
+      "end": 234.892,
+      "text": "它实现 SmartLifecycle，并声明专用 phase。",
+      "lines": [
+        "它实现 SmartLifecycle，并声明专用 phase。"
+      ]
+    },
+    {
+      "start": 234.892,
+      "end": 244.281,
+      "text": "这样 WebServer 能和其他生命周期 Bean 一起按阶段启动，也能在关闭时按相反顺序停止。",
+      "lines": [
+        "这样 WebServer 能和其他生命周期 Bean 一起按阶段启动，",
+        "也能在关闭时按相反顺序停止。"
+      ]
+    },
+    {
+      "start": 244.614,
+      "end": 250.697,
+      "text": "普通非懒加载单例创建完成后，refresh 进入 finishRefresh。",
+      "lines": [
+        "普通非懒加载单例创建完成后，refresh 进入",
+        "finishRefresh。"
+      ]
+    },
+    {
+      "start": 250.697,
+      "end": 255.072,
+      "text": "它初始化 LifecycleProcessor，并调用 onRefresh。",
+      "lines": [
+        "它初始化 LifecycleProcessor，并调用",
+        "onRefresh。"
+      ]
+    },
+    {
+      "start": 255.072,
+      "end": 260.043,
+      "text": "处理器按 phase 启动可自动启动的 SmartLifecycle。",
+      "lines": [
+        "处理器按 phase 启动可自动启动的 SmartLifecycle。"
+      ]
+    },
+    {
+      "start": 260.043,
+      "end": 265.218,
+      "text": "WebServerStartStopLifecycle.start 随即调用 webServer.start。",
+      "lines": [
+        "WebServerStartStopLifecycle.start",
+        "随即调用 webServer.start。"
+      ]
+    },
+    {
+      "start": 265.218,
+      "end": 274.462,
+      "text": "TomcatWebServer 会把先前移除的 Connector 加回 Service，完成延迟加载并检查 Connector 状态。",
+      "lines": [
+        "TomcatWebServer 会把先前移除的 Connector",
+        "加回 Service，完成延迟加载并检查 Connector 状态。"
+      ]
+    },
+    {
+      "start": 274.462,
+      "end": 278.953,
+      "text": "到这里，配置端口才真正开始监听。",
+      "lines": [
+        "到这里，配置端口才真正开始监听。"
+      ]
+    },
+    {
+      "start": 279.274,
+      "end": 285.88,
+      "text": "生命周期组件在 start 成功后，才发布 ServletWebServerInitializedEvent。",
+      "lines": [
+        "生命周期组件在 start 成功后，才发布",
+        "ServletWebServerInitializedEvent。"
+      ]
+    },
+    {
+      "start": 285.88,
+      "end": 294.79,
+      "text": "监听者可以从已经运行的 WebServer 读取实际端口，这对 server.port 等于零的随机端口尤其重要。",
+      "lines": [
+        "监听者可以从已经运行的 WebServer 读取实际端口，这对",
+        "server.port 等于零的随机端口尤其重要。"
+      ]
+    },
+    {
+      "start": 294.79,
+      "end": 301.665,
+      "text": "如果 Connector 绑定失败，TomcatWebServer 会识别端口占用并抛出异常。",
+      "lines": [
+        "如果 Connector 绑定失败，TomcatWebServer",
+        "会识别端口占用并抛出异常。"
+      ]
+    },
+    {
+      "start": 301.665,
+      "end": 310.808,
+      "text": "异常继续让 refresh 失败，Servlet Web 上下文会尝试 stop 和 destroy，避免留下半启动资源。",
+      "lines": [
+        "异常继续让 refresh 失败，Servlet Web 上下文会尝试",
+        "stop 和 destroy，避免留下半启动资源。"
+      ]
+    },
+    {
+      "start": 311.15,
+      "end": 313.541,
+      "text": "现在把主线收回来。",
+      "lines": [
+        "现在把主线收回来。"
+      ]
+    },
+    {
+      "start": 313.541,
+      "end": 318.454,
+      "text": "Servlet Web 上下文在 onRefresh 中取得唯一工厂。",
+      "lines": [
+        "Servlet Web 上下文在 onRefresh 中取得唯一工厂。"
+      ]
+    },
+    {
+      "start": 318.454,
+      "end": 324.094,
+      "text": "Tomcat 工厂建立 Connector 和 Context，并返回 WebServer。",
+      "lines": [
+        "Tomcat 工厂建立 Connector 和 Context，并返回",
+        "WebServer。"
+      ]
+    },
+    {
+      "start": 324.094,
+      "end": 331.274,
+      "text": "构造阶段先初始化 Servlet 容器，但移除 Connector，防止过早接流量。",
+      "lines": [
+        "构造阶段先初始化 Servlet 容器，但移除",
+        "Connector，防止过早接流量。"
+      ]
+    },
+    {
+      "start": 331.274,
+      "end": 335.227,
+      "text": "上下文把 WebServer 交给 SmartLifecycle。",
+      "lines": [
+        "上下文把 WebServer 交给 SmartLifecycle。"
+      ]
+    },
+    {
+      "start": 335.227,
+      "end": 342.524,
+      "text": "finishRefresh 再统一调用 start，恢复 Connector、监听端口并发布事件。",
+      "lines": [
+        "finishRefresh 再统一调用 start，恢复",
+        "Connector、监听端口并发布事件。"
+      ]
+    },
+    {
+      "start": 342.524,
+      "end": 352.277,
+      "text": "下一集从这个已监听入口继续，追踪一次 HTTP 请求怎样穿过 Servlet 链并进入 Controller。",
+      "lines": [
+        "下一集从这个已监听入口继续，追踪一次 HTTP 请求怎样穿过",
+        "Servlet 链并进入 Controller。"
+      ]
+    }
+  ],
+  "duration": 354.232,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

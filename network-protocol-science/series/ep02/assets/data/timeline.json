@@ -1,0 +1,538 @@
+{
+  "episode": {
+    "id": "ep02",
+    "number": 2,
+    "title": "分层、封装与解封装",
+    "subtitle": "理解协议为什么分工，以及数据如何逐层增加头部"
+  },
+  "scenes": [
+    {
+      "kicker": "分层原因",
+      "heading": "复杂通信必须拆成稳定边界",
+      "summary": "每一层只处理一类问题，并向上提供明确能力",
+      "visual": {
+        "type": "cards",
+        "items": [
+          [
+            "应用语义",
+            "定义请求、响应和业务数据"
+          ],
+          [
+            "可靠传输",
+            "处理顺序、重传和流量"
+          ],
+          [
+            "跨网寻址",
+            "选择目标地址与下一跳"
+          ],
+          [
+            "链路交付",
+            "完成当前网络的一跳传输"
+          ]
+        ],
+        "active": 0,
+        "note": ""
+      },
+      "text": "网络通信同时涉及业务格式、可靠性、寻址、转发和物理传输。如果全部写进一个协议，任何链路变化都会影响应用。分层把职责拆开，上层依赖下层提供的能力，却不必知道全部实现细节。这样以太网可以换成 Wi-Fi，HTTP 仍然可以继续工作。",
+      "index": 0,
+      "start": 0,
+      "end": 27.744,
+      "duration": 27.744
+    },
+    {
+      "kicker": "发送封装",
+      "heading": "应用数据向下经过协议栈时逐层加头",
+      "summary": "每个头部只携带本层处理所需的信息",
+      "visual": {
+        "type": "stack",
+        "layers": [
+          [
+            "应用数据",
+            "HTTP message"
+          ],
+          [
+            "TCP Segment",
+            "TCP header + bytes"
+          ],
+          [
+            "IP Packet",
+            "IP header + segment"
+          ],
+          [
+            "Ethernet Frame",
+            "frame header + packet + FCS"
+          ]
+        ],
+        "active": 2
+      },
+      "text": "应用生成 HTTP 消息后，TCP 把字节组织成 Segment，并加入端口、序列号和标志位。IP 再加入源地址、目的地址和 TTL。链路层最后写入当前一跳的 MAC 地址和帧校验信息。下层把整个上层数据视为 Payload，不会解释里面的业务字段。",
+      "index": 1,
+      "start": 27.924,
+      "end": 52.956,
+      "duration": 25.032
+    },
+    {
+      "kicker": "协议数据单元",
+      "heading": "同一份数据在不同层有不同名称",
+      "summary": "Message、Segment、Packet 和 Frame 描述不同处理边界",
+      "visual": {
+        "type": "packet",
+        "title": "Encapsulation",
+        "fields": [
+          [
+            "Application",
+            "Message"
+          ],
+          [
+            "Transport",
+            "Segment / Datagram"
+          ],
+          [
+            "Network",
+            "Packet"
+          ],
+          [
+            "Link",
+            "Frame"
+          ]
+        ],
+        "state": ""
+      },
+      "text": "Message 强调应用语义。TCP 使用 Segment，UDP 常称 Datagram。IP 层处理 Packet，链路层发送 Frame。这些名称不是文字游戏，它们提示抓包位置和故障边界。说丢了一个包时，还要确认指的是 IP 包、UDP 数据报，还是应用消息。",
+      "index": 2,
+      "start": 53.136,
+      "end": 78.408,
+      "duration": 25.272
+    },
+    {
+      "kicker": "接收解封装",
+      "heading": "接收端按相反顺序拆除头部",
+      "summary": "网卡、IP、TCP 和应用依次验证并交付",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "网卡验帧",
+          "IP 验地址",
+          "TCP 重组",
+          "Socket 缓冲",
+          "应用读取"
+        ],
+        "active": 2,
+        "note": ""
+      },
+      "text": "网卡先检查帧并确认目标 MAC。IP 层验证版本、长度和目的地址，再按 Protocol 字段交给 TCP 或 UDP。TCP 根据四元组找到连接，按序列号重组字节并处理重复与丢失。只有满足交付条件的数据才进入 Socket 接收缓冲区，最后由应用读取。",
+      "index": 3,
+      "start": 78.588,
+      "end": 104.772,
+      "duration": 26.184
+    },
+    {
+      "kicker": "层间标识",
+      "heading": "EtherType、Protocol 和端口把数据交给正确处理者",
+      "summary": "每层都有自己的复用与分用字段",
+      "visual": {
+        "type": "packet",
+        "title": "Demultiplexing",
+        "fields": [
+          [
+            "EtherType",
+            "0x0800 → IPv4"
+          ],
+          [
+            "IP Protocol",
+            "6 → TCP"
+          ],
+          [
+            "TCP Dst Port",
+            "443"
+          ],
+          [
+            "Process",
+            "listening socket"
+          ]
+        ],
+        "state": ""
+      },
+      "text": "链路层使用 EtherType 判断上层是 IPv4、IPv6 还是其他协议。IP 头的 Protocol 或 Next Header 决定交给 TCP、UDP 或 ICMP。传输层再按目的端口和连接四元组寻找 Socket。这个逐层分用过程，让同一块网卡可以同时承载大量协议和应用。",
+      "index": 4,
+      "start": 104.952,
+      "end": 131.592,
+      "duration": 26.64
+    },
+    {
+      "kicker": "头部开销",
+      "heading": "分层带来通用性，也会增加字节与处理成本",
+      "summary": "有效载荷必须为各层头部和加密记录留出空间",
+      "visual": {
+        "type": "formula",
+        "label": "常见无选项路径",
+        "expression": "1500 MTU - 20 IPv4 - 20 TCP = 1460 bytes MSS",
+        "factors": [
+          [
+            "IPv4 header",
+            "20 bytes"
+          ],
+          [
+            "TCP header",
+            "20 bytes"
+          ],
+          [
+            "Ethernet header/FCS",
+            "另计"
+          ],
+          [
+            "TLS record",
+            "位于 TCP payload"
+          ]
+        ]
+      },
+      "text": "分层并非没有代价。每层头部都会占用链路容量，校验、加密和状态维护也消耗 CPU。以常见的一千五百字节 IP MTU 为例，IPv4 与无选项 TCP 各占二十字节，TCP 一次通常最多承载一千四百六十字节应用流。实际值还会受选项、隧道和 IPv6 影响。",
+      "index": 5,
+      "start": 131.772,
+      "end": 160.14,
+      "duration": 28.368
+    },
+    {
+      "kicker": "Socket 位置",
+      "heading": "Socket 是应用与传输层之间的状态接口",
+      "summary": "它不是 TCP 本身，也不是物理网线",
+      "visual": {
+        "type": "cards",
+        "items": [
+          [
+            "应用可见",
+            "读写、超时、错误码和地址"
+          ],
+          [
+            "内核维护",
+            "序列号、窗口、重传和路由"
+          ],
+          [
+            "网卡负责",
+            "队列、校验卸载和实际发送"
+          ],
+          [
+            "抓包观察",
+            "不同位置看到的头部可能不同"
+          ]
+        ],
+        "active": 0,
+        "note": ""
+      },
+      "text": "应用通过 Socket API 建立端点、设置选项并读写数据。TCP 状态机、重传计时器和路由选择主要由内核维护。网卡还可能执行分段和校验卸载，所以主机抓包看到的包形态不一定等于线上形态。理解这些边界，才能正确解释应用日志与抓包差异。",
+      "index": 6,
+      "start": 160.32,
+      "end": 187.512,
+      "duration": 27.192
+    },
+    {
+      "kicker": "抓包验证",
+      "heading": "Wireshark 展开的树形结构就是逐层解封装",
+      "summary": "从 Frame 到应用协议逐层核对字段与长度",
+      "visual": {
+        "type": "stack",
+        "layers": [
+          [
+            "Frame",
+            "到达时间 / capture length"
+          ],
+          [
+            "Ethernet",
+            "src / dst MAC"
+          ],
+          [
+            "IP",
+            "src / dst / TTL"
+          ],
+          [
+            "TCP",
+            "ports / seq / ack"
+          ],
+          [
+            "HTTP / TLS",
+            "application data"
+          ]
+        ],
+        "active": 4
+      },
+      "text": "抓包工具从最外层 Frame 开始解析，再展示 Ethernet、IP、TCP 和应用协议。排查时应先核对抓包点，再逐层确认地址、长度和状态。若工具无法识别应用层，可能是端口非标准、内容已加密、报文不完整，或者协议解析器没有足够上下文。",
+      "code": "sudo tcpdump -i any -nn -s 0 -w layering.pcap\ntshark -r layering.pcap -V | less",
+      "index": 7,
+      "start": 187.692,
+      "end": 213.444,
+      "duration": 25.752
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 7.587,
+      "text": "网络通信同时涉及业务格式、可靠性、寻址、转发和物理传输。",
+      "lines": [
+        "网络通信同时涉及业务格式、可靠性、寻址、转发和物理传输。"
+      ]
+    },
+    {
+      "start": 7.587,
+      "end": 13.546,
+      "text": "如果全部写进一个协议，任何链路变化都会影响应用。",
+      "lines": [
+        "如果全部写进一个协议，任何链路变化都会影响应用。"
+      ]
+    },
+    {
+      "start": 13.546,
+      "end": 21.555,
+      "text": "分层把职责拆开，上层依赖下层提供的能力，却不必知道全部实现细节。",
+      "lines": [
+        "分层把职责拆开，上层依赖下层提供的能力，却不必知道全部实现细节。"
+      ]
+    },
+    {
+      "start": 21.555,
+      "end": 27.688,
+      "text": "这样以太网可以换成 Wi-Fi，HTTP 仍然可以继续工作。",
+      "lines": [
+        "这样以太网可以换成 Wi-Fi，HTTP 仍然可以继续工作。"
+      ]
+    },
+    {
+      "start": 27.974,
+      "end": 36.761,
+      "text": "应用生成 HTTP 消息后，TCP 把字节组织成 Segment，并加入端口、序列号和标志位。",
+      "lines": [
+        "应用生成 HTTP 消息后，TCP 把字节组织成 Segment，",
+        "并加入端口、序列号和标志位。"
+      ]
+    },
+    {
+      "start": 36.761,
+      "end": 41.165,
+      "text": "IP 再加入源地址、目的地址和 TTL。",
+      "lines": [
+        "IP 再加入源地址、目的地址和 TTL。"
+      ]
+    },
+    {
+      "start": 41.165,
+      "end": 46.426,
+      "text": "链路层最后写入当前一跳的 MAC 地址和帧校验信息。",
+      "lines": [
+        "链路层最后写入当前一跳的 MAC 地址和帧校验信息。"
+      ]
+    },
+    {
+      "start": 46.426,
+      "end": 52.894,
+      "text": "下层把整个上层数据视为 Payload，不会解释里面的业务字段。",
+      "lines": [
+        "下层把整个上层数据视为 Payload，不会解释里面的业务字段。"
+      ]
+    },
+    {
+      "start": 53.186,
+      "end": 55.941,
+      "text": "Message 强调应用语义。",
+      "lines": [
+        "Message 强调应用语义。"
+      ]
+    },
+    {
+      "start": 55.941,
+      "end": 60.374,
+      "text": "TCP 使用 Segment，UDP 常称 Datagram。",
+      "lines": [
+        "TCP 使用 Segment，UDP 常称 Datagram。"
+      ]
+    },
+    {
+      "start": 60.374,
+      "end": 64.502,
+      "text": "IP 层处理 Packet，链路层发送 Frame。",
+      "lines": [
+        "IP 层处理 Packet，链路层发送 Frame。"
+      ]
+    },
+    {
+      "start": 64.502,
+      "end": 70.374,
+      "text": "这些名称不是文字游戏，它们提示抓包位置和故障边界。",
+      "lines": [
+        "这些名称不是文字游戏，它们提示抓包位置和故障边界。"
+      ]
+    },
+    {
+      "start": 70.374,
+      "end": 78.354,
+      "text": "说丢了一个包时，还要确认指的是 IP 包、UDP 数据报，还是应用消息。",
+      "lines": [
+        "说丢了一个包时，还要确认指的是 IP 包、UDP 数据报，还是应用消息。"
+      ]
+    },
+    {
+      "start": 78.638,
+      "end": 82.134,
+      "text": "网卡先检查帧并确认目标 MAC。",
+      "lines": [
+        "网卡先检查帧并确认目标 MAC。"
+      ]
+    },
+    {
+      "start": 82.134,
+      "end": 89.794,
+      "text": "IP 层验证版本、长度和目的地址，再按 Protocol 字段交给 TCP 或 UDP。",
+      "lines": [
+        "IP 层验证版本、长度和目的地址，再按 Protocol 字段交给",
+        "TCP 或 UDP。"
+      ]
+    },
+    {
+      "start": 89.794,
+      "end": 96.829,
+      "text": "TCP 根据四元组找到连接，按序列号重组字节并处理重复与丢失。",
+      "lines": [
+        "TCP 根据四元组找到连接，按序列号重组字节并处理重复与丢失。"
+      ]
+    },
+    {
+      "start": 96.829,
+      "end": 104.721,
+      "text": "只有满足交付条件的数据才进入 Socket 接收缓冲区，最后由应用读取。",
+      "lines": [
+        "只有满足交付条件的数据才进入 Socket 接收缓冲区，最后由应用读取。"
+      ]
+    },
+    {
+      "start": 105.002,
+      "end": 111.652,
+      "text": "链路层使用 EtherType 判断上层是 IPv4、IPv6 还是其他协议。",
+      "lines": [
+        "链路层使用 EtherType 判断上层是 IPv4、IPv6",
+        "还是其他协议。"
+      ]
+    },
+    {
+      "start": 111.652,
+      "end": 118.745,
+      "text": "IP 头的 Protocol 或 Next Header 决定交给 TCP、UDP 或 ICMP。",
+      "lines": [
+        "IP 头的 Protocol 或 Next Header 决定交给",
+        "TCP、UDP 或 ICMP。"
+      ]
+    },
+    {
+      "start": 118.745,
+      "end": 124.021,
+      "text": "传输层再按目的端口和连接四元组寻找 Socket。",
+      "lines": [
+        "传输层再按目的端口和连接四元组寻找 Socket。"
+      ]
+    },
+    {
+      "start": 124.021,
+      "end": 131.521,
+      "text": "这个逐层分用过程，让同一块网卡可以同时承载大量协议和应用。",
+      "lines": [
+        "这个逐层分用过程，让同一块网卡可以同时承载大量协议和应用。"
+      ]
+    },
+    {
+      "start": 131.822,
+      "end": 134.562,
+      "text": "分层并非没有代价。",
+      "lines": [
+        "分层并非没有代价。"
+      ]
+    },
+    {
+      "start": 134.562,
+      "end": 142.193,
+      "text": "每层头部都会占用链路容量，校验、加密和状态维护也消耗 CPU。",
+      "lines": [
+        "每层头部都会占用链路容量，校验、加密和状态维护也消耗 CPU。"
+      ]
+    },
+    {
+      "start": 142.193,
+      "end": 154.664,
+      "text": "以常见的一千五百字节 IP MTU 为例，IPv4 与无选项 TCP 各占二十字节，TCP 一次通常最多承载一千四百六十字节应用流。",
+      "lines": [
+        "以常见的一千五百字节 IP MTU 为例，IPv4 与无选项 TCP",
+        "各占二十字节，TCP 一次通常最多承载一千四百六十字节应用流。"
+      ]
+    },
+    {
+      "start": 154.664,
+      "end": 160.085,
+      "text": "实际值还会受选项、隧道和 IPv6 影响。",
+      "lines": [
+        "实际值还会受选项、隧道和 IPv6 影响。"
+      ]
+    },
+    {
+      "start": 160.37,
+      "end": 166.497,
+      "text": "应用通过 Socket API 建立端点、设置选项并读写数据。",
+      "lines": [
+        "应用通过 Socket API 建立端点、设置选项并读写数据。"
+      ]
+    },
+    {
+      "start": 166.497,
+      "end": 172.761,
+      "text": "TCP 状态机、重传计时器和路由选择主要由内核维护。",
+      "lines": [
+        "TCP 状态机、重传计时器和路由选择主要由内核维护。"
+      ]
+    },
+    {
+      "start": 172.761,
+      "end": 181.119,
+      "text": "网卡还可能执行分段和校验卸载，所以主机抓包看到的包形态不一定等于线上形态。",
+      "lines": [
+        "网卡还可能执行分段和校验卸载，所以主机抓包看到的包形态不一定等于线上形态",
+        "。"
+      ]
+    },
+    {
+      "start": 181.119,
+      "end": 187.442,
+      "text": "理解这些边界，才能正确解释应用日志与抓包差异。",
+      "lines": [
+        "理解这些边界，才能正确解释应用日志与抓包差异。"
+      ]
+    },
+    {
+      "start": 187.742,
+      "end": 195.86,
+      "text": "抓包工具从最外层 Frame 开始解析，再展示 Ethernet、IP、TCP 和应用协议。",
+      "lines": [
+        "抓包工具从最外层 Frame 开始解析，再展示 Ethernet、IP、",
+        "TCP 和应用协议。"
+      ]
+    },
+    {
+      "start": 195.86,
+      "end": 202.357,
+      "text": "排查时应先核对抓包点，再逐层确认地址、长度和状态。",
+      "lines": [
+        "排查时应先核对抓包点，再逐层确认地址、长度和状态。"
+      ]
+    },
+    {
+      "start": 202.357,
+      "end": 213.389,
+      "text": "若工具无法识别应用层，可能是端口非标准、内容已加密、报文不完整，或者协议解析器没有足够上下文。",
+      "lines": [
+        "若工具无法识别应用层，可能是端口非标准、内容已加密、报文不完整，",
+        "或者协议解析器没有足够上下文。"
+      ]
+    }
+  ],
+  "duration": 213.444,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

@@ -1,0 +1,1 @@
+DefaultListableBeanFactory 的 resolveDependency 会先识别特殊需求。Optional 需要封装可有可无的结果。ObjectFactory、ObjectProvider 和常见 Provider 返回一个可以稍后查找的入口。支持懒解析的注入点，可以先拿到代理。其他需求才立即进入 doResolveDependency。数组、Collection、Map 和 Stream 还会收集多个候选。这些分支改变获取时机或结果形式，但底层仍然要按候选资格和类型规则找 Bean。

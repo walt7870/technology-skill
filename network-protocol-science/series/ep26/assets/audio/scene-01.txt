@@ -1,0 +1,1 @@
+WebSocket 从 HTTP 请求开始，便于复用域名、Cookie、认证和代理入口。客户端携带随机 Key 与版本。服务器接受后返回一零一状态码。此后同一 TCP 连接不再传普通 HTTP 消息，而按 WebSocket Frame 格式双向传输。

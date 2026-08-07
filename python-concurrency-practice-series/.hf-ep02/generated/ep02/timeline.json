@@ -1,0 +1,948 @@
+{
+  "duration": 335.178,
+  "scenes": [
+    {
+      "id": "intro",
+      "sceneIndex": 0,
+      "start": 0,
+      "end": 36.034,
+      "duration": 36.034,
+      "audioDuration": 35.784
+    },
+    {
+      "id": "concurrency",
+      "sceneIndex": 1,
+      "start": 36.034,
+      "end": 65.54,
+      "duration": 29.506,
+      "audioDuration": 29.256
+    },
+    {
+      "id": "parallelism",
+      "sceneIndex": 2,
+      "start": 65.54,
+      "end": 98.526,
+      "duration": 32.986,
+      "audioDuration": 32.736
+    },
+    {
+      "id": "async",
+      "sceneIndex": 3,
+      "start": 98.526,
+      "end": 134.824,
+      "duration": 36.298,
+      "audioDuration": 36.048
+    },
+    {
+      "id": "pipeline",
+      "sceneIndex": 4,
+      "start": 134.824,
+      "end": 170.282,
+      "duration": 35.458,
+      "audioDuration": 35.208
+    },
+    {
+      "id": "same-system",
+      "sceneIndex": 5,
+      "start": 170.282,
+      "end": 200.34,
+      "duration": 30.058,
+      "audioDuration": 29.808
+    },
+    {
+      "id": "wrong-mapping",
+      "sceneIndex": 6,
+      "start": 200.34,
+      "end": 236.638,
+      "duration": 36.298,
+      "audioDuration": 36.048
+    },
+    {
+      "id": "selection",
+      "sceneIndex": 7,
+      "start": 236.638,
+      "end": 271.904,
+      "duration": 35.266,
+      "audioDuration": 35.016
+    },
+    {
+      "id": "checklist",
+      "sceneIndex": 8,
+      "start": 271.904,
+      "end": 302.754,
+      "duration": 30.85,
+      "audioDuration": 30.6
+    },
+    {
+      "id": "close",
+      "sceneIndex": 9,
+      "start": 302.754,
+      "end": 335.178,
+      "duration": 32.424,
+      "audioDuration": 32.424
+    }
+  ],
+  "captions": [
+    {
+      "id": "intro_0_0",
+      "sceneIndex": 0,
+      "start": 0.05,
+      "end": 3.56,
+      "text": "这一期拆开四个经常混用的词："
+    },
+    {
+      "id": "intro_0_1",
+      "sceneIndex": 0,
+      "start": 3.56,
+      "end": 6.82,
+      "text": "并发、并行、异步和流水线。"
+    },
+    {
+      "id": "intro_1_0",
+      "sceneIndex": 0,
+      "start": 6.82,
+      "end": 10.572,
+      "text": "它们看起来都在描述同时做很多事，"
+    },
+    {
+      "id": "intro_1_1",
+      "sceneIndex": 0,
+      "start": 10.572,
+      "end": 13.152,
+      "text": "但回答的问题并不一样。"
+    },
+    {
+      "id": "intro_2_0",
+      "sceneIndex": 0,
+      "start": 13.152,
+      "end": 16.234,
+      "text": "四个音频任务同时挂在任务列表里，"
+    },
+    {
+      "id": "intro_2_1",
+      "sceneIndex": 0,
+      "start": 16.234,
+      "end": 20.086,
+      "text": "不代表它们真的同时占用四个 CPU 核；"
+    },
+    {
+      "id": "intro_2_2",
+      "sceneIndex": 0,
+      "start": 20.086,
+      "end": 23.36,
+      "text": "一个上传任务 await 了网络，"
+    },
+    {
+      "id": "intro_2_3",
+      "sceneIndex": 0,
+      "start": 23.36,
+      "end": 26.249,
+      "text": "也不代表整条处理链已经异步化。"
+    },
+    {
+      "id": "intro_3_0",
+      "sceneIndex": 0,
+      "start": 26.25,
+      "end": 28.917,
+      "text": "如果这几个词混在一起，"
+    },
+    {
+      "id": "intro_3_1",
+      "sceneIndex": 0,
+      "start": 28.917,
+      "end": 33.524,
+      "text": "后面讨论线程池、协程、进程池和队列时，"
+    },
+    {
+      "id": "intro_3_2",
+      "sceneIndex": 0,
+      "start": 33.524,
+      "end": 35.706,
+      "text": "工具选择一定会乱。"
+    },
+    {
+      "id": "concurrency_0_0",
+      "sceneIndex": 1,
+      "start": 36.084,
+      "end": 37.827,
+      "text": "先看并发。"
+    },
+    {
+      "id": "concurrency_1_0",
+      "sceneIndex": 1,
+      "start": 37.827,
+      "end": 39.375,
+      "text": "并发关注的是："
+    },
+    {
+      "id": "concurrency_1_1",
+      "sceneIndex": 1,
+      "start": 39.375,
+      "end": 43.357,
+      "text": "系统能不能同时管理多个未完成的任务。"
+    },
+    {
+      "id": "concurrency_2_0",
+      "sceneIndex": 1,
+      "start": 43.357,
+      "end": 45.698,
+      "text": "一个线程池里有十个请求，"
+    },
+    {
+      "id": "concurrency_2_1",
+      "sceneIndex": 1,
+      "start": 45.698,
+      "end": 49.015,
+      "text": "一个事件循环里有一千个 Task，"
+    },
+    {
+      "id": "concurrency_2_2",
+      "sceneIndex": 1,
+      "start": 49.015,
+      "end": 51.941,
+      "text": "一个队列里堆着很多待处理文件，"
+    },
+    {
+      "id": "concurrency_2_3",
+      "sceneIndex": 1,
+      "start": 51.941,
+      "end": 53.697,
+      "text": "它们都可以叫并发。"
+    },
+    {
+      "id": "concurrency_3_0",
+      "sceneIndex": 1,
+      "start": 53.697,
+      "end": 58.685,
+      "text": "但并发不保证同一瞬间有多个任务真的在 CPU 上"
+    },
+    {
+      "id": "concurrency_3_1",
+      "sceneIndex": 1,
+      "start": 58.685,
+      "end": 59.308,
+      "text": "执行。"
+    },
+    {
+      "id": "concurrency_4_0",
+      "sceneIndex": 1,
+      "start": 59.308,
+      "end": 62.023,
+      "text": "它首先是一种组织方式："
+    },
+    {
+      "id": "concurrency_4_1",
+      "sceneIndex": 1,
+      "start": 62.023,
+      "end": 65.232,
+      "text": "让多个任务处在可推进状态。"
+    },
+    {
+      "id": "parallelism_0_0",
+      "sceneIndex": 2,
+      "start": 65.59,
+      "end": 67.939,
+      "text": "并行问的是另一件事："
+    },
+    {
+      "id": "parallelism_0_1",
+      "sceneIndex": 2,
+      "start": 67.939,
+      "end": 72.401,
+      "text": "同一时刻是否真的有多个执行单元在运行。"
+    },
+    {
+      "id": "parallelism_1_0",
+      "sceneIndex": 2,
+      "start": 72.401,
+      "end": 75.712,
+      "text": "多核 CPU 上多个进程同时计算，"
+    },
+    {
+      "id": "parallelism_1_1",
+      "sceneIndex": 2,
+      "start": 75.712,
+      "end": 76.491,
+      "text": "是并行。"
+    },
+    {
+      "id": "parallelism_2_0",
+      "sceneIndex": 2,
+      "start": 76.491,
+      "end": 80.243,
+      "text": "GPU 上一次批处理同时处理多条输入，"
+    },
+    {
+      "id": "parallelism_2_1",
+      "sceneIndex": 2,
+      "start": 80.243,
+      "end": 81.626,
+      "text": "也是一种并行。"
+    },
+    {
+      "id": "parallelism_3_0",
+      "sceneIndex": 2,
+      "start": 81.626,
+      "end": 83.671,
+      "text": "默认 CPython 中，"
+    },
+    {
+      "id": "parallelism_3_1",
+      "sceneIndex": 2,
+      "start": 83.671,
+      "end": 87.448,
+      "text": "纯 Python CPU 密集代码放进多个线程，"
+    },
+    {
+      "id": "parallelism_3_2",
+      "sceneIndex": 2,
+      "start": 87.448,
+      "end": 89.493,
+      "text": "不一定得到真正的多核并行。"
+    },
+    {
+      "id": "parallelism_4_0",
+      "sceneIndex": 2,
+      "start": 89.493,
+      "end": 94.236,
+      "text": "这就是为什么 CPU 密集任务经常要考虑进程池、"
+    },
+    {
+      "id": "parallelism_4_1",
+      "sceneIndex": 2,
+      "start": 94.236,
+      "end": 95.224,
+      "text": "外部命令，"
+    },
+    {
+      "id": "parallelism_4_2",
+      "sceneIndex": 2,
+      "start": 95.224,
+      "end": 98.189,
+      "text": "或者会释放 GIL 的原生库。"
+    },
+    {
+      "id": "async_0_0",
+      "sceneIndex": 3,
+      "start": 98.576,
+      "end": 100.113,
+      "text": "异步关注的是："
+    },
+    {
+      "id": "async_0_1",
+      "sceneIndex": 3,
+      "start": 100.113,
+      "end": 101.87,
+      "text": "任务等待的时候，"
+    },
+    {
+      "id": "async_0_2",
+      "sceneIndex": 3,
+      "start": 101.87,
+      "end": 104.286,
+      "text": "能不能把控制权交出去。"
+    },
+    {
+      "id": "async_1_0",
+      "sceneIndex": 3,
+      "start": 104.286,
+      "end": 106.379,
+      "text": "一个协程发起网络请求，"
+    },
+    {
+      "id": "async_1_1",
+      "sceneIndex": 3,
+      "start": 106.379,
+      "end": 108.091,
+      "text": "遇到 await，"
+    },
+    {
+      "id": "async_1_2",
+      "sceneIndex": 3,
+      "start": 108.091,
+      "end": 110.944,
+      "text": "事件循环可以先去推进别的协程。"
+    },
+    {
+      "id": "async_2_0",
+      "sceneIndex": 3,
+      "start": 110.944,
+      "end": 112.441,
+      "text": "等响应回来，"
+    },
+    {
+      "id": "async_2_1",
+      "sceneIndex": 3,
+      "start": 112.441,
+      "end": 114.436,
+      "text": "再恢复这个协程。"
+    },
+    {
+      "id": "async_3_0",
+      "sceneIndex": 3,
+      "start": 114.436,
+      "end": 118.163,
+      "text": "异步特别适合大量等待中的 I/O 任务，"
+    },
+    {
+      "id": "async_3_1",
+      "sceneIndex": 3,
+      "start": 118.163,
+      "end": 122.262,
+      "text": "比如成百上千个 ASR 请求在等服务端返回。"
+    },
+    {
+      "id": "async_4_0",
+      "sceneIndex": 3,
+      "start": 122.262,
+      "end": 125.457,
+      "text": "但如果中间放了同步阻塞函数，"
+    },
+    {
+      "id": "async_4_1",
+      "sceneIndex": 3,
+      "start": 125.457,
+      "end": 127.968,
+      "text": "事件循环还是会被堵住。"
+    },
+    {
+      "id": "async_5_0",
+      "sceneIndex": 3,
+      "start": 127.968,
+      "end": 130.226,
+      "text": "所以异步不是魔法，"
+    },
+    {
+      "id": "async_5_1",
+      "sceneIndex": 3,
+      "start": 130.226,
+      "end": 134.49,
+      "text": "它只是在等待期间更有效地安排任务。"
+    },
+    {
+      "id": "pipeline_0_0",
+      "sceneIndex": 4,
+      "start": 134.874,
+      "end": 136.585,
+      "text": "流水线关注的是："
+    },
+    {
+      "id": "pipeline_0_1",
+      "sceneIndex": 4,
+      "start": 136.585,
+      "end": 140.008,
+      "text": "一个复杂任务能不能拆成多个阶段，"
+    },
+    {
+      "id": "pipeline_0_2",
+      "sceneIndex": 4,
+      "start": 140.008,
+      "end": 142.147,
+      "text": "让不同阶段独立推进。"
+    },
+    {
+      "id": "pipeline_1_0",
+      "sceneIndex": 4,
+      "start": 142.147,
+      "end": 145.486,
+      "text": "批量语音处理就是典型流水线："
+    },
+    {
+      "id": "pipeline_1_1",
+      "sceneIndex": 4,
+      "start": 145.486,
+      "end": 150.734,
+      "text": "扫描文件、转码、切片、ASR、后处理、落盘。"
+    },
+    {
+      "id": "pipeline_2_0",
+      "sceneIndex": 4,
+      "start": 150.734,
+      "end": 152.864,
+      "text": "这些阶段的瓶颈不同，"
+    },
+    {
+      "id": "pipeline_2_1",
+      "sceneIndex": 4,
+      "start": 152.864,
+      "end": 156.06,
+      "text": "不应该全部挤在同一个并发池里。"
+    },
+    {
+      "id": "pipeline_3_0",
+      "sceneIndex": 4,
+      "start": 156.06,
+      "end": 157.613,
+      "text": "扫描可以快一点，"
+    },
+    {
+      "id": "pipeline_3_1",
+      "sceneIndex": 4,
+      "start": 157.613,
+      "end": 159.748,
+      "text": "转码受 CPU 限制，"
+    },
+    {
+      "id": "pipeline_3_2",
+      "sceneIndex": 4,
+      "start": 159.748,
+      "end": 162.659,
+      "text": "ASR 受 API 配额限制，"
+    },
+    {
+      "id": "pipeline_3_3",
+      "sceneIndex": 4,
+      "start": 162.659,
+      "end": 164.212,
+      "text": "落盘要保证幂等。"
+    },
+    {
+      "id": "pipeline_4_0",
+      "sceneIndex": 4,
+      "start": 164.212,
+      "end": 168.043,
+      "text": "流水线让每段都有自己的并发上限，"
+    },
+    {
+      "id": "pipeline_4_1",
+      "sceneIndex": 4,
+      "start": 168.043,
+      "end": 169.959,
+      "text": "中间用队列连接。"
+    },
+    {
+      "id": "same-system_0_0",
+      "sceneIndex": 5,
+      "start": 170.332,
+      "end": 174.252,
+      "text": "把四个词放进同一条语音处理系统里，"
+    },
+    {
+      "id": "same-system_0_1",
+      "sceneIndex": 5,
+      "start": 174.252,
+      "end": 175.635,
+      "text": "就会更清楚。"
+    },
+    {
+      "id": "same-system_1_0",
+      "sceneIndex": 5,
+      "start": 175.635,
+      "end": 178.362,
+      "text": "多个文件处在处理状态，"
+    },
+    {
+      "id": "same-system_1_1",
+      "sceneIndex": 5,
+      "start": 178.362,
+      "end": 179.602,
+      "text": "这是并发。"
+    },
+    {
+      "id": "same-system_2_0",
+      "sceneIndex": 5,
+      "start": 179.602,
+      "end": 181.864,
+      "text": "多个进程同时转码，"
+    },
+    {
+      "id": "same-system_2_1",
+      "sceneIndex": 5,
+      "start": 181.864,
+      "end": 183.121,
+      "text": "这是并行。"
+    },
+    {
+      "id": "same-system_3_0",
+      "sceneIndex": 5,
+      "start": 183.121,
+      "end": 188.07,
+      "text": "多个 ASR 请求在网络等待期间让出控制权，"
+    },
+    {
+      "id": "same-system_3_1",
+      "sceneIndex": 5,
+      "start": 188.07,
+      "end": 189.195,
+      "text": "这是异步。"
+    },
+    {
+      "id": "same-system_4_0",
+      "sceneIndex": 5,
+      "start": 189.195,
+      "end": 193.513,
+      "text": "扫描、转码、识别、落盘分段推进，"
+    },
+    {
+      "id": "same-system_4_1",
+      "sceneIndex": 5,
+      "start": 193.513,
+      "end": 195.132,
+      "text": "这是流水线。"
+    },
+    {
+      "id": "same-system_5_0",
+      "sceneIndex": 5,
+      "start": 195.132,
+      "end": 197.228,
+      "text": "它们不是互斥选项，"
+    },
+    {
+      "id": "same-system_5_1",
+      "sceneIndex": 5,
+      "start": 197.228,
+      "end": 200.023,
+      "text": "而是不同层面的设计语言。"
+    },
+    {
+      "id": "wrong-mapping_0_0",
+      "sceneIndex": 6,
+      "start": 200.39,
+      "end": 201.644,
+      "text": "常见误解，"
+    },
+    {
+      "id": "wrong-mapping_0_1",
+      "sceneIndex": 6,
+      "start": 201.644,
+      "end": 205.407,
+      "text": "往往是把工具名字当成概念答案。"
+    },
+    {
+      "id": "wrong-mapping_1_0",
+      "sceneIndex": 6,
+      "start": 205.407,
+      "end": 207.414,
+      "text": "比如说并发就是并行，"
+    },
+    {
+      "id": "wrong-mapping_1_1",
+      "sceneIndex": 6,
+      "start": 207.414,
+      "end": 210.224,
+      "text": "或者 async 一定更快，"
+    },
+    {
+      "id": "wrong-mapping_1_2",
+      "sceneIndex": 6,
+      "start": 210.224,
+      "end": 213.234,
+      "text": "或者进程池就是线程池的加强版。"
+    },
+    {
+      "id": "wrong-mapping_2_0",
+      "sceneIndex": 6,
+      "start": 213.234,
+      "end": 215.96,
+      "text": "这些说法都跳过了问题层面："
+    },
+    {
+      "id": "wrong-mapping_2_1",
+      "sceneIndex": 6,
+      "start": 215.96,
+      "end": 218.057,
+      "text": "你是在管理很多任务，"
+    },
+    {
+      "id": "wrong-mapping_2_2",
+      "sceneIndex": 6,
+      "start": 218.057,
+      "end": 220.992,
+      "text": "还是要让 CPU 同时执行？"
+    },
+    {
+      "id": "wrong-mapping_3_0",
+      "sceneIndex": 6,
+      "start": 220.992,
+      "end": 222.833,
+      "text": "是在等待网络，"
+    },
+    {
+      "id": "wrong-mapping_3_1",
+      "sceneIndex": 6,
+      "start": 222.833,
+      "end": 224.674,
+      "text": "还是在做计算？"
+    },
+    {
+      "id": "wrong-mapping_4_0",
+      "sceneIndex": 6,
+      "start": 224.674,
+      "end": 226.176,
+      "text": "是一段任务，"
+    },
+    {
+      "id": "wrong-mapping_4_1",
+      "sceneIndex": 6,
+      "start": 226.176,
+      "end": 228.179,
+      "text": "还是多阶段链路？"
+    },
+    {
+      "id": "wrong-mapping_5_0",
+      "sceneIndex": 6,
+      "start": 228.179,
+      "end": 229.892,
+      "text": "先回答这些问题，"
+    },
+    {
+      "id": "wrong-mapping_5_1",
+      "sceneIndex": 6,
+      "start": 229.892,
+      "end": 234.39,
+      "text": "再选线程池、asyncio、进程池或队列，"
+    },
+    {
+      "id": "wrong-mapping_5_2",
+      "sceneIndex": 6,
+      "start": 234.39,
+      "end": 236.318,
+      "text": "才不会把工具用反。"
+    },
+    {
+      "id": "selection_0_0",
+      "sceneIndex": 7,
+      "start": 236.688,
+      "end": 238.561,
+      "text": "概念拆清楚以后，"
+    },
+    {
+      "id": "selection_0_1",
+      "sceneIndex": 7,
+      "start": 238.561,
+      "end": 242.072,
+      "text": "工具选择就会从口号变成判断链。"
+    },
+    {
+      "id": "selection_1_0",
+      "sceneIndex": 7,
+      "start": 242.072,
+      "end": 243.759,
+      "text": "如果 CPU 不高，"
+    },
+    {
+      "id": "selection_1_1",
+      "sceneIndex": 7,
+      "start": 243.759,
+      "end": 245.783,
+      "text": "大量时间在等网络或磁盘，"
+    },
+    {
+      "id": "selection_1_2",
+      "sceneIndex": 7,
+      "start": 245.783,
+      "end": 247.976,
+      "text": "那讨论的是等待型 I/O，"
+    },
+    {
+      "id": "selection_1_3",
+      "sceneIndex": 7,
+      "start": 247.976,
+      "end": 251.013,
+      "text": "线程池或 asyncio 才有意义。"
+    },
+    {
+      "id": "selection_2_0",
+      "sceneIndex": 7,
+      "start": 251.013,
+      "end": 253.947,
+      "text": "如果 CPU 核心被打满，"
+    },
+    {
+      "id": "selection_2_1",
+      "sceneIndex": 7,
+      "start": 253.947,
+      "end": 255.977,
+      "text": "讨论的是计算并行，"
+    },
+    {
+      "id": "selection_2_2",
+      "sceneIndex": 7,
+      "start": 255.977,
+      "end": 260.265,
+      "text": "进程池、外部命令或原生库才更接近问题。"
+    },
+    {
+      "id": "selection_3_0",
+      "sceneIndex": 7,
+      "start": 260.265,
+      "end": 263.695,
+      "text": "如果 429 和超时随着并发增加而增加，"
+    },
+    {
+      "id": "selection_3_1",
+      "sceneIndex": 7,
+      "start": 263.695,
+      "end": 266.095,
+      "text": "先不要继续加 worker；"
+    },
+    {
+      "id": "selection_3_2",
+      "sceneIndex": 7,
+      "start": 266.095,
+      "end": 269.525,
+      "text": "如果 qsize 和 RSS 持续上涨，"
+    },
+    {
+      "id": "selection_3_3",
+      "sceneIndex": 7,
+      "start": 269.525,
+      "end": 271.583,
+      "text": "先看阶段边界和队列压力。"
+    },
+    {
+      "id": "checklist_0_0",
+      "sceneIndex": 8,
+      "start": 271.954,
+      "end": 276.17,
+      "text": "实战里可以用一个检查清单快速判断。"
+    },
+    {
+      "id": "checklist_1_0",
+      "sceneIndex": 8,
+      "start": 276.17,
+      "end": 278.678,
+      "text": "现在讨论的是任务组织，"
+    },
+    {
+      "id": "checklist_1_1",
+      "sceneIndex": 8,
+      "start": 278.678,
+      "end": 281.414,
+      "text": "还是同一时刻的真实执行？"
+    },
+    {
+      "id": "checklist_2_0",
+      "sceneIndex": 8,
+      "start": 281.414,
+      "end": 283.664,
+      "text": "当前任务是在等待，"
+    },
+    {
+      "id": "checklist_2_1",
+      "sceneIndex": 8,
+      "start": 283.664,
+      "end": 285.164,
+      "text": "还是在计算？"
+    },
+    {
+      "id": "checklist_3_0",
+      "sceneIndex": 8,
+      "start": 285.164,
+      "end": 287.237,
+      "text": "是否存在多个阶段，"
+    },
+    {
+      "id": "checklist_3_1",
+      "sceneIndex": 8,
+      "start": 287.237,
+      "end": 290.001,
+      "text": "而且每个阶段的瓶颈不同？"
+    },
+    {
+      "id": "checklist_4_0",
+      "sceneIndex": 8,
+      "start": 290.001,
+      "end": 293.711,
+      "text": "阶段之间是否需要用队列表达压力？"
+    },
+    {
+      "id": "checklist_5_0",
+      "sceneIndex": 8,
+      "start": 293.711,
+      "end": 296.199,
+      "text": "只要这几句话能说清，"
+    },
+    {
+      "id": "checklist_5_1",
+      "sceneIndex": 8,
+      "start": 296.199,
+      "end": 299.932,
+      "text": "后面选线程、协程、进程或队列，"
+    },
+    {
+      "id": "checklist_5_2",
+      "sceneIndex": 8,
+      "start": 299.932,
+      "end": 302.42,
+      "text": "就不会变成概念混战。"
+    },
+    {
+      "id": "close_0_0",
+      "sceneIndex": 9,
+      "start": 302.804,
+      "end": 305.118,
+      "text": "最后把这一期收回来。"
+    },
+    {
+      "id": "close_1_0",
+      "sceneIndex": 9,
+      "start": 305.118,
+      "end": 307.589,
+      "text": "并发解决的是任务组织，"
+    },
+    {
+      "id": "close_1_1",
+      "sceneIndex": 9,
+      "start": 307.589,
+      "end": 310.059,
+      "text": "并行解决的是同时执行，"
+    },
+    {
+      "id": "close_1_2",
+      "sceneIndex": 9,
+      "start": 310.059,
+      "end": 313.203,
+      "text": "异步解决的是等待期间的调度，"
+    },
+    {
+      "id": "close_1_3",
+      "sceneIndex": 9,
+      "start": 313.203,
+      "end": 316.123,
+      "text": "流水线解决的是多阶段推进。"
+    },
+    {
+      "id": "close_2_0",
+      "sceneIndex": 9,
+      "start": 316.123,
+      "end": 318.931,
+      "text": "线程池不是协程的低级替代，"
+    },
+    {
+      "id": "close_2_1",
+      "sceneIndex": 9,
+      "start": 318.931,
+      "end": 321.954,
+      "text": "进程池也不是线程池的加强版；"
+    },
+    {
+      "id": "close_2_2",
+      "sceneIndex": 9,
+      "start": 321.954,
+      "end": 326.49,
+      "text": "它们分别服务于等待、执行、调度和阶段拆分。"
+    },
+    {
+      "id": "close_3_0",
+      "sceneIndex": 9,
+      "start": 326.49,
+      "end": 331.298,
+      "text": "下一期把 Python 里的主要并发工具放到同一"
+    },
+    {
+      "id": "close_3_1",
+      "sceneIndex": 9,
+      "start": 331.298,
+      "end": 332.299,
+      "text": "张地图上，"
+    },
+    {
+      "id": "close_3_2",
+      "sceneIndex": 9,
+      "start": 332.299,
+      "end": 335.104,
+      "text": "看每个工具负责哪类工程问题。"
+    }
+  ]
+}

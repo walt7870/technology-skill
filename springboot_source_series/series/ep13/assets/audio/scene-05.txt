@@ -1,0 +1,1 @@
+Boot 的条件实现通常继承 SpringBootCondition。它的 matches 不直接只算一个布尔值，而是调用 getMatchOutcome 得到 ConditionOutcome。Outcome 同时保存是否匹配和原因，例如找到了必需类，或者缺少某个 Bean。SpringBootCondition 会先记录日志。当 BeanFactory 可用时，它还会写入 ConditionEvaluationReport。记录完成后才返回 isMatch。这个设计让自动配置失败不只是静默消失。调试时还能追查究竟是哪条条件没有通过。

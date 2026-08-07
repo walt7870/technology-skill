@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="#287E79" stroke-width="1" opacity="0.12"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#B84A3A"/></marker>
+    <marker id="arrowInk" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#172126"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="#F2F0EA"/>
+  <rect x="250" width="1350" height="900" fill="url(#grid)"/>
+  <rect width="250" height="900" fill="#172126"/>
+  <rect x="0" y="0" width="9" height="900" fill="#287E79"/>
+  <rect x="28" y="48" width="17" height="17" fill="#B84A3A" transform="rotate(45 36.5 56.5)"/>
+  <text x="62" y="64" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" letter-spacing="0"><tspan x="62" dy="0">AI CODING / 工程</tspan></text>
+  <text x="36" y="130" text-anchor="start" fill="#9EC8C4" font-family="SF Mono, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">第 16 篇</tspan></text>
+  <text x="36" y="172" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">运行控制</tspan></text>
+  <rect x="28" y="214" width="194" height="3" fill="#E7B64D"/>
+  <text x="36" y="790" text-anchor="start" fill="#E7B64D" font-family="SF Mono, Menlo, monospace" font-size="56" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">06</tspan></text>
+  <text x="112" y="788" text-anchor="start" fill="#AAB8B9" font-family="SF Mono, Menlo, monospace" font-size="20" font-weight="700" letter-spacing="0"><tspan x="112" dy="0">/ 11</tspan></text>
+  <text x="1540" y="175" text-anchor="end" fill="#287E79" opacity="0.13" font-family="SF Mono, Menlo, monospace" font-size="88" font-weight="900" letter-spacing="0"><tspan x="1540" dy="0">HARNESS</tspan></text>
+  <text x="315" y="58" text-anchor="start" fill="#287E79" font-family="SF Mono, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="0"><tspan x="315" dy="0">LAYERS</tspan></text>
+  <text x="315" y="112" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="44" font-weight="700" letter-spacing="0"><tspan x="315" dy="0">权限要从提示词下沉到系统</tspan></text>
+  
+  <rect x="295" y="200" width="1265" height="545" rx="10" fill="#F9F8F3" stroke="#91A39F" stroke-width="2"/>
+  <g>
+      <rect x="315" y="257" width="1225" height="66.66666666666667" rx="8" fill="#E5EFEB" stroke="#B84A3A" stroke-width="3"/>
+      <rect x="315" y="257" width="10" height="66.66666666666667" rx="4" fill="#B84A3A"/>
+      <text x="349" y="298.3333333333333" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="349" dy="0">自然语言建议</tspan></text>
+      <text x="1512" y="297.3333333333333" text-anchor="end" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="500" letter-spacing="0"><tspan x="1512" dy="0">帮助模型选择</tspan></text>
+    </g><g>
+      <rect x="370" y="335.6666666666667" width="1115" height="66.66666666666667" rx="8" fill="#E8EEF6" stroke="#287E79" stroke-width="3"/>
+      <rect x="370" y="335.6666666666667" width="10" height="66.66666666666667" rx="4" fill="#287E79"/>
+      <text x="404" y="377" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="404" dy="0">工具白名单</tspan></text>
+      <text x="1457" y="376" text-anchor="end" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="500" letter-spacing="0"><tspan x="1457" dy="0">缩小可用动作</tspan></text>
+    </g><g>
+      <rect x="425" y="414.33333333333337" width="1005" height="66.66666666666667" rx="8" fill="#FFF5CF" stroke="#287E79" stroke-width="3"/>
+      <rect x="425" y="414.33333333333337" width="10" height="66.66666666666667" rx="4" fill="#287E79"/>
+      <text x="459" y="455.6666666666667" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="459" dy="0">参数策略</tspan></text>
+      <text x="1402" y="454.6666666666667" text-anchor="end" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="500" letter-spacing="0"><tspan x="1402" dy="0">限制路径和域名</tspan></text>
+    </g><g>
+      <rect x="480" y="493" width="895" height="66.66666666666667" rx="8" fill="#F8E6E1" stroke="#287E79" stroke-width="3"/>
+      <rect x="480" y="493" width="10" height="66.66666666666667" rx="4" fill="#287E79"/>
+      <text x="514" y="534.3333333333334" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="514" dy="0">沙箱与身份</tspan></text>
+      <text x="1347" y="533.3333333333334" text-anchor="end" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="500" letter-spacing="0"><tspan x="1347" dy="0">限制真实能力</tspan></text>
+    </g><g>
+      <rect x="535" y="571.6666666666667" width="785" height="66.66666666666667" rx="8" fill="#E5EFEB" stroke="#287E79" stroke-width="3"/>
+      <rect x="535" y="571.6666666666667" width="10" height="66.66666666666667" rx="4" fill="#287E79"/>
+      <text x="569" y="613.0000000000001" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="569" dy="0">人工审批</tspan></text>
+      <text x="1292" y="612.0000000000001" text-anchor="end" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="500" letter-spacing="0"><tspan x="1292" dy="0">确认高风险例外</tspan></text>
+    </g><g>
+      <rect x="590" y="650.3333333333334" width="675" height="66.66666666666667" rx="8" fill="#E8EEF6" stroke="#4D72A8" stroke-width="3"/>
+      <rect x="590" y="650.3333333333334" width="10" height="66.66666666666667" rx="4" fill="#4D72A8"/>
+      <text x="624" y="691.6666666666667" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="624" dy="0">远程门禁</tspan></text>
+      <text x="1237" y="690.6666666666667" text-anchor="end" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="500" letter-spacing="0"><tspan x="1237" dy="0">CI 与分支保护</tspan></text>
+    </g>
+  <rect x="295" y="772" width="1265" height="86" rx="6" fill="#172126"/>
+  <circle cx="332" cy="815" r="8" fill="#E7B64D"/>
+  <text x="356" y="823" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="650" letter-spacing="0"><tspan x="356" dy="0">越重要的边界，越不能只依赖模型记住。</tspan></text>
+  <text x="1540" y="46" text-anchor="end" fill="#5D706E" font-family="SF Mono, Menlo, monospace" font-size="15">1600 × 900 · STRUCTURE FIGURE</text>
+</svg>

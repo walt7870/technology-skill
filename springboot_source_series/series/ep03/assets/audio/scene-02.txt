@@ -1,0 +1,1 @@
+SpringApplicationRunListener 不是普通 Bean，因为它必须在容器创建前就能工作。Spring Boot 通过 SpringFactoriesLoader 从 META-INF 下的 spring.factories 装载实现。四点一版本默认注册 EventPublishingRunListener。接口还规定，实现类需要接收 SpringApplication 和启动参数的构造器，并且每次 run 都会创建新的监听器实例。因此它属于本次启动过程，而不是容器里长期存在的单例 Bean。

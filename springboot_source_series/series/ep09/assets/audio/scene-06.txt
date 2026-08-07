@@ -1,0 +1,1 @@
+然后源码登记四个 resolvable dependency。BeanFactory 类型映射到内部工厂。ResourceLoader 映射到当前 Context。ApplicationEventPublisher 和 ApplicationContext 也使用当前 Context。DefaultListableBeanFactory 按类型解析依赖时，会把这些特殊值加入候选。因此，构造器或 Autowired 注入点可以拿到 ApplicationContext。注册表里却不需要对应的普通 BeanDefinition。它们不是按名称管理的业务 Bean。MessageSource 则按源码注释走普通 Bean 路径，在后续阶段登记。

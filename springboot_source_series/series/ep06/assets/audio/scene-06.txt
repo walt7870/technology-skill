@@ -1,0 +1,1 @@
+SpringApplication 默认持有 DefaultApplicationContextFactory。它会通过 SpringFactoriesLoader 找到 ApplicationContextFactory 扩展。WebServer 模块登记了 Reactive 和 Servlet 两个工厂。每个工厂先检查传入类型。类型不匹配就返回 null，匹配才创建自己的上下文。默认工厂依次调用候选者，拿到第一个非空结果就停止。如果所有扩展都不处理，例如应用类型是 NONE，它才回退到普通 AnnotationConfigApplicationContext。这种设计让核心启动流程不必直接依赖具体 Web 模块。

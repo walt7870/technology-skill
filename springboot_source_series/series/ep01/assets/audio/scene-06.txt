@@ -1,0 +1,1 @@
+在源码地图上，refresh 是一个关键分界。进入它之前，启动过程主要在整理 Environment 和登记 BeanDefinition。同时，它还会准备 ApplicationContext 这层容器外壳。进入 refresh 之后，Spring Framework 开始根据说明书创建 Bean。随后，它会连接对象关系并执行初始化。对于 Web 应用，WebServer 也会在容器刷新过程中启动。现在只需要记住这条边界，里面更细的步骤会在后续沿源码逐层展开。

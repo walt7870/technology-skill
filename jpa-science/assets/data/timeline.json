@@ -1,0 +1,711 @@
+{
+  "scenes": [
+    {
+      "index": 0,
+      "heading": "没有 save 的 UPDATE",
+      "text": "在使用 JPA 的 Spring Boot 服务里。你可能写过这样的业务方法。开启事务，查出一个用户，把名字改掉，然后方法结束。代码没有调用 update，也没有再次 save。可事务提交时，数据库却自动执行了一条 UPDATE。是谁在跟踪这个对象的变化？又是在什么时候把变化翻译成 SQL？答案就在持久化上下文、脏检查和 flush 之间。",
+      "chapter": 0,
+      "kicker": "熟悉的业务代码",
+      "title": "没有再次 save，数据库为什么仍然执行 UPDATE",
+      "type": "hook",
+      "points": [
+        "业务方法只修改 Java 对象",
+        "SQL 在事务同步阶段生成"
+      ],
+      "start": 0,
+      "end": 33.096,
+      "duration": 33.096
+    },
+    {
+      "index": 1,
+      "heading": "JPA、Hibernate 与 Spring Data",
+      "text": "人们常说 JPA 框架。更准确的名字是 Jakarta Persistence。它定义实体映射、EntityManager、查询和生命周期等标准接口。Hibernate 是常见的持久化提供者，负责把规范落实成 SQL。Spring Data JPA 位于这些能力之上。它提供 Repository 等更高层抽象。",
+      "chapter": 0,
+      "kicker": "概念边界",
+      "title": "Jakarta Persistence 是规范，Hibernate 是实现",
+      "type": "position",
+      "points": [
+        "Spring Data JPA 位于更上层",
+        "规范接口与 Provider 必须分开"
+      ],
+      "start": 33.336,
+      "end": 58.872,
+      "duration": 25.536
+    },
+    {
+      "index": 2,
+      "heading": "先看完整链路",
+      "text": "一次持久化操作可以从 Repository 进入。也可以直接从 EntityManager 进入。实体先进入持久化上下文，由 Provider 跟踪状态。查询语言和映射元数据被转换成 SQL，再通过 JDBC 交给数据库。返回的数据又被组装成实体，并继续受到上下文管理。",
+      "chapter": 0,
+      "kicker": "核心地图",
+      "title": "一次持久化会经过上下文、Provider 与 JDBC",
+      "type": "pipeline",
+      "points": [
+        "EntityManager 操作工作单元",
+        "Provider 最终仍通过 JDBC"
+      ],
+      "start": 59.112,
+      "end": 85.032,
+      "duration": 25.92
+    },
+    {
+      "index": 3,
+      "heading": "实体映射描述什么",
+      "text": "Entity 注解声明一个持久化类型，Id 标记实体身份。Column、Embedded 和关联注解描述对象属性怎样对应关系结构。这些映射不是数据库本身，也不是普通 DTO。它们提供元数据，让 Provider 知道怎样读取、关联和写回实体状态。",
+      "chapter": 0,
+      "kicker": "映射元数据",
+      "title": "实体注解描述对象与关系结构怎样对应",
+      "type": "config",
+      "points": [
+        "实体不是普通 DTO",
+        "注解提供映射而不是数据库本身"
+      ],
+      "start": 85.272,
+      "end": 108.528,
+      "duration": 23.256
+    },
+    {
+      "index": 4,
+      "heading": "持久化上下文为何重要",
+      "text": "每个 EntityManager 都关联一个持久化上下文。对同一种实体和同一个主键，上下文中最多只有一个托管实例。第一次 find 可能访问数据库，随后再次查找可以直接返回同一个对象。这种身份一致性既像一级缓存，也是一套工作单元。",
+      "chapter": 1,
+      "kicker": "身份一致性",
+      "title": "同一类型和主键只对应一个托管实例",
+      "type": "proxy",
+      "points": [
+        "重复 find 可返回同一个对象",
+        "一级缓存也是工作单元的一部分"
+      ],
+      "start": 108.768,
+      "end": 132.144,
+      "duration": 23.376
+    },
+    {
+      "index": 5,
+      "heading": "实体的四种状态",
+      "text": "刚 new 出来的对象是新建状态。调用 persist 后，它进入托管状态。上下文关闭、clear 或 detach 后，带主键的对象变成游离状态。调用 remove 会把托管实体标记为删除。状态不同，同一个方法调用产生的结果也可能完全不同。",
+      "chapter": 1,
+      "kicker": "生命周期",
+      "title": "实体会在 new、managed、detached、removed 间迁移",
+      "type": "params",
+      "points": [
+        "状态决定操作语义",
+        "detach 与 clear 会停止自动同步"
+      ],
+      "start": 132.384,
+      "end": 155.544,
+      "duration": 23.16
+    },
+    {
+      "index": 6,
+      "heading": "persist 与 merge 不一样",
+      "text": "persist 通常用于新的实体，它让传入对象成为托管对象。merge 会复制新建或游离对象的状态。状态会进入当前上下文中的托管实例，方法再返回那个实例。传给 merge 的原对象不会因此自动变成返回对象。忽略返回值，是更新代码里很常见的误区。",
+      "chapter": 1,
+      "kicker": "方法语义",
+      "title": "persist 管理新对象，merge 复制游离状态",
+      "type": "executor",
+      "points": [
+        "merge 返回托管实例",
+        "传入对象不等于返回对象"
+      ],
+      "start": 155.784,
+      "end": 181.68,
+      "duration": 25.896
+    },
+    {
+      "index": 7,
+      "heading": "脏检查怎样发现修改",
+      "text": "托管实体被读取时，Provider 可以保留用于比较的状态。它也可以通过字节码增强，记录哪些属性发生变化。业务代码修改字段后，不需要显式 update。flush 到来时，Provider 会检查变化。随后生成需要的 INSERT、UPDATE 或 DELETE。最后把这些语句交给 JDBC。",
+      "chapter": 2,
+      "kicker": "变化检测",
+      "title": "脏检查在 flush 时把字段变化翻译成 DML",
+      "type": "result",
+      "points": [
+        "可比较加载快照与当前状态",
+        "字节码增强可记录属性变化"
+      ],
+      "start": 181.92,
+      "end": 208.056,
+      "duration": 26.136
+    },
+    {
+      "index": 8,
+      "heading": "flush 不等于 commit",
+      "text": "flush 会把持久化上下文的变化同步到数据库。commit 负责提交数据库事务。默认 AUTO 模式下，提交前一定会 flush。执行可能受未同步修改影响的查询前，也可能先 flush。SQL 已经执行，不代表事务已经提交。后续回滚仍然可以撤销数据库变化。",
+      "chapter": 2,
+      "kicker": "同步时机",
+      "title": "flush 执行 SQL，但 commit 才提交事务",
+      "type": "session",
+      "points": [
+        "AUTO 可能在查询前同步",
+        "SQL 执行后仍可以回滚"
+      ],
+      "start": 208.296,
+      "end": 233.88,
+      "duration": 25.584
+    },
+    {
+      "index": 9,
+      "heading": "查询、关联与 N 加一",
+      "text": "JPQL 面向实体和属性，Provider 再生成数据库 SQL。关联可以立即加载，也可以延迟加载。延迟本身不是问题。循环中逐个访问关联，才可能产生一次主查询和多次子查询。解决时可以使用 fetch join 或 EntityGraph。也可以选择批量策略或 DTO 投影。",
+      "chapter": 2,
+      "kicker": "关联加载",
+      "title": "懒加载不是 N+1，循环触发查询才是风险",
+      "type": "cache",
+      "points": [
+        "观察真实 SQL 次数",
+        "fetch join 与 EntityGraph 要按场景使用"
+      ],
+      "start": 234.12,
+      "end": 260.544,
+      "duration": 26.424
+    },
+    {
+      "index": 10,
+      "heading": "事务、并发与内存边界",
+      "text": "EntityManager 和持久化上下文不应被多个并发线程共享。事务边界过长，会让托管实体不断累积，也增加脏检查和陈旧数据成本。并发更新可用 Version 字段进行乐观锁检测。批量处理还需要分段 flush 和 clear，避免上下文无限增长。",
+      "chapter": 3,
+      "kicker": "生产边界",
+      "title": "长事务、跨线程共享和并发覆盖都需要治理",
+      "type": "risks",
+      "points": [
+        "EntityManager 不应跨线程共享",
+        "@Version 可检测并发更新冲突"
+      ],
+      "start": 260.784,
+      "end": 284.376,
+      "duration": 23.592
+    },
+    {
+      "index": 11,
+      "heading": "把模型完整连起来",
+      "text": "JPA 定义标准，Provider 实现映射和执行。EntityManager 操作持久化上下文，实体在不同状态之间迁移。脏检查在 flush 时把内存变化翻译成 SQL。事务再决定最终提交或回滚。它擅长对象化领域模型，但不会替代 SQL 分析、索引设计和数据库治理。",
+      "chapter": 3,
+      "kicker": "完整模型",
+      "title": "JPA 管理对象状态，但不替代数据库治理",
+      "type": "summary",
+      "points": [
+        "规范 → Provider → 上下文 → SQL",
+        "仍要分析 SQL、索引和事务"
+      ],
+      "start": 284.616,
+      "end": 310.992,
+      "duration": 26.376
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 2.921,
+      "text": "在使用 JPA 的 Spring Boot 服务里。",
+      "lines": [
+        "在使用 JPA 的 Spring Boot 服务里。"
+      ]
+    },
+    {
+      "start": 2.921,
+      "end": 5.842,
+      "text": "你可能写过这样的业务方法。",
+      "lines": [
+        "你可能写过这样的业务方法。"
+      ]
+    },
+    {
+      "start": 5.842,
+      "end": 11.372,
+      "text": "开启事务，查出一个用户，把名字改掉，然后方法结束。",
+      "lines": [
+        "开启事务，查出一个用户，把名字改掉，然后方法结束。"
+      ]
+    },
+    {
+      "start": 11.372,
+      "end": 15.271,
+      "text": "代码没有调用 update，也没有再次 save。",
+      "lines": [
+        "代码没有调用 update，也没有再次 save。"
+      ]
+    },
+    {
+      "start": 15.271,
+      "end": 20.407,
+      "text": "可事务提交时，数据库却自动执行了一条 UPDATE。",
+      "lines": [
+        "可事务提交时，数据库却自动执行了一条 UPDATE。"
+      ]
+    },
+    {
+      "start": 20.407,
+      "end": 23.654,
+      "text": "是谁在跟踪这个对象的变化？",
+      "lines": [
+        "是谁在跟踪这个对象的变化？"
+      ]
+    },
+    {
+      "start": 23.654,
+      "end": 27.663,
+      "text": "又是在什么时候把变化翻译成 SQL？",
+      "lines": [
+        "又是在什么时候把变化翻译成 SQL？"
+      ]
+    },
+    {
+      "start": 27.663,
+      "end": 33.029,
+      "text": "答案就在持久化上下文、脏检查和 flush 之间。",
+      "lines": [
+        "答案就在持久化上下文、脏检查和 flush 之间。"
+      ]
+    },
+    {
+      "start": 33.386,
+      "end": 35.958,
+      "text": "人们常说 JPA 框架。",
+      "lines": [
+        "人们常说 JPA 框架。"
+      ]
+    },
+    {
+      "start": 35.958,
+      "end": 39.368,
+      "text": "更准确的名字是 Jakarta Persistence。",
+      "lines": [
+        "更准确的名字是 Jakarta Persistence。"
+      ]
+    },
+    {
+      "start": 39.368,
+      "end": 45.55,
+      "text": "它定义实体映射、EntityManager、查询和生命周期等标准接口。",
+      "lines": [
+        "它定义实体映射、EntityManager、查询和生命周期等标准接口。"
+      ]
+    },
+    {
+      "start": 45.55,
+      "end": 51.583,
+      "text": "Hibernate 是常见的持久化提供者，负责把规范落实成 SQL。",
+      "lines": [
+        "Hibernate 是常见的持久化提供者，负责把规范落实成 SQL。"
+      ]
+    },
+    {
+      "start": 51.583,
+      "end": 54.939,
+      "text": "Spring Data JPA 位于这些能力之上。",
+      "lines": [
+        "Spring Data JPA 位于这些能力之上。"
+      ]
+    },
+    {
+      "start": 54.939,
+      "end": 58.811,
+      "text": "它提供 Repository 等更高层抽象。",
+      "lines": [
+        "它提供 Repository 等更高层抽象。"
+      ]
+    },
+    {
+      "start": 59.162,
+      "end": 63.269,
+      "text": "一次持久化操作可以从 Repository 进入。",
+      "lines": [
+        "一次持久化操作可以从 Repository 进入。"
+      ]
+    },
+    {
+      "start": 63.269,
+      "end": 66.544,
+      "text": "也可以直接从 EntityManager 进入。",
+      "lines": [
+        "也可以直接从 EntityManager 进入。"
+      ]
+    },
+    {
+      "start": 66.544,
+      "end": 71.72,
+      "text": "实体先进入持久化上下文，由 Provider 跟踪状态。",
+      "lines": [
+        "实体先进入持久化上下文，由 Provider 跟踪状态。"
+      ]
+    },
+    {
+      "start": 71.72,
+      "end": 78.731,
+      "text": "查询语言和映射元数据被转换成 SQL，再通过 JDBC 交给数据库。",
+      "lines": [
+        "查询语言和映射元数据被转换成 SQL，再通过 JDBC 交给数据库。"
+      ]
+    },
+    {
+      "start": 78.731,
+      "end": 84.967,
+      "text": "返回的数据又被组装成实体，并继续受到上下文管理。",
+      "lines": [
+        "返回的数据又被组装成实体，并继续受到上下文管理。"
+      ]
+    },
+    {
+      "start": 85.322,
+      "end": 90.652,
+      "text": "Entity 注解声明一个持久化类型，Id 标记实体身份。",
+      "lines": [
+        "Entity 注解声明一个持久化类型，Id 标记实体身份。"
+      ]
+    },
+    {
+      "start": 90.652,
+      "end": 96.535,
+      "text": "Column、Embedded 和关联注解描述对象属性怎样对应关系结构。",
+      "lines": [
+        "Column、Embedded 和关联注解描述对象属性怎样对应关系结构。"
+      ]
+    },
+    {
+      "start": 96.535,
+      "end": 101.372,
+      "text": "这些映射不是数据库本身，也不是普通 DTO。",
+      "lines": [
+        "这些映射不是数据库本身，也不是普通 DTO。"
+      ]
+    },
+    {
+      "start": 101.372,
+      "end": 108.464,
+      "text": "它们提供元数据，让 Provider 知道怎样读取、关联和写回实体状态。",
+      "lines": [
+        "它们提供元数据，让 Provider 知道怎样读取、关联和写回实体状态。"
+      ]
+    },
+    {
+      "start": 108.818,
+      "end": 113.102,
+      "text": "每个 EntityManager 都关联一个持久化上下文。",
+      "lines": [
+        "每个 EntityManager 都关联一个持久化上下文。"
+      ]
+    },
+    {
+      "start": 113.102,
+      "end": 119.556,
+      "text": "对同一种实体和同一个主键，上下文中最多只有一个托管实例。",
+      "lines": [
+        "对同一种实体和同一个主键，上下文中最多只有一个托管实例。"
+      ]
+    },
+    {
+      "start": 119.556,
+      "end": 126.009,
+      "text": "第一次 find 可能访问数据库，随后再次查找可以直接返回同一个对象。",
+      "lines": [
+        "第一次 find 可能访问数据库，随后再次查找可以直接返回同一个对象。"
+      ]
+    },
+    {
+      "start": 126.009,
+      "end": 132.083,
+      "text": "这种身份一致性既像一级缓存，也是一套工作单元。",
+      "lines": [
+        "这种身份一致性既像一级缓存，也是一套工作单元。"
+      ]
+    },
+    {
+      "start": 132.434,
+      "end": 135.672,
+      "text": "刚 new 出来的对象是新建状态。",
+      "lines": [
+        "刚 new 出来的对象是新建状态。"
+      ]
+    },
+    {
+      "start": 135.672,
+      "end": 139.299,
+      "text": "调用 persist 后，它进入托管状态。",
+      "lines": [
+        "调用 persist 后，它进入托管状态。"
+      ]
+    },
+    {
+      "start": 139.299,
+      "end": 145.767,
+      "text": "上下文关闭、clear 或 detach 后，带主键的对象变成游离状态。",
+      "lines": [
+        "上下文关闭、clear 或 detach 后，带主键的对象变成游离状态。"
+      ]
+    },
+    {
+      "start": 145.767,
+      "end": 149.598,
+      "text": "调用 remove 会把托管实体标记为删除。",
+      "lines": [
+        "调用 remove 会把托管实体标记为删除。"
+      ]
+    },
+    {
+      "start": 149.598,
+      "end": 155.481,
+      "text": "状态不同，同一个方法调用产生的结果也可能完全不同。",
+      "lines": [
+        "状态不同，同一个方法调用产生的结果也可能完全不同。"
+      ]
+    },
+    {
+      "start": 155.834,
+      "end": 161.626,
+      "text": "persist 通常用于新的实体，它让传入对象成为托管对象。",
+      "lines": [
+        "persist 通常用于新的实体，它让传入对象成为托管对象。"
+      ]
+    },
+    {
+      "start": 161.626,
+      "end": 165.58,
+      "text": "merge 会复制新建或游离对象的状态。",
+      "lines": [
+        "merge 会复制新建或游离对象的状态。"
+      ]
+    },
+    {
+      "start": 165.58,
+      "end": 171.599,
+      "text": "状态会进入当前上下文中的托管实例，方法再返回那个实例。",
+      "lines": [
+        "状态会进入当前上下文中的托管实例，方法再返回那个实例。"
+      ]
+    },
+    {
+      "start": 171.599,
+      "end": 176.245,
+      "text": "传给 merge 的原对象不会因此自动变成返回对象。",
+      "lines": [
+        "传给 merge 的原对象不会因此自动变成返回对象。"
+      ]
+    },
+    {
+      "start": 176.245,
+      "end": 181.626,
+      "text": "忽略返回值，是更新代码里很常见的误区。",
+      "lines": [
+        "忽略返回值，是更新代码里很常见的误区。"
+      ]
+    },
+    {
+      "start": 181.97,
+      "end": 187.354,
+      "text": "托管实体被读取时，Provider 可以保留用于比较的状态。",
+      "lines": [
+        "托管实体被读取时，Provider 可以保留用于比较的状态。"
+      ]
+    },
+    {
+      "start": 187.354,
+      "end": 192.422,
+      "text": "它也可以通过字节码增强，记录哪些属性发生变化。",
+      "lines": [
+        "它也可以通过字节码增强，记录哪些属性发生变化。"
+      ]
+    },
+    {
+      "start": 192.422,
+      "end": 196.417,
+      "text": "业务代码修改字段后，不需要显式 update。",
+      "lines": [
+        "业务代码修改字段后，不需要显式 update。"
+      ]
+    },
+    {
+      "start": 196.417,
+      "end": 200.153,
+      "text": "flush 到来时，Provider 会检查变化。",
+      "lines": [
+        "flush 到来时，Provider 会检查变化。"
+      ]
+    },
+    {
+      "start": 200.153,
+      "end": 204.65,
+      "text": "随后生成需要的 INSERT、UPDATE 或 DELETE。",
+      "lines": [
+        "随后生成需要的 INSERT、UPDATE 或 DELETE。"
+      ]
+    },
+    {
+      "start": 204.65,
+      "end": 208.006,
+      "text": "最后把这些语句交给 JDBC。",
+      "lines": [
+        "最后把这些语句交给 JDBC。"
+      ]
+    },
+    {
+      "start": 208.346,
+      "end": 213.268,
+      "text": "flush 会把持久化上下文的变化同步到数据库。",
+      "lines": [
+        "flush 会把持久化上下文的变化同步到数据库。"
+      ]
+    },
+    {
+      "start": 213.268,
+      "end": 216.217,
+      "text": "commit 负责提交数据库事务。",
+      "lines": [
+        "commit 负责提交数据库事务。"
+      ]
+    },
+    {
+      "start": 216.217,
+      "end": 220.429,
+      "text": "默认 AUTO 模式下，提交前一定会 flush。",
+      "lines": [
+        "默认 AUTO 模式下，提交前一定会 flush。"
+      ]
+    },
+    {
+      "start": 220.429,
+      "end": 225.592,
+      "text": "执行可能受未同步修改影响的查询前，也可能先 flush。",
+      "lines": [
+        "执行可能受未同步修改影响的查询前，也可能先 flush。"
+      ]
+    },
+    {
+      "start": 225.592,
+      "end": 229.369,
+      "text": "SQL 已经执行，不代表事务已经提交。",
+      "lines": [
+        "SQL 已经执行，不代表事务已经提交。"
+      ]
+    },
+    {
+      "start": 229.369,
+      "end": 233.825,
+      "text": "后续回滚仍然可以撤销数据库变化。",
+      "lines": [
+        "后续回滚仍然可以撤销数据库变化。"
+      ]
+    },
+    {
+      "start": 234.17,
+      "end": 240.179,
+      "text": "JPQL 面向实体和属性，Provider 再生成数据库 SQL。",
+      "lines": [
+        "JPQL 面向实体和属性，Provider 再生成数据库 SQL。"
+      ]
+    },
+    {
+      "start": 240.179,
+      "end": 244.011,
+      "text": "关联可以立即加载，也可以延迟加载。",
+      "lines": [
+        "关联可以立即加载，也可以延迟加载。"
+      ]
+    },
+    {
+      "start": 244.011,
+      "end": 246.28,
+      "text": "延迟本身不是问题。",
+      "lines": [
+        "延迟本身不是问题。"
+      ]
+    },
+    {
+      "start": 246.28,
+      "end": 252.761,
+      "text": "循环中逐个访问关联，才可能产生一次主查询和多次子查询。",
+      "lines": [
+        "循环中逐个访问关联，才可能产生一次主查询和多次子查询。"
+      ]
+    },
+    {
+      "start": 252.761,
+      "end": 256.592,
+      "text": "解决时可以使用 fetch join 或 EntityGraph。",
+      "lines": [
+        "解决时可以使用 fetch join 或 EntityGraph。"
+      ]
+    },
+    {
+      "start": 256.592,
+      "end": 260.478,
+      "text": "也可以选择批量策略或 DTO 投影。",
+      "lines": [
+        "也可以选择批量策略或 DTO 投影。"
+      ]
+    },
+    {
+      "start": 260.834,
+      "end": 266.341,
+      "text": "EntityManager 和持久化上下文不应被多个并发线程共享。",
+      "lines": [
+        "EntityManager 和持久化上下文不应被多个并发线程共享。"
+      ]
+    },
+    {
+      "start": 266.341,
+      "end": 273.678,
+      "text": "事务边界过长，会让托管实体不断累积，也增加脏检查和陈旧数据成本。",
+      "lines": [
+        "事务边界过长，会让托管实体不断累积，也增加脏检查和陈旧数据成本。"
+      ]
+    },
+    {
+      "start": 273.678,
+      "end": 278.229,
+      "text": "并发更新可用 Version 字段进行乐观锁检测。",
+      "lines": [
+        "并发更新可用 Version 字段进行乐观锁检测。"
+      ]
+    },
+    {
+      "start": 278.229,
+      "end": 284.316,
+      "text": "批量处理还需要分段 flush 和 clear，避免上下文无限增长。",
+      "lines": [
+        "批量处理还需要分段 flush 和 clear，避免上下文无限增长。"
+      ]
+    },
+    {
+      "start": 284.666,
+      "end": 289.249,
+      "text": "JPA 定义标准，Provider 实现映射和执行。",
+      "lines": [
+        "JPA 定义标准，Provider 实现映射和执行。"
+      ]
+    },
+    {
+      "start": 289.249,
+      "end": 295.105,
+      "text": "EntityManager 操作持久化上下文，实体在不同状态之间迁移。",
+      "lines": [
+        "EntityManager 操作持久化上下文，实体在不同状态之间迁移。"
+      ]
+    },
+    {
+      "start": 295.105,
+      "end": 299.711,
+      "text": "脏检查在 flush 时把内存变化翻译成 SQL。",
+      "lines": [
+        "脏检查在 flush 时把内存变化翻译成 SQL。"
+      ]
+    },
+    {
+      "start": 299.711,
+      "end": 303.189,
+      "text": "事务再决定最终提交或回滚。",
+      "lines": [
+        "事务再决定最终提交或回滚。"
+      ]
+    },
+    {
+      "start": 303.189,
+      "end": 310.933,
+      "text": "它擅长对象化领域模型，但不会替代 SQL 分析、索引设计和数据库治理。",
+      "lines": [
+        "它擅长对象化领域模型，但不会替代 SQL 分析、索引设计和数据库治理。"
+      ]
+    }
+  ],
+  "duration": 310.992
+}

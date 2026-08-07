@@ -1,0 +1,1 @@
+三种常见注入方式的执行时机不同。AutowiredAnnotationBeanPostProcessor 会在 createBeanInstance 调用前提供候选构造器。ConstructorResolver 必须先解决构造参数，才能创建原始对象。字段和方法注入则在 populateBean 阶段工作。此时原始对象已经出现，处理器可以把解析后的依赖写入字段，或作为参数调用方法。这个时间差，也是后面循环依赖边界的根源。

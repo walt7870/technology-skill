@@ -1,0 +1,3 @@
+现有创建请求给出了最可信的架构样本。POST 请求进入 OrderController，转换成 CreateOrderCommand；OrderService 检查金额上限并创建 Order；Repository 保存；Controller 返回二零一和 Location。这个链路说明项目已经选择了一个方向：Web 只适配协议，Service 编排用例，领域对象表达业务数据，Port 隔离存储。
+
+取消订单应该沿用相同方向，但不能机械复制，因为它必须先读取当前状态。Controller 解析 UUID，Service 通过 Port 查询聚合，Domain 判断能否转换，Service 决定是否保存，Exception Handler 把不存在和冲突映射为四百零四与四百零九。若 Agent 直接在 Controller 访问内存 Map，接口也许能工作，却绕过了既有边界。所谓“先理解再修改”，就是先从仓库本身学习它已经做出的选择，再识别新需求真正需要扩展的那一部分。

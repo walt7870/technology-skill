@@ -1,0 +1,24 @@
+{
+  "video": "/Users/niu/project/AI/技术科普/ai-coding-tutorial/video/ep08/output/executable-task-contract.mp4",
+  "cover": "/Users/niu/project/AI/技术科普/ai-coding-tutorial/video/ep08/output/covers/cover-01.png",
+  "title": "Agent 可执行的任务契约：把需求写成可验证交付",
+  "description": "本视频含 AI 辅助生成内容，旁白为合成语音。\n\n把 Goal、Background、Scope、Non-goals、Constraints、Acceptance、Verification 和 Deliverables 组合成真正可执行的工程接口。\n\n你会看到：\n• 八个字段为什么缺一不可\n• 怎样表达成功、冲突、缺失和幂等\n• 验收标准怎样绑定证据\n• 任务变化怎样避免静默漂移\n\nAI 编程深度系列持续更新：不追逐神奇 Prompt，重点讨论任务契约、上下文、工具、权限、验证和工程责任。",
+  "dynamic": "Agent 可执行的任务契约：把需求写成可验证交付\n用工程证据讨论 AI 编程，不把生成代码等同于完成。",
+  "tags": [
+    "AI编程",
+    "人工智能",
+    "软件工程",
+    "程序员",
+    "CodingAgent",
+    "需求分析",
+    "测试驱动",
+    "提示词",
+    "项目管理"
+  ],
+  "tid": 231,
+  "copyright": "original",
+  "source": "",
+  "no_reprint": 1,
+  "scheduled_at": "2026-07-28 13:31:00",
+  "dtime": 1785216660
+}

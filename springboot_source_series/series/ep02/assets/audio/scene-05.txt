@@ -1,0 +1,1 @@
+prepareContext 会把 Environment 绑定到上下文。随后执行 ApplicationContextInitializer。它还会通知监听器 contextPrepared，并注册启动参数等单例。随后 load 把主类和其他 primary sources 注册为 BeanDefinition。最后 contextLoaded 让监听器知道定义已经装入。注意，这里主要是在准备容器和元数据，并不等于所有业务 Bean 都已经创建。

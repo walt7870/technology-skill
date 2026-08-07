@@ -1,0 +1,1 @@
+先记住一个全局模型。Location 是位置描述，例如 classpath 根目录或当前目录下的 config。Resolver 可以理解为位置解析器，它把位置展开成具体 Resource，也就是候选配置资源。Loader 再读取资源。一个 YAML 文件还可能包含多个文档，每个文档都能带激活条件。只有当前条件成立的文档，才会成为有效 PropertySource，进入 Environment。于是，所谓加载 application.yml，实际是位置、资源、文档、配置来源四层连续转换。

@@ -1,0 +1,1 @@
+工厂的 getWebServer 先创建临时目录和 Tomcat。createTomcat 新建默认 Connector，设置协议，并把 server.port 等配置写入 Connector。接着 prepareContext 创建 Web 应用 Context，加入 ServletContextInitializer。最后工厂返回 TomcatWebServer。Spring 上层只依赖 WebServer 接口，Tomcat 的配置细节被收在工厂和包装对象里。

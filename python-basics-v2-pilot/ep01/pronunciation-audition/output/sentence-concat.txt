@@ -1,0 +1,8 @@
+file '/Users/niu/project/AI/技术科普/python-basics-v2-pilot/ep01/pronunciation-audition/output/01-pai-sen-sentence.wav'
+file '/Users/niu/project/AI/技术科普/python-basics-v2-pilot/ep01/pronunciation-audition/output/02-pai-then-sentence.wav'
+file '/Users/niu/project/AI/技术科普/python-basics-v2-pilot/ep01/pronunciation-audition/output/03-pai-sen-light-sentence.wav'
+file '/Users/niu/project/AI/技术科普/python-basics-v2-pilot/ep01/pronunciation-audition/output/04-pai-se-en-sentence.wav'
+file '/Users/niu/project/AI/技术科普/python-basics-v2-pilot/ep01/pronunciation-audition/output/05-pai-si-en-sentence.wav'
+file '/Users/niu/project/AI/技术科普/python-basics-v2-pilot/ep01/pronunciation-audition/output/06-pai-san-sentence.wav'
+file '/Users/niu/project/AI/技术科普/python-basics-v2-pilot/ep01/pronunciation-audition/output/07-pai-sen-er-sentence.wav'
+file '/Users/niu/project/AI/技术科普/python-basics-v2-pilot/ep01/pronunciation-audition/output/08-pai-thon-sentence.wav'

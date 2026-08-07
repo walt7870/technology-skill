@@ -1,0 +1,1 @@
+注解处理器不会每次都重新扫描整个类。处理合并 BeanDefinition 时，它就查找类和父类中的注入成员。静态字段和静态方法不支持这种注入。结果被整理为 InjectionMetadata。到 postProcessProperties 阶段，metadata.inject 遍历这些元素。每个字段或方法参数都生成 DependencyDescriptor。它保存需要的类型、注入点名称、是否必需和泛型信息。元数据可以缓存，但候选 Bean 仍要对当前注册表实时解析。

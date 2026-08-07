@@ -1,0 +1,1 @@
+持续连接中不能依赖 TCP 关闭表示每条消息结束。Content-Length 直接给出字节数。Chunked Encoding 逐块写入长度与数据，以零块结束。前后端若对冲突头部采用不同优先级，攻击者可以让一个请求被解析成两条，形成 HTTP Request Smuggling。

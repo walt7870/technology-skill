@@ -1,0 +1,1 @@
+Host Candidate 来自本机接口。客户端访问 STUN 后获得 NAT 外部映射，形成 Server Reflexive Candidate。若直连不可达，TURN 分配 Relay Candidate。地址看起来可用不代表路径真正可达，ICE 还要对候选对执行连通检测。

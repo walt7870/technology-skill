@@ -1,0 +1,1 @@
+prepareBeanFactory 返回以后，业务 Bean 仍没有批量创建。但如果此时记录 BeanDefinition 数量，执行下一个 refresh 动作后，数量往往已经明显增加。主类上的配置注解、Bean 方法和导入声明，被展开成了新的对象说明书。这个变化不是扫描到类就立即发生，也不是创建业务对象时才发生。真正的入口是 invokeBeanFactoryPostProcessors。它先让一组工厂级处理器修改注册表和定义，再把更新后的图纸交给后续创建阶段。

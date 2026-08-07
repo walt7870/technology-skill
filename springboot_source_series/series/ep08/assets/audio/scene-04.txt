@@ -1,0 +1,1 @@
+这两类 Processor 名字相近，作用点却不同。BeanFactoryPostProcessor 面向 BeanFactory 和 BeanDefinition。它可以在业务对象创建前读取、补充或修改定义。ConfigurationClassPostProcessor 正是在这里解析主配置类，展开组件扫描、导入和 Bean 方法。BeanPostProcessor 面向以后创建出来的每个 Bean。自动注入、初始化回调以及代理入口，都依赖这类处理器。先改图纸，再登记造对象时使用的检查器，最后才能批量实例化。这个顺序是 refresh 的核心约束。

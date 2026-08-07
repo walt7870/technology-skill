@@ -1,0 +1,1 @@
+WebTransport 面向需要多条独立 Stream 和低延迟 Datagram 的浏览器应用。可靠命令可以走 Stream，过期即无价值的位置更新可以走 Datagram。它基于 HTTP/3 与 QUIC，不是 WebSocket 的简单新版本。部署前要确认浏览器、网关和 UDP 网络支持。

@@ -1,0 +1,165 @@
+{
+  "number": 12,
+  "title": "大型仓库、Sparse、Partial Clone 与 LFS",
+  "chapters": [
+    "规模问题",
+    "工作区裁剪",
+    "对象裁剪",
+    "大文件治理"
+  ],
+  "scenes": [
+    {
+      "kicker": "规模维度",
+      "title": "大仓库可能在四个方向变慢",
+      "text": "文件数量影响 status 和检出，历史深度影响提交遍历，对象总体积影响克隆和存储，大文件修改影响网络与 Pack。先测量是哪一维增长，再选择稀疏工作区、部分克隆或 LFS。",
+      "kind": "matrix",
+      "items": [
+        "文件数量",
+        "历史深度",
+        "对象体积",
+        "大文件频率"
+      ],
+      "points": [
+        "大仓库不是单一问题",
+        "工具针对的层次不同"
+      ]
+    },
+    {
+      "kicker": "Sparse-checkout",
+      "title": "只把关注路径放入工作区",
+      "text": "sparse-checkout 让工作区只出现指定目录或模式，未出现的路径仍然存在于索引和历史中。它主要降低工作区规模，不会自动减少已经下载的对象。切换和合并时要理解稀疏规则对路径显示的影响。",
+      "kind": "flow",
+      "items": [
+        "完整仓库",
+        "Sparse Spec",
+        "子目录工作区"
+      ],
+      "points": [
+        "隐藏不等于未跟踪",
+        "历史操作通常仍面对完整树"
+      ]
+    },
+    {
+      "kicker": "Cone 模式",
+      "title": "按目录选择更稳定高效",
+      "text": "cone 模式围绕目录层级表达稀疏范围，规则更容易理解，也有更好的性能路径。非 cone 模式使用更通用的模式匹配，但命令行为和维护成本更复杂。团队应把常用范围写成可复用脚本。",
+      "kind": "compare",
+      "items": [
+        "Cone：目录集合",
+        "Non-cone：模式集合"
+      ],
+      "points": [
+        "优先选择可预测规则",
+        "稀疏范围也需要文档化"
+      ]
+    },
+    {
+      "kicker": "Shallow Clone",
+      "title": "浅克隆截断提交历史",
+      "text": "clone --depth 只取得最近一段历史和必要对象，能减少初始下载，但边界之前的父关系不可用。某些 merge-base、blame、版本计算和推送流程会受限。它适合临时 CI，不应默认替代开发者完整仓库。",
+      "kind": "timeline",
+      "items": [
+        "旧历史隐藏",
+        "shallow boundary",
+        "最近提交"
+      ],
+      "points": [
+        "减少历史深度",
+        "能力受限要显式评估"
+      ]
+    },
+    {
+      "kicker": "Partial Clone",
+      "title": "按过滤规则延迟取得对象",
+      "text": "partial clone 允许先取得提交和树，并延迟下载部分 blob。缺失对象在命令真正需要时从 promisor remote 获取。它减少初始传输，但把网络依赖带到后续操作，服务器和工具链必须支持相应协议。",
+      "kind": "flow",
+      "items": [
+        "Commits + Trees",
+        "Missing Blob",
+        "按需 Fetch",
+        "Promisor Remote"
+      ],
+      "points": [
+        "减少对象下载，不裁剪历史语义",
+        "离线操作可能触发缺失对象问题"
+      ]
+    },
+    {
+      "kicker": "Blob Filter",
+      "title": "blob:none 与大小过滤解决不同需求",
+      "text": "blob:none 延迟所有文件内容，blob:limit 可以先跳过超过阈值的 blob。过滤选择要结合常用路径、网络延迟和构建行为。构建一开始就读取全仓文件时，按需下载可能失去优势。",
+      "kind": "compare",
+      "items": [
+        "blob:none",
+        "blob:limit",
+        "完整 clone"
+      ],
+      "points": [
+        "按实际读取模式选择",
+        "记录后续懒加载成本"
+      ]
+    },
+    {
+      "kicker": "Git LFS",
+      "title": "Git 中保存指针，外部存储保存大内容",
+      "text": "Git LFS 用小型指针文件替代仓库中的大二进制内容，真实文件由 LFS 服务传输。它减少 Git 对象库压力，但仍需要配额、访问权限、锁定策略和备份，不能只安装客户端就结束。",
+      "kind": "layers",
+      "items": [
+        "Git Pointer",
+        "LFS API",
+        "Large Object Storage"
+      ],
+      "points": [
+        "指针和真实对象都要备份",
+        "迁移历史需要专门处理"
+      ]
+    },
+    {
+      "kicker": "跟踪规则",
+      "title": "LFS 规则通过 gitattributes 进入仓库",
+      "text": "git lfs track 会更新点 gitattributes，之后新增匹配文件才按 LFS 处理。已经进入普通 Git 历史的大文件不会自动迁移。规则要在大文件首次提交前建立，并让所有开发环境具备 LFS 支持。",
+      "kind": "flow",
+      "items": [
+        "*.psd filter=lfs",
+        ".gitattributes",
+        "Pointer Commit"
+      ],
+      "points": [
+        "规则本身需要提交",
+        "历史迁移会改写提交"
+      ]
+    },
+    {
+      "kicker": "组合方案",
+      "title": "工作区、历史和对象可以分别优化",
+      "text": "大型单仓库可以组合 sparse-checkout 缩小工作区、partial clone 减少初始对象、commit-graph 加快历史查询、LFS 管理大二进制。每项优化都改变故障模式，应在 CI、IDE 和离线场景验证。",
+      "kind": "stack",
+      "items": [
+        "Sparse Worktree",
+        "Partial Objects",
+        "Commit Graph",
+        "Git LFS"
+      ],
+      "points": [
+        "分层优化而非单一开关",
+        "兼容性测试覆盖完整工具链"
+      ]
+    },
+    {
+      "kicker": "决策顺序",
+      "title": "先治理内容，再引入复杂优化",
+      "text": "生成物不应进入仓库，超大依赖可交给制品仓库，长期无用历史要分析来源。完成内容治理后，再针对测量结果选择优化。否则稀疏和过滤只会掩盖持续增长，并增加维护复杂度。",
+      "kind": "funnel",
+      "items": [
+        "清理生成物",
+        "外置制品",
+        "测量瓶颈",
+        "选择优化"
+      ],
+      "points": [
+        "源头治理优先",
+        "持续监控克隆与状态延迟"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+生命周期组件在 start 成功后，才发布 ServletWebServerInitializedEvent。监听者可以从已经运行的 WebServer 读取实际端口，这对 server.port 等于零的随机端口尤其重要。如果 Connector 绑定失败，TomcatWebServer 会识别端口占用并抛出异常。异常继续让 refresh 失败，Servlet Web 上下文会尝试 stop 和 destroy，避免留下半启动资源。

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="#287E79" stroke-width="1" opacity="0.12"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#B84A3A"/></marker>
+    <marker id="arrowInk" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#172126"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="#F2F0EA"/>
+  <rect x="250" width="1350" height="900" fill="url(#grid)"/>
+  <rect width="250" height="900" fill="#172126"/>
+  <rect x="0" y="0" width="9" height="900" fill="#287E79"/>
+  <rect x="28" y="48" width="17" height="17" fill="#B84A3A" transform="rotate(45 36.5 56.5)"/>
+  <text x="62" y="64" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" letter-spacing="0"><tspan x="62" dy="0">AI CODING / 工程</tspan></text>
+  <text x="36" y="130" text-anchor="start" fill="#9EC8C4" font-family="SF Mono, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">第 16 篇</tspan></text>
+  <text x="36" y="172" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">运行控制</tspan></text>
+  <rect x="28" y="214" width="194" height="3" fill="#E7B64D"/>
+  <text x="36" y="790" text-anchor="start" fill="#E7B64D" font-family="SF Mono, Menlo, monospace" font-size="56" font-weight="700" letter-spacing="0"><tspan x="36" dy="0">09</tspan></text>
+  <text x="112" y="788" text-anchor="start" fill="#AAB8B9" font-family="SF Mono, Menlo, monospace" font-size="20" font-weight="700" letter-spacing="0"><tspan x="112" dy="0">/ 11</tspan></text>
+  <text x="1540" y="175" text-anchor="end" fill="#287E79" opacity="0.13" font-family="SF Mono, Menlo, monospace" font-size="88" font-weight="900" letter-spacing="0"><tspan x="1540" dy="0">HARNESS</tspan></text>
+  <text x="315" y="58" text-anchor="start" fill="#287E79" font-family="SF Mono, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="0"><tspan x="315" dy="0">EVIDENCE</tspan></text>
+  <text x="315" y="112" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="44" font-weight="700" letter-spacing="0"><tspan x="315" dy="0">Harness 应记录什么事件</tspan></text>
+  
+  <rect x="295" y="200" width="1265" height="545" rx="10" fill="#F9F8F3" stroke="#91A39F" stroke-width="2"/>
+  <g><circle cx="345" cy="280.4166666666667" r="22" fill="#287E79"/><text x="345" y="288.4166666666667" text-anchor="middle" fill="#172126" font-size="25" font-weight="900">✓</text>
+      <rect x="387" y="250" width="1153" height="60.833333333333336" rx="7" fill="#FAF9F5" stroke="#172126" stroke-width="2"/>
+      <text x="420" y="288.4166666666667" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="420" dy="0">Model Call</tspan></text>
+      <text x="1510" y="287.4166666666667" text-anchor="end" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="1510" dy="0">模型、输入摘要、用量</tspan></text></g><g><circle cx="345" cy="357.25000000000006" r="22" fill="#287E79"/><text x="345" y="365.25000000000006" text-anchor="middle" fill="#172126" font-size="25" font-weight="900">✓</text>
+      <rect x="387" y="326.83333333333337" width="1153" height="60.833333333333336" rx="7" fill="#E8EEF6" stroke="#172126" stroke-width="2"/>
+      <text x="420" y="365.25000000000006" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="420" dy="0">Tool Call</tspan></text>
+      <text x="1510" y="364.25000000000006" text-anchor="end" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="1510" dy="0">参数策略、耗时、退出码</tspan></text></g><g><circle cx="345" cy="434.08333333333337" r="22" fill="#287E79"/><text x="345" y="442.08333333333337" text-anchor="middle" fill="#172126" font-size="25" font-weight="900">✓</text>
+      <rect x="387" y="403.6666666666667" width="1153" height="60.833333333333336" rx="7" fill="#FAF9F5" stroke="#172126" stroke-width="2"/>
+      <text x="420" y="442.08333333333337" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="420" dy="0">State Change</tspan></text>
+      <text x="1510" y="441.08333333333337" text-anchor="end" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="1510" dy="0">文件、分支、检查点</tspan></text></g><g><circle cx="345" cy="510.9166666666667" r="22" fill="#287E79"/><text x="345" y="518.9166666666667" text-anchor="middle" fill="#172126" font-size="25" font-weight="900">✓</text>
+      <rect x="387" y="480.5" width="1153" height="60.833333333333336" rx="7" fill="#E8EEF6" stroke="#172126" stroke-width="2"/>
+      <text x="420" y="518.9166666666667" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="420" dy="0">Approval</tspan></text>
+      <text x="1510" y="517.9166666666667" text-anchor="end" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="1510" dy="0">请求、决策、责任人</tspan></text></g><g><circle cx="345" cy="587.75" r="22" fill="#287E79"/><text x="345" y="595.75" text-anchor="middle" fill="#172126" font-size="25" font-weight="900">✓</text>
+      <rect x="387" y="557.3333333333334" width="1153" height="60.833333333333336" rx="7" fill="#FAF9F5" stroke="#172126" stroke-width="2"/>
+      <text x="420" y="595.75" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="420" dy="0">Verification</tspan></text>
+      <text x="1510" y="594.75" text-anchor="end" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="1510" dy="0">测试、截图、评估</tspan></text></g><g><circle cx="345" cy="664.5833333333334" r="22" fill="#E7B64D"/><text x="345" y="672.5833333333334" text-anchor="middle" fill="#172126" font-size="25" font-weight="900">✓</text>
+      <rect x="387" y="634.1666666666667" width="1153" height="60.833333333333336" rx="7" fill="#E8EEF6" stroke="#172126" stroke-width="2"/>
+      <text x="420" y="672.5833333333334" text-anchor="start" fill="#172126" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" letter-spacing="0"><tspan x="420" dy="0">Stop Reason</tspan></text>
+      <text x="1510" y="671.5833333333334" text-anchor="end" fill="#5D706E" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="500" letter-spacing="0"><tspan x="1510" dy="0">完成、预算、失败、接管</tspan></text></g>
+  <rect x="295" y="772" width="1265" height="86" rx="6" fill="#172126"/>
+  <circle cx="332" cy="815" r="8" fill="#E7B64D"/>
+  <text x="356" y="823" text-anchor="start" fill="#FFFFFF" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="650" letter-spacing="0"><tspan x="356" dy="0">Trace 要能重建因果链，而不应泄露 Secret。</tspan></text>
+  <text x="1540" y="46" text-anchor="end" fill="#5D706E" font-family="SF Mono, Menlo, monospace" font-size="15">1600 × 900 · STRUCTURE FIGURE</text>
+</svg>

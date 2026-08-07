@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #101411; color: #f2eee4; font-family: sans-serif; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #101411; }
+.grid { position: absolute; inset: 0; opacity: .20; background-image: linear-gradient(rgba(242,238,228,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(242,238,228,.08) 1px, transparent 1px); background-size: 80px 80px; }
+.glow { position: absolute; width: 780px; height: 780px; border-radius: 50%; filter: blur(96px); opacity: .18; }
+.g1 { left: -280px; bottom: -300px; background: #E7B75F; }
+.g2 { right: -250px; top: -290px; background: #7AA7C7; }
+.meta { position: absolute; left: 72px; right: 72px; top: 48px; height: 52px; display: flex; align-items: center; justify-content: space-between; color: #b9b3a7; font-size: 23px; z-index: 50; }
+.meta b { color: #f2eee4; font-weight: 900; }
+.scene { position: absolute; inset: 0; padding: 132px 82px 78px; opacity: 0; filter: blur(14px); }
+#s1 { opacity: 1; filter: blur(0); }
+.scene-content { width: 100%; height: 100%; display: grid; grid-template-columns: .92fr 1.08fr; gap: 58px; align-items: stretch; }
+.copy { display: flex; flex-direction: column; justify-content: center; gap: 24px; min-width: 0; }
+.eyebrow { color: #E7B75F; font-size: 26px; font-weight: 900; letter-spacing: 0; }
+h1 { margin: 0; max-width: 840px; font-size: 74px; line-height: 1.10; letter-spacing: 0; font-weight: 900; }
+.lead { margin: 0; max-width: 810px; color: #d8d1c4; font-size: 30px; line-height: 1.48; font-weight: 360; }
+.stage { position: relative; min-height: 760px; padding: 54px; border: 3px solid rgba(242,238,228,.14); background: rgba(24,32,28,.78); overflow: hidden; }
+.stage::after { content: ""; position: absolute; inset: 20px; border: 1px solid rgba(242,238,228,.08); pointer-events: none; }
+.viz { position: relative; z-index: 2; width: 100%; height: 100%; min-height: 630px; display: flex; align-items: center; justify-content: center; }
+.flow { gap: 10px; padding: 0 30px; }
+.flow .node { min-width: 126px; max-width: 170px; min-height: 78px; padding: 12px 12px; font-size: 18px; }
+.flow .node .sub { font-size: 16px; }
+.flow .arrow { flex: 0 0 30px; }
+.node { min-width: 150px; max-width: 220px; min-height: 84px; padding: 14px 16px; border: 2px solid rgba(242,238,228,.18); background: #202822; display: flex; flex-direction: column; gap: 7px; align-items: center; justify-content: center; text-align: center; font-size: 20px; line-height: 1.22; font-weight: 850; overflow-wrap: anywhere; }
+.node > span:first-child { white-space: nowrap; }
+.node .sub { color: #b9b3a7; font-size: 18px; font-weight: 720; }
+.node.green { border-color: rgba(121,210,140,.72); }
+.node.amber { border-color: rgba(231,183,95,.72); }
+.node.blue { border-color: rgba(122,167,199,.72); }
+.node.red { border-color: rgba(242,92,59,.72); }
+.arrow { flex: 0 0 38px; height: 4px; background: #79d28c; position: relative; }
+.arrow::after { content: ""; position: absolute; right: -2px; top: -8px; border-left: 15px solid #79d28c; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+.grid-viz { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-content: center; }
+.grid-viz.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card { min-height: 140px; padding: 22px; border: 2px solid rgba(242,238,228,.16); background: #202822; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.card strong { color: #79d28c; font-size: 27px; line-height: 1.18; overflow-wrap: anywhere; }
+.card span { color: #d8d1c4; font-size: 22px; line-height: 1.34; }
+.compare { flex-direction: column; gap: 16px; align-items: stretch; padding: 26px 46px; }
+.compare-head, .compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.compare-head div { height: 58px; display: flex; align-items: center; justify-content: center; background: #E7B75F; color: #101411; font-size: 25px; font-weight: 900; }
+.compare-cell { min-height: 82px; padding: 18px 20px; display: flex; align-items: center; justify-content: center; text-align: center; background: #202822; border: 2px solid rgba(242,238,228,.16); color: #d8d1c4; font-size: 23px; line-height: 1.32; }
+.storage { flex-direction: column; gap: 16px; align-items: stretch; padding: 40px 82px; }
+.layer { min-height: 76px; padding: 16px 22px; display: grid; grid-template-columns: 210px 1fr; gap: 18px; align-items: center; background: #202822; border: 2px solid rgba(242,238,228,.16); }
+.layer strong { color: #E7B75F; font-size: 24px; }
+.layer span { color: #d8d1c4; font-size: 22px; line-height: 1.33; }
+audio { display: none; }
+</style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="290" data-width="1920" data-height="1080">
+    <div class="grid"></div><div class="glow g1"></div><div class="glow g2"></div>
+    <div class="meta mono"><span><b>RocketMQ 深入原理 / 第04集</b> CommitLog、Page Cache 与刷盘</span><span>统一追加、内存映射和可靠边界</span></div>
+    <audio id="narration" data-start="0" data-duration="290" data-track-index="0" src="assets/narration.wav" data-volume="1"></audio>
+    <section id="s1" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">开场</div>
+      <h1>消息主体集中写 CommitLog</h1>
+      <p class="lead">统一追加减少随机写，让 Broker 写入路径更简单、更容易做高吞吐。</p>
+    </div>
+    <div class="stage"><div class="viz flow"><div class="node green"><span>消息</span></div><div class="arrow"></div><div class="node amber"><span>CommitLog</span></div><div class="arrow"></div><div class="node blue"><span>Page Cache</span></div><div class="arrow"></div><div class="node red"><span>刷盘</span></div><div class="arrow"></div><div class="node green"><span>磁盘</span></div></div></div>
+  </div>
+</section>
+<section id="s2" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">结构</div>
+      <h1>CommitLog 按文件分段</h1>
+      <p class="lead">每个 MappedFile 承载一段连续日志，写满后切换下一段。</p>
+    </div>
+    <div class="stage"><div class="viz storage"><div class="layer"><strong>CommitLog</strong><span>消息主体</span></div><div class="layer"><strong>MappedFile</strong><span>固定大小分段</span></div><div class="layer"><strong>预分配</strong><span>提前准备文件</span></div></div></div>
+  </div>
+</section>
+<section id="s3" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">映射</div>
+      <h1>MappedFile 像写内存</h1>
+      <p class="lead">内存映射把文件区域映射到进程地址空间，底层由操作系统管理页缓存。</p>
+    </div>
+    <div class="stage"><div class="viz flow"><div class="node green"><span>应用写入</span></div><div class="arrow"></div><div class="node amber"><span>内存映射</span></div><div class="arrow"></div><div class="node blue"><span>Page Cache</span></div><div class="arrow"></div><div class="node red"><span>磁盘回写</span></div></div></div>
+  </div>
+</section>
+<section id="s4" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">缓存</div>
+      <h1>Page Cache 吸收波峰</h1>
+      <p class="lead">写入先进入页缓存，短期峰值不必每条都同步等待磁盘。</p>
+    </div>
+    <div class="stage"><div class="viz grid-viz"><div class="card"><strong>吸收峰值</strong><span>降低等待</span></div><div class="card"><strong>读写复用</strong><span>热消息更快</span></div><div class="card"><strong>系统管理</strong><span>减少应用复杂度</span></div><div class="card"><strong>风险边界</strong><span>断电窗口</span></div></div></div>
+  </div>
+</section>
+<section id="s5" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">刷盘</div>
+      <h1>异步和同步取舍不同</h1>
+      <p class="lead">异步刷盘吞吐好，同步刷盘返回边界更强。</p>
+    </div>
+    <div class="stage"><div class="viz compare"><div class="compare-head"><div>异步</div><div>同步</div></div><div class="compare-row"><div class="compare-cell">异步刷盘</div><div class="compare-cell">同步刷盘</div></div><div class="compare-row"><div class="compare-cell">低延迟</div><div class="compare-cell">等待落盘</div></div><div class="compare-row"><div class="compare-cell">吞吐更好</div><div class="compare-cell">可靠更稳</div></div><div class="compare-row"><div class="compare-cell">有丢失窗口</div><div class="compare-cell">成本更高</div></div></div></div>
+  </div>
+</section>
+<section id="s6" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">池化</div>
+      <h1>TransientStorePool 是另一层缓冲</h1>
+      <p class="lead">堆外内存池能优化特定写入路径，但也增加状态层次。</p>
+    </div>
+    <div class="stage"><div class="viz storage"><div class="layer"><strong>堆外内存</strong><span>先接消息</span></div><div class="layer"><strong>Commit</strong><span>提交到文件通道</span></div><div class="layer"><strong>Flush</strong><span>最终刷盘</span></div></div></div>
+  </div>
+</section>
+<section id="s7" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">预分配</div>
+      <h1>高峰期不能临时做重活</h1>
+      <p class="lead">提前创建文件，减少写满切换时的抖动。</p>
+    </div>
+    <div class="stage"><div class="viz flow"><div class="node green"><span>当前文件</span></div><div class="arrow"></div><div class="node amber"><span>即将写满</span></div><div class="arrow"></div><div class="node blue"><span>预备文件</span></div><div class="arrow"></div><div class="node red"><span>平滑切换</span></div></div></div>
+  </div>
+</section>
+<section id="s8" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">监控</div>
+      <h1>存储瓶颈看这些指标</h1>
+      <p class="lead">写入最大耗时、Page Cache 锁、磁盘水位和刷盘耗时比线程数更关键。</p>
+    </div>
+    <div class="stage"><div class="viz grid-viz"><div class="card"><strong>putMessageTime</strong><span>写入耗时</span></div><div class="card"><strong>pageCacheLock</strong><span>锁竞争</span></div><div class="card"><strong>磁盘水位</strong><span>容量风险</span></div><div class="card"><strong>flush 耗时</strong><span>落盘压力</span></div></div></div>
+  </div>
+</section>
+<section id="s9" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">容量</div>
+      <h1>消息大小会改写结论</h1>
+      <p class="lead">1KB 小消息和 100KB 大消息的网络、缓存、磁盘压力完全不同。</p>
+    </div>
+    <div class="stage"><div class="viz compare"><div class="compare-head"><div>1KB</div><div>100KB</div></div><div class="compare-row"><div class="compare-cell">小消息</div><div class="compare-cell">大消息</div></div><div class="compare-row"><div class="compare-cell">请求开销明显</div><div class="compare-cell">带宽压力明显</div></div><div class="compare-row"><div class="compare-cell">批量更有效</div><div class="compare-cell">磁盘占用更快</div></div><div class="compare-row"><div class="compare-cell">TPS 可更高</div><div class="compare-cell">TPS 会下降</div></div></div></div>
+  </div>
+</section>
+<section id="s10" class="scene">
+  <div class="scene-content">
+    <div class="copy">
+      <div class="eyebrow mono">总结</div>
+      <h1>吞吐和可靠由三层定义</h1>
+      <p class="lead">统一追加给吞吐，Page Cache 给延迟，刷盘复制定义可靠边界。</p>
+    </div>
+    <div class="stage"><div class="viz grid-viz"><div class="card"><strong>顺序追加</strong><span>吞吐</span></div><div class="card"><strong>Page Cache</strong><span>低延迟</span></div><div class="card"><strong>刷盘策略</strong><span>落盘边界</span></div><div class="card"><strong>复制策略</strong><span>副本边界</span></div></div></div>
+  </div>
+</section>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    const scenes = ["#s1","#s2","#s3","#s4","#s5","#s6","#s7","#s8","#s9","#s10"];
+    const starts = [0,29,58,87,116,145,174,203,232,261];
+    const dur = 290;
+    tl.to(".grid", { x: -90, y: 90, duration: 22, ease: "none", repeat: 13, yoyo: true }, 0);
+    tl.to(".g1", { scale: 1.10, x: 58, y: -36, duration: 9, ease: "sine.inOut", repeat: 32, yoyo: true }, 0);
+    tl.to(".g2", { scale: 1.08, x: -50, y: 48, duration: 11, ease: "sine.inOut", repeat: 26, yoyo: true }, 0);
+    function safeFromTo(selector, fromVars, toVars, at) {
+      const targets = gsap.utils.toArray(selector);
+      if (targets.length) tl.fromTo(targets, fromVars, toVars, at);
+    }
+    function enter(sel, t) {
+      safeFromTo(sel + " .eyebrow", { x: -58, opacity: 0 }, { x: 0, opacity: 1, duration: .45, ease: "expo.out" }, t + .20);
+      safeFromTo(sel + " h1", { y: 68, opacity: 0, scale: .97 }, { y: 0, opacity: 1, scale: 1, duration: .78, ease: "power3.out" }, t + .32);
+      safeFromTo(sel + " .lead", { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: .62, ease: "power2.out" }, t + .64);
+      safeFromTo(sel + " .stage", { x: 86, opacity: 0, scale: .985 }, { x: 0, opacity: 1, scale: 1, duration: .86, ease: "back.out(1.12)" }, t + .36);
+      safeFromTo(sel + " .node, " + sel + " .card, " + sel + " .compare-head, " + sel + " .compare-row, " + sel + " .layer", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .52, ease: "power4.out", stagger: .055 }, t + .92);
+      safeFromTo(sel + " .arrow", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: .56, ease: "circ.out", stagger: .06 }, t + 1.04);
+    }
+    starts.forEach((t, i) => enter(scenes[i], t));
+    for (let i = 0; i < scenes.length - 1; i++) {
+      const t = starts[i + 1] - .6;
+      tl.to(scenes[i], { opacity: 0, filter: "blur(14px)", duration: .6, ease: "power2.inOut" }, t);
+      tl.to(scenes[i + 1], { opacity: 1, filter: "blur(0px)", duration: .6, ease: "power2.inOut" }, t);
+    }
+    tl.to(scenes[scenes.length - 1], { opacity: 0, filter: "blur(10px)", duration: 1, ease: "sine.inOut" }, dur - 1);
+    window.__timelines["main"] = tl;
+  </script>
+</body>
+</html>

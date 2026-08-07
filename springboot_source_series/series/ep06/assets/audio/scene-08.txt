@@ -1,0 +1,1 @@
+回到 run 主链。createApplicationContext 只把最终 WebApplicationType 交给工厂，并确认返回值不为空。接着，Boot 设置 ApplicationStartup。prepareContext 再把上一集准备好的 Environment 放进上下文。然后应用 Initializer，并发送 contextPrepared。早期 BootstrapContext 会在这里关闭，启动参数和 Banner 也会完成登记。普通 JVM 模式还会加载主配置来源。完成这些准备后才调用 refreshContext。因此，看到上下文对象已经 new 出来，不能误以为 Bean 和服务器已经就绪。

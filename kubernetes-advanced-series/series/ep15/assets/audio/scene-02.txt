@@ -1,0 +1,1 @@
+Scheme 经常被忽略，但它决定进程能否理解对象类型。Kubernetes API 在线上传输的是带 apiVersion 和 kind 的 JSON；控制器代码处理的是 Go 结构体。Scheme 注册两者的映射，也让 Client 知道请求哪个资源路径、怎样编码和解码。内置资源和自定义 AppRelease 都要加入同一个 Scheme。漏注册时，控制器甚至还没进入业务逻辑，就会因为无法识别类型而失败。版本转换同样依赖清晰的类型边界。

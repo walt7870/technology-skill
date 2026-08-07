@@ -1,0 +1,1 @@
+一次查询从 Mapper 代理开始。调用随后进入 SqlSession 和 Executor。StatementHandler 负责准备 JDBC 语句。参数处理器绑定值，结果处理器再组装对象。这些组件围绕同一份 MappedStatement 协作。

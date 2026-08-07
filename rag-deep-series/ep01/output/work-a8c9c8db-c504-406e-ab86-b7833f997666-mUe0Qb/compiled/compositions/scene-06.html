@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-composition-variables="[{&quot;id&quot;:&quot;sceneIndex&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Scene&quot;,&quot;default&quot;:6},{&quot;id&quot;:&quot;sceneDuration&quot;,&quot;type&quot;:&quot;number&quot;,&quot;label&quot;:&quot;Duration&quot;,&quot;default&quot;:180},{&quot;id&quot;:&quot;cuesJson&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Cues&quot;,&quot;default&quot;:&quot;[]&quot;}]">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="compositions/shared.css">
+  <style>
+    .source{position:absolute;left:0;top:150px;width:560px;height:480px;padding:34px}.source h2{font-size:34px}.excerpt{margin-top:28px;padding:24px;border-left:7px solid var(--evidence);font-size:27px;line-height:1.55}.source-meta{position:absolute;left:34px;bottom:28px;font:500 17px "SF Mono","Menlo",monospace;color:var(--ink-secondary)}
+    .answer{position:absolute;right:0;top:150px;width:930px;height:300px;padding:34px 40px;border:3px solid var(--ink);font-size:32px;line-height:1.55}.answer .amount{color:var(--evidence);font-weight:850}.citation{display:inline-block;margin-top:22px;color:var(--evidence);font:650 20px "SF Mono","Menlo",monospace}
+    .route{position:absolute;left:560px;top:306px;width:150px;border-top:4px solid var(--evidence)}
+    .fork{position:absolute;right:0;bottom:30px;width:930px;display:grid;grid-template-columns:1fr 1fr;gap:22px}.fork-card{height:160px;padding:24px;border:3px solid var(--structure);font-size:22px;line-height:1.45}.fork-card.good{border-color:var(--evidence)}
+    .boundary{position:absolute;left:0;bottom:26px;width:560px;font-size:25px;font-weight:800;color:var(--ink-secondary)}
+  </style>
+</head>
+<body>
+  <div data-hf-id="hf-ct8o" id="scene-06" data-composition-id="scene-06" data-start="0" data-duration="180" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-cn5c" class="scene-content">
+      <div data-hf-id="hf-46f0" class="trace-rail"><div data-hf-id="hf-pjt1" class="trace-id">TRACE-RAG-001 / GENERATE + CITE</div><div data-hf-id="hf-vmd2" class="scene-index">06 / STILL GENERATING</div></div>
+      <div data-hf-id="hf-31a5" class="camera-frame">
+        <div data-hf-id="hf-hbmn" class="ghost-label finite-ambient" data-layout-allow-overlap="" style="position:absolute;left:0;top:20px">EVIDENCE → CLAIM</div>
+        <section data-hf-id="hf-k91l" class="source document-sheet" data-animate="" data-cue-action="separate-retrieval-from-generation"><div data-hf-id="hf-yb2l" class="eyebrow">SOURCE EXCERPT</div><h2 data-hf-id="hf-sjx4">华东区差旅制度</h2><div data-hf-id="hf-wce1" class="excerpt">酒店每晚最高 <span data-hf-id="hf-w51o" class="marker">800 元</span></div><div data-hf-id="hf-r1b4" class="source-meta">DOC-2026-TRAVEL §3.2 · 2026-01-01</div></section>
+        <div data-hf-id="hf-cea8" class="route" data-animate="" data-cue-action="trace-amount-to-evidence"></div>
+        <section data-hf-id="hf-9nis" class="answer" data-animate="" data-cue-action="type-grounded-answer-scope type-grounded-answer-conclusion"><div data-hf-id="hf-cnh0" class="eyebrow">GENERATED ANSWER</div><div data-hf-id="hf-o7p5">按虚构内部规则，2026 年华东区员工去深圳出差，酒店每晚最高 <span data-hf-id="hf-c21i" class="amount">800 元</span>。</div><span data-hf-id="hf-irxf" class="citation" data-cue-action="trace-citation-anchor">[DOC-2026-TRAVEL §3.2]</span></section>
+        <div data-hf-id="hf-steu" class="fork" data-animate="" data-cue-action="fork-faithful-and-unfaithful show-unsupported-addition"><div data-hf-id="hf-8ccy" class="fork-card good"><b data-hf-id="hf-udlf">忠实</b><p data-hf-id="hf-samh">金额、地区、日期都能回连原文。</p></div><div data-hf-id="hf-wi4v" class="fork-card"><b data-hf-id="hf-gxeq">不忠实</b><p data-hf-id="hf-6x8s">忽略条件，或添加来源没有说过的例外。</p></div></div>
+        <div data-hf-id="hf-hxfp" class="boundary" data-animate="" data-cue-action="compare-delivery-and-fidelity stamp-no-hallucination-guarantee">检索把材料送到；生成仍需检查忠实度。RAG 不保证消除幻觉。</div>
+      </div>
+    </div>
+  </div>
+  <script src="compositions/scene-runtime.js"></script>
+</body>
+</html>

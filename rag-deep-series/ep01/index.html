@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="zh-CN" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="compositions/shared.css" />
+    <style>
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #FFFCF2; }
+      .scene-host { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; }
+      .narration { position: absolute; width: 1px; height: 1px; opacity: 0; }
+      .transition-overlay { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; z-index: 70; }
+      .editorial-panel { position: absolute; inset: 0; width: 1920px; height: 1080px; background: #FFFCF2; border-left: 18px solid #EB5E28; border-right: 4px solid #252422; will-change: transform; }
+      .shutter-panel { position: absolute; left: 0; width: 1920px; height: 540px; background: #252422; will-change: transform; }
+      .shutter-top { top: 0; }
+      .shutter-bottom { top: 540px; }
+      .final-color-panel { position: absolute; inset: 0; width: 1920px; height: 1080px; background: #FFFCF2; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="rag-ep01" data-start="0" data-duration="843.552" data-width="1920" data-height="1080">
+      <div id="scene-host-00" class="clip scene-host" data-composition-src="compositions/scene-00.html" data-composition-id="scene-host-00" data-start="0" data-duration="68.172" data-track-index="0" data-variable-values='{"sceneIndex":0,"sceneDuration":68.172,"cuesJson":"[{\"id\":\"s00-c00\",\"scene\":0,\"narration\":\"问题 Q-001 是：“2026 年华东区员工去深圳出差，酒店每晚最多报销多少？”\",\"subtitle\":[\"问题 Q-001 是：“2026 年华东区员工去\",\"深圳出差，酒店每晚最多报销多少？”\"],\"visual\":{\"focus\":\"question\",\"action\":\"lock-question\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":0,\"end\":8.424,\"duration\":8.424,\"localStart\":0,\"localEnd\":8.424},{\"id\":\"s00-c01\",\"scene\":0,\"narration\":\"模型很快回答：600 元，而且语气非常确定。但打开知识库，就能看到新版文件 DOC-2026-TRAVEL §3.2。\",\"subtitle\":[\"模型很快回答：600 元，而且语气非常确定。但打开知\",\"识库，就能看到新版文件 DOC-2026-TRAVEL §3.2。\"],\"visual\":{\"focus\":\"answer\",\"action\":\"reveal-old-answer-and-open-current-policy\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":8.604,\"end\":20.124,\"duration\":11.52,\"localStart\":8.604,\"localEnd\":20.124},{\"id\":\"s00-c02\",\"scene\":0,\"narration\":\"它写得很清楚：住宿上限是 800 元，生效日期为 2026-01-01。\",\"subtitle\":[\"它写得很清楚：住宿上限是 800 元，生效日期为 2026-01-01。\"],\"visual\":{\"focus\":\"policy-conflict\",\"action\":\"contrast-current-and-old-policy\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":20.304,\"end\":27.816,\"duration\":7.512,\"localStart\":20.304,\"localEnd\":27.816},{\"id\":\"s00-c03\",\"scene\":0,\"narration\":\"600 元来自 DOC-2024-TRAVEL §3.2，那是一份旧版文件。\",\"subtitle\":[\"600 元来自 DOC-2024-TRAVE\",\"L §3.2，那是一份旧版文件。\"],\"visual\":{\"focus\":\"old-policy\",\"action\":\"connect-old-source\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":27.996,\"end\":34.212,\"duration\":6.216,\"localStart\":27.996,\"localEnd\":34.212},{\"id\":\"s00-c04\",\"scene\":0,\"narration\":\"先说明，问题、文件编号和金额，都是虚构公司的内部规则，只用于演示系统链路。它们不是法律，也不代表任何真实公司的政策。\",\"subtitle\":[\"先说明，问题、文件编号和金额，都是虚构公司的内部规则，只用\",\"于演示系统链路。它们不是法律，也不代表任何真实公司的政策。\"],\"visual\":{\"focus\":\"case-label\",\"action\":\"mark-fictional-case-and-deny-real-authority\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":34.392,\"end\":47.856,\"duration\":13.464,\"localStart\":34.392,\"localEnd\":47.856},{\"id\":\"s00-c05\",\"scene\":0,\"narration\":\"模型为什么会抓住旧答案？因为它能生成一句听起来合理的话，却不一定拥有此刻最新、适用的证据。\",\"subtitle\":[\"模型为什么会抓住旧答案？因为它能生成一句听起\",\"来合理的话，却不一定拥有此刻最新、适用的证据。\"],\"visual\":{\"focus\":\"evidence-gap\",\"action\":\"expose-missing-current-evidence\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":48.036,\"end\":58.404,\"duration\":10.368,\"localStart\":48.036,\"localEnd\":58.404},{\"id\":\"s00-c06\",\"scene\":0,\"narration\":\"要修复的，不只是“说得像不像”，而是回答之前能不能找到正确依据，并把依据一路带到答案。\",\"subtitle\":[\"要修复的，不只是“说得像不像”，而是回答之\",\"前能不能找到正确依据，并把依据一路带到答案。\"],\"visual\":{\"focus\":\"evidence-route\",\"action\":\"define-repair-goal\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":58.584,\"end\":67.752,\"duration\":9.168,\"localStart\":58.584,\"localEnd\":67.752}]"}'></div>
+      <div id="scene-host-01" class="clip scene-host" data-composition-src="compositions/scene-01.html" data-composition-id="scene-host-01" data-start="68.172" data-duration="78.48" data-track-index="0" data-variable-values='{"sceneIndex":1,"sceneDuration":78.48,"cuesJson":"[{\"id\":\"s01-c00\",\"scene\":1,\"narration\":\"可以把模型回答时可用的信息分成三层。第一层，是模型参数里学到的模式和知识。\",\"subtitle\":[\"可以把模型回答时可用的信息分成三层。\",\"第一层，是模型参数里学到的模式和知识。\"],\"visual\":{\"focus\":\"memory-map\",\"action\":\"reveal-three-memory-layers\",\"evidence\":\"Q-001\"},\"start\":68.172,\"end\":77.508,\"duration\":9.336,\"localStart\":0,\"localEnd\":9.336},{\"id\":\"s01-c01\",\"scene\":1,\"narration\":\"它们来自训练过程，但不会因为 Q-001 到来，就自动知道一份新制度已经生效。\",\"subtitle\":[\"它们来自训练过程，但不会因为 Q-001\",\" 到来，就自动知道一份新制度已经生效。\"],\"visual\":{\"focus\":\"parameter-memory\",\"action\":\"seal-parameter-memory\",\"evidence\":\"Q-001\"},\"start\":77.688,\"end\":86.4,\"duration\":8.712,\"localStart\":9.516,\"localEnd\":18.228},{\"id\":\"s01-c02\",\"scene\":1,\"narration\":\"第二层，是当前上下文，也就是这一次请求里模型能看到的指令、问题和材料。\",\"subtitle\":[\"第二层，是当前上下文，也就是这一次请求里模型能看到的指令、问题和材料。\"],\"visual\":{\"focus\":\"context-window\",\"action\":\"route-question-to-context\",\"evidence\":\"Q-001\"},\"start\":86.58,\"end\":94.788,\"duration\":8.208,\"localStart\":18.408,\"localEnd\":26.616},{\"id\":\"s01-c03\",\"scene\":1,\"narration\":\"第三层，是模型外部、可以更新和检索的知识。RAG 做的关键动作，是先从第三层找到证据，再把证据加入第二层，让模型依据当前输入生成。\",\"subtitle\":[\"第三层，是模型外部、可以更新和检索的知识。RAG 做的关键动作，是先\",\"从第三层找到证据，再把证据加入第二层，让模型依据当前输入生成。\"],\"visual\":{\"focus\":\"external-index\",\"action\":\"open-external-index\",\"evidence\":\"Q-001\"},\"start\":94.968,\"end\":109.224,\"duration\":14.256,\"localStart\":26.796,\"localEnd\":41.052},{\"id\":\"s01-c04\",\"scene\":1,\"narration\":\"所以，一次常见的 RAG 查询不是重新训练，也不是把新知识永久写进参数。\",\"subtitle\":[\"所以，一次常见的 RAG 查询不是重新训练，也不是把新知识永久写进参数。\"],\"visual\":{\"focus\":\"evidence-chip\",\"action\":\"move-evidence-into-context\",\"evidence\":\"Q-001\"},\"start\":109.404,\"end\":117.084,\"duration\":7.68,\"localStart\":41.232,\"localEnd\":48.912},{\"id\":\"s01-c05\",\"scene\":1,\"narration\":\"它改变的是这次生成能够看到的上下文。\",\"subtitle\":[\"它改变的是这次生成能够看到的上下文。\"],\"visual\":{\"focus\":\"parameter-boundary\",\"action\":\"stamp-not-retraining\",\"evidence\":\"Q-001\"},\"start\":117.264,\"end\":121.968,\"duration\":4.704,\"localStart\":49.092,\"localEnd\":53.796},{\"id\":\"s01-c06\",\"scene\":1,\"narration\":\"2020 年 Lewis 等人的原始 RAG，把生成模型的参数化记忆与可检索的非参数化记忆结合起来，并研究了一套具体架构。\",\"subtitle\":[\"2020 年 Lewis 等人的原始 RAG，把生成模型的参数化记忆与\",\"可检索的非参数化记忆结合起来，并研究了一套具体架构。\"],\"visual\":{\"focus\":\"memory-map\",\"action\":\"contrast-original-rag\",\"evidence\":\"Q-001\"},\"start\":122.148,\"end\":133.236,\"duration\":11.088,\"localStart\":53.976,\"localEnd\":65.064},{\"id\":\"s01-c07\",\"scene\":1,\"narration\":\"今天工程里说的 RAG 更宽泛：只要系统先检索外部材料，再用材料增强生成，就常被归入 RAG；它不一定复现原论文的联合训练方式。\",\"subtitle\":[\"今天工程里说的 RAG 更宽泛：只要系统先检索外部材料，再用材料\",\"增强生成，就常被归入 RAG；它不一定复现原论文的联合训练方式。\"],\"visual\":{\"focus\":\"memory-map\",\"action\":\"broaden-modern-rag\",\"evidence\":\"Q-001\"},\"start\":133.416,\"end\":146.232,\"duration\":12.816,\"localStart\":65.244,\"localEnd\":78.06}]"}'></div>
+      <div id="scene-host-02" class="clip scene-host" data-composition-src="compositions/scene-02.html" data-composition-id="scene-host-02" data-start="146.652" data-duration="93.072" data-track-index="0" data-variable-values='{"sceneIndex":2,"sceneDuration":93.072,"cuesJson":"[{\"id\":\"s02-c00\",\"scene\":2,\"narration\":\"外部文件不能只扔进一个文件夹，然后期待系统自动找到正确条款。它要先经过一条离线处理链。第一步是解析。\",\"subtitle\":[\"外部文件不能只扔进一个文件夹，然后期待系统自动找\",\"到正确条款。它要先经过一条离线处理链。第一步是解析。\"],\"visual\":{\"focus\":\"ingestion-rail\",\"action\":\"start-ingestion-rail\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":146.652,\"end\":159.132,\"duration\":12.48,\"localStart\":0,\"localEnd\":12.48},{\"id\":\"s02-c01\",\"scene\":2,\"narration\":\"系统从 PDF、网页或文档中提取标题、正文、表格和层级关系。解析错了，后面的索引再快，也只是在错误文本上工作。\",\"subtitle\":[\"系统从 PDF、网页或文档中提取标题、正文、表格和层级关\",\"系。解析错了，后面的索引再快，也只是在错误文本上工作。\"],\"visual\":{\"focus\":\"parser\",\"action\":\"parse-document-and-flag-dependency\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":159.312,\"end\":172.584,\"duration\":13.272,\"localStart\":12.66,\"localEnd\":25.932},{\"id\":\"s02-c02\",\"scene\":2,\"narration\":\"第二步是切块，也就是把长文档拆成适合检索的片段。块太大，会混入许多无关内容；块太小，又可能把适用条件和金额拆开。\",\"subtitle\":[\"第二步是切块，也就是把长文档拆成适合检索的片段。块太大，\",\"会混入许多无关内容；块太小，又可能把适用条件和金额拆开。\"],\"visual\":{\"focus\":\"chunking\",\"action\":\"split-document-into-chunks\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":172.764,\"end\":185.892,\"duration\":13.128,\"localStart\":26.112,\"localEnd\":39.24},{\"id\":\"s02-c03\",\"scene\":2,\"narration\":\"这里需要让“华东区”“深圳出差”“每晚 800 元”和“2026-01-01 生效”保留在可理解的范围里。\",\"subtitle\":[\"这里需要让“华东区”“深圳出差”“每晚 800 元\",\"”和“2026-01-01 生效”保留在可理解的范围里。\"],\"visual\":{\"focus\":\"chunking\",\"action\":\"compare-chunk-boundaries\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":186.072,\"end\":194.496,\"duration\":8.424,\"localStart\":39.42,\"localEnd\":47.844},{\"id\":\"s02-c04\",\"scene\":2,\"narration\":\"第三步叫 Embedding，中文常说嵌入向量。Embedding 模型把每个文本块映射成一串数字，让语义相关的文本可以被检索算法比较。\",\"subtitle\":[\"第三步叫 Embedding，中文常说嵌入向量。Embedding 模型\",\"把每个文本块映射成一串数字，让语义相关的文本可以被检索算法比较。\"],\"visual\":{\"focus\":\"embedding\",\"action\":\"encode-embedding-vector\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":194.676,\"end\":207.684,\"duration\":13.008,\"localStart\":48.024,\"localEnd\":61.032},{\"id\":\"s02-c05\",\"scene\":2,\"narration\":\"随后，向量与原文标识一起写入向量索引。还要保存 Metadata，也就是元数据，例如来源文件、条款号、地区、版本和生效日期。\",\"subtitle\":[\"随后，向量与原文标识一起写入向量索引。还要保存 Metadata，\",\"也就是元数据，例如来源文件、条款号、地区、版本和生效日期。\"],\"visual\":{\"focus\":\"metadata\",\"action\":\"write-vector-and-introduce-metadata\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":207.864,\"end\":221.544,\"duration\":13.68,\"localStart\":61.212,\"localEnd\":74.892},{\"id\":\"s02-c06\",\"scene\":2,\"narration\":\"这样，DOC-2026-TRAVEL §3.2 不只是一个向量，它仍然带着可核对的身份。\",\"subtitle\":[\"这样，DOC-2026-TRAVEL §3.2 不只是\",\"一个向量，它仍然带着可核对的身份。\"],\"visual\":{\"focus\":\"metadata\",\"action\":\"attach-metadata-and-preserve-identity\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":221.724,\"end\":229.26,\"duration\":7.536,\"localStart\":75.072,\"localEnd\":82.608},{\"id\":\"s02-c07\",\"scene\":2,\"narration\":\"解析、切块、Embedding、向量索引和元数据，组成了常见的索引链；具体产品和实现并不只有一种。\",\"subtitle\":[\"解析、切块、Embedding、向量索引和元数据，组成\",\"了常见的索引链；具体产品和实现并不只有一种。\"],\"visual\":{\"focus\":\"vector-index\",\"action\":\"preserve-identity-and-summarize-index\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":229.44,\"end\":239.304,\"duration\":9.864,\"localStart\":82.788,\"localEnd\":92.652}]"}'></div>
+      <div id="scene-host-03" class="clip scene-host" data-composition-src="compositions/scene-03.html" data-composition-id="scene-host-03" data-start="239.724" data-duration="74.508" data-track-index="0" data-variable-values='{"sceneIndex":3,"sceneDuration":74.508,"cuesJson":"[{\"id\":\"s03-c00\",\"scene\":3,\"narration\":\"现在，把 Q-001 和文档片段都想象成语义空间里的点。这个二维画面只是教学投影，不是真实 Embedding 的维度，也不是基准测试结果。\",\"subtitle\":[\"现在，把 Q-001 和文档片段都想象成语义空间里的点。这个二维画面\",\"只是教学投影，不是真实 Embedding 的维度，也不是基准测试结果。\"],\"visual\":{\"focus\":\"semantic-space\",\"action\":\"project-query-and-label-teaching-space\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":239.724,\"end\":253.908,\"duration\":14.184,\"localStart\":0,\"localEnd\":14.184},{\"id\":\"s03-c01\",\"scene\":3,\"narration\":\"问题里出现了华东区、深圳、酒店和报销上限。新版与旧版条款都在谈相同主题，所以它们都可能离问题很近；餐费制度会更远一些。\",\"subtitle\":[\"问题里出现了华东区、深圳、酒店和报销上限。新版与旧版条款都\",\"在谈相同主题，所以它们都可能离问题很近；餐费制度会更远一些。\"],\"visual\":{\"focus\":\"semantic-space\",\"action\":\"place-policy-candidates\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":254.088,\"end\":268.296,\"duration\":14.208,\"localStart\":14.364,\"localEnd\":28.572},{\"id\":\"s03-c02\",\"scene\":3,\"narration\":\"距离或相似度，可以帮助系统把相关候选排到前面。但这里没有一条自动出现的“真相轴”。\",\"subtitle\":[\"距离或相似度，可以帮助系统把相关候选排到\",\"前面。但这里没有一条自动出现的“真相轴”。\"],\"visual\":{\"focus\":\"ranking\",\"action\":\"rank-candidates-without-truth-axis\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":268.476,\"end\":277.956,\"duration\":9.48,\"localStart\":28.752,\"localEnd\":38.232},{\"id\":\"s03-c03\",\"scene\":3,\"narration\":\"旧版 600 元在语义上非常相关，却已经过期。\",\"subtitle\":[\"旧版 600 元在语义上非常相关，却已经过期。\"],\"visual\":{\"focus\":\"stale-candidate\",\"action\":\"show-stale-but-relevant-policy\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":278.136,\"end\":283.272,\"duration\":5.136,\"localStart\":38.412,\"localEnd\":43.548},{\"id\":\"s03-c04\",\"scene\":3,\"narration\":\"相似度回答的是“这段话和问题是否相关”，不负责证明“这段话在当前条件下是否有效”。\",\"subtitle\":[\"相似度回答的是“这段话和问题是否相关”，\",\"不负责证明“这段话在当前条件下是否有效”。\"],\"visual\":{\"focus\":\"truth-boundary\",\"action\":\"stamp-relevance-not-truth\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":283.452,\"end\":292.116,\"duration\":8.664,\"localStart\":43.728,\"localEnd\":52.392},{\"id\":\"s03-c05\",\"scene\":3,\"narration\":\"因此，最相似不能直接等于最终证据。来源是否可信，版本是否最新，地区是否匹配，日期是否生效，都要在检索流程或后续校验中处理。\",\"subtitle\":[\"因此，最相似不能直接等于最终证据。来源是否可信，版本是否最新，\",\"地区是否匹配，日期是否生效，都要在检索流程或后续校验中处理。\"],\"visual\":{\"focus\":\"validity-checks\",\"action\":\"list-validity-checks\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":292.296,\"end\":306.792,\"duration\":14.496,\"localStart\":52.572,\"localEnd\":67.068},{\"id\":\"s03-c06\",\"scene\":3,\"narration\":\"向量索引擅长缩小搜索范围，却不会替我们完成事实判断。\",\"subtitle\":[\"向量索引擅长缩小搜索范围，却不会替我们完成事实判断。\"],\"visual\":{\"focus\":\"truth-boundary\",\"action\":\"close-fact-judgment-boundary\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":306.972,\"end\":313.812,\"duration\":6.84,\"localStart\":67.248,\"localEnd\":74.088}]"}'></div>
+      <div id="scene-host-04" class="clip scene-host" data-composition-src="compositions/scene-04.html" data-composition-id="scene-host-04" data-start="314.232" data-duration="76.524" data-track-index="0" data-variable-values='{"sceneIndex":4,"sceneDuration":76.524,"cuesJson":"[{\"id\":\"s04-c00\",\"scene\":4,\"narration\":\"用户真正提问时，在线链路开始运行。系统先用与索引兼容的 Embedding 模型编码 Q-001，得到查询向量，再到索引里寻找相近片段。\",\"subtitle\":[\"用户真正提问时，在线链路开始运行。系统先用与索引兼容的 Embe\",\"dding 模型编码 Q-001，得到查询向量，再到索引里寻找相近片段。\"],\"visual\":{\"focus\":\"online-rail\",\"action\":\"start-online-query\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":314.232,\"end\":328.752,\"duration\":14.52,\"localStart\":0,\"localEnd\":14.52},{\"id\":\"s04-c01\",\"scene\":4,\"narration\":\"DPR，也就是稠密段落检索的代表工作，展示了用问题编码器和段落编码器进行稠密检索的思路。\",\"subtitle\":[\"DPR，也就是稠密段落检索的代表工作，展示了用\",\"问题编码器和段落编码器进行稠密检索的思路。\"],\"visual\":{\"focus\":\"dense-retrieval\",\"action\":\"introduce-dpr-dual-encoder\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":328.932,\"end\":338.964,\"duration\":10.032,\"localStart\":14.7,\"localEnd\":24.732},{\"id\":\"s04-c02\",\"scene\":4,\"narration\":\"检索器通常返回 Top-K，读作“排名靠前的 K 个候选”。K 是数量，不是正确性印章。\",\"subtitle\":[\"检索器通常返回 Top-K，读作“排名靠前\",\"的 K 个候选”。K 是数量，不是正确性印章。\"],\"visual\":{\"focus\":\"candidate-stack\",\"action\":\"reveal-top-k-stack\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":339.144,\"end\":348.12,\"duration\":8.976,\"localStart\":24.912,\"localEnd\":33.888},{\"id\":\"s04-c03\",\"scene\":4,\"narration\":\"候选里可能同时出现新版条款、旧版条款，以及主题相近但地区不适用的制度。这时可以使用元数据过滤。\",\"subtitle\":[\"候选里可能同时出现新版条款、旧版条款，以及主题\",\"相近但地区不适用的制度。这时可以使用元数据过滤。\"],\"visual\":{\"focus\":\"candidate-stack\",\"action\":\"populate-candidates-and-open-filter\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":348.3,\"end\":359.292,\"duration\":10.992,\"localStart\":34.068,\"localEnd\":45.06},{\"id\":\"s04-c04\",\"scene\":4,\"narration\":\"问题限定华东区和 2026 年，系统就检查地区与生效日期，把不适用地区和过期版本排除。\",\"subtitle\":[\"问题限定华东区和 2026 年，系统就检查地区\",\"与生效日期，把不适用地区和过期版本排除。\"],\"visual\":{\"focus\":\"metadata-filter\",\"action\":\"filter-region-date\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":359.472,\"end\":368.712,\"duration\":9.24,\"localStart\":45.24,\"localEnd\":54.48},{\"id\":\"s04-c05\",\"scene\":4,\"narration\":\"过滤是常见工程手段，却不是所有 RAG 的固定组件。经过检索和条件检查，DOC-2026-TRAVEL §3.2 被选为有效证据。\",\"subtitle\":[\"过滤是常见工程手段，却不是所有 RAG 的固定组件。经过检\",\"索和条件检查，DOC-2026-TRAVEL §3.2 被选为有效证据。\"],\"visual\":{\"focus\":\"active-candidate\",\"action\":\"bound-filter-and-select-current-policy\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":368.892,\"end\":381.156,\"duration\":12.264,\"localStart\":54.66,\"localEnd\":66.924},{\"id\":\"s04-c06\",\"scene\":4,\"narration\":\"重要的是保留候选、淘汰原因与最终选择，排错时才知道 800 元是怎样被找出来的。\",\"subtitle\":[\"重要的是保留候选、淘汰原因与最终选择\",\"，排错时才知道 800 元是怎样被找出来的。\"],\"visual\":{\"focus\":\"retrieval-trace\",\"action\":\"preserve-retrieval-trace\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":381.336,\"end\":390.336,\"duration\":9,\"localStart\":67.104,\"localEnd\":76.104}]"}'></div>
+      <div id="scene-host-05" class="clip scene-host" data-composition-src="compositions/scene-05.html" data-composition-id="scene-host-05" data-start="390.756" data-duration="73.188" data-track-index="0" data-variable-values='{"sceneIndex":5,"sceneDuration":73.188,"cuesJson":"[{\"id\":\"s05-c00\",\"scene\":5,\"narration\":\"检索完成后，系统开始组装 Prompt，也就是交给模型的完整输入。\",\"subtitle\":[\"检索完成后，系统开始组装 Prompt，也就是交给模型的完整输入。\"],\"visual\":{\"focus\":\"prompt-window\",\"action\":\"open-prompt-window\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":390.756,\"end\":397.428,\"duration\":6.672,\"localStart\":0,\"localEnd\":6.672},{\"id\":\"s05-c01\",\"scene\":5,\"narration\":\"里面通常有系统指令、用户问题 Q-001、检索到的条款正文，以及来源和版本信息。\",\"subtitle\":[\"里面通常有系统指令、用户问题 Q-001、检\",\"索到的条款正文，以及来源和版本信息。\"],\"visual\":{\"focus\":\"prompt-zones\",\"action\":\"place-system-question-and-source-zones\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":397.608,\"end\":406.584,\"duration\":8.976,\"localStart\":6.852,\"localEnd\":15.828},{\"id\":\"s05-c02\",\"scene\":5,\"narration\":\"所谓 Augmented，也就是“增强”，就发生在这里：原本只有问题的输入，现在多了外部证据。\",\"subtitle\":[\"所谓 Augmented，也就是“增强”，就发生在这\",\"里：原本只有问题的输入，现在多了外部证据。\"],\"visual\":{\"focus\":\"evidence-zone\",\"action\":\"augment-with-evidence\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":406.764,\"end\":415.068,\"duration\":8.304,\"localStart\":16.008,\"localEnd\":24.312},{\"id\":\"s05-c03\",\"scene\":5,\"narration\":\"模型参数没有被临时改写，证据是以当前上下文的形式进入生成过程。上下文窗口有容量边界。\",\"subtitle\":[\"模型参数没有被临时改写，证据是以当前上下文\",\"的形式进入生成过程。上下文窗口有容量边界。\"],\"visual\":{\"focus\":\"parameter-boundary\",\"action\":\"lock-parameters-and-reveal-budget\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":415.248,\"end\":426.168,\"duration\":10.92,\"localStart\":24.492,\"localEnd\":35.412},{\"id\":\"s05-c04\",\"scene\":5,\"narration\":\"指令、历史对话、问题、证据和输出空间，都要共享这份预算。把大量相似文件全部塞进去，会挤占有效证据的位置，也可能让关键条款淹没在噪声中。\",\"subtitle\":[\"指令、历史对话、问题、证据和输出空间，都要共享这份预算。把大量相似文\",\"件全部塞进去，会挤占有效证据的位置，也可能让关键条款淹没在噪声中。\"],\"visual\":{\"focus\":\"context-budget\",\"action\":\"crowd-window-with-noise\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":426.348,\"end\":442.14,\"duration\":15.792,\"localStart\":35.592,\"localEnd\":51.384},{\"id\":\"s05-c05\",\"scene\":5,\"narration\":\"窗口装得下，不代表模型一定能稳定利用每个位置的信息。因此，检索不是越多越好。\",\"subtitle\":[\"窗口装得下，不代表模型一定能稳定利用\",\"每个位置的信息。因此，检索不是越多越好。\"],\"visual\":{\"focus\":\"position-use\",\"action\":\"warn-position-use\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":442.32,\"end\":451.344,\"duration\":9.024,\"localStart\":51.564,\"localEnd\":60.588},{\"id\":\"s05-c06\",\"scene\":5,\"narration\":\"理想的上下文应该足够完整，能保留适用条件与金额；也要足够聚焦，让 DOC-2026-TRAVEL §3.2 的证据身份清晰可见。\",\"subtitle\":[\"理想的上下文应该足够完整，能保留适用条件与金额；也要足够\",\"聚焦，让 DOC-2026-TRAVEL §3.2 的证据身份清晰可见。\"],\"visual\":{\"focus\":\"active-context\",\"action\":\"focus-valid-context\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":451.524,\"end\":463.524,\"duration\":12,\"localStart\":60.768,\"localEnd\":72.768}]"}'></div>
+      <div id="scene-host-06" class="clip scene-host" data-composition-src="compositions/scene-06.html" data-composition-id="scene-host-06" data-start="463.944" data-duration="80.748" data-track-index="0" data-variable-values='{"sceneIndex":6,"sceneDuration":80.748,"cuesJson":"[{\"id\":\"s06-c00\",\"scene\":6,\"narration\":\"有了证据，模型并不是从数据库里原样取出一行答案。它仍然根据 Prompt 逐步生成语言。\",\"subtitle\":[\"有了证据，模型并不是从数据库里原样取出\",\"一行答案。它仍然根据 Prompt 逐步生成语言。\"],\"visual\":{\"focus\":\"generation-lane\",\"action\":\"separate-retrieval-from-generation\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":463.944,\"end\":473.232,\"duration\":9.288,\"localStart\":0,\"localEnd\":9.288},{\"id\":\"s06-c01\",\"scene\":6,\"narration\":\"一个合格回答可以先说明适用范围：“按虚构内部规则，2026 年华东区员工去深圳出差。”\",\"subtitle\":[\"一个合格回答可以先说明适用范围：“按虚构\",\"内部规则，2026 年华东区员工去深圳出差。”\"],\"visual\":{\"focus\":\"answer-scope\",\"action\":\"type-grounded-answer-scope\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":473.412,\"end\":482.892,\"duration\":9.48,\"localStart\":9.468,\"localEnd\":18.948},{\"id\":\"s06-c02\",\"scene\":6,\"narration\":\"再给出结论：“酒店每晚最高 800 元，依据 DOC-2026-TRAVEL §3.2，该版本自 2026-01-01 生效。”\",\"subtitle\":[\"再给出结论：“酒店每晚最高 800 元，依据 DOC-20\",\"26-TRAVEL §3.2，该版本自 2026-01-01 生效。”\"],\"visual\":{\"focus\":\"answer-conclusion\",\"action\":\"type-grounded-answer-conclusion\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":483.072,\"end\":493.656,\"duration\":10.584,\"localStart\":19.128,\"localEnd\":29.712},{\"id\":\"s06-c03\",\"scene\":6,\"narration\":\"这里至少要检查两件事。第一，答案里的 800 元，是否真的由检索片段支持。\",\"subtitle\":[\"这里至少要检查两件事。第一，答案里\",\"的 800 元，是否真的由检索片段支持。\"],\"visual\":{\"focus\":\"amount\",\"action\":\"trace-amount-to-evidence\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":493.836,\"end\":502.476,\"duration\":8.64,\"localStart\":29.892,\"localEnd\":38.532},{\"id\":\"s06-c04\",\"scene\":6,\"narration\":\"第二，引用能否准确回到同一条款，而不是只挂上一个看似正规的文件名。\",\"subtitle\":[\"第二，引用能否准确回到同一条款，而不是只挂上一个看似正规的文件名。\"],\"visual\":{\"focus\":\"citation\",\"action\":\"trace-citation-anchor\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":502.656,\"end\":510.696,\"duration\":8.04,\"localStart\":38.712,\"localEnd\":46.752},{\"id\":\"s06-c05\",\"scene\":6,\"narration\":\"引用存在，不等于内容自动忠实。模型可能忽略证据，误读限定条件，甚至在正确引用旁边增加来源没有说过的话。\",\"subtitle\":[\"引用存在，不等于内容自动忠实。模型可能忽略证据，误读\",\"限定条件，甚至在正确引用旁边增加来源没有说过的话。\"],\"visual\":{\"focus\":\"faithfulness-fork\",\"action\":\"fork-faithful-and-unfaithful\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":510.876,\"end\":522.852,\"duration\":11.976,\"localStart\":46.932,\"localEnd\":58.908},{\"id\":\"s06-c06\",\"scene\":6,\"narration\":\"检索正确，只说明材料送到了；生成忠实，才说明回答没有偏离材料。\",\"subtitle\":[\"检索正确，只说明材料送到了；生成忠实，才说明回答没有偏离材料。\"],\"visual\":{\"focus\":\"unsupported-claim\",\"action\":\"show-unsupported-addition\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":523.032,\"end\":530.856,\"duration\":7.824,\"localStart\":59.088,\"localEnd\":66.912},{\"id\":\"s06-c07\",\"scene\":6,\"narration\":\"所以 RAG 可以引入可更新、可追溯的外部证据，为核查创造条件，但它不能保证消除幻觉。\",\"subtitle\":[\"所以 RAG 可以引入可更新、可追溯的外部证据\",\"，为核查创造条件，但它不能保证消除幻觉。\"],\"visual\":{\"focus\":\"retrieval-generation\",\"action\":\"compare-delivery-and-fidelity\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":531.036,\"end\":540.252,\"duration\":9.216,\"localStart\":67.092,\"localEnd\":76.308},{\"id\":\"s06-c08\",\"scene\":6,\"narration\":\"检索与生成，必须分别观察。\",\"subtitle\":[\"检索与生成，必须分别观察。\"],\"visual\":{\"focus\":\"boundary-stamp\",\"action\":\"stamp-no-hallucination-guarantee\",\"evidence\":\"DOC-2026-TRAVEL §3.2\"},\"start\":540.432,\"end\":544.272,\"duration\":3.84,\"localStart\":76.488,\"localEnd\":80.328}]"}'></div>
+      <div id="scene-host-07" class="clip scene-host" data-composition-src="compositions/scene-07.html" data-composition-id="scene-host-07" data-start="544.692" data-duration="79.452" data-track-index="0" data-variable-values='{"sceneIndex":7,"sceneDuration":79.452,"cuesJson":"[{\"id\":\"s07-c00\",\"scene\":7,\"narration\":\"把这次请求记为 TRACE-RAG-001，就能沿五个检查点回放整条链路。第一站是 Query。\",\"subtitle\":[\"把这次请求记为 TRACE-RAG-001，就能沿五\",\"个检查点回放整条链路。第一站是 Query。\"],\"visual\":{\"focus\":\"trace-id\",\"action\":\"type-trace-id-and-introduce-query\",\"evidence\":\"TRACE-RAG-001\"},\"start\":544.692,\"end\":553.764,\"duration\":9.072,\"localStart\":0,\"localEnd\":9.072},{\"id\":\"s07-c01\",\"scene\":7,\"narration\":\"输入是 Q-001，产物是规范化后的问题和查询表示。第二站是 Retrieve。\",\"subtitle\":[\"输入是 Q-001，产物是规范化后的问\",\"题和查询表示。第二站是 Retrieve。\"],\"visual\":{\"focus\":\"query-node\",\"action\":\"activate-query-checkpoint\",\"evidence\":\"TRACE-RAG-001\"},\"start\":553.944,\"end\":562.368,\"duration\":8.424,\"localStart\":9.252,\"localEnd\":17.676},{\"id\":\"s07-c02\",\"scene\":7,\"narration\":\"系统从索引取回候选，检查地区、日期与版本，选中 DOC-2026-TRAVEL §3.2。\",\"subtitle\":[\"系统从索引取回候选，检查地区、日期\",\"与版本，选中 DOC-2026-TRAVEL §3.2。\"],\"visual\":{\"focus\":\"retrieve-node\",\"action\":\"activate-retrieve-checkpoint\",\"evidence\":\"TRACE-RAG-001\"},\"start\":562.548,\"end\":571.212,\"duration\":8.664,\"localStart\":17.856,\"localEnd\":26.52},{\"id\":\"s07-c03\",\"scene\":7,\"narration\":\"第三站是 Context。系统把指令、问题、证据和来源装进 Prompt，同时记录实际交给模型的内容。\",\"subtitle\":[\"第三站是 Context。系统把指令、问题、证据和来\",\"源装进 Prompt，同时记录实际交给模型的内容。\"],\"visual\":{\"focus\":\"context-node\",\"action\":\"activate-context-checkpoint\",\"evidence\":\"TRACE-RAG-001\"},\"start\":571.392,\"end\":581.592,\"duration\":10.2,\"localStart\":26.7,\"localEnd\":36.9},{\"id\":\"s07-c04\",\"scene\":7,\"narration\":\"第四站是 Generate。模型基于这份输入生成“每晚最高 800 元”，这里要检查答案是否忠于上下文。\",\"subtitle\":[\"第四站是 Generate。模型基于这份输入生成“每\",\"晚最高 800 元”，这里要检查答案是否忠于上下文。\"],\"visual\":{\"focus\":\"generate-node\",\"action\":\"activate-generate-checkpoint\",\"evidence\":\"TRACE-RAG-001\"},\"start\":581.772,\"end\":591.684,\"duration\":9.912,\"localStart\":37.08,\"localEnd\":46.992},{\"id\":\"s07-c05\",\"scene\":7,\"narration\":\"第五站是 Cite。金额和适用条件回连到 DOC-2026-TRAVEL §3.2，用户能够打开来源复核。\",\"subtitle\":[\"第五站是 Cite。金额和适用条件回连到 DOC-2\",\"026-TRAVEL §3.2，用户能够打开来源复核。\"],\"visual\":{\"focus\":\"cite-node\",\"action\":\"activate-cite-checkpoint\",\"evidence\":\"TRACE-RAG-001\"},\"start\":591.864,\"end\":601.008,\"duration\":9.144,\"localStart\":47.172,\"localEnd\":56.316},{\"id\":\"s07-c06\",\"scene\":7,\"narration\":\"这条链可以简写为：Query 到 Retrieve，到 Context，到 Generate，再到 Cite。\",\"subtitle\":[\"这条链可以简写为：Query 到 Retrieve\",\"，到 Context，到 Generate，再到 Cite。\"],\"visual\":{\"focus\":\"trace-map\",\"action\":\"replay-full-chain\",\"evidence\":\"TRACE-RAG-001\"},\"start\":601.188,\"end\":608.364,\"duration\":7.176,\"localStart\":56.496,\"localEnd\":63.672},{\"id\":\"s07-c07\",\"scene\":7,\"narration\":\"每一站都有输入、输出和可观察产物。\",\"subtitle\":[\"每一站都有输入、输出和可观察产物。\"],\"visual\":{\"focus\":\"trace-artifacts\",\"action\":\"hold-observable-artifacts\",\"evidence\":\"TRACE-RAG-001\"},\"start\":608.544,\"end\":613.368,\"duration\":4.824,\"localStart\":63.852,\"localEnd\":68.676},{\"id\":\"s07-c08\",\"scene\":7,\"narration\":\"出了错，不必笼统地说“模型不行”，而是沿 TRACE-RAG-001 找出证据在哪一站丢失、过期或被改写。\",\"subtitle\":[\"出了错，不必笼统地说“模型不行”，而是沿 TRACE\",\"-RAG-001 找出证据在哪一站丢失、过期或被改写。\"],\"visual\":{\"focus\":\"trace-artifacts\",\"action\":\"expose-debug-artifacts\",\"evidence\":\"TRACE-RAG-001\"},\"start\":613.548,\"end\":623.724,\"duration\":10.176,\"localStart\":68.856,\"localEnd\":79.032}]"}'></div>
+      <div id="scene-host-08" class="clip scene-host" data-composition-src="compositions/scene-08.html" data-composition-id="scene-host-08" data-start="624.144" data-duration="107.76" data-track-index="0" data-variable-values='{"sceneIndex":8,"sceneDuration":107.76,"cuesJson":"[{\"id\":\"s08-c00\",\"scene\":8,\"narration\":\"第一种故障，是语料缺失。假如 DOC-2026-TRAVEL 根本没有进入知识库，检索器不可能凭空召回新版条款。\",\"subtitle\":[\"第一种故障，是语料缺失。假如 DOC-2026-TRAVEL 根\",\"本没有进入知识库，检索器不可能凭空召回新版条款。\"],\"visual\":{\"focus\":\"corpus-gate\",\"action\":\"inject-missing-corpus\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":624.144,\"end\":635.496,\"duration\":11.352,\"localStart\":0,\"localEnd\":11.352},{\"id\":\"s08-c01\",\"scene\":8,\"narration\":\"后面生成得再流畅，也缺少 800 元的依据。此时该修的是语料覆盖和入库流程。\",\"subtitle\":[\"后面生成得再流畅，也缺少 800 元的依\",\"据。此时该修的是语料覆盖和入库流程。\"],\"visual\":{\"focus\":\"corpus-gate\",\"action\":\"propagate-missing-evidence-and-map-remedy\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":635.676,\"end\":644.652,\"duration\":8.976,\"localStart\":11.532,\"localEnd\":20.508},{\"id\":\"s08-c02\",\"scene\":8,\"narration\":\"第二种故障，是切块断义。\",\"subtitle\":[\"第二种故障，是切块断义。\"],\"visual\":{\"focus\":\"chunk-specimen\",\"action\":\"introduce-broken-chunk\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":644.832,\"end\":648.192,\"duration\":3.36,\"localStart\":20.688,\"localEnd\":24.048},{\"id\":\"s08-c03\",\"scene\":8,\"narration\":\"假如一个块只保留“每晚 800 元”，另一个块才写“仅适用于华东区，2026-01-01 生效”，单独召回金额就会丢掉条件。\",\"subtitle\":[\"假如一个块只保留“每晚 800 元”，另一个块才写“仅适用\",\"于华东区，2026-01-01 生效”，单独召回金额就会丢掉条件。\"],\"visual\":{\"focus\":\"chunk-specimen\",\"action\":\"describe-broken-chunk-loss\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":648.372,\"end\":660.54,\"duration\":12.168,\"localStart\":24.228,\"localEnd\":36.396},{\"id\":\"s08-c04\",\"scene\":8,\"narration\":\"此时检索到了文字，却没有拿到完整证据。第三种故障，是旧版召回。\",\"subtitle\":[\"此时检索到了文字，却没有拿到完整证据。第三种故障，是旧版召回。\"],\"visual\":{\"focus\":\"chunk-specimen\",\"action\":\"close-broken-chunk-and-open-stale-failure\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":660.72,\"end\":668.904,\"duration\":8.184,\"localStart\":36.576,\"localEnd\":44.76},{\"id\":\"s08-c05\",\"scene\":8,\"narration\":\"DOC-2024-TRAVEL §3.2 与问题高度相关。如果没有版本和日期过滤，它可能进入 Top-K，甚至挤掉新版。\",\"subtitle\":[\"DOC-2024-TRAVEL §3.2 与问题高度相关。如果没有\",\"版本和日期过滤，它可能进入 Top-K，甚至挤掉新版。\"],\"visual\":{\"focus\":\"candidate-stack\",\"action\":\"inject-stale-retrieval\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":669.084,\"end\":679.524,\"duration\":10.44,\"localStart\":44.94,\"localEnd\":55.38},{\"id\":\"s08-c06\",\"scene\":8,\"narration\":\"于是旧的 600 元被送进 Prompt，模型只是忠实地根据错误证据回答。\",\"subtitle\":[\"于是旧的 600 元被送进 Prompt，模\",\"型只是忠实地根据错误证据回答。\"],\"visual\":{\"focus\":\"prompt-route\",\"action\":\"route-old-evidence-to-prompt\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":679.704,\"end\":686.64,\"duration\":6.936,\"localStart\":55.56,\"localEnd\":62.496},{\"id\":\"s08-c07\",\"scene\":8,\"narration\":\"第四种故障，是生成不忠实。检索和上下文都正确，新版证据也已经进入输入。\",\"subtitle\":[\"第四种故障，是生成不忠实。检索和上下文都正确，新版证据也已经进入输入。\"],\"visual\":{\"focus\":\"answer\",\"action\":\"introduce-unfaithful-generation\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":686.82,\"end\":695.7,\"duration\":8.88,\"localStart\":62.676,\"localEnd\":71.556},{\"id\":\"s08-c08\",\"scene\":8,\"narration\":\"DOC-2026-TRAVEL §3.2 明确写着 800 元。但模型仍可能写成 600 元，漏掉华东区限定，或添加条款中不存在的例外。\",\"subtitle\":[\"DOC-2026-TRAVEL §3.2 明确写着 800 元。但模型仍\",\"可能写成 600 元，漏掉华东区限定，或添加条款中不存在的例外。\"],\"visual\":{\"focus\":\"answer\",\"action\":\"inject-unfaithful-generation\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":695.88,\"end\":708.624,\"duration\":12.744,\"localStart\":71.736,\"localEnd\":84.48},{\"id\":\"s08-c09\",\"scene\":8,\"narration\":\"这一层要对照答案与证据，而不是重新调检索参数。\",\"subtitle\":[\"这一层要对照答案与证据，而不是重新调检索参数。\"],\"visual\":{\"focus\":\"answer-evidence\",\"action\":\"compare-answer-with-evidence\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":708.804,\"end\":714.54,\"duration\":5.736,\"localStart\":84.66,\"localEnd\":90.396},{\"id\":\"s08-c10\",\"scene\":8,\"narration\":\"四种错误的表面结果都可能是“答案错了”，根因却分别位于语料、切块、检索和生成。\",\"subtitle\":[\"四种错误的表面结果都可能是“答案错了\",\"”，根因却分别位于语料、切块、检索和生成。\"],\"visual\":{\"focus\":\"failure-map\",\"action\":\"compare-four-failure-layers\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":714.72,\"end\":723.216,\"duration\":8.496,\"localStart\":90.576,\"localEnd\":99.072},{\"id\":\"s08-c11\",\"scene\":8,\"narration\":\"先定位故障层，再决定补文档、改切块、处理版本，还是约束和评估生成。\",\"subtitle\":[\"先定位故障层，再决定补文档、改切块、处理版本，还是约束和评估生成。\"],\"visual\":{\"focus\":\"remedy-map\",\"action\":\"map-remedies-to-layers\",\"evidence\":\"DOC-2024-TRAVEL §3.2\"},\"start\":723.396,\"end\":731.484,\"duration\":8.088,\"localStart\":99.252,\"localEnd\":107.34}]"}'></div>
+      <div id="scene-host-09" class="clip scene-host" data-composition-src="compositions/scene-09.html" data-composition-id="scene-host-09" data-start="731.904" data-duration="111.648" data-track-index="0" data-variable-values='{"sceneIndex":9,"sceneDuration":111.648,"cuesJson":"[{\"id\":\"s09-c00\",\"scene\":9,\"narration\":\"RAG 不是所有问题的默认答案。选择机制之前，先问：需要改变的是外部证据、一次输入的容量，还是模型本身的行为？\",\"subtitle\":[\"RAG 不是所有问题的默认答案。选择机制之前，先问：需要改\",\"变的是外部证据、一次输入的容量，还是模型本身的行为？\"],\"visual\":{\"focus\":\"selection-map\",\"action\":\"reject-universal-default-and-open-selection\",\"evidence\":\"Q-001\"},\"start\":731.904,\"end\":743.832,\"duration\":11.928,\"localStart\":0,\"localEnd\":11.928},{\"id\":\"s09-c01\",\"scene\":9,\"narration\":\"当知识更新频繁、语料规模较大、不同用户有权限边界，而且答案需要出处时，RAG 往往更合适。\",\"subtitle\":[\"当知识更新频繁、语料规模较大、不同用户有权\",\"限边界，而且答案需要出处时，RAG 往往更合适。\"],\"visual\":{\"focus\":\"rag-lane\",\"action\":\"score-rag-fit\",\"evidence\":\"Q-001\"},\"start\":744.012,\"end\":754.044,\"duration\":10.032,\"localStart\":12.108,\"localEnd\":22.14},{\"id\":\"s09-c02\",\"scene\":9,\"narration\":\"文件可以独立更新，检索范围可以控制，证据链也更容易回放。\",\"subtitle\":[\"文件可以独立更新，检索范围可以控制，证据链也更容易回放。\"],\"visual\":{\"focus\":\"rag-lane\",\"action\":\"show-update-and-trace-benefits\",\"evidence\":\"Q-001\"},\"start\":754.224,\"end\":760.896,\"duration\":6.672,\"localStart\":22.32,\"localEnd\":28.992},{\"id\":\"s09-c03\",\"scene\":9,\"narration\":\"Q-001 就属于这一类，因为新版生效日期和引用都很重要。\",\"subtitle\":[\"Q-001 就属于这一类，因为新版生效日期和引用都很重要。\"],\"visual\":{\"focus\":\"rag-lane\",\"action\":\"connect-case-to-rag-fit\",\"evidence\":\"Q-001\"},\"start\":761.076,\"end\":767.748,\"duration\":6.672,\"localStart\":29.172,\"localEnd\":35.844},{\"id\":\"s09-c04\",\"scene\":9,\"narration\":\"如果材料规模可控，任务又需要一次性理解整份长文，长上下文可能更直接。\",\"subtitle\":[\"如果材料规模可控，任务又需要一次性理解整份长文，长上下文可能更直接。\"],\"visual\":{\"focus\":\"long-context-lane\",\"action\":\"define-long-context-fit\",\"evidence\":\"Q-001\"},\"start\":767.928,\"end\":776.424,\"duration\":8.496,\"localStart\":36.024,\"localEnd\":44.52},{\"id\":\"s09-c05\",\"scene\":9,\"narration\":\"但把全部材料放进去，会增加输入成本；模型能装下，也未必稳定用好每个位置。\",\"subtitle\":[\"但把全部材料放进去，会增加输入成本；模型能装下，也未必稳定用好每个位置。\"],\"visual\":{\"focus\":\"long-context-lane\",\"action\":\"compare-long-context-cost-and-use\",\"evidence\":\"Q-001\"},\"start\":776.604,\"end\":785.076,\"duration\":8.472,\"localStart\":44.7,\"localEnd\":53.172},{\"id\":\"s09-c06\",\"scene\":9,\"narration\":\"研究中，在特定模型、任务和资源条件下，长上下文可能取得更好质量，RAG 也可能更经济。\",\"subtitle\":[\"研究中，在特定模型、任务和资源条件下，长上\",\"下文可能取得更好质量，RAG 也可能更经济。\"],\"visual\":{\"focus\":\"tradeoff-scale\",\"action\":\"compare-research-conditions\",\"evidence\":\"Q-001\"},\"start\":785.256,\"end\":794.616,\"duration\":9.36,\"localStart\":53.352,\"localEnd\":62.712},{\"id\":\"s09-c07\",\"scene\":9,\"narration\":\"两者是成本与质量的权衡，没有普遍赢家，也可以按任务组合使用。如果目标是让模型长期遵循一种输出格式、语气或任务行为，微调可能更对路。\",\"subtitle\":[\"两者是成本与质量的权衡，没有普遍赢家，也可以按任务组合使用。如果\",\"目标是让模型长期遵循一种输出格式、语气或任务行为，微调可能更对路。\"],\"visual\":{\"focus\":\"tradeoff-scale\",\"action\":\"balance-rag-long-context-and-open-finetuning\",\"evidence\":\"Q-001\"},\"start\":794.796,\"end\":809.988,\"duration\":15.192,\"localStart\":62.892,\"localEnd\":78.084},{\"id\":\"s09-c08\",\"scene\":9,\"narration\":\"但微调不是会自动更新、能随时引用的知识库；频繁变化的事实仍要考虑维护与验证。\",\"subtitle\":[\"但微调不是会自动更新、能随时引用的知识\",\"库；频繁变化的事实仍要考虑维护与验证。\"],\"visual\":{\"focus\":\"fine-tuning-lane\",\"action\":\"define-finetuning-fit\",\"evidence\":\"Q-001\"},\"start\":810.168,\"end\":819.336,\"duration\":9.168,\"localStart\":78.264,\"localEnd\":87.432},{\"id\":\"s09-c09\",\"scene\":9,\"narration\":\"最终要一起看更新频率、语料规模、输入成本、权限和可追溯性。RAG 负责把证据送到当前问题面前，却仍可能召回旧版。\",\"subtitle\":[\"最终要一起看更新频率、语料规模、输入成本、权限和可追溯\",\"性。RAG 负责把证据送到当前问题面前，却仍可能召回旧版。\"],\"visual\":{\"focus\":\"selection-map\",\"action\":\"resolve-selection-criteria\",\"evidence\":\"Q-001\"},\"start\":819.516,\"end\":832.956,\"duration\":13.44,\"localStart\":87.612,\"localEnd\":101.052},{\"id\":\"s09-c10\",\"scene\":9,\"narration\":\"真正可靠的系统，不是选择了一个流行名词，而是能回答：证据来自哪里，为什么适用，答案是否忠实。\",\"subtitle\":[\"真正可靠的系统，不是选择了一个流行名词，而是\",\"能回答：证据来自哪里，为什么适用，答案是否忠实。\"],\"visual\":{\"focus\":\"selection-map\",\"action\":\"resolve-evidence-reliability\",\"evidence\":\"Q-001\"},\"start\":833.136,\"end\":843.552,\"duration\":10.416,\"localStart\":101.232,\"localEnd\":111.648}]"}'></div>
+      <div id="transition-editorial-01" class="clip transition-overlay editorial-transition" data-start="67.822" data-duration="0.7" data-track-index="2"><div id="editorial-panel-1" class="editorial-panel"></div></div>
+      <div id="transition-editorial-02" class="clip transition-overlay editorial-transition" data-start="146.302" data-duration="0.7" data-track-index="2"><div id="editorial-panel-2" class="editorial-panel"></div></div>
+      <div id="transition-editorial-03" class="clip transition-overlay editorial-transition" data-start="239.374" data-duration="0.7" data-track-index="2"><div id="editorial-panel-3" class="editorial-panel"></div></div>
+      <div id="transition-editorial-04" class="clip transition-overlay editorial-transition" data-start="313.882" data-duration="0.7" data-track-index="2"><div id="editorial-panel-4" class="editorial-panel"></div></div>
+      <div id="transition-editorial-05" class="clip transition-overlay editorial-transition" data-start="390.406" data-duration="0.7" data-track-index="2"><div id="editorial-panel-5" class="editorial-panel"></div></div>
+      <div id="transition-editorial-06" class="clip transition-overlay editorial-transition" data-start="463.594" data-duration="0.7" data-track-index="2"><div id="editorial-panel-6" class="editorial-panel"></div></div>
+      <div id="transition-editorial-07" class="clip transition-overlay editorial-transition" data-start="544.342" data-duration="0.7" data-track-index="2"><div id="editorial-panel-7" class="editorial-panel"></div></div>
+      <div id="transition-shutter-08" class="clip transition-overlay shutter-transition" data-start="623.864" data-duration="0.56" data-track-index="2"><div id="shutter-top" class="shutter-panel shutter-top"></div><div id="shutter-bottom" class="shutter-panel shutter-bottom"></div></div>
+      <div id="transition-editorial-09" class="clip transition-overlay editorial-transition" data-start="731.554" data-duration="0.7" data-track-index="2"><div id="editorial-panel-9" class="editorial-panel"></div></div>
+      <div id="transition-final-hold" class="clip transition-overlay final-hold" data-start="842.952" data-duration="0.6" data-track-index="2"><div id="final-color-hold" class="final-color-panel"></div></div>
+      <audio id="narration-track" class="clip narration" data-start="0" data-duration="843.552" data-track-index="3" src="assets/audio/narration.wav" preload="auto"></audio>
+      <div class="caption-stage" data-layout-allow-occlusion aria-hidden="true">
+        <div id="caption-s00-c00" class="clip caption-cue" data-start="0" data-duration="8.424" data-track-index="4" data-cue-id="s00-c00"><div id="caption-inner-s00-c00" class="caption-inner"><span>问题 Q-001 是：“2026 年华东区员工去</span><span>深圳出差，酒店每晚最多报销多少？”</span></div></div>
+        <div id="caption-s00-c01" class="clip caption-cue" data-start="8.604" data-duration="11.52" data-track-index="4" data-cue-id="s00-c01"><div id="caption-inner-s00-c01" class="caption-inner"><span>模型很快回答：600 元，而且语气非常确定。但打开知</span><span>识库，就能看到新版文件 DOC-2026-TRAVEL §3.2。</span></div></div>
+        <div id="caption-s00-c02" class="clip caption-cue" data-start="20.304" data-duration="7.512" data-track-index="4" data-cue-id="s00-c02"><div id="caption-inner-s00-c02" class="caption-inner"><span>它写得很清楚：住宿上限是 800 元，生效日期为 2026-01-01。</span></div></div>
+        <div id="caption-s00-c03" class="clip caption-cue" data-start="27.996" data-duration="6.216" data-track-index="4" data-cue-id="s00-c03"><div id="caption-inner-s00-c03" class="caption-inner"><span>600 元来自 DOC-2024-TRAVE</span><span>L §3.2，那是一份旧版文件。</span></div></div>
+        <div id="caption-s00-c04" class="clip caption-cue" data-start="34.392" data-duration="13.464" data-track-index="4" data-cue-id="s00-c04"><div id="caption-inner-s00-c04" class="caption-inner"><span>先说明，问题、文件编号和金额，都是虚构公司的内部规则，只用</span><span>于演示系统链路。它们不是法律，也不代表任何真实公司的政策。</span></div></div>
+        <div id="caption-s00-c05" class="clip caption-cue" data-start="48.036" data-duration="10.368" data-track-index="4" data-cue-id="s00-c05"><div id="caption-inner-s00-c05" class="caption-inner"><span>模型为什么会抓住旧答案？因为它能生成一句听起</span><span>来合理的话，却不一定拥有此刻最新、适用的证据。</span></div></div>
+        <div id="caption-s00-c06" class="clip caption-cue" data-start="58.584" data-duration="9.168" data-track-index="4" data-cue-id="s00-c06"><div id="caption-inner-s00-c06" class="caption-inner"><span>要修复的，不只是“说得像不像”，而是回答之</span><span>前能不能找到正确依据，并把依据一路带到答案。</span></div></div>
+        <div id="caption-s01-c00" class="clip caption-cue" data-start="68.172" data-duration="9.336" data-track-index="4" data-cue-id="s01-c00"><div id="caption-inner-s01-c00" class="caption-inner"><span>可以把模型回答时可用的信息分成三层。</span><span>第一层，是模型参数里学到的模式和知识。</span></div></div>
+        <div id="caption-s01-c01" class="clip caption-cue" data-start="77.688" data-duration="8.712" data-track-index="4" data-cue-id="s01-c01"><div id="caption-inner-s01-c01" class="caption-inner"><span>它们来自训练过程，但不会因为 Q-001</span><span> 到来，就自动知道一份新制度已经生效。</span></div></div>
+        <div id="caption-s01-c02" class="clip caption-cue" data-start="86.58" data-duration="8.208" data-track-index="4" data-cue-id="s01-c02"><div id="caption-inner-s01-c02" class="caption-inner"><span>第二层，是当前上下文，也就是这一次请求里模型能看到的指令、问题和材料。</span></div></div>
+        <div id="caption-s01-c03" class="clip caption-cue" data-start="94.968" data-duration="14.256" data-track-index="4" data-cue-id="s01-c03"><div id="caption-inner-s01-c03" class="caption-inner"><span>第三层，是模型外部、可以更新和检索的知识。RAG 做的关键动作，是先</span><span>从第三层找到证据，再把证据加入第二层，让模型依据当前输入生成。</span></div></div>
+        <div id="caption-s01-c04" class="clip caption-cue" data-start="109.404" data-duration="7.68" data-track-index="4" data-cue-id="s01-c04"><div id="caption-inner-s01-c04" class="caption-inner"><span>所以，一次常见的 RAG 查询不是重新训练，也不是把新知识永久写进参数。</span></div></div>
+        <div id="caption-s01-c05" class="clip caption-cue" data-start="117.264" data-duration="4.704" data-track-index="4" data-cue-id="s01-c05"><div id="caption-inner-s01-c05" class="caption-inner"><span>它改变的是这次生成能够看到的上下文。</span></div></div>
+        <div id="caption-s01-c06" class="clip caption-cue" data-start="122.148" data-duration="11.088" data-track-index="4" data-cue-id="s01-c06"><div id="caption-inner-s01-c06" class="caption-inner"><span>2020 年 Lewis 等人的原始 RAG，把生成模型的参数化记忆与</span><span>可检索的非参数化记忆结合起来，并研究了一套具体架构。</span></div></div>
+        <div id="caption-s01-c07" class="clip caption-cue" data-start="133.416" data-duration="12.816" data-track-index="4" data-cue-id="s01-c07"><div id="caption-inner-s01-c07" class="caption-inner"><span>今天工程里说的 RAG 更宽泛：只要系统先检索外部材料，再用材料</span><span>增强生成，就常被归入 RAG；它不一定复现原论文的联合训练方式。</span></div></div>
+        <div id="caption-s02-c00" class="clip caption-cue" data-start="146.652" data-duration="12.48" data-track-index="4" data-cue-id="s02-c00"><div id="caption-inner-s02-c00" class="caption-inner"><span>外部文件不能只扔进一个文件夹，然后期待系统自动找</span><span>到正确条款。它要先经过一条离线处理链。第一步是解析。</span></div></div>
+        <div id="caption-s02-c01" class="clip caption-cue" data-start="159.312" data-duration="13.272" data-track-index="4" data-cue-id="s02-c01"><div id="caption-inner-s02-c01" class="caption-inner"><span>系统从 PDF、网页或文档中提取标题、正文、表格和层级关</span><span>系。解析错了，后面的索引再快，也只是在错误文本上工作。</span></div></div>
+        <div id="caption-s02-c02" class="clip caption-cue" data-start="172.764" data-duration="13.128" data-track-index="4" data-cue-id="s02-c02"><div id="caption-inner-s02-c02" class="caption-inner"><span>第二步是切块，也就是把长文档拆成适合检索的片段。块太大，</span><span>会混入许多无关内容；块太小，又可能把适用条件和金额拆开。</span></div></div>
+        <div id="caption-s02-c03" class="clip caption-cue" data-start="186.072" data-duration="8.424" data-track-index="4" data-cue-id="s02-c03"><div id="caption-inner-s02-c03" class="caption-inner"><span>这里需要让“华东区”“深圳出差”“每晚 800 元</span><span>”和“2026-01-01 生效”保留在可理解的范围里。</span></div></div>
+        <div id="caption-s02-c04" class="clip caption-cue" data-start="194.676" data-duration="13.008" data-track-index="4" data-cue-id="s02-c04"><div id="caption-inner-s02-c04" class="caption-inner"><span>第三步叫 Embedding，中文常说嵌入向量。Embedding 模型</span><span>把每个文本块映射成一串数字，让语义相关的文本可以被检索算法比较。</span></div></div>
+        <div id="caption-s02-c05" class="clip caption-cue" data-start="207.864" data-duration="13.68" data-track-index="4" data-cue-id="s02-c05"><div id="caption-inner-s02-c05" class="caption-inner"><span>随后，向量与原文标识一起写入向量索引。还要保存 Metadata，</span><span>也就是元数据，例如来源文件、条款号、地区、版本和生效日期。</span></div></div>
+        <div id="caption-s02-c06" class="clip caption-cue" data-start="221.724" data-duration="7.536" data-track-index="4" data-cue-id="s02-c06"><div id="caption-inner-s02-c06" class="caption-inner"><span>这样，DOC-2026-TRAVEL §3.2 不只是</span><span>一个向量，它仍然带着可核对的身份。</span></div></div>
+        <div id="caption-s02-c07" class="clip caption-cue" data-start="229.44" data-duration="9.864" data-track-index="4" data-cue-id="s02-c07"><div id="caption-inner-s02-c07" class="caption-inner"><span>解析、切块、Embedding、向量索引和元数据，组成</span><span>了常见的索引链；具体产品和实现并不只有一种。</span></div></div>
+        <div id="caption-s03-c00" class="clip caption-cue" data-start="239.724" data-duration="14.184" data-track-index="4" data-cue-id="s03-c00"><div id="caption-inner-s03-c00" class="caption-inner"><span>现在，把 Q-001 和文档片段都想象成语义空间里的点。这个二维画面</span><span>只是教学投影，不是真实 Embedding 的维度，也不是基准测试结果。</span></div></div>
+        <div id="caption-s03-c01" class="clip caption-cue" data-start="254.088" data-duration="14.208" data-track-index="4" data-cue-id="s03-c01"><div id="caption-inner-s03-c01" class="caption-inner"><span>问题里出现了华东区、深圳、酒店和报销上限。新版与旧版条款都</span><span>在谈相同主题，所以它们都可能离问题很近；餐费制度会更远一些。</span></div></div>
+        <div id="caption-s03-c02" class="clip caption-cue" data-start="268.476" data-duration="9.48" data-track-index="4" data-cue-id="s03-c02"><div id="caption-inner-s03-c02" class="caption-inner"><span>距离或相似度，可以帮助系统把相关候选排到</span><span>前面。但这里没有一条自动出现的“真相轴”。</span></div></div>
+        <div id="caption-s03-c03" class="clip caption-cue" data-start="278.136" data-duration="5.136" data-track-index="4" data-cue-id="s03-c03"><div id="caption-inner-s03-c03" class="caption-inner"><span>旧版 600 元在语义上非常相关，却已经过期。</span></div></div>
+        <div id="caption-s03-c04" class="clip caption-cue" data-start="283.452" data-duration="8.664" data-track-index="4" data-cue-id="s03-c04"><div id="caption-inner-s03-c04" class="caption-inner"><span>相似度回答的是“这段话和问题是否相关”，</span><span>不负责证明“这段话在当前条件下是否有效”。</span></div></div>
+        <div id="caption-s03-c05" class="clip caption-cue" data-start="292.296" data-duration="14.496" data-track-index="4" data-cue-id="s03-c05"><div id="caption-inner-s03-c05" class="caption-inner"><span>因此，最相似不能直接等于最终证据。来源是否可信，版本是否最新，</span><span>地区是否匹配，日期是否生效，都要在检索流程或后续校验中处理。</span></div></div>
+        <div id="caption-s03-c06" class="clip caption-cue" data-start="306.972" data-duration="6.84" data-track-index="4" data-cue-id="s03-c06"><div id="caption-inner-s03-c06" class="caption-inner"><span>向量索引擅长缩小搜索范围，却不会替我们完成事实判断。</span></div></div>
+        <div id="caption-s04-c00" class="clip caption-cue" data-start="314.232" data-duration="14.52" data-track-index="4" data-cue-id="s04-c00"><div id="caption-inner-s04-c00" class="caption-inner"><span>用户真正提问时，在线链路开始运行。系统先用与索引兼容的 Embe</span><span>dding 模型编码 Q-001，得到查询向量，再到索引里寻找相近片段。</span></div></div>
+        <div id="caption-s04-c01" class="clip caption-cue" data-start="328.932" data-duration="10.032" data-track-index="4" data-cue-id="s04-c01"><div id="caption-inner-s04-c01" class="caption-inner"><span>DPR，也就是稠密段落检索的代表工作，展示了用</span><span>问题编码器和段落编码器进行稠密检索的思路。</span></div></div>
+        <div id="caption-s04-c02" class="clip caption-cue" data-start="339.144" data-duration="8.976" data-track-index="4" data-cue-id="s04-c02"><div id="caption-inner-s04-c02" class="caption-inner"><span>检索器通常返回 Top-K，读作“排名靠前</span><span>的 K 个候选”。K 是数量，不是正确性印章。</span></div></div>
+        <div id="caption-s04-c03" class="clip caption-cue" data-start="348.3" data-duration="10.992" data-track-index="4" data-cue-id="s04-c03"><div id="caption-inner-s04-c03" class="caption-inner"><span>候选里可能同时出现新版条款、旧版条款，以及主题</span><span>相近但地区不适用的制度。这时可以使用元数据过滤。</span></div></div>
+        <div id="caption-s04-c04" class="clip caption-cue" data-start="359.472" data-duration="9.24" data-track-index="4" data-cue-id="s04-c04"><div id="caption-inner-s04-c04" class="caption-inner"><span>问题限定华东区和 2026 年，系统就检查地区</span><span>与生效日期，把不适用地区和过期版本排除。</span></div></div>
+        <div id="caption-s04-c05" class="clip caption-cue" data-start="368.892" data-duration="12.264" data-track-index="4" data-cue-id="s04-c05"><div id="caption-inner-s04-c05" class="caption-inner"><span>过滤是常见工程手段，却不是所有 RAG 的固定组件。经过检</span><span>索和条件检查，DOC-2026-TRAVEL §3.2 被选为有效证据。</span></div></div>
+        <div id="caption-s04-c06" class="clip caption-cue" data-start="381.336" data-duration="9" data-track-index="4" data-cue-id="s04-c06"><div id="caption-inner-s04-c06" class="caption-inner"><span>重要的是保留候选、淘汰原因与最终选择</span><span>，排错时才知道 800 元是怎样被找出来的。</span></div></div>
+        <div id="caption-s05-c00" class="clip caption-cue" data-start="390.756" data-duration="6.672" data-track-index="4" data-cue-id="s05-c00"><div id="caption-inner-s05-c00" class="caption-inner"><span>检索完成后，系统开始组装 Prompt，也就是交给模型的完整输入。</span></div></div>
+        <div id="caption-s05-c01" class="clip caption-cue" data-start="397.608" data-duration="8.976" data-track-index="4" data-cue-id="s05-c01"><div id="caption-inner-s05-c01" class="caption-inner"><span>里面通常有系统指令、用户问题 Q-001、检</span><span>索到的条款正文，以及来源和版本信息。</span></div></div>
+        <div id="caption-s05-c02" class="clip caption-cue" data-start="406.764" data-duration="8.304" data-track-index="4" data-cue-id="s05-c02"><div id="caption-inner-s05-c02" class="caption-inner"><span>所谓 Augmented，也就是“增强”，就发生在这</span><span>里：原本只有问题的输入，现在多了外部证据。</span></div></div>
+        <div id="caption-s05-c03" class="clip caption-cue" data-start="415.248" data-duration="10.92" data-track-index="4" data-cue-id="s05-c03"><div id="caption-inner-s05-c03" class="caption-inner"><span>模型参数没有被临时改写，证据是以当前上下文</span><span>的形式进入生成过程。上下文窗口有容量边界。</span></div></div>
+        <div id="caption-s05-c04" class="clip caption-cue" data-start="426.348" data-duration="15.792" data-track-index="4" data-cue-id="s05-c04"><div id="caption-inner-s05-c04" class="caption-inner"><span>指令、历史对话、问题、证据和输出空间，都要共享这份预算。把大量相似文</span><span>件全部塞进去，会挤占有效证据的位置，也可能让关键条款淹没在噪声中。</span></div></div>
+        <div id="caption-s05-c05" class="clip caption-cue" data-start="442.32" data-duration="9.024" data-track-index="4" data-cue-id="s05-c05"><div id="caption-inner-s05-c05" class="caption-inner"><span>窗口装得下，不代表模型一定能稳定利用</span><span>每个位置的信息。因此，检索不是越多越好。</span></div></div>
+        <div id="caption-s05-c06" class="clip caption-cue" data-start="451.524" data-duration="12" data-track-index="4" data-cue-id="s05-c06"><div id="caption-inner-s05-c06" class="caption-inner"><span>理想的上下文应该足够完整，能保留适用条件与金额；也要足够</span><span>聚焦，让 DOC-2026-TRAVEL §3.2 的证据身份清晰可见。</span></div></div>
+        <div id="caption-s06-c00" class="clip caption-cue" data-start="463.944" data-duration="9.288" data-track-index="4" data-cue-id="s06-c00"><div id="caption-inner-s06-c00" class="caption-inner"><span>有了证据，模型并不是从数据库里原样取出</span><span>一行答案。它仍然根据 Prompt 逐步生成语言。</span></div></div>
+        <div id="caption-s06-c01" class="clip caption-cue" data-start="473.412" data-duration="9.48" data-track-index="4" data-cue-id="s06-c01"><div id="caption-inner-s06-c01" class="caption-inner"><span>一个合格回答可以先说明适用范围：“按虚构</span><span>内部规则，2026 年华东区员工去深圳出差。”</span></div></div>
+        <div id="caption-s06-c02" class="clip caption-cue" data-start="483.072" data-duration="10.584" data-track-index="4" data-cue-id="s06-c02"><div id="caption-inner-s06-c02" class="caption-inner"><span>再给出结论：“酒店每晚最高 800 元，依据 DOC-20</span><span>26-TRAVEL §3.2，该版本自 2026-01-01 生效。”</span></div></div>
+        <div id="caption-s06-c03" class="clip caption-cue" data-start="493.836" data-duration="8.64" data-track-index="4" data-cue-id="s06-c03"><div id="caption-inner-s06-c03" class="caption-inner"><span>这里至少要检查两件事。第一，答案里</span><span>的 800 元，是否真的由检索片段支持。</span></div></div>
+        <div id="caption-s06-c04" class="clip caption-cue" data-start="502.656" data-duration="8.04" data-track-index="4" data-cue-id="s06-c04"><div id="caption-inner-s06-c04" class="caption-inner"><span>第二，引用能否准确回到同一条款，而不是只挂上一个看似正规的文件名。</span></div></div>
+        <div id="caption-s06-c05" class="clip caption-cue" data-start="510.876" data-duration="11.976" data-track-index="4" data-cue-id="s06-c05"><div id="caption-inner-s06-c05" class="caption-inner"><span>引用存在，不等于内容自动忠实。模型可能忽略证据，误读</span><span>限定条件，甚至在正确引用旁边增加来源没有说过的话。</span></div></div>
+        <div id="caption-s06-c06" class="clip caption-cue" data-start="523.032" data-duration="7.824" data-track-index="4" data-cue-id="s06-c06"><div id="caption-inner-s06-c06" class="caption-inner"><span>检索正确，只说明材料送到了；生成忠实，才说明回答没有偏离材料。</span></div></div>
+        <div id="caption-s06-c07" class="clip caption-cue" data-start="531.036" data-duration="9.216" data-track-index="4" data-cue-id="s06-c07"><div id="caption-inner-s06-c07" class="caption-inner"><span>所以 RAG 可以引入可更新、可追溯的外部证据</span><span>，为核查创造条件，但它不能保证消除幻觉。</span></div></div>
+        <div id="caption-s06-c08" class="clip caption-cue" data-start="540.432" data-duration="3.84" data-track-index="4" data-cue-id="s06-c08"><div id="caption-inner-s06-c08" class="caption-inner"><span>检索与生成，必须分别观察。</span></div></div>
+        <div id="caption-s07-c00" class="clip caption-cue" data-start="544.692" data-duration="9.072" data-track-index="4" data-cue-id="s07-c00"><div id="caption-inner-s07-c00" class="caption-inner"><span>把这次请求记为 TRACE-RAG-001，就能沿五</span><span>个检查点回放整条链路。第一站是 Query。</span></div></div>
+        <div id="caption-s07-c01" class="clip caption-cue" data-start="553.944" data-duration="8.424" data-track-index="4" data-cue-id="s07-c01"><div id="caption-inner-s07-c01" class="caption-inner"><span>输入是 Q-001，产物是规范化后的问</span><span>题和查询表示。第二站是 Retrieve。</span></div></div>
+        <div id="caption-s07-c02" class="clip caption-cue" data-start="562.548" data-duration="8.664" data-track-index="4" data-cue-id="s07-c02"><div id="caption-inner-s07-c02" class="caption-inner"><span>系统从索引取回候选，检查地区、日期</span><span>与版本，选中 DOC-2026-TRAVEL §3.2。</span></div></div>
+        <div id="caption-s07-c03" class="clip caption-cue" data-start="571.392" data-duration="10.2" data-track-index="4" data-cue-id="s07-c03"><div id="caption-inner-s07-c03" class="caption-inner"><span>第三站是 Context。系统把指令、问题、证据和来</span><span>源装进 Prompt，同时记录实际交给模型的内容。</span></div></div>
+        <div id="caption-s07-c04" class="clip caption-cue" data-start="581.772" data-duration="9.912" data-track-index="4" data-cue-id="s07-c04"><div id="caption-inner-s07-c04" class="caption-inner"><span>第四站是 Generate。模型基于这份输入生成“每</span><span>晚最高 800 元”，这里要检查答案是否忠于上下文。</span></div></div>
+        <div id="caption-s07-c05" class="clip caption-cue" data-start="591.864" data-duration="9.144" data-track-index="4" data-cue-id="s07-c05"><div id="caption-inner-s07-c05" class="caption-inner"><span>第五站是 Cite。金额和适用条件回连到 DOC-2</span><span>026-TRAVEL §3.2，用户能够打开来源复核。</span></div></div>
+        <div id="caption-s07-c06" class="clip caption-cue" data-start="601.188" data-duration="7.176" data-track-index="4" data-cue-id="s07-c06"><div id="caption-inner-s07-c06" class="caption-inner"><span>这条链可以简写为：Query 到 Retrieve</span><span>，到 Context，到 Generate，再到 Cite。</span></div></div>
+        <div id="caption-s07-c07" class="clip caption-cue" data-start="608.544" data-duration="4.824" data-track-index="4" data-cue-id="s07-c07"><div id="caption-inner-s07-c07" class="caption-inner"><span>每一站都有输入、输出和可观察产物。</span></div></div>
+        <div id="caption-s07-c08" class="clip caption-cue" data-start="613.548" data-duration="10.176" data-track-index="4" data-cue-id="s07-c08"><div id="caption-inner-s07-c08" class="caption-inner"><span>出了错，不必笼统地说“模型不行”，而是沿 TRACE</span><span>-RAG-001 找出证据在哪一站丢失、过期或被改写。</span></div></div>
+        <div id="caption-s08-c00" class="clip caption-cue" data-start="624.144" data-duration="11.352" data-track-index="4" data-cue-id="s08-c00"><div id="caption-inner-s08-c00" class="caption-inner"><span>第一种故障，是语料缺失。假如 DOC-2026-TRAVEL 根</span><span>本没有进入知识库，检索器不可能凭空召回新版条款。</span></div></div>
+        <div id="caption-s08-c01" class="clip caption-cue" data-start="635.676" data-duration="8.976" data-track-index="4" data-cue-id="s08-c01"><div id="caption-inner-s08-c01" class="caption-inner"><span>后面生成得再流畅，也缺少 800 元的依</span><span>据。此时该修的是语料覆盖和入库流程。</span></div></div>
+        <div id="caption-s08-c02" class="clip caption-cue" data-start="644.832" data-duration="3.36" data-track-index="4" data-cue-id="s08-c02"><div id="caption-inner-s08-c02" class="caption-inner"><span>第二种故障，是切块断义。</span></div></div>
+        <div id="caption-s08-c03" class="clip caption-cue" data-start="648.372" data-duration="12.168" data-track-index="4" data-cue-id="s08-c03"><div id="caption-inner-s08-c03" class="caption-inner"><span>假如一个块只保留“每晚 800 元”，另一个块才写“仅适用</span><span>于华东区，2026-01-01 生效”，单独召回金额就会丢掉条件。</span></div></div>
+        <div id="caption-s08-c04" class="clip caption-cue" data-start="660.72" data-duration="8.184" data-track-index="4" data-cue-id="s08-c04"><div id="caption-inner-s08-c04" class="caption-inner"><span>此时检索到了文字，却没有拿到完整证据。第三种故障，是旧版召回。</span></div></div>
+        <div id="caption-s08-c05" class="clip caption-cue" data-start="669.084" data-duration="10.44" data-track-index="4" data-cue-id="s08-c05"><div id="caption-inner-s08-c05" class="caption-inner"><span>DOC-2024-TRAVEL §3.2 与问题高度相关。如果没有</span><span>版本和日期过滤，它可能进入 Top-K，甚至挤掉新版。</span></div></div>
+        <div id="caption-s08-c06" class="clip caption-cue" data-start="679.704" data-duration="6.936" data-track-index="4" data-cue-id="s08-c06"><div id="caption-inner-s08-c06" class="caption-inner"><span>于是旧的 600 元被送进 Prompt，模</span><span>型只是忠实地根据错误证据回答。</span></div></div>
+        <div id="caption-s08-c07" class="clip caption-cue" data-start="686.82" data-duration="8.88" data-track-index="4" data-cue-id="s08-c07"><div id="caption-inner-s08-c07" class="caption-inner"><span>第四种故障，是生成不忠实。检索和上下文都正确，新版证据也已经进入输入。</span></div></div>
+        <div id="caption-s08-c08" class="clip caption-cue" data-start="695.88" data-duration="12.744" data-track-index="4" data-cue-id="s08-c08"><div id="caption-inner-s08-c08" class="caption-inner"><span>DOC-2026-TRAVEL §3.2 明确写着 800 元。但模型仍</span><span>可能写成 600 元，漏掉华东区限定，或添加条款中不存在的例外。</span></div></div>
+        <div id="caption-s08-c09" class="clip caption-cue" data-start="708.804" data-duration="5.736" data-track-index="4" data-cue-id="s08-c09"><div id="caption-inner-s08-c09" class="caption-inner"><span>这一层要对照答案与证据，而不是重新调检索参数。</span></div></div>
+        <div id="caption-s08-c10" class="clip caption-cue" data-start="714.72" data-duration="8.496" data-track-index="4" data-cue-id="s08-c10"><div id="caption-inner-s08-c10" class="caption-inner"><span>四种错误的表面结果都可能是“答案错了</span><span>”，根因却分别位于语料、切块、检索和生成。</span></div></div>
+        <div id="caption-s08-c11" class="clip caption-cue" data-start="723.396" data-duration="8.088" data-track-index="4" data-cue-id="s08-c11"><div id="caption-inner-s08-c11" class="caption-inner"><span>先定位故障层，再决定补文档、改切块、处理版本，还是约束和评估生成。</span></div></div>
+        <div id="caption-s09-c00" class="clip caption-cue" data-start="731.904" data-duration="11.928" data-track-index="4" data-cue-id="s09-c00"><div id="caption-inner-s09-c00" class="caption-inner"><span>RAG 不是所有问题的默认答案。选择机制之前，先问：需要改</span><span>变的是外部证据、一次输入的容量，还是模型本身的行为？</span></div></div>
+        <div id="caption-s09-c01" class="clip caption-cue" data-start="744.012" data-duration="10.032" data-track-index="4" data-cue-id="s09-c01"><div id="caption-inner-s09-c01" class="caption-inner"><span>当知识更新频繁、语料规模较大、不同用户有权</span><span>限边界，而且答案需要出处时，RAG 往往更合适。</span></div></div>
+        <div id="caption-s09-c02" class="clip caption-cue" data-start="754.224" data-duration="6.672" data-track-index="4" data-cue-id="s09-c02"><div id="caption-inner-s09-c02" class="caption-inner"><span>文件可以独立更新，检索范围可以控制，证据链也更容易回放。</span></div></div>
+        <div id="caption-s09-c03" class="clip caption-cue" data-start="761.076" data-duration="6.672" data-track-index="4" data-cue-id="s09-c03"><div id="caption-inner-s09-c03" class="caption-inner"><span>Q-001 就属于这一类，因为新版生效日期和引用都很重要。</span></div></div>
+        <div id="caption-s09-c04" class="clip caption-cue" data-start="767.928" data-duration="8.496" data-track-index="4" data-cue-id="s09-c04"><div id="caption-inner-s09-c04" class="caption-inner"><span>如果材料规模可控，任务又需要一次性理解整份长文，长上下文可能更直接。</span></div></div>
+        <div id="caption-s09-c05" class="clip caption-cue" data-start="776.604" data-duration="8.472" data-track-index="4" data-cue-id="s09-c05"><div id="caption-inner-s09-c05" class="caption-inner"><span>但把全部材料放进去，会增加输入成本；模型能装下，也未必稳定用好每个位置。</span></div></div>
+        <div id="caption-s09-c06" class="clip caption-cue" data-start="785.256" data-duration="9.36" data-track-index="4" data-cue-id="s09-c06"><div id="caption-inner-s09-c06" class="caption-inner"><span>研究中，在特定模型、任务和资源条件下，长上</span><span>下文可能取得更好质量，RAG 也可能更经济。</span></div></div>
+        <div id="caption-s09-c07" class="clip caption-cue" data-start="794.796" data-duration="15.192" data-track-index="4" data-cue-id="s09-c07"><div id="caption-inner-s09-c07" class="caption-inner"><span>两者是成本与质量的权衡，没有普遍赢家，也可以按任务组合使用。如果</span><span>目标是让模型长期遵循一种输出格式、语气或任务行为，微调可能更对路。</span></div></div>
+        <div id="caption-s09-c08" class="clip caption-cue" data-start="810.168" data-duration="9.168" data-track-index="4" data-cue-id="s09-c08"><div id="caption-inner-s09-c08" class="caption-inner"><span>但微调不是会自动更新、能随时引用的知识</span><span>库；频繁变化的事实仍要考虑维护与验证。</span></div></div>
+        <div id="caption-s09-c09" class="clip caption-cue" data-start="819.516" data-duration="13.44" data-track-index="4" data-cue-id="s09-c09"><div id="caption-inner-s09-c09" class="caption-inner"><span>最终要一起看更新频率、语料规模、输入成本、权限和可追溯</span><span>性。RAG 负责把证据送到当前问题面前，却仍可能召回旧版。</span></div></div>
+        <div id="caption-s09-c10" class="clip caption-cue" data-start="833.136" data-duration="10.416" data-track-index="4" data-cue-id="s09-c10"><div id="caption-inner-s09-c10" class="caption-inner"><span>真正可靠的系统，不是选择了一个流行名词，而是</span><span>能回答：证据来自哪里，为什么适用，答案是否忠实。</span></div></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true, defaults: { overwrite: "auto" } });
+      tl.set("#caption-inner-s00-c00", { visibility: "visible" }, 0);
+      tl.fromTo("#caption-inner-s00-c00", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0);
+      tl.to("#caption-inner-s00-c00", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 8.264);
+      tl.set("#caption-inner-s00-c00", { visibility: "hidden" }, 8.424);
+      tl.set("#caption-inner-s00-c01", { visibility: "visible" }, 8.604);
+      tl.fromTo("#caption-inner-s00-c01", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 8.604);
+      tl.to("#caption-inner-s00-c01", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 19.964);
+      tl.set("#caption-inner-s00-c01", { visibility: "hidden" }, 20.124);
+      tl.set("#caption-inner-s00-c02", { visibility: "visible" }, 20.304);
+      tl.fromTo("#caption-inner-s00-c02", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 20.304);
+      tl.to("#caption-inner-s00-c02", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 27.656);
+      tl.set("#caption-inner-s00-c02", { visibility: "hidden" }, 27.816);
+      tl.set("#caption-inner-s00-c03", { visibility: "visible" }, 27.996);
+      tl.fromTo("#caption-inner-s00-c03", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 27.996);
+      tl.to("#caption-inner-s00-c03", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 34.052);
+      tl.set("#caption-inner-s00-c03", { visibility: "hidden" }, 34.212);
+      tl.set("#caption-inner-s00-c04", { visibility: "visible" }, 34.392);
+      tl.fromTo("#caption-inner-s00-c04", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 34.392);
+      tl.to("#caption-inner-s00-c04", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 47.696);
+      tl.set("#caption-inner-s00-c04", { visibility: "hidden" }, 47.856);
+      tl.set("#caption-inner-s00-c05", { visibility: "visible" }, 48.036);
+      tl.fromTo("#caption-inner-s00-c05", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 48.036);
+      tl.to("#caption-inner-s00-c05", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 58.244);
+      tl.set("#caption-inner-s00-c05", { visibility: "hidden" }, 58.404);
+      tl.set("#caption-inner-s00-c06", { visibility: "visible" }, 58.584);
+      tl.fromTo("#caption-inner-s00-c06", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 58.584);
+      tl.to("#caption-inner-s00-c06", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 67.592);
+      tl.set("#caption-inner-s00-c06", { visibility: "hidden" }, 67.752);
+      tl.set("#caption-inner-s01-c00", { visibility: "visible" }, 68.172);
+      tl.fromTo("#caption-inner-s01-c00", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 68.172);
+      tl.to("#caption-inner-s01-c00", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 77.348);
+      tl.set("#caption-inner-s01-c00", { visibility: "hidden" }, 77.508);
+      tl.set("#caption-inner-s01-c01", { visibility: "visible" }, 77.688);
+      tl.fromTo("#caption-inner-s01-c01", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 77.688);
+      tl.to("#caption-inner-s01-c01", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 86.24);
+      tl.set("#caption-inner-s01-c01", { visibility: "hidden" }, 86.4);
+      tl.set("#caption-inner-s01-c02", { visibility: "visible" }, 86.58);
+      tl.fromTo("#caption-inner-s01-c02", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 86.58);
+      tl.to("#caption-inner-s01-c02", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 94.628);
+      tl.set("#caption-inner-s01-c02", { visibility: "hidden" }, 94.788);
+      tl.set("#caption-inner-s01-c03", { visibility: "visible" }, 94.968);
+      tl.fromTo("#caption-inner-s01-c03", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 94.968);
+      tl.to("#caption-inner-s01-c03", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 109.064);
+      tl.set("#caption-inner-s01-c03", { visibility: "hidden" }, 109.224);
+      tl.set("#caption-inner-s01-c04", { visibility: "visible" }, 109.404);
+      tl.fromTo("#caption-inner-s01-c04", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 109.404);
+      tl.to("#caption-inner-s01-c04", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 116.924);
+      tl.set("#caption-inner-s01-c04", { visibility: "hidden" }, 117.084);
+      tl.set("#caption-inner-s01-c05", { visibility: "visible" }, 117.264);
+      tl.fromTo("#caption-inner-s01-c05", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 117.264);
+      tl.to("#caption-inner-s01-c05", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 121.808);
+      tl.set("#caption-inner-s01-c05", { visibility: "hidden" }, 121.968);
+      tl.set("#caption-inner-s01-c06", { visibility: "visible" }, 122.148);
+      tl.fromTo("#caption-inner-s01-c06", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 122.148);
+      tl.to("#caption-inner-s01-c06", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 133.076);
+      tl.set("#caption-inner-s01-c06", { visibility: "hidden" }, 133.236);
+      tl.set("#caption-inner-s01-c07", { visibility: "visible" }, 133.416);
+      tl.fromTo("#caption-inner-s01-c07", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 133.416);
+      tl.to("#caption-inner-s01-c07", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 146.072);
+      tl.set("#caption-inner-s01-c07", { visibility: "hidden" }, 146.232);
+      tl.set("#caption-inner-s02-c00", { visibility: "visible" }, 146.652);
+      tl.fromTo("#caption-inner-s02-c00", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 146.652);
+      tl.to("#caption-inner-s02-c00", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 158.972);
+      tl.set("#caption-inner-s02-c00", { visibility: "hidden" }, 159.132);
+      tl.set("#caption-inner-s02-c01", { visibility: "visible" }, 159.312);
+      tl.fromTo("#caption-inner-s02-c01", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 159.312);
+      tl.to("#caption-inner-s02-c01", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 172.424);
+      tl.set("#caption-inner-s02-c01", { visibility: "hidden" }, 172.584);
+      tl.set("#caption-inner-s02-c02", { visibility: "visible" }, 172.764);
+      tl.fromTo("#caption-inner-s02-c02", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 172.764);
+      tl.to("#caption-inner-s02-c02", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 185.732);
+      tl.set("#caption-inner-s02-c02", { visibility: "hidden" }, 185.892);
+      tl.set("#caption-inner-s02-c03", { visibility: "visible" }, 186.072);
+      tl.fromTo("#caption-inner-s02-c03", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 186.072);
+      tl.to("#caption-inner-s02-c03", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 194.336);
+      tl.set("#caption-inner-s02-c03", { visibility: "hidden" }, 194.496);
+      tl.set("#caption-inner-s02-c04", { visibility: "visible" }, 194.676);
+      tl.fromTo("#caption-inner-s02-c04", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 194.676);
+      tl.to("#caption-inner-s02-c04", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 207.524);
+      tl.set("#caption-inner-s02-c04", { visibility: "hidden" }, 207.684);
+      tl.set("#caption-inner-s02-c05", { visibility: "visible" }, 207.864);
+      tl.fromTo("#caption-inner-s02-c05", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 207.864);
+      tl.to("#caption-inner-s02-c05", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 221.384);
+      tl.set("#caption-inner-s02-c05", { visibility: "hidden" }, 221.544);
+      tl.set("#caption-inner-s02-c06", { visibility: "visible" }, 221.724);
+      tl.fromTo("#caption-inner-s02-c06", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 221.724);
+      tl.to("#caption-inner-s02-c06", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 229.1);
+      tl.set("#caption-inner-s02-c06", { visibility: "hidden" }, 229.26);
+      tl.set("#caption-inner-s02-c07", { visibility: "visible" }, 229.44);
+      tl.fromTo("#caption-inner-s02-c07", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 229.44);
+      tl.to("#caption-inner-s02-c07", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 239.144);
+      tl.set("#caption-inner-s02-c07", { visibility: "hidden" }, 239.304);
+      tl.set("#caption-inner-s03-c00", { visibility: "visible" }, 239.724);
+      tl.fromTo("#caption-inner-s03-c00", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 239.724);
+      tl.to("#caption-inner-s03-c00", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 253.748);
+      tl.set("#caption-inner-s03-c00", { visibility: "hidden" }, 253.908);
+      tl.set("#caption-inner-s03-c01", { visibility: "visible" }, 254.088);
+      tl.fromTo("#caption-inner-s03-c01", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 254.088);
+      tl.to("#caption-inner-s03-c01", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 268.136);
+      tl.set("#caption-inner-s03-c01", { visibility: "hidden" }, 268.296);
+      tl.set("#caption-inner-s03-c02", { visibility: "visible" }, 268.476);
+      tl.fromTo("#caption-inner-s03-c02", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 268.476);
+      tl.to("#caption-inner-s03-c02", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 277.796);
+      tl.set("#caption-inner-s03-c02", { visibility: "hidden" }, 277.956);
+      tl.set("#caption-inner-s03-c03", { visibility: "visible" }, 278.136);
+      tl.fromTo("#caption-inner-s03-c03", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 278.136);
+      tl.to("#caption-inner-s03-c03", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 283.112);
+      tl.set("#caption-inner-s03-c03", { visibility: "hidden" }, 283.272);
+      tl.set("#caption-inner-s03-c04", { visibility: "visible" }, 283.452);
+      tl.fromTo("#caption-inner-s03-c04", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 283.452);
+      tl.to("#caption-inner-s03-c04", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 291.956);
+      tl.set("#caption-inner-s03-c04", { visibility: "hidden" }, 292.116);
+      tl.set("#caption-inner-s03-c05", { visibility: "visible" }, 292.296);
+      tl.fromTo("#caption-inner-s03-c05", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 292.296);
+      tl.to("#caption-inner-s03-c05", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 306.632);
+      tl.set("#caption-inner-s03-c05", { visibility: "hidden" }, 306.792);
+      tl.set("#caption-inner-s03-c06", { visibility: "visible" }, 306.972);
+      tl.fromTo("#caption-inner-s03-c06", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 306.972);
+      tl.to("#caption-inner-s03-c06", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 313.652);
+      tl.set("#caption-inner-s03-c06", { visibility: "hidden" }, 313.812);
+      tl.set("#caption-inner-s04-c00", { visibility: "visible" }, 314.232);
+      tl.fromTo("#caption-inner-s04-c00", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 314.232);
+      tl.to("#caption-inner-s04-c00", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 328.592);
+      tl.set("#caption-inner-s04-c00", { visibility: "hidden" }, 328.752);
+      tl.set("#caption-inner-s04-c01", { visibility: "visible" }, 328.932);
+      tl.fromTo("#caption-inner-s04-c01", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 328.932);
+      tl.to("#caption-inner-s04-c01", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 338.804);
+      tl.set("#caption-inner-s04-c01", { visibility: "hidden" }, 338.964);
+      tl.set("#caption-inner-s04-c02", { visibility: "visible" }, 339.144);
+      tl.fromTo("#caption-inner-s04-c02", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 339.144);
+      tl.to("#caption-inner-s04-c02", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 347.96);
+      tl.set("#caption-inner-s04-c02", { visibility: "hidden" }, 348.12);
+      tl.set("#caption-inner-s04-c03", { visibility: "visible" }, 348.3);
+      tl.fromTo("#caption-inner-s04-c03", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 348.3);
+      tl.to("#caption-inner-s04-c03", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 359.132);
+      tl.set("#caption-inner-s04-c03", { visibility: "hidden" }, 359.292);
+      tl.set("#caption-inner-s04-c04", { visibility: "visible" }, 359.472);
+      tl.fromTo("#caption-inner-s04-c04", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 359.472);
+      tl.to("#caption-inner-s04-c04", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 368.552);
+      tl.set("#caption-inner-s04-c04", { visibility: "hidden" }, 368.712);
+      tl.set("#caption-inner-s04-c05", { visibility: "visible" }, 368.892);
+      tl.fromTo("#caption-inner-s04-c05", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 368.892);
+      tl.to("#caption-inner-s04-c05", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 380.996);
+      tl.set("#caption-inner-s04-c05", { visibility: "hidden" }, 381.156);
+      tl.set("#caption-inner-s04-c06", { visibility: "visible" }, 381.336);
+      tl.fromTo("#caption-inner-s04-c06", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 381.336);
+      tl.to("#caption-inner-s04-c06", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 390.176);
+      tl.set("#caption-inner-s04-c06", { visibility: "hidden" }, 390.336);
+      tl.set("#caption-inner-s05-c00", { visibility: "visible" }, 390.756);
+      tl.fromTo("#caption-inner-s05-c00", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 390.756);
+      tl.to("#caption-inner-s05-c00", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 397.268);
+      tl.set("#caption-inner-s05-c00", { visibility: "hidden" }, 397.428);
+      tl.set("#caption-inner-s05-c01", { visibility: "visible" }, 397.608);
+      tl.fromTo("#caption-inner-s05-c01", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 397.608);
+      tl.to("#caption-inner-s05-c01", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 406.424);
+      tl.set("#caption-inner-s05-c01", { visibility: "hidden" }, 406.584);
+      tl.set("#caption-inner-s05-c02", { visibility: "visible" }, 406.764);
+      tl.fromTo("#caption-inner-s05-c02", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 406.764);
+      tl.to("#caption-inner-s05-c02", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 414.908);
+      tl.set("#caption-inner-s05-c02", { visibility: "hidden" }, 415.068);
+      tl.set("#caption-inner-s05-c03", { visibility: "visible" }, 415.248);
+      tl.fromTo("#caption-inner-s05-c03", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 415.248);
+      tl.to("#caption-inner-s05-c03", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 426.008);
+      tl.set("#caption-inner-s05-c03", { visibility: "hidden" }, 426.168);
+      tl.set("#caption-inner-s05-c04", { visibility: "visible" }, 426.348);
+      tl.fromTo("#caption-inner-s05-c04", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 426.348);
+      tl.to("#caption-inner-s05-c04", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 441.98);
+      tl.set("#caption-inner-s05-c04", { visibility: "hidden" }, 442.14);
+      tl.set("#caption-inner-s05-c05", { visibility: "visible" }, 442.32);
+      tl.fromTo("#caption-inner-s05-c05", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 442.32);
+      tl.to("#caption-inner-s05-c05", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 451.184);
+      tl.set("#caption-inner-s05-c05", { visibility: "hidden" }, 451.344);
+      tl.set("#caption-inner-s05-c06", { visibility: "visible" }, 451.524);
+      tl.fromTo("#caption-inner-s05-c06", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 451.524);
+      tl.to("#caption-inner-s05-c06", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 463.364);
+      tl.set("#caption-inner-s05-c06", { visibility: "hidden" }, 463.524);
+      tl.set("#caption-inner-s06-c00", { visibility: "visible" }, 463.944);
+      tl.fromTo("#caption-inner-s06-c00", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 463.944);
+      tl.to("#caption-inner-s06-c00", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 473.072);
+      tl.set("#caption-inner-s06-c00", { visibility: "hidden" }, 473.232);
+      tl.set("#caption-inner-s06-c01", { visibility: "visible" }, 473.412);
+      tl.fromTo("#caption-inner-s06-c01", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 473.412);
+      tl.to("#caption-inner-s06-c01", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 482.732);
+      tl.set("#caption-inner-s06-c01", { visibility: "hidden" }, 482.892);
+      tl.set("#caption-inner-s06-c02", { visibility: "visible" }, 483.072);
+      tl.fromTo("#caption-inner-s06-c02", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 483.072);
+      tl.to("#caption-inner-s06-c02", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 493.496);
+      tl.set("#caption-inner-s06-c02", { visibility: "hidden" }, 493.656);
+      tl.set("#caption-inner-s06-c03", { visibility: "visible" }, 493.836);
+      tl.fromTo("#caption-inner-s06-c03", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 493.836);
+      tl.to("#caption-inner-s06-c03", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 502.316);
+      tl.set("#caption-inner-s06-c03", { visibility: "hidden" }, 502.476);
+      tl.set("#caption-inner-s06-c04", { visibility: "visible" }, 502.656);
+      tl.fromTo("#caption-inner-s06-c04", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 502.656);
+      tl.to("#caption-inner-s06-c04", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 510.536);
+      tl.set("#caption-inner-s06-c04", { visibility: "hidden" }, 510.696);
+      tl.set("#caption-inner-s06-c05", { visibility: "visible" }, 510.876);
+      tl.fromTo("#caption-inner-s06-c05", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 510.876);
+      tl.to("#caption-inner-s06-c05", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 522.692);
+      tl.set("#caption-inner-s06-c05", { visibility: "hidden" }, 522.852);
+      tl.set("#caption-inner-s06-c06", { visibility: "visible" }, 523.032);
+      tl.fromTo("#caption-inner-s06-c06", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 523.032);
+      tl.to("#caption-inner-s06-c06", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 530.696);
+      tl.set("#caption-inner-s06-c06", { visibility: "hidden" }, 530.856);
+      tl.set("#caption-inner-s06-c07", { visibility: "visible" }, 531.036);
+      tl.fromTo("#caption-inner-s06-c07", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 531.036);
+      tl.to("#caption-inner-s06-c07", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 540.092);
+      tl.set("#caption-inner-s06-c07", { visibility: "hidden" }, 540.252);
+      tl.set("#caption-inner-s06-c08", { visibility: "visible" }, 540.432);
+      tl.fromTo("#caption-inner-s06-c08", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 540.432);
+      tl.to("#caption-inner-s06-c08", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 544.112);
+      tl.set("#caption-inner-s06-c08", { visibility: "hidden" }, 544.272);
+      tl.set("#caption-inner-s07-c00", { visibility: "visible" }, 544.692);
+      tl.fromTo("#caption-inner-s07-c00", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 544.692);
+      tl.to("#caption-inner-s07-c00", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 553.604);
+      tl.set("#caption-inner-s07-c00", { visibility: "hidden" }, 553.764);
+      tl.set("#caption-inner-s07-c01", { visibility: "visible" }, 553.944);
+      tl.fromTo("#caption-inner-s07-c01", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 553.944);
+      tl.to("#caption-inner-s07-c01", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 562.208);
+      tl.set("#caption-inner-s07-c01", { visibility: "hidden" }, 562.368);
+      tl.set("#caption-inner-s07-c02", { visibility: "visible" }, 562.548);
+      tl.fromTo("#caption-inner-s07-c02", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 562.548);
+      tl.to("#caption-inner-s07-c02", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 571.052);
+      tl.set("#caption-inner-s07-c02", { visibility: "hidden" }, 571.212);
+      tl.set("#caption-inner-s07-c03", { visibility: "visible" }, 571.392);
+      tl.fromTo("#caption-inner-s07-c03", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 571.392);
+      tl.to("#caption-inner-s07-c03", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 581.432);
+      tl.set("#caption-inner-s07-c03", { visibility: "hidden" }, 581.592);
+      tl.set("#caption-inner-s07-c04", { visibility: "visible" }, 581.772);
+      tl.fromTo("#caption-inner-s07-c04", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 581.772);
+      tl.to("#caption-inner-s07-c04", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 591.524);
+      tl.set("#caption-inner-s07-c04", { visibility: "hidden" }, 591.684);
+      tl.set("#caption-inner-s07-c05", { visibility: "visible" }, 591.864);
+      tl.fromTo("#caption-inner-s07-c05", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 591.864);
+      tl.to("#caption-inner-s07-c05", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 600.848);
+      tl.set("#caption-inner-s07-c05", { visibility: "hidden" }, 601.008);
+      tl.set("#caption-inner-s07-c06", { visibility: "visible" }, 601.188);
+      tl.fromTo("#caption-inner-s07-c06", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 601.188);
+      tl.to("#caption-inner-s07-c06", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 608.204);
+      tl.set("#caption-inner-s07-c06", { visibility: "hidden" }, 608.364);
+      tl.set("#caption-inner-s07-c07", { visibility: "visible" }, 608.544);
+      tl.fromTo("#caption-inner-s07-c07", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 608.544);
+      tl.to("#caption-inner-s07-c07", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 613.208);
+      tl.set("#caption-inner-s07-c07", { visibility: "hidden" }, 613.368);
+      tl.set("#caption-inner-s07-c08", { visibility: "visible" }, 613.548);
+      tl.fromTo("#caption-inner-s07-c08", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 613.548);
+      tl.to("#caption-inner-s07-c08", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 623.564);
+      tl.set("#caption-inner-s07-c08", { visibility: "hidden" }, 623.724);
+      tl.set("#caption-inner-s08-c00", { visibility: "visible" }, 624.144);
+      tl.fromTo("#caption-inner-s08-c00", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 624.144);
+      tl.to("#caption-inner-s08-c00", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 635.336);
+      tl.set("#caption-inner-s08-c00", { visibility: "hidden" }, 635.496);
+      tl.set("#caption-inner-s08-c01", { visibility: "visible" }, 635.676);
+      tl.fromTo("#caption-inner-s08-c01", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 635.676);
+      tl.to("#caption-inner-s08-c01", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 644.492);
+      tl.set("#caption-inner-s08-c01", { visibility: "hidden" }, 644.652);
+      tl.set("#caption-inner-s08-c02", { visibility: "visible" }, 644.832);
+      tl.fromTo("#caption-inner-s08-c02", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 644.832);
+      tl.to("#caption-inner-s08-c02", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 648.032);
+      tl.set("#caption-inner-s08-c02", { visibility: "hidden" }, 648.192);
+      tl.set("#caption-inner-s08-c03", { visibility: "visible" }, 648.372);
+      tl.fromTo("#caption-inner-s08-c03", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 648.372);
+      tl.to("#caption-inner-s08-c03", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 660.38);
+      tl.set("#caption-inner-s08-c03", { visibility: "hidden" }, 660.54);
+      tl.set("#caption-inner-s08-c04", { visibility: "visible" }, 660.72);
+      tl.fromTo("#caption-inner-s08-c04", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 660.72);
+      tl.to("#caption-inner-s08-c04", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 668.744);
+      tl.set("#caption-inner-s08-c04", { visibility: "hidden" }, 668.904);
+      tl.set("#caption-inner-s08-c05", { visibility: "visible" }, 669.084);
+      tl.fromTo("#caption-inner-s08-c05", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 669.084);
+      tl.to("#caption-inner-s08-c05", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 679.364);
+      tl.set("#caption-inner-s08-c05", { visibility: "hidden" }, 679.524);
+      tl.set("#caption-inner-s08-c06", { visibility: "visible" }, 679.704);
+      tl.fromTo("#caption-inner-s08-c06", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 679.704);
+      tl.to("#caption-inner-s08-c06", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 686.48);
+      tl.set("#caption-inner-s08-c06", { visibility: "hidden" }, 686.64);
+      tl.set("#caption-inner-s08-c07", { visibility: "visible" }, 686.82);
+      tl.fromTo("#caption-inner-s08-c07", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 686.82);
+      tl.to("#caption-inner-s08-c07", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 695.54);
+      tl.set("#caption-inner-s08-c07", { visibility: "hidden" }, 695.7);
+      tl.set("#caption-inner-s08-c08", { visibility: "visible" }, 695.88);
+      tl.fromTo("#caption-inner-s08-c08", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 695.88);
+      tl.to("#caption-inner-s08-c08", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 708.464);
+      tl.set("#caption-inner-s08-c08", { visibility: "hidden" }, 708.624);
+      tl.set("#caption-inner-s08-c09", { visibility: "visible" }, 708.804);
+      tl.fromTo("#caption-inner-s08-c09", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 708.804);
+      tl.to("#caption-inner-s08-c09", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 714.38);
+      tl.set("#caption-inner-s08-c09", { visibility: "hidden" }, 714.54);
+      tl.set("#caption-inner-s08-c10", { visibility: "visible" }, 714.72);
+      tl.fromTo("#caption-inner-s08-c10", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 714.72);
+      tl.to("#caption-inner-s08-c10", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 723.056);
+      tl.set("#caption-inner-s08-c10", { visibility: "hidden" }, 723.216);
+      tl.set("#caption-inner-s08-c11", { visibility: "visible" }, 723.396);
+      tl.fromTo("#caption-inner-s08-c11", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 723.396);
+      tl.to("#caption-inner-s08-c11", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 731.324);
+      tl.set("#caption-inner-s08-c11", { visibility: "hidden" }, 731.484);
+      tl.set("#caption-inner-s09-c00", { visibility: "visible" }, 731.904);
+      tl.fromTo("#caption-inner-s09-c00", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 731.904);
+      tl.to("#caption-inner-s09-c00", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 743.672);
+      tl.set("#caption-inner-s09-c00", { visibility: "hidden" }, 743.832);
+      tl.set("#caption-inner-s09-c01", { visibility: "visible" }, 744.012);
+      tl.fromTo("#caption-inner-s09-c01", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 744.012);
+      tl.to("#caption-inner-s09-c01", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 753.884);
+      tl.set("#caption-inner-s09-c01", { visibility: "hidden" }, 754.044);
+      tl.set("#caption-inner-s09-c02", { visibility: "visible" }, 754.224);
+      tl.fromTo("#caption-inner-s09-c02", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 754.224);
+      tl.to("#caption-inner-s09-c02", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 760.736);
+      tl.set("#caption-inner-s09-c02", { visibility: "hidden" }, 760.896);
+      tl.set("#caption-inner-s09-c03", { visibility: "visible" }, 761.076);
+      tl.fromTo("#caption-inner-s09-c03", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 761.076);
+      tl.to("#caption-inner-s09-c03", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 767.588);
+      tl.set("#caption-inner-s09-c03", { visibility: "hidden" }, 767.748);
+      tl.set("#caption-inner-s09-c04", { visibility: "visible" }, 767.928);
+      tl.fromTo("#caption-inner-s09-c04", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 767.928);
+      tl.to("#caption-inner-s09-c04", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 776.264);
+      tl.set("#caption-inner-s09-c04", { visibility: "hidden" }, 776.424);
+      tl.set("#caption-inner-s09-c05", { visibility: "visible" }, 776.604);
+      tl.fromTo("#caption-inner-s09-c05", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 776.604);
+      tl.to("#caption-inner-s09-c05", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 784.916);
+      tl.set("#caption-inner-s09-c05", { visibility: "hidden" }, 785.076);
+      tl.set("#caption-inner-s09-c06", { visibility: "visible" }, 785.256);
+      tl.fromTo("#caption-inner-s09-c06", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 785.256);
+      tl.to("#caption-inner-s09-c06", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 794.456);
+      tl.set("#caption-inner-s09-c06", { visibility: "hidden" }, 794.616);
+      tl.set("#caption-inner-s09-c07", { visibility: "visible" }, 794.796);
+      tl.fromTo("#caption-inner-s09-c07", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 794.796);
+      tl.to("#caption-inner-s09-c07", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 809.828);
+      tl.set("#caption-inner-s09-c07", { visibility: "hidden" }, 809.988);
+      tl.set("#caption-inner-s09-c08", { visibility: "visible" }, 810.168);
+      tl.fromTo("#caption-inner-s09-c08", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 810.168);
+      tl.to("#caption-inner-s09-c08", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 819.176);
+      tl.set("#caption-inner-s09-c08", { visibility: "hidden" }, 819.336);
+      tl.set("#caption-inner-s09-c09", { visibility: "visible" }, 819.516);
+      tl.fromTo("#caption-inner-s09-c09", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 819.516);
+      tl.to("#caption-inner-s09-c09", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 832.796);
+      tl.set("#caption-inner-s09-c09", { visibility: "hidden" }, 832.956);
+      tl.set("#caption-inner-s09-c10", { visibility: "visible" }, 833.136);
+      tl.fromTo("#caption-inner-s09-c10", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 833.136);
+      tl.to("#caption-inner-s09-c10", { opacity: 0, y: -8, duration: 0.16, ease: "power2.in", immediateRender: false }, 843.392);
+      tl.set("#caption-inner-s09-c10", { visibility: "hidden" }, 843.552);
+      tl.fromTo("#editorial-panel-1", { x: 1920 }, { x: -1920, duration: 0.7, ease: "power2.inOut" }, 67.822);
+      tl.fromTo("#editorial-panel-2", { x: 1920 }, { x: -1920, duration: 0.7, ease: "power2.inOut" }, 146.302);
+      tl.fromTo("#editorial-panel-3", { x: 1920 }, { x: -1920, duration: 0.7, ease: "power2.inOut" }, 239.374);
+      tl.fromTo("#editorial-panel-4", { x: 1920 }, { x: -1920, duration: 0.7, ease: "power2.inOut" }, 313.882);
+      tl.fromTo("#editorial-panel-5", { x: 1920 }, { x: -1920, duration: 0.7, ease: "power2.inOut" }, 390.406);
+      tl.fromTo("#editorial-panel-6", { x: 1920 }, { x: -1920, duration: 0.7, ease: "power2.inOut" }, 463.594);
+      tl.fromTo("#editorial-panel-7", { x: 1920 }, { x: -1920, duration: 0.7, ease: "power2.inOut" }, 544.342);
+      tl.fromTo("#shutter-top", { y: -540 }, { y: 0, duration: 0.28, ease: "power3.in" }, 623.864);
+      tl.fromTo("#shutter-bottom", { y: 540 }, { y: 0, duration: 0.28, ease: "power3.in" }, 623.864);
+      tl.to("#shutter-top", { y: -540, duration: 0.28, ease: "power3.out" }, 624.144);
+      tl.to("#shutter-bottom", { y: 540, duration: 0.28, ease: "power3.out" }, 624.144);
+      tl.fromTo("#editorial-panel-9", { x: 1920 }, { x: -1920, duration: 0.7, ease: "power2.inOut" }, 731.554);
+      tl.fromTo("#final-color-hold", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 842.952);
+      const captionChecks = [
+        { id: "s00-c00", end: 8.424 },
+        { id: "s00-c01", end: 20.124 },
+        { id: "s00-c02", end: 27.816 },
+        { id: "s00-c03", end: 34.212 },
+        { id: "s00-c04", end: 47.856 },
+        { id: "s00-c05", end: 58.404 },
+        { id: "s00-c06", end: 67.752 },
+        { id: "s01-c00", end: 77.508 },
+        { id: "s01-c01", end: 86.4 },
+        { id: "s01-c02", end: 94.788 },
+        { id: "s01-c03", end: 109.224 },
+        { id: "s01-c04", end: 117.084 },
+        { id: "s01-c05", end: 121.968 },
+        { id: "s01-c06", end: 133.236 },
+        { id: "s01-c07", end: 146.232 },
+        { id: "s02-c00", end: 159.132 },
+        { id: "s02-c01", end: 172.584 },
+        { id: "s02-c02", end: 185.892 },
+        { id: "s02-c03", end: 194.496 },
+        { id: "s02-c04", end: 207.684 },
+        { id: "s02-c05", end: 221.544 },
+        { id: "s02-c06", end: 229.26 },
+        { id: "s02-c07", end: 239.304 },
+        { id: "s03-c00", end: 253.908 },
+        { id: "s03-c01", end: 268.296 },
+        { id: "s03-c02", end: 277.956 },
+        { id: "s03-c03", end: 283.272 },
+        { id: "s03-c04", end: 292.116 },
+        { id: "s03-c05", end: 306.792 },
+        { id: "s03-c06", end: 313.812 },
+        { id: "s04-c00", end: 328.752 },
+        { id: "s04-c01", end: 338.964 },
+        { id: "s04-c02", end: 348.12 },
+        { id: "s04-c03", end: 359.292 },
+        { id: "s04-c04", end: 368.712 },
+        { id: "s04-c05", end: 381.156 },
+        { id: "s04-c06", end: 390.336 },
+        { id: "s05-c00", end: 397.428 },
+        { id: "s05-c01", end: 406.584 },
+        { id: "s05-c02", end: 415.068 },
+        { id: "s05-c03", end: 426.168 },
+        { id: "s05-c04", end: 442.14 },
+        { id: "s05-c05", end: 451.344 },
+        { id: "s05-c06", end: 463.524 },
+        { id: "s06-c00", end: 473.232 },
+        { id: "s06-c01", end: 482.892 },
+        { id: "s06-c02", end: 493.656 },
+        { id: "s06-c03", end: 502.476 },
+        { id: "s06-c04", end: 510.696 },
+        { id: "s06-c05", end: 522.852 },
+        { id: "s06-c06", end: 530.856 },
+        { id: "s06-c07", end: 540.252 },
+        { id: "s06-c08", end: 544.272 },
+        { id: "s07-c00", end: 553.764 },
+        { id: "s07-c01", end: 562.368 },
+        { id: "s07-c02", end: 571.212 },
+        { id: "s07-c03", end: 581.592 },
+        { id: "s07-c04", end: 591.684 },
+        { id: "s07-c05", end: 601.008 },
+        { id: "s07-c06", end: 608.364 },
+        { id: "s07-c07", end: 613.368 },
+        { id: "s07-c08", end: 623.724 },
+        { id: "s08-c00", end: 635.496 },
+        { id: "s08-c01", end: 644.652 },
+        { id: "s08-c02", end: 648.192 },
+        { id: "s08-c03", end: 660.54 },
+        { id: "s08-c04", end: 668.904 },
+        { id: "s08-c05", end: 679.524 },
+        { id: "s08-c06", end: 686.64 },
+        { id: "s08-c07", end: 695.7 },
+        { id: "s08-c08", end: 708.624 },
+        { id: "s08-c09", end: 714.54 },
+        { id: "s08-c10", end: 723.216 },
+        { id: "s08-c11", end: 731.484 },
+        { id: "s09-c00", end: 743.832 },
+        { id: "s09-c01", end: 754.044 },
+        { id: "s09-c02", end: 760.896 },
+        { id: "s09-c03", end: 767.748 },
+        { id: "s09-c04", end: 776.424 },
+        { id: "s09-c05", end: 785.076 },
+        { id: "s09-c06", end: 794.616 },
+        { id: "s09-c07", end: 809.988 },
+        { id: "s09-c08", end: 819.336 },
+        { id: "s09-c09", end: 832.956 },
+        { id: "s09-c10", end: 843.552 }
+      ];
+      for (const check of captionChecks) {
+        tl.time(Math.min(843.552, check.end + 0.01), false);
+        const element = document.querySelector("#caption-inner-" + check.id);
+        const style = element ? getComputedStyle(element) : null;
+        if (!style || (Number(style.opacity) > 0.01 && style.visibility !== "hidden")) {
+          console.warn("[caption self-lint] " + check.id + " remains visible after cue end");
+        }
+      }
+      tl.time(0, false);
+      window.__timelines["rag-ep01"] = tl;
+    </script>
+  </body>
+</html>

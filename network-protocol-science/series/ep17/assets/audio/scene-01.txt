@@ -1,0 +1,1 @@
+主动方发送 FIN 后进入 FIN-WAIT-1，收到确认后进入 FIN-WAIT-2。被动方收到 FIN 后进入 CLOSE-WAIT，应用完成剩余工作并 close 后发送 FIN，进入 LAST-ACK。主动方收到最终 FIN 后进入 TIME-WAIT，并发送最后 ACK。

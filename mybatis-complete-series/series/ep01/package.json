@@ -1,0 +1,11 @@
+{
+  "name": "mybatis-complete-series-ep01",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:video": "node ../../tools/build-episode.mjs",
+    "check": "npx --yes hyperframes@0.7.54 check --json",
+    "inspect": "npx --yes hyperframes@0.7.54 inspect --json --samples 24",
+    "render": "npx --yes hyperframes@0.7.54 render --output output/mybatis-complete-ep01.mp4 --quality high --fps 30"
+  }
+}

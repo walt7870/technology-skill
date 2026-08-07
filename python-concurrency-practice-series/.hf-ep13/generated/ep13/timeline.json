@@ -1,0 +1,470 @@
+{
+  "duration": 171.814,
+  "scenes": [
+    {
+      "id": "intro",
+      "sceneIndex": 0,
+      "start": 0,
+      "end": 22.978,
+      "duration": 22.978,
+      "audioDuration": 22.728
+    },
+    {
+      "id": "input",
+      "sceneIndex": 1,
+      "start": 22.978,
+      "end": 46.148,
+      "duration": 23.17,
+      "audioDuration": 22.92
+    },
+    {
+      "id": "command",
+      "sceneIndex": 2,
+      "start": 46.148,
+      "end": 63.942,
+      "duration": 17.794,
+      "audioDuration": 17.544
+    },
+    {
+      "id": "pool",
+      "sceneIndex": 3,
+      "start": 63.942,
+      "end": 80.824,
+      "duration": 16.882,
+      "audioDuration": 16.632
+    },
+    {
+      "id": "temp",
+      "sceneIndex": 4,
+      "start": 80.824,
+      "end": 96.986,
+      "duration": 16.162,
+      "audioDuration": 15.912
+    },
+    {
+      "id": "pipeline",
+      "sceneIndex": 5,
+      "start": 96.986,
+      "end": 120.42,
+      "duration": 23.434,
+      "audioDuration": 23.184
+    },
+    {
+      "id": "diagnose",
+      "sceneIndex": 6,
+      "start": 120.42,
+      "end": 141.574,
+      "duration": 21.154,
+      "audioDuration": 20.904
+    },
+    {
+      "id": "close",
+      "sceneIndex": 7,
+      "start": 141.574,
+      "end": 171.814,
+      "duration": 30.24,
+      "audioDuration": 30.24
+    }
+  ],
+  "captions": [
+    {
+      "id": "intro_0_0",
+      "sceneIndex": 0,
+      "start": 0.05,
+      "end": 3.885,
+      "text": "这一集讲批量语音转码与预处理。"
+    },
+    {
+      "id": "intro_1_0",
+      "sceneIndex": 0,
+      "start": 3.885,
+      "end": 6.443,
+      "text": "它解决的是输入不稳定："
+    },
+    {
+      "id": "intro_1_1",
+      "sceneIndex": 0,
+      "start": 6.443,
+      "end": 11.327,
+      "text": "格式、采样率、声道、响度和切片方式不一致，"
+    },
+    {
+      "id": "intro_1_2",
+      "sceneIndex": 0,
+      "start": 11.327,
+      "end": 15.978,
+      "text": "会让后面的识别质量和并发稳定性一起波动。"
+    },
+    {
+      "id": "intro_2_0",
+      "sceneIndex": 0,
+      "start": 15.978,
+      "end": 20.992,
+      "text": "核心工具是 ffmpeg 有界命令池、临时目录管"
+    },
+    {
+      "id": "intro_2_1",
+      "sceneIndex": 0,
+      "start": 20.992,
+      "end": 22.663,
+      "text": "理和退出码处理。"
+    },
+    {
+      "id": "input_0_0",
+      "sceneIndex": 1,
+      "start": 23.028,
+      "end": 27.663,
+      "text": "同一批录音里可能有 mp3、wav、m4a，"
+    },
+    {
+      "id": "input_0_1",
+      "sceneIndex": 1,
+      "start": 27.663,
+      "end": 29.138,
+      "text": "采样率不一致，"
+    },
+    {
+      "id": "input_0_2",
+      "sceneIndex": 1,
+      "start": 29.138,
+      "end": 30.402,
+      "text": "声道不一致，"
+    },
+    {
+      "id": "input_0_3",
+      "sceneIndex": 1,
+      "start": 30.402,
+      "end": 31.877,
+      "text": "响度也不一致。"
+    },
+    {
+      "id": "input_1_0",
+      "sceneIndex": 1,
+      "start": 31.877,
+      "end": 34.968,
+      "text": "如果直接并发上传到 ASR，"
+    },
+    {
+      "id": "input_1_1",
+      "sceneIndex": 1,
+      "start": 34.968,
+      "end": 39.825,
+      "text": "后面会同时遇到质量波动、耗时波动和失败重试。"
+    },
+    {
+      "id": "input_2_0",
+      "sceneIndex": 1,
+      "start": 39.825,
+      "end": 42.366,
+      "text": "所以预处理的第一目标，"
+    },
+    {
+      "id": "input_2_1",
+      "sceneIndex": 1,
+      "start": 42.366,
+      "end": 45.831,
+      "text": "是把输入变成可预测的标准格式。"
+    },
+    {
+      "id": "command_0_0",
+      "sceneIndex": 2,
+      "start": 46.198,
+      "end": 51.039,
+      "text": "ffmpeg 命令要明确输入、输出和标准化参数。"
+    },
+    {
+      "id": "command_1_0",
+      "sceneIndex": 2,
+      "start": 51.039,
+      "end": 54.377,
+      "text": "例如转成十六千赫兹、单声道、wav，"
+    },
+    {
+      "id": "command_1_1",
+      "sceneIndex": 2,
+      "start": 54.377,
+      "end": 57.9,
+      "text": "并把 stderr 和退出码记录下来。"
+    },
+    {
+      "id": "command_2_0",
+      "sceneIndex": 2,
+      "start": 57.9,
+      "end": 59.389,
+      "text": "命令失败时，"
+    },
+    {
+      "id": "command_2_1",
+      "sceneIndex": 2,
+      "start": 59.389,
+      "end": 61.126,
+      "text": "不要吞掉错误，"
+    },
+    {
+      "id": "command_2_2",
+      "sceneIndex": 2,
+      "start": 61.126,
+      "end": 63.607,
+      "text": "要把它写进任务状态。"
+    },
+    {
+      "id": "pool_0_0",
+      "sceneIndex": 3,
+      "start": 63.992,
+      "end": 65.924,
+      "text": "ffmpeg 是外部进程，"
+    },
+    {
+      "id": "pool_0_1",
+      "sceneIndex": 3,
+      "start": 65.924,
+      "end": 68.153,
+      "text": "不是普通 Python 函数。"
+    },
+    {
+      "id": "pool_1_0",
+      "sceneIndex": 3,
+      "start": 68.153,
+      "end": 69.498,
+      "text": "并发开太多，"
+    },
+    {
+      "id": "pool_1_1",
+      "sceneIndex": 3,
+      "start": 69.498,
+      "end": 73.086,
+      "text": "会同时吃 CPU、磁盘和进程表。"
+    },
+    {
+      "id": "pool_2_0",
+      "sceneIndex": 3,
+      "start": 73.086,
+      "end": 77.567,
+      "text": "用 Semaphore 或线程池控制命令数量，"
+    },
+    {
+      "id": "pool_2_1",
+      "sceneIndex": 3,
+      "start": 77.567,
+      "end": 80.49,
+      "text": "让转码阶段独立于网络请求阶段。"
+    },
+    {
+      "id": "temp_0_0",
+      "sceneIndex": 4,
+      "start": 80.874,
+      "end": 83.663,
+      "text": "预处理会制造临时文件。"
+    },
+    {
+      "id": "temp_1_0",
+      "sceneIndex": 4,
+      "start": 83.663,
+      "end": 87.699,
+      "text": "正常完成后可以原子重命名到目标目录，"
+    },
+    {
+      "id": "temp_1_1",
+      "sceneIndex": 4,
+      "start": 87.699,
+      "end": 91.734,
+      "text": "失败时保留必要样本和日志到隔离目录。"
+    },
+    {
+      "id": "temp_2_0",
+      "sceneIndex": 4,
+      "start": 91.734,
+      "end": 94.589,
+      "text": "这样磁盘不会无限增长，"
+    },
+    {
+      "id": "temp_2_1",
+      "sceneIndex": 4,
+      "start": 94.589,
+      "end": 96.666,
+      "text": "坏文件也能复现。"
+    },
+    {
+      "id": "pipeline_0_0",
+      "sceneIndex": 5,
+      "start": 97.036,
+      "end": 99.367,
+      "text": "在完整语音流水线里，"
+    },
+    {
+      "id": "pipeline_0_1",
+      "sceneIndex": 5,
+      "start": 99.367,
+      "end": 101.931,
+      "text": "转码池应该是单独阶段。"
+    },
+    {
+      "id": "pipeline_1_0",
+      "sceneIndex": 5,
+      "start": 101.931,
+      "end": 103.175,
+      "text": "扫描产生文件，"
+    },
+    {
+      "id": "pipeline_1_1",
+      "sceneIndex": 5,
+      "start": 103.175,
+      "end": 106.198,
+      "text": "ffmpeg 命令池产出标准音频，"
+    },
+    {
+      "id": "pipeline_1_2",
+      "sceneIndex": 5,
+      "start": 106.198,
+      "end": 110.464,
+      "text": "ASR 阶段再用 asyncio 限流调用接口。"
+    },
+    {
+      "id": "pipeline_2_0",
+      "sceneIndex": 5,
+      "start": 110.464,
+      "end": 114.317,
+      "text": "如果把转码和 API 放进同一个池，"
+    },
+    {
+      "id": "pipeline_2_1",
+      "sceneIndex": 5,
+      "start": 114.317,
+      "end": 117.314,
+      "text": "CPU 抖动会影响网络阶段，"
+    },
+    {
+      "id": "pipeline_2_2",
+      "sceneIndex": 5,
+      "start": 117.314,
+      "end": 120.097,
+      "text": "网络限流也会影响转码吞吐。"
+    },
+    {
+      "id": "diagnose_0_0",
+      "sceneIndex": 6,
+      "start": 120.47,
+      "end": 121.603,
+      "text": "排查转码阶段时，"
+    },
+    {
+      "id": "diagnose_0_1",
+      "sceneIndex": 6,
+      "start": 121.603,
+      "end": 124.011,
+      "text": "先看 returncode 分布，"
+    },
+    {
+      "id": "diagnose_0_2",
+      "sceneIndex": 6,
+      "start": 124.011,
+      "end": 125.569,
+      "text": "再抽样 stderr。"
+    },
+    {
+      "id": "diagnose_1_0",
+      "sceneIndex": 6,
+      "start": 125.569,
+      "end": 130.919,
+      "text": "同时记录每个文件耗时、输出大小、CPU、磁盘等待"
+    },
+    {
+      "id": "diagnose_1_1",
+      "sceneIndex": 6,
+      "start": 130.919,
+      "end": 132.702,
+      "text": "和临时目录大小。"
+    },
+    {
+      "id": "diagnose_2_0",
+      "sceneIndex": 6,
+      "start": 132.702,
+      "end": 135.551,
+      "text": "如果失败集中在某种格式，"
+    },
+    {
+      "id": "diagnose_2_1",
+      "sceneIndex": 6,
+      "start": 135.551,
+      "end": 137.212,
+      "text": "先修输入识别；"
+    },
+    {
+      "id": "diagnose_2_2",
+      "sceneIndex": 6,
+      "start": 137.212,
+      "end": 139.349,
+      "text": "如果耗时整体变慢，"
+    },
+    {
+      "id": "diagnose_2_3",
+      "sceneIndex": 6,
+      "start": 139.349,
+      "end": 141.248,
+      "text": "再调命令池并发。"
+    },
+    {
+      "id": "close_0_0",
+      "sceneIndex": 7,
+      "start": 141.624,
+      "end": 143.924,
+      "text": "最后把这一集收回来。"
+    },
+    {
+      "id": "close_1_0",
+      "sceneIndex": 7,
+      "start": 143.924,
+      "end": 147.483,
+      "text": "音频预处理先解决输入不一致："
+    },
+    {
+      "id": "close_1_1",
+      "sceneIndex": 7,
+      "start": 147.483,
+      "end": 151.804,
+      "text": "格式、采样率、声道和响度要标准化。"
+    },
+    {
+      "id": "close_2_0",
+      "sceneIndex": 7,
+      "start": 151.804,
+      "end": 156.105,
+      "text": "实现时用 ffmpeg 命令模板和有界命令池，"
+    },
+    {
+      "id": "close_2_1",
+      "sceneIndex": 7,
+      "start": 156.105,
+      "end": 159.658,
+      "text": "控制 CPU、磁盘、进程数和临时文件。"
+    },
+    {
+      "id": "close_3_0",
+      "sceneIndex": 7,
+      "start": 159.658,
+      "end": 163.684,
+      "text": "排查时看 returncode、stderr、"
+    },
+    {
+      "id": "close_3_1",
+      "sceneIndex": 7,
+      "start": 163.684,
+      "end": 167.361,
+      "text": "duration、输出大小和临时目录水位，"
+    },
+    {
+      "id": "close_3_2",
+      "sceneIndex": 7,
+      "start": 167.361,
+      "end": 170.337,
+      "text": "才能判断是输入坏、命令错、磁盘慢，"
+    },
+    {
+      "id": "close_3_3",
+      "sceneIndex": 7,
+      "start": 170.337,
+      "end": 171.737,
+      "text": "还是并发开太高。"
+    }
+  ]
+}

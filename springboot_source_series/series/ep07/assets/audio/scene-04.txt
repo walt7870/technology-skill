@@ -1,0 +1,1 @@
+BeanDefinitionLoader 是一个分派门面。来源是 Class，就交给 AnnotatedBeanDefinitionReader。来源是 Package，就让 ClassPathBeanDefinitionScanner 扫描包。来源是 Resource，可以按文件类型使用 XML 或 Groovy 读取器。字符串来源会先解析占位符，再依次尝试把它当成类名、资源位置或包名。Spring Boot 因而能用一条 load 主链容纳多种配置形式。常见应用传入的 primary source 是启动主类，所以接下来聚焦 Class 这条路径。

@@ -1,0 +1,919 @@
+{
+  "episode": {
+    "id": "ep20",
+    "number": 20,
+    "title": "一次请求怎样进入 Controller",
+    "subtitle": "从 Connector 到参数解析与响应写回",
+    "coverTitle": "请求怎样进入 Controller",
+    "coverSubtitle": "映射、适配、调用与返回"
+  },
+  "sourceBaseline": {
+    "springBoot": "4.1.0",
+    "springFramework": "7.0.8",
+    "java": "25"
+  },
+  "scenes": [
+    {
+      "kicker": "先分清三层入口",
+      "heading": "端口收到字节后，还要经过 Servlet 链和 Spring MVC 调度",
+      "summary": "Connector 解决网络接入，DispatcherServlet 负责把请求交给合适的 Controller",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "network",
+            "HTTP bytes"
+          ],
+          [
+            "Connector",
+            "request object"
+          ],
+          [
+            "filter chain",
+            "Servlet pipeline"
+          ],
+          [
+            "dispatcher",
+            "MVC routing"
+          ],
+          [
+            "controller",
+            "business method"
+          ]
+        ],
+        "active": 1
+      },
+      "text": "浏览器访问 users 路径时，Controller 并不会直接从网卡读取数据。Tomcat Connector 先接收连接并解析 HTTP。Servlet 容器再找到当前 Web 应用和 Servlet 映射，让请求经过 FilterChain。Spring MVC 的总入口 DispatcherServlet 就在这条链里。它继续查找处理方法、组织参数并调用 Controller。所以一次请求会连续跨过网络容器、Servlet 规范和 MVC 框架三层。",
+      "index": 0,
+      "start": 0,
+      "end": 37.44,
+      "duration": 37.44
+    },
+    {
+      "kicker": "先看完整地图",
+      "heading": "Connector 进入过滤器链，DispatcherServlet 再完成映射与调用",
+      "summary": "参数解析器准备实参，返回值处理器再把结果写成响应",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "Connector",
+          "filters",
+          "dispatcher",
+          "mapping",
+          "interceptors",
+          "adapter",
+          "controller",
+          "return"
+        ],
+        "active": 2
+      },
+      "text": "先看完整流程。Connector 把请求交给 Servlet 容器。请求依次经过注册的 Filter，进入 DispatcherServlet。doDispatch 用 HandlerMapping 找到 HandlerExecutionChain。链里的拦截器先执行 preHandle。随后框架选择支持该 Handler 的 HandlerAdapter。适配器准备数据绑定、参数解析和返回值处理，调用 Controller。最后结果被渲染成页面，或通过消息转换器写成 JSON 等响应体。",
+      "index": 1,
+      "start": 37.66,
+      "end": 76.276,
+      "duration": 38.616
+    },
+    {
+      "kicker": "Servlet 容器先接管",
+      "heading": "Connector 把 HTTP 请求交给 Web 应用，FilterChain 再进入 DispatcherServlet",
+      "summary": "Filter 位于 Servlet 调用外围，可在进入 MVC 前后处理请求和响应",
+      "visual": {
+        "type": "sequence",
+        "actors": [
+          "client",
+          "Connector",
+          "Filter A",
+          "Filter B",
+          "DispatcherServlet"
+        ],
+        "messages": [
+          [
+            0,
+            1,
+            "HTTP request"
+          ],
+          [
+            1,
+            2,
+            "servlet request"
+          ],
+          [
+            2,
+            3,
+            "doFilter"
+          ],
+          [
+            3,
+            4,
+            "service"
+          ],
+          [
+            4,
+            0,
+            "HTTP response"
+          ]
+        ],
+        "focus": 3
+      },
+      "text": "上一集启动的 Connector 收到请求后，Tomcat 根据主机、上下文路径和 Servlet 映射定位 Web 应用。它创建请求和响应对象，并构造当前 FilterChain。安全、编码、日志等 Filter 可以在 chain.doFilter 前后工作。链最终进入 DispatcherServlet.service。响应返回时又按调用栈反向穿过 Filter，最后由 Connector 写回客户端。",
+      "index": 2,
+      "start": 76.496,
+      "end": 109.52,
+      "duration": 33.024
+    },
+    {
+      "kicker": "MVC 总调度入口",
+      "heading": "doService 准备请求上下文，doDispatch 执行真正的分发主线",
+      "summary": "多部件解析、处理器查找、适配调用和结果处理都从 doDispatch 串起来",
+      "visual": {
+        "type": "code",
+        "title": "DispatcherServlet",
+        "lines": [
+          "service(request, response)",
+          "doService(...) ",
+          "doDispatch(...) ",
+          "checkMultipart(...) ",
+          "getHandler(...) ",
+          "adapter.handle(...) ",
+          "processDispatchResult(...)"
+        ],
+        "active": 2
+      },
+      "text": "DispatcherServlet 的 service 最终进入 doService。这里暴露 WebApplicationContext 等请求属性，并处理请求路径缓存，随后调用 doDispatch。doDispatch 是同步 MVC 主线。它先检查 multipart 请求，再查找 Handler。没有匹配结果就进入无处理器路径。有结果则执行拦截器和适配器。Controller 返回或抛出异常后，统一交给 processDispatchResult 处理。",
+      "index": 3,
+      "start": 109.74,
+      "end": 144.276,
+      "duration": 34.536
+    },
+    {
+      "kicker": "Handler 不只是一个方法",
+      "heading": "HandlerMapping 返回 HandlerExecutionChain，其中还包含拦截器",
+      "summary": "请求路径映射在启动阶段已建立，请求到来时按条件查找最佳匹配",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "HandlerMapping",
+            "lookup request"
+          ],
+          [
+            "HandlerMethod",
+            "bean + Java method"
+          ],
+          [
+            "interceptors",
+            "ordered callbacks"
+          ],
+          [
+            "execution chain",
+            "handler + interceptors"
+          ]
+        ],
+        "active": 3
+      },
+      "text": "getHandler 会按顺序询问 HandlerMapping。注解控制器通常由 RequestMappingHandlerMapping 处理。它使用启动阶段建立的映射信息，根据路径、HTTP 方法、请求参数和媒体类型等条件寻找匹配项。结果不是立即调用 Controller，而是一个 HandlerExecutionChain。它保存 HandlerMethod，也就是 Bean 和 Java 方法，还附带当前请求适用的拦截器。",
+      "index": 4,
+      "start": 144.496,
+      "end": 177.304,
+      "duration": 32.808
+    },
+    {
+      "kicker": "先拦截，再选择适配器",
+      "heading": "preHandle 全部通过后，DispatcherServlet 才调用 HandlerAdapter",
+      "summary": "拦截器决定是否继续，适配器负责用统一接口执行特定类型的 Handler",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "preHandle A",
+            "true"
+          ],
+          [
+            "preHandle B",
+            "true or stop"
+          ],
+          [
+            "find adapter",
+            "supports handler"
+          ],
+          [
+            "handle",
+            "invoke handler"
+          ],
+          [
+            "postHandle",
+            "reverse order"
+          ]
+        ],
+        "active": 2
+      },
+      "text": "DispatcherServlet 先按正序执行执行链中的 preHandle。任何一个返回 false，主线立即停止，并对已经成功通过的拦截器触发完成回调。全部通过后，getHandlerAdapter 遍历适配器，选择支持当前 Handler 的实现。HandlerMethod 通常由 RequestMappingHandlerAdapter 处理。适配器让 DispatcherServlet 无需知道注解方法究竟怎样准备参数和处理返回值。",
+      "index": 5,
+      "start": 177.524,
+      "end": 210.98,
+      "duration": 33.456
+    },
+    {
+      "kicker": "适配器准备调用环境",
+      "heading": "RequestMappingHandlerAdapter 装配一次 Controller 调用",
+      "summary": "invokeHandlerMethod 连接数据绑定、模型、参数解析、返回值处理和异步管理",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "web request",
+            "native objects"
+          ],
+          [
+            "binder",
+            "convert + bind"
+          ],
+          [
+            "model",
+            "request state"
+          ],
+          [
+            "argument resolvers",
+            "build args"
+          ],
+          [
+            "return handlers",
+            "handle result"
+          ],
+          [
+            "invoke",
+            "controller method"
+          ]
+        ],
+        "active": 3
+      },
+      "text": "RequestMappingHandlerAdapter.handle 进入 invokeHandlerMethod。它创建异步请求管理对象、ServletWebRequest、WebDataBinderFactory 和 ModelFactory。随后把 HandlerMethod 包装成 ServletInvocableHandlerMethod。再装入参数解析器和返回值处理器。数据绑定工厂和参数名发现器也在这里配置。至此，通用调用工具都准备好了，但业务方法还没有执行。",
+      "index": 6,
+      "start": 211.2,
+      "end": 244.128,
+      "duration": 32.928
+    },
+    {
+      "kicker": "参数来自一组解析器",
+      "heading": "每个方法参数先找到支持它的解析器，再组装成实参数组",
+      "summary": "路径变量、请求参数、请求体和 Servlet 对象由不同策略解析",
+      "visual": {
+        "type": "evidence",
+        "items": [
+          [
+            "PathVariable",
+            "URI variable"
+          ],
+          [
+            "RequestParam",
+            "query or form"
+          ],
+          [
+            "RequestBody",
+            "message converter"
+          ],
+          [
+            "principal",
+            "security identity"
+          ],
+          [
+            "ServletRequest",
+            "native object"
+          ]
+        ]
+      },
+      "text": "invokeForRequest 先调用 getMethodArgumentValues。它逐个检查 Controller 方法参数。每个参数都要由支持它的 HandlerMethodArgumentResolver 处理。路径变量从 URI 模板取值。请求参数读取查询串或表单。请求体通常借助 HttpMessageConverter 反序列化。ServletRequest 等原生对象可以直接提供。所有参数组成 Object 数组后，doInvoke 才反射调用真正的 Controller 方法。",
+      "index": 7,
+      "start": 244.348,
+      "end": 282.196,
+      "duration": 37.848
+    },
+    {
+      "kicker": "返回值也要选择策略",
+      "heading": "返回值处理器写响应，异常解析器和完成回调负责收尾",
+      "summary": "ResponseBody 常经消息转换器写出，视图结果则进入 ViewResolver 和 render",
+      "visual": {
+        "type": "stages",
+        "groups": [
+          [
+            "return value",
+            "controller result"
+          ],
+          [
+            "return handler",
+            "select strategy"
+          ],
+          [
+            "message converter",
+            "write JSON"
+          ],
+          [
+            "exception resolver",
+            "map failure"
+          ],
+          [
+            "afterCompletion",
+            "reverse callbacks"
+          ],
+          [
+            "response",
+            "back to client"
+          ]
+        ],
+        "active": 2
+      },
+      "text": "Controller 返回后，框架选择支持该类型的返回值处理器。响应体处理器负责 ResponseBody 语义，再选择 HttpMessageConverter 写出 JSON。ModelAndView 则可能交给 ViewResolver 和 render。异常会进入 HandlerExceptionResolver 链。正常结果处理后，postHandle 和 afterCompletion 按反向顺序执行。异步处理启动时，当前调度会提前退出，等待后续调度继续。",
+      "index": 8,
+      "start": 282.416,
+      "end": 317.456,
+      "duration": 35.04
+    },
+    {
+      "kicker": "把整个系列连成一次运行",
+      "heading": "从 main 到 HTTP 响应，是启动链和请求链在同一个容器里的接力",
+      "summary": "Spring Boot 先准备环境与 Bean，再启动服务器；Spring MVC 随后处理每次请求",
+      "visual": {
+        "type": "flow",
+        "nodes": [
+          "main",
+          "run",
+          "environment",
+          "context",
+          "bean graph",
+          "AOP proxy",
+          "WebServer",
+          "MVC request",
+          "response"
+        ],
+        "active": 7
+      },
+      "text": "现在把二十集连起来。main 调用 SpringApplication.run。启动流程准备监听器、环境和 ApplicationContext。refresh 解析配置类与自动配置，并注册 BeanDefinition。随后创建 Bean，让后处理器完成注入和代理。Web 上下文创建内嵌服务器，finishRefresh 启动端口。请求先经过 Connector、FilterChain 和 DispatcherServlet。映射、拦截器、适配器与解析器继续接力，最终调用 Controller 并写回响应。这就是一个 Spring Boot 应用从磁盘工程变成运行服务的完整主线。",
+      "index": 9,
+      "start": 317.676,
+      "end": 365.244,
+      "duration": 47.568
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.05,
+      "end": 6.773,
+      "text": "浏览器访问 users 路径时，Controller 并不会直接从网卡读取数据。",
+      "lines": [
+        "浏览器访问 users 路径时，Controller",
+        "并不会直接从网卡读取数据。"
+      ]
+    },
+    {
+      "start": 6.773,
+      "end": 11.351,
+      "text": "Tomcat Connector 先接收连接并解析 HTTP。",
+      "lines": [
+        "Tomcat Connector 先接收连接并解析 HTTP。"
+      ]
+    },
+    {
+      "start": 11.351,
+      "end": 18.604,
+      "text": "Servlet 容器再找到当前 Web 应用和 Servlet 映射，让请求经过 FilterChain。",
+      "lines": [
+        "Servlet 容器再找到当前 Web 应用和 Servlet 映射，",
+        "让请求经过 FilterChain。"
+      ]
+    },
+    {
+      "start": 18.604,
+      "end": 23.75,
+      "text": "Spring MVC 的总入口 DispatcherServlet 就在这条链里。",
+      "lines": [
+        "Spring MVC 的总入口",
+        "DispatcherServlet就在这条链里。"
+      ]
+    },
+    {
+      "start": 23.75,
+      "end": 29.36,
+      "text": "它继续查找处理方法、组织参数并调用 Controller。",
+      "lines": [
+        "它继续查找处理方法、组织参数并调用 Controller。"
+      ]
+    },
+    {
+      "start": 29.36,
+      "end": 37.383,
+      "text": "所以一次请求会连续跨过网络容器、Servlet 规范和 MVC 框架三层。",
+      "lines": [
+        "所以一次请求会连续跨过网络容器、Servlet 规范",
+        "和 MVC框架三层。"
+      ]
+    },
+    {
+      "start": 37.71,
+      "end": 39.956,
+      "text": "先看完整流程。",
+      "lines": [
+        "先看完整流程。"
+      ]
+    },
+    {
+      "start": 39.956,
+      "end": 43.59,
+      "text": "Connector 把请求交给 Servlet 容器。",
+      "lines": [
+        "Connector 把请求交给 Servlet 容器。"
+      ]
+    },
+    {
+      "start": 43.59,
+      "end": 48.764,
+      "text": "请求依次经过注册的 Filter，进入 DispatcherServlet。",
+      "lines": [
+        "请求依次经过注册的 Filter，进入",
+        "DispatcherServlet。"
+      ]
+    },
+    {
+      "start": 48.764,
+      "end": 53.183,
+      "text": "doDispatch 用 HandlerMapping 找到 HandlerExecutionChain。",
+      "lines": [
+        "doDispatch 用 HandlerMapping 找到",
+        "HandlerExecutionChain。"
+      ]
+    },
+    {
+      "start": 53.183,
+      "end": 56.715,
+      "text": "链里的拦截器先执行 preHandle。",
+      "lines": [
+        "链里的拦截器先执行 preHandle。"
+      ]
+    },
+    {
+      "start": 56.715,
+      "end": 61.773,
+      "text": "随后框架选择支持该 Handler 的 HandlerAdapter。",
+      "lines": [
+        "随后框架选择支持该 Handler 的 HandlerAdapter。"
+      ]
+    },
+    {
+      "start": 61.773,
+      "end": 68.633,
+      "text": "适配器准备数据绑定、参数解析和返回值处理，调用 Controller。",
+      "lines": [
+        "适配器准备数据绑定、参数解析和返回值处理，调用 Controller。"
+      ]
+    },
+    {
+      "start": 68.633,
+      "end": 76.221,
+      "text": "最后结果被渲染成页面，或通过消息转换器写成 JSON 等响应体。",
+      "lines": [
+        "最后结果被渲染成页面，或通过消息转换器写成 JSON 等响应体。"
+      ]
+    },
+    {
+      "start": 76.546,
+      "end": 86.161,
+      "text": "上一集启动的 Connector 收到请求后，Tomcat 根据主机、上下文路径和 Servlet 映射定位 Web 应用。",
+      "lines": [
+        "上一集启动的 Connector 收到请求后，Tomcat 根据主机、",
+        "上下文路径和 Servlet 映射定位 Web 应用。"
+      ]
+    },
+    {
+      "start": 86.161,
+      "end": 91.408,
+      "text": "它创建请求和响应对象，并构造当前 FilterChain。",
+      "lines": [
+        "它创建请求和响应对象，并构造当前 FilterChain。"
+      ]
+    },
+    {
+      "start": 91.408,
+      "end": 97.76,
+      "text": "安全、编码、日志等 Filter 可以在 chain.doFilter 前后工作。",
+      "lines": [
+        "安全、编码、日志等 Filter 可以在",
+        "chain.doFilter前后工作。"
+      ]
+    },
+    {
+      "start": 97.76,
+      "end": 101.437,
+      "text": "链最终进入 DispatcherServlet.service。",
+      "lines": [
+        "链最终进入 DispatcherServlet.service。"
+      ]
+    },
+    {
+      "start": 101.437,
+      "end": 109.461,
+      "text": "响应返回时又按调用栈反向穿过 Filter，最后由 Connector 写回客户端。",
+      "lines": [
+        "响应返回时又按调用栈反向穿过 Filter，最后由",
+        "Connector写回客户端。"
+      ]
+    },
+    {
+      "start": 109.79,
+      "end": 113.737,
+      "text": "DispatcherServlet 的 service 最终进入 doService。",
+      "lines": [
+        "DispatcherServlet 的 service 最终进入",
+        "doService。"
+      ]
+    },
+    {
+      "start": 113.737,
+      "end": 122.123,
+      "text": "这里暴露 WebApplicationContext 等请求属性，并处理请求路径缓存，随后调用 doDispatch。",
+      "lines": [
+        "这里暴露 WebApplicationContext 等请求属性，",
+        "并处理请求路径缓存，随后调用 doDispatch。"
+      ]
+    },
+    {
+      "start": 122.123,
+      "end": 125.495,
+      "text": "doDispatch 是同步 MVC 主线。",
+      "lines": [
+        "doDispatch 是同步 MVC 主线。"
+      ]
+    },
+    {
+      "start": 125.495,
+      "end": 129.885,
+      "text": "它先检查 multipart 请求，再查找 Handler。",
+      "lines": [
+        "它先检查 multipart 请求，再查找 Handler。"
+      ]
+    },
+    {
+      "start": 129.885,
+      "end": 133.867,
+      "text": "没有匹配结果就进入无处理器路径。",
+      "lines": [
+        "没有匹配结果就进入无处理器路径。"
+      ]
+    },
+    {
+      "start": 133.867,
+      "end": 137.516,
+      "text": "有结果则执行拦截器和适配器。",
+      "lines": [
+        "有结果则执行拦截器和适配器。"
+      ]
+    },
+    {
+      "start": 137.516,
+      "end": 144.202,
+      "text": "Controller 返回或抛出异常后，统一交给 processDispatchResult 处理。",
+      "lines": [
+        "Controller 返回或抛出异常后，统一交给",
+        "processDispatchResult 处理。"
+      ]
+    },
+    {
+      "start": 144.546,
+      "end": 148.522,
+      "text": "getHandler 会按顺序询问 HandlerMapping。",
+      "lines": [
+        "getHandler 会按顺序询问 HandlerMapping。"
+      ]
+    },
+    {
+      "start": 148.522,
+      "end": 153.42,
+      "text": "注解控制器通常由 RequestMappingHandlerMapping 处理。",
+      "lines": [
+        "注解控制器通常由",
+        "RequestMappingHandlerMapping 处理。"
+      ]
+    },
+    {
+      "start": 153.42,
+      "end": 163.696,
+      "text": "它使用启动阶段建立的映射信息，根据路径、HTTP 方法、请求参数和媒体类型等条件寻找匹配项。",
+      "lines": [
+        "它使用启动阶段建立的映射信息，根据路径、HTTP 方法、",
+        "请求参数和媒体类型等条件寻找匹配项。"
+      ]
+    },
+    {
+      "start": 163.696,
+      "end": 169.684,
+      "text": "结果不是立即调用 Controller，而是一个 HandlerExecutionChain。",
+      "lines": [
+        "结果不是立即调用 Controller，而是一个",
+        "HandlerExecutionChain。"
+      ]
+    },
+    {
+      "start": 169.684,
+      "end": 177.243,
+      "text": "它保存 HandlerMethod，也就是 Bean 和 Java 方法，还附带当前请求适用的拦截器。",
+      "lines": [
+        "它保存 HandlerMethod，也就是 Bean 和 Java",
+        "方法，还附带当前请求适用的拦截器。"
+      ]
+    },
+    {
+      "start": 177.574,
+      "end": 182.451,
+      "text": "DispatcherServlet 先按正序执行执行链中的 preHandle。",
+      "lines": [
+        "DispatcherServlet 先按正序执行执行链中的",
+        "preHandle。"
+      ]
+    },
+    {
+      "start": 182.451,
+      "end": 190.837,
+      "text": "任何一个返回 false，主线立即停止，并对已经成功通过的拦截器触发完成回调。",
+      "lines": [
+        "任何一个返回 false，主线立即停止，",
+        "并对已经成功通过的拦截器触发完成回调。"
+      ]
+    },
+    {
+      "start": 190.837,
+      "end": 198.061,
+      "text": "全部通过后，getHandlerAdapter 遍历适配器，选择支持当前 Handler 的实现。",
+      "lines": [
+        "全部通过后，getHandlerAdapter 遍历适配器，",
+        "选择支持当前 Handler 的实现。"
+      ]
+    },
+    {
+      "start": 198.061,
+      "end": 202.436,
+      "text": "HandlerMethod 通常由 RequestMappingHandlerAdapter 处理。",
+      "lines": [
+        "HandlerMethod 通常由",
+        "RequestMappingHandlerAdapter 处理。"
+      ]
+    },
+    {
+      "start": 202.436,
+      "end": 210.925,
+      "text": "适配器让 DispatcherServlet 无需知道注解方法究竟怎样准备参数和处理返回值。",
+      "lines": [
+        "适配器让 DispatcherServlet",
+        "无需知道注解方法究竟怎样准备参数和处理返回值。"
+      ]
+    },
+    {
+      "start": 211.25,
+      "end": 216.083,
+      "text": "RequestMappingHandlerAdapter.handle 进入 invokeHandlerMethod。",
+      "lines": [
+        "RequestMappingHandlerAdapter.handle",
+        "进入 invokeHandlerMethod。"
+      ]
+    },
+    {
+      "start": 216.083,
+      "end": 223.191,
+      "text": "它创建异步请求管理对象、ServletWebRequest、WebDataBinderFactory 和 ModelFactory。",
+      "lines": [
+        "它创建异步请求管理对象、ServletWebRequest、",
+        "WebDataBinderFactory 和 ModelFactory。"
+      ]
+    },
+    {
+      "start": 223.191,
+      "end": 228.06,
+      "text": "随后把 HandlerMethod 包装成 ServletInvocableHandlerMethod。",
+      "lines": [
+        "随后把 HandlerMethod 包装成",
+        "ServletInvocableHandlerMethod。"
+      ]
+    },
+    {
+      "start": 228.06,
+      "end": 232.464,
+      "text": "再装入参数解析器和返回值处理器。",
+      "lines": [
+        "再装入参数解析器和返回值处理器。"
+      ]
+    },
+    {
+      "start": 232.464,
+      "end": 237.595,
+      "text": "数据绑定工厂和参数名发现器也在这里配置。",
+      "lines": [
+        "数据绑定工厂和参数名发现器也在这里配置。"
+      ]
+    },
+    {
+      "start": 237.595,
+      "end": 244.077,
+      "text": "至此，通用调用工具都准备好了，但业务方法还没有执行。",
+      "lines": [
+        "至此，通用调用工具都准备好了，但业务方法还没有执行。"
+      ]
+    },
+    {
+      "start": 244.398,
+      "end": 248.723,
+      "text": "invokeForRequest 先调用 getMethodArgumentValues。",
+      "lines": [
+        "invokeForRequest 先调用",
+        "getMethodArgumentValues。"
+      ]
+    },
+    {
+      "start": 248.723,
+      "end": 252.313,
+      "text": "它逐个检查 Controller 方法参数。",
+      "lines": [
+        "它逐个检查 Controller 方法参数。"
+      ]
+    },
+    {
+      "start": 252.313,
+      "end": 257.952,
+      "text": "每个参数都要由支持它的 HandlerMethodArgumentResolver 处理。",
+      "lines": [
+        "每个参数都要由支持它的",
+        "HandlerMethodArgumentResolver 处理。"
+      ]
+    },
+    {
+      "start": 257.952,
+      "end": 261.193,
+      "text": "路径变量从 URI 模板取值。",
+      "lines": [
+        "路径变量从 URI 模板取值。"
+      ]
+    },
+    {
+      "start": 261.193,
+      "end": 264.929,
+      "text": "请求参数读取查询串或表单。",
+      "lines": [
+        "请求参数读取查询串或表单。"
+      ]
+    },
+    {
+      "start": 264.929,
+      "end": 270.292,
+      "text": "请求体通常借助 HttpMessageConverter 反序列化。",
+      "lines": [
+        "请求体通常借助 HttpMessageConverter 反序列化。"
+      ]
+    },
+    {
+      "start": 270.292,
+      "end": 274.536,
+      "text": "ServletRequest 等原生对象可以直接提供。",
+      "lines": [
+        "ServletRequest 等原生对象可以直接提供。"
+      ]
+    },
+    {
+      "start": 274.536,
+      "end": 282.138,
+      "text": "所有参数组成 Object 数组后，doInvoke 才反射调用真正的 Controller 方法。",
+      "lines": [
+        "所有参数组成 Object 数组后，doInvoke 才反射调用真正的",
+        "Controller 方法。"
+      ]
+    },
+    {
+      "start": 282.466,
+      "end": 288.099,
+      "text": "Controller 返回后，框架选择支持该类型的返回值处理器。",
+      "lines": [
+        "Controller 返回后，框架选择支持该类型的返回值处理器。"
+      ]
+    },
+    {
+      "start": 288.099,
+      "end": 295.599,
+      "text": "响应体处理器负责 ResponseBody 语义，再选择 HttpMessageConverter 写出 JSON。",
+      "lines": [
+        "响应体处理器负责 ResponseBody 语义，再选择",
+        "HttpMessageConverter 写出 JSON。"
+      ]
+    },
+    {
+      "start": 295.599,
+      "end": 300.032,
+      "text": "ModelAndView 则可能交给 ViewResolver 和 render。",
+      "lines": [
+        "ModelAndView 则可能交给",
+        "ViewResolver 和render。"
+      ]
+    },
+    {
+      "start": 300.032,
+      "end": 303.767,
+      "text": "异常会进入 HandlerExceptionResolver 链。",
+      "lines": [
+        "异常会进入 HandlerExceptionResolver 链。"
+      ]
+    },
+    {
+      "start": 303.767,
+      "end": 310.366,
+      "text": "正常结果处理后，postHandle 和 afterCompletion 按反向顺序执行。",
+      "lines": [
+        "正常结果处理后，postHandle 和",
+        "afterCompletion 按反向顺序执行。"
+      ]
+    },
+    {
+      "start": 310.366,
+      "end": 317.386,
+      "text": "异步处理启动时，当前调度会提前退出，等待后续调度继续。",
+      "lines": [
+        "异步处理启动时，当前调度会提前退出，等待后续调度继续。"
+      ]
+    },
+    {
+      "start": 317.726,
+      "end": 320.103,
+      "text": "现在把二十集连起来。",
+      "lines": [
+        "现在把二十集连起来。"
+      ]
+    },
+    {
+      "start": 320.103,
+      "end": 323.112,
+      "text": "main 调用 SpringApplication.run。",
+      "lines": [
+        "main 调用 SpringApplication.run。"
+      ]
+    },
+    {
+      "start": 323.112,
+      "end": 328.024,
+      "text": "启动流程准备监听器、环境和 ApplicationContext。",
+      "lines": [
+        "启动流程准备监听器、环境和 ApplicationContext。"
+      ]
+    },
+    {
+      "start": 328.024,
+      "end": 333.751,
+      "text": "refresh 解析配置类与自动配置，并注册 BeanDefinition。",
+      "lines": [
+        "refresh 解析配置类与自动配置，并注册",
+        "BeanDefinition。"
+      ]
+    },
+    {
+      "start": 333.751,
+      "end": 338.882,
+      "text": "随后创建 Bean，让后处理器完成注入和代理。",
+      "lines": [
+        "随后创建 Bean，让后处理器完成注入和代理。"
+      ]
+    },
+    {
+      "start": 338.882,
+      "end": 344.42,
+      "text": "Web 上下文创建内嵌服务器，finishRefresh 启动端口。",
+      "lines": [
+        "Web 上下文创建内嵌服务器，finishRefresh 启动端口。"
+      ]
+    },
+    {
+      "start": 344.42,
+      "end": 349.492,
+      "text": "请求先经过 Connector、FilterChain 和 DispatcherServlet。",
+      "lines": [
+        "请求先经过 Connector、FilterChain 和",
+        "DispatcherServlet。"
+      ]
+    },
+    {
+      "start": 349.492,
+      "end": 357.487,
+      "text": "映射、拦截器、适配器与解析器继续接力，最终调用 Controller 并写回响应。",
+      "lines": [
+        "映射、拦截器、适配器与解析器继续接力，最终调用",
+        "Controller并写回响应。"
+      ]
+    },
+    {
+      "start": 357.487,
+      "end": 365.19,
+      "text": "这就是一个 Spring Boot 应用从磁盘工程变成运行服务的完整主线。",
+      "lines": [
+        "这就是一个 Spring Boot 应用从磁盘工程变成运",
+        "行服务的完整主线。"
+      ]
+    }
+  ],
+  "duration": 367.144,
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "-14%",
+    "pitch": "-12Hz"
+  }
+}

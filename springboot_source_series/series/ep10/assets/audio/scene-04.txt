@@ -1,0 +1,1 @@
+ConfigurationClassPostProcessor 并不是这一刻凭空出现。创建注解型 Context 时，AnnotationConfigUtils 已经提前登记它。对应的 BeanDefinition 属于基础设施。它实现注册表后处理接口和 PriorityOrdered，因此会进入最早一组。它在这一组内返回最低优先级。也就是先尊重同组中更靠前的基础设施处理器，但仍早于 Ordered 和普通处理器。这样，其他工厂处理器读取定义时，Bean 方法与导入结果已经有机会被补齐。

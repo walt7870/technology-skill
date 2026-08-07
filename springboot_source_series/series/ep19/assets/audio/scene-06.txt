@@ -1,0 +1,1 @@
+工厂返回 WebServer 后，createWebServer 不直接在原地调用 start。它把 WebServer 保存到上下文，并向 BeanFactory 注册两个单例。一个负责优雅停机，另一个 WebServerStartStopLifecycle 负责启动和停止。它实现 SmartLifecycle，并声明专用 phase。这样 WebServer 能和其他生命周期 Bean 一起按阶段启动，也能在关闭时按相反顺序停止。

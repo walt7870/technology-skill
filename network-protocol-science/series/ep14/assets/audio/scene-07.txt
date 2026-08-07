@@ -1,0 +1,1 @@
+Wireshark 会标记 Retransmission、Fast Retransmission 和 Out-of-Order，但这些标签依赖抓包点看到的流量。抓包丢失、网卡卸载和镜像口不完整都可能误导判断。应核对序列范围、确认号、SACK 块和时间间隔，再结合发送端指标确认真实网络丢包。

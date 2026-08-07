@@ -1,0 +1,1 @@
+验证这条边界，可以在 SpringApplication.load 返回处打断点。查看 BeanDefinition 名称列表，会发现主配置类和基础设施定义已经出现。再看单例名称列表，会发现两份列表并不相等。继续执行 refresh，配置类解析、BeanPostProcessor 注册、单例创建才会依次发生。到这里，空容器已经拿到第一批创建档案，却还没有成为完整可用的应用。接下来进入 AbstractApplicationContext.refresh。我们用一张全局地图，看清容器启动的十三个关键步骤。

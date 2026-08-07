@@ -1,0 +1,1 @@
+最后用“沿 Ingress、Service、Endpoint、Pod 排查”形成生产判断。排障沿客户端 DNS、入口、Service、EndpointSlice、Pod IP、监听端口逐跳抓证据，避免直接重启 kube-proxy。 适用条件是问题规模和团队能力确实需要这套机制；不适用条件是复杂度大于收益，或关键依赖没有高可用与回退方案。源码阅读只定位到 kube-proxy sync model、EndpointSlice controller、CNI interface；只讲数据路径，函数级调用链留给后续源码系列。 验证这一段时，还要记录本层输入、输出和等待时间，避免只凭最终结果判断。

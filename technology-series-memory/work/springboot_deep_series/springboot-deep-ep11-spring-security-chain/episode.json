@@ -1,0 +1,124 @@
+{
+  "dir": "springboot-deep-ep11-spring-security-chain",
+  "label": "Spring Boot 深入原理 / 第11集",
+  "title": "Spring Security 的过滤器链设计",
+  "theme": "认证授权如何贯穿请求",
+  "duration": 283,
+  "script": "这一集看 Spring Security。它的核心不是几个配置方法，而是一条过滤器链。认证、授权、会话、CSRF、CORS、异常处理，都是在请求进入 Controller 之前，通过 SecurityFilterChain 按顺序处理的。\n\n入口通常是 DelegatingFilterProxy。它是 Servlet Filter，但真正工作会委托给 Spring 容器里的 FilterChainProxy。这样安全能力既能处在 Servlet Filter 的外层位置，又能使用 Spring 容器管理的 Bean。FilterChainProxy 再根据请求匹配合适的 SecurityFilterChain。\n\nSecurityFilterChain 由一组安全过滤器组成。不同过滤器负责不同阶段：提取登录凭证、处理认证结果、保存 SecurityContext、做异常转换、执行授权判断。顺序非常重要，因为后面的授权通常依赖前面已经建立好的认证信息。随意插入自定义过滤器，最容易出问题的就是位置不对。\n\n认证解决“你是谁”。AuthenticationManager 接收一个 Authentication 请求对象，交给一个或多个 AuthenticationProvider 判断。Provider 可能读取 UserDetailsService、校验密码、验证短信码、解析 JWT，最终返回一个已认证的 Authentication。这里的设计允许多种认证方式并存。\n\n授权解决“你能做什么”。请求到达授权过滤器时，SecurityContext 里应该已经有当前用户信息。授权逻辑会根据 URL 规则、角色、权限、表达式或自定义授权管理器判断是否放行。方法级权限则发生在方法调用层，适合保护 Service 或业务能力边界；Web 权限适合保护入口路径。\n\nSecurityContextHolder 默认基于 ThreadLocal 保存上下文，所以线程边界很重要。普通 MVC 请求在同一线程里处理，读取上下文比较直接。异步执行、线程池任务、响应式编程则需要额外的上下文传播机制，否则子线程里可能拿不到认证信息。\n\nCSRF、CORS、Session、JWT 不要混着理解。CORS 是浏览器跨域访问控制。CSRF 主要防止浏览器自动携带 Cookie 时被跨站请求利用。Session 适合服务端保存登录态的传统 Web。JWT 常用于无状态 API，但要处理签名、过期、撤销、刷新和泄漏风险。没有一种方案适合所有场景。\n\nSpring Security 的学习主线是：请求先进过滤器链，认证建立身份，SecurityContext 承载身份，授权决定访问，异常处理转换失败结果，线程边界决定上下文是否可见。抓住这条链，就不会只在配置 DSL 里打转，而能知道每个安全能力真正插在请求路径的哪个位置。\n\n安全链路还要考虑状态管理。Session 模式下，服务端掌握登录态，强制下线和权限变更更容易控制，但需要会话存储和集群共享。JWT 模式下，服务端压力小，适合跨服务传递身份，但令牌一旦签发，在过期前撤销会更复杂，必须配合短有效期、刷新机制、黑名单或版本号。选择哪种方式，要看系统是否需要强控制、是否跨端、是否跨服务。\n\n自定义安全逻辑不要随便塞进 Controller。入口认证、Token 解析、上下文建立应该放在过滤器链中；业务级权限可以放在方法权限或领域规则里；审计日志可以放在认证成功、授权失败或关键业务事件处。分层清楚以后，安全逻辑不会散落在每个接口方法里，也更容易做统一测试和风险审计。",
+  "scenes": [
+    [
+      "入口",
+      "安全能力在 MVC 之前",
+      "请求进 Controller 前，会先经过 Security 过滤器链。",
+      "flow",
+      [
+        "HTTP 请求",
+        "Servlet Filter",
+        "SecurityFilterChain",
+        "DispatcherServlet"
+      ]
+    ],
+    [
+      "委托",
+      "DelegatingFilterProxy 连接两边",
+      "它在 Servlet 容器里，却把工作委托给 Spring Bean。",
+      "layers",
+      [
+        "DelegatingFilterProxy::Servlet 入口",
+        "FilterChainProxy::Spring Bean",
+        "SecurityFilterChain::安全过滤器组",
+        "Controller::后续业务入口"
+      ]
+    ],
+    [
+      "顺序",
+      "过滤器顺序决定语义",
+      "认证、上下文保存、异常转换和授权要按顺序协作。",
+      "flow",
+      [
+        "提取凭证",
+        "认证",
+        "保存上下文",
+        "授权",
+        "异常处理"
+      ]
+    ],
+    [
+      "认证",
+      "AuthenticationManager 负责认证",
+      "Provider 可以支持密码、短信、JWT 等不同方式。",
+      "layers",
+      [
+        "Authentication::认证请求",
+        "AuthenticationManager::认证入口",
+        "Provider::具体认证逻辑",
+        "UserDetailsService::加载用户"
+      ]
+    ],
+    [
+      "授权",
+      "授权判断能否访问",
+      "URL 权限和方法级权限保护不同层级。",
+      "compare",
+      [
+        "Web 权限::保护入口路径",
+        "方法权限::保护业务能力",
+        "角色::粗粒度",
+        "权限::细粒度"
+      ],
+      "授权层级",
+      "适用边界"
+    ],
+    [
+      "上下文",
+      "SecurityContext 承载身份",
+      "默认 ThreadLocal 存储让线程边界成为关键。",
+      "grid",
+      [
+        "ContextHolder::保存上下文",
+        "ThreadLocal::当前线程可见",
+        "异步任务::需要传播",
+        "清理::请求结束释放"
+      ]
+    ],
+    [
+      "取舍",
+      "CSRF、CORS、Session、JWT 不同题",
+      "它们解决的不是同一种问题。",
+      "grid",
+      [
+        "CORS::浏览器跨域",
+        "CSRF::跨站请求伪造",
+        "Session::服务端登录态",
+        "JWT::无状态令牌"
+      ]
+    ],
+    [
+      "异常",
+      "安全异常要转成响应",
+      "未认证和无权限通常对应不同 HTTP 语义。",
+      "compare",
+      [
+        "Unauthenticated::需要登录",
+        "Access Denied::权限不足",
+        "EntryPoint::认证入口",
+        "DeniedHandler::拒绝处理"
+      ],
+      "失败",
+      "处理器"
+    ],
+    [
+      "总结",
+      "沿过滤器链理解安全",
+      "身份、上下文、授权和异常都发生在明确位置。",
+      "flow",
+      [
+        "链入口",
+        "认证",
+        "上下文",
+        "授权",
+        "响应"
+      ]
+    ]
+  ]
+}

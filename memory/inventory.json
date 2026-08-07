@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fileCount": 5491,
-  "totalBytes": 43183731,
+  "fileCount": 5494,
+  "totalBytes": 43187032,
   "files": [
     {
       "path": ".superpowers/brainstorm/15961-1785053529/content/rag-ep01-storyline.html",
@@ -2227,6 +2227,11 @@
       "path": "ai-coding-tutorial/demo/order-service/docs/verification-evidence.md",
       "bytes": 1237,
       "sha256": "0ad23b87edfff01e9d49f659bc87f944e7127dd7bf88ca2bd1e065ce447804f9"
+    },
+    {
+      "path": "ai-coding-tutorial/demo/order-service/LEGACY_GIT_METADATA.md",
+      "bytes": 890,
+      "sha256": "8d515a94884df3a4155de19135ea21fcd845975fd2fdf61b4c9c7d74dd6fef24"
     },
     {
       "path": "ai-coding-tutorial/demo/order-service/pom.xml",
@@ -23954,6 +23959,11 @@
       "sha256": "3b7f887ed527aeea40fb89c5e6f4f9cb4d5fffef0c27d2ec8d87e12605b4126e"
     },
     {
+      "path": "scripts/bootstrap-workspace.sh",
+      "bytes": 1330,
+      "sha256": "25964910ae862142f2fafaef2a08a0359c7b41ad6d8d47b8243c9871026ab792"
+    },
+    {
       "path": "scripts/build-memory-inventory.mjs",
       "bytes": 3284,
       "sha256": "7ce5c91a25e0e14fa89ac6222ab52ad31791048839fb1752f08604d9c061394d"
@@ -27437,6 +27447,11 @@
       "path": "technology-series-memory/work/springboot_deep_series/springboot-deep-ep12-architecture-boundaries/script.txt",
       "bytes": 3750,
       "sha256": "8c565fe0d3ed19cff4c806f7f43c7367bc9b7a4b8281f76178827f021bac26c6"
+    },
+    {
+      "path": "tests/bootstrap-workspace.test.sh",
+      "bytes": 1081,
+      "sha256": "c4ea719fd102441126b389ee35189ff60394b3a9bb727fcab7efd9a8d6501e63"
     },
     {
       "path": "tests/fixtures/allowed-memory.md",

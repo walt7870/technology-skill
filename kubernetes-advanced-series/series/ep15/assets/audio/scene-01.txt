@@ -1,0 +1,1 @@
+Manager 是控制器进程的总装配层。它读取集群配置，创建共享 Cache 和 Client，注册一个或多个 Controller、Webhook、健康检查和指标服务，并统一处理启动、Leader Election 与优雅退出。Manager 不包含具体业务调谐逻辑；它解决的是多个控制器重复需要的基础设施和生命周期。如果 Manager 的 Cache 尚未同步，就不应该让依赖缓存的 Worker 开始处理，否则第一次 Reconcile 可能建立在不完整视图上。

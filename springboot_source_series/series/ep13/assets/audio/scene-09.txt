@@ -1,0 +1,1 @@
+现在把主线收回来。组合条件注解通过 Conditional 接入 ConditionEvaluator。配置解析和 Bean 定义注册使用不同阶段。OnClassCondition 根据明确的类名检查类路径，OnBeanCondition 根据当前注册表判断 Bean 条件。SpringBootCondition 把结果和原因记录到 ConditionEvaluationReport。调试日志或启动报告能验证哪些配置命中、哪些被跳过。条件阶段结束时，得到的仍然是是否登记 BeanDefinition 的决定。下一集进入 getBean 和 doCreateBean，看一份获准登记的定义怎样真正变成对象。

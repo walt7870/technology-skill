@@ -1,0 +1,1 @@
+UDP 只提供数据报外壳。QUIC Packet 有独立编号空间，Payload 加密后包含 ACK、STREAM、PING 等 Frame。STREAM Frame 带 Stream ID 与 Offset，因此数据可以重组。不能把一个 UDP 数据报简单等同于一个 HTTP 请求，也不能按抓包中的数据报边界解析响应正文。

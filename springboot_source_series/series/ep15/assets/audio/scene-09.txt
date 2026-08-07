@@ -1,0 +1,1 @@
+现在把主线收回来。AutowiredAnnotationBeanPostProcessor 发现构造器、字段和方法注入点。DependencyDescriptor 把每个需求变成 BeanFactory 可理解的描述。resolveDependency 处理特殊类型，并搜集候选。多候选再按 Primary、名称和 Priority 等规则裁决。选定后，getBean 把依赖创建链串起来。早期单例引用只能在特定时序和开关下帮助部分字段或方法循环。下一集继续看 BeanPostProcessor，理解这些处理器怎样在 Bean 创建前后按类型和顺序介入。

@@ -1,0 +1,72 @@
+[
+  {
+    "dir": "rocketmq-deep-ep01-architecture",
+    "label": "RocketMQ 深入原理 / 第01集",
+    "title": "整体架构为什么这样分层",
+    "theme": "从路由、存储到客户端直连",
+    "duration": 303
+  },
+  {
+    "dir": "rocketmq-deep-ep02-topic-messagequeue",
+    "label": "RocketMQ 深入原理 / 第02集",
+    "title": "Topic、MessageQueue 与并发边界",
+    "theme": "业务分类、队列分配和局部顺序",
+    "duration": 303
+  },
+  {
+    "dir": "rocketmq-deep-ep03-producer-send-path",
+    "label": "RocketMQ 深入原理 / 第03集",
+    "title": "Producer 发送全链路与吞吐来源",
+    "theme": "从路由选择到 Broker 追加写入",
+    "duration": 300
+  },
+  {
+    "dir": "rocketmq-deep-ep04-commitlog-pagecache-flush",
+    "label": "RocketMQ 深入原理 / 第04集",
+    "title": "CommitLog、Page Cache 与刷盘",
+    "theme": "统一追加、内存映射和可靠边界",
+    "duration": 290
+  },
+  {
+    "dir": "rocketmq-deep-ep05-consumequeue-indexfile",
+    "label": "RocketMQ 深入原理 / 第05集",
+    "title": "ConsumeQueue、IndexFile 与读路径",
+    "theme": "统一写入如何支撑多队列消费",
+    "duration": 280
+  },
+  {
+    "dir": "rocketmq-deep-ep06-consumer-offset-rebalance",
+    "label": "RocketMQ 深入原理 / 第06集",
+    "title": "Consumer、长轮询、Offset 与重平衡",
+    "theme": "Push 背后的拉取模型和重复边界",
+    "duration": 283
+  },
+  {
+    "dir": "rocketmq-deep-ep07-reliability-idempotency",
+    "label": "RocketMQ 深入原理 / 第07集",
+    "title": "可靠投递、重复消费与业务幂等",
+    "theme": "消息系统能兜底什么，不能兜底什么",
+    "duration": 282
+  },
+  {
+    "dir": "rocketmq-deep-ep08-transaction-message",
+    "label": "RocketMQ 深入原理 / 第08集",
+    "title": "事务消息的设计边界",
+    "theme": "半消息、二次确认和事务回查",
+    "duration": 278
+  },
+  {
+    "dir": "rocketmq-deep-ep09-timer-retry-dlq",
+    "label": "RocketMQ 深入原理 / 第09集",
+    "title": "定时消息、重试与死信",
+    "theme": "业务能力背后的状态管理成本",
+    "duration": 271
+  },
+  {
+    "dir": "rocketmq-deep-ep10-ha-controller-capacity",
+    "label": "RocketMQ 深入原理 / 第10集",
+    "title": "高可用、复制、Controller 与容量压测",
+    "theme": "从故障边界到可复现压测方法",
+    "duration": 301
+  }
+]

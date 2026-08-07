@@ -1,0 +1,8 @@
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep12/midpoints/01-intro.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep12/midpoints/02-wrong.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep12/midpoints/03-batching.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep12/midpoints/04-checkpoint.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep12/midpoints/05-executor.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep12/midpoints/06-bad-files.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep12/midpoints/07-diagnose.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep12/midpoints/08-close.jpg'

@@ -1,0 +1,1 @@
+在普通 JVM 启动模式下，三种类型会对应三种主要上下文。NONE 使用普通的注解配置上下文。它提供常规 Bean 容器能力，不负责内嵌服务器。SERVLET 使用 Servlet WebServer 上下文。后续 refresh 会寻找服务器工厂，并创建 Servlet WebServer。REACTIVE 则使用 Reactive WebServer 上下文，面向响应式服务器。画面给出了三个上下文的完整类名。选择不同容器，是为了让后续生命周期拥有正确的 Web 能力。

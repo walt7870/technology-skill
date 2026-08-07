@@ -1,0 +1,8 @@
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep14/midpoints/01-intro.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep14/midpoints/02-incident.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep14/midpoints/03-async-call.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep14/midpoints/04-state.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep14/midpoints/05-retry.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep14/midpoints/06-cost.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep14/midpoints/07-diagnose.jpg'
+file '/Users/niu/project/AI/技术科普/python-concurrency-practice-series/generated/ep14/midpoints/08-close.jpg'

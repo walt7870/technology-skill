@@ -1,0 +1,32 @@
+BV1osKu6BEqK	Spring Boot 源码全流程 20｜请求怎样进入 Controller	[1;93m审核中[0m
+BV1o4Ku6TERf	Spring Boot 源码全流程 19｜8080 是怎样监听起来的	[1;92m开放浏览[0m
+BV1i4Ku6MEng	Spring Boot 源码全流程 18｜Transactional 怎样生效	[1;92m开放浏览[0m
+BV1EHKu6rE39	Spring Boot 源码全流程 17｜一个 Bean 怎样变成代理	带有切面的业务 Bean 在什么时候被替换成代理对象？本集追踪 AbstractAutoProxyCreator、Advisor 搜索与匹配、ProxyFactory，以及 JDK 动态代理和 CGLIB 的选择过程，并解释自调用为什么绕过代理。
+
+《Spring Boot 源码全流程》共 20 集，基于 Spring Boot 4.1.0、Spring Framework 7.0.8 与 Java 25，从 SpringApplication.run() 出发，沿配置、容器、Bean、自动配置、AOP、事务、WebServer 和 Spring MVC 请求链逐层展开。每集围绕一个具体问题，把运行现象、核心类和真实方法调用放在同一条源码路径中说明。
+BV1fHKu66EeJ	Spring Boot 源码全流程 16｜Spring 怎样增强一个 Bean	[1;92m开放浏览[0m
+BV1oWKu6uEyp	Spring Boot 源码全流程 15｜Spring 怎样找到要注入的 Bean	[1;92m开放浏览[0m
+BV1fWKu6uE5W	Spring Boot 源码全流程 14｜Bean 是怎样造出来的	[1;92m开放浏览[0m
+BV1RhKu6eE14	Spring Boot 源码全流程 13｜自动配置为何会退让	[1;92m开放浏览[0m
+BV1RhKu6eENY	Spring Boot 源码全流程 12｜自动配置从哪里来	[1;92m开放浏览[0m
+BV19hKu6eEAr	Spring Boot 源码全流程 11｜一个配置类怎样递归展开	[1;92m开放浏览[0m
+BV19YKu6AEFn	Spring Boot 源码全流程 10｜配置类怎样变成 BeanDefinition	[1;92m开放浏览[0m
+BV1GYKu6PE99	Spring Boot 源码全流程 09｜BeanFactory 创建 Bean 前的准备	[1;92m开放浏览[0m
+BV1jtKu6qEEC	Spring Boot 源码全流程 08｜refresh 怎样把定义变成可用容器	[1;92m开放浏览[0m
+BV1RtKu6iEqZ	Spring Boot 源码全流程 07｜Bean 未创建，容器先登记了什么	[1;92m开放浏览[0m
+BV1R8Ku6NEKT	Spring Boot 源码全流程 06｜同一段 main 为何启动三种容器	[1;92m开放浏览[0m
+BV1d8Ku6NEMh	Spring Boot 源码全流程 05｜Spring Boot 怎样找到配置文件	[1;92m开放浏览[0m
+BV1AGKu6mEDp	Spring Boot 源码全流程 04｜同一配置写四遍，最终听谁的	[1;92m开放浏览[0m
+BV1AGKu6mEQA	Spring Boot 源码全流程 03｜容器未创建，启动事件为何已发生	[1;92m开放浏览[0m
+BV1AGKu6mEXo	Spring Boot 源码全流程 02｜run 方法如何编排启动	[1;92m开放浏览[0m
+BV1A5Ku6jE6R	Spring Boot 源码全流程 01｜一个应用是怎样启动起来的	[1;92m开放浏览[0m
+BV19dMe63EAW	别急着找热爱，先找到不讨厌的重复	[1;92m开放浏览[0m
+BV1RDMe6yEFC	真正的边界，不是冷漠，是把门装回自己家	[1;92m开放浏览[0m
+BV1RXMe6VERC	钱不是安全感本身，只是安全感的一种容器	[1;92m开放浏览[0m
+BV1RBNX6RE8C	Git 从原理到协作 18｜完整项目协作与故障恢复实战	[1;92m开放浏览[0m
+BV1iBNX6REsg	Git 从原理到协作 17｜仓库损坏、误删与灾难恢复	[1;92m开放浏览[0m
+BV1h2NX6JEmw	Git 从原理到协作 16｜Git 与 CI/CD 自动化发布	[1;92m开放浏览[0m
+BV1a2NX6JE1w	Git 从原理到协作 15｜签名、凭据、Hooks 与仓库安全	[1;92m开放浏览[0m
+BV13mNX6SEo2	Git 从原理到协作 14｜Log、Blame、Bisect 与故障定位	[1;92m开放浏览[0m
+BV1QmNX6UEkQ	Git 从原理到协作 13｜Submodule、Subtree 与 Monorepo	[1;92m开放浏览[0m
+BV1amNX6SE2f	Git 从原理到协作 12｜大型仓库、Sparse、Partial Clone 与 LFS	[1;92m开放浏览[0m

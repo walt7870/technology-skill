@@ -1,0 +1,4 @@
+看代码时，可以先抓住四个点。
+async def 定义的是协程函数，调用它会得到 coroutine；create_task 把 coroutine 包成 Task，交给事件循环调度。
+协程内部遇到 await upload 或 await poll_result，就把等待交出去。
+最后用 gather 等待一组任务完成，拿到结果或异常。
