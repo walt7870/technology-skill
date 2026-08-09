@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "generatedAt": "2026-08-09T11:22:49.822Z",
+  "method": "Scene text is sent to Edge TTS with --write-subtitles. This report compares normalized scene text, raw TTS SRT text, and final timeline captions, and verifies ASCII technical tokens remain whole in caption cues.",
+  "limitation": "This checks text/timeline identity and subtitle token boundaries. Human listening is still required for pronunciation and cadence.",
+  "scenes": [
+    {
+      "sceneId": "overview",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "9fd90993304ec9248bf834dd01989e58e6d8dce1201f5f7b5b4bfb6c636d7fd3",
+      "rawSrtHash": "9fd90993304ec9248bf834dd01989e58e6d8dce1201f5f7b5b4bfb6c636d7fd3",
+      "timelineHash": "9fd90993304ec9248bf834dd01989e58e6d8dce1201f5f7b5b4bfb6c636d7fd3",
+      "asciiTokens": [
+        "unit",
+        "test",
+        "component",
+        "integration",
+        "E2E",
+        "visual",
+        "regression"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "unit",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "0a32f3981cc1d7b6b960327fa50fe82c8f76069d9a5bf0b9f67ee5c530388efb",
+      "rawSrtHash": "0a32f3981cc1d7b6b960327fa50fe82c8f76069d9a5bf0b9f67ee5c530388efb",
+      "timelineHash": "0a32f3981cc1d7b6b960327fa50fe82c8f76069d9a5bf0b9f67ee5c530388efb",
+      "asciiTokens": [
+        "unit",
+        "test"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "component",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "983b52ffb20d68addb934a146c734f5ca260b45e0c4eb2bd6be6e9bb6ba61e48",
+      "rawSrtHash": "983b52ffb20d68addb934a146c734f5ca260b45e0c4eb2bd6be6e9bb6ba61e48",
+      "timelineHash": "983b52ffb20d68addb934a146c734f5ca260b45e0c4eb2bd6be6e9bb6ba61e48",
+      "asciiTokens": [],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "integration",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "c7e5fa1d14a11e72cb4f0d9be2d7c28dd03ed4593265769ed95c4cb59d0068f2",
+      "rawSrtHash": "c7e5fa1d14a11e72cb4f0d9be2d7c28dd03ed4593265769ed95c4cb59d0068f2",
+      "timelineHash": "c7e5fa1d14a11e72cb4f0d9be2d7c28dd03ed4593265769ed95c4cb59d0068f2",
+      "asciiTokens": [
+        "mock"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "e2e",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "b44dbf3f97421e92833f5b47d63f7ec5ee6b781beb9482d9702d62965fbbf343",
+      "rawSrtHash": "b44dbf3f97421e92833f5b47d63f7ec5ee6b781beb9482d9702d62965fbbf343",
+      "timelineHash": "b44dbf3f97421e92833f5b47d63f7ec5ee6b781beb9482d9702d62965fbbf343",
+      "asciiTokens": [
+        "E2E"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "visual",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "fde3aefd601ab1bd0cec24adae0f0a876a233406837d06c7980540e494457190",
+      "rawSrtHash": "fde3aefd601ab1bd0cec24adae0f0a876a233406837d06c7980540e494457190",
+      "timelineHash": "fde3aefd601ab1bd0cec24adae0f0a876a233406837d06c7980540e494457190",
+      "asciiTokens": [],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "summary",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "fe78bfbebf7195c42f44416fc2cbd88023a09612122eacf3facbe1e95c3ab8de",
+      "rawSrtHash": "fe78bfbebf7195c42f44416fc2cbd88023a09612122eacf3facbe1e95c3ab8de",
+      "timelineHash": "fe78bfbebf7195c42f44416fc2cbd88023a09612122eacf3facbe1e95c3ab8de",
+      "asciiTokens": [
+        "unit",
+        "test",
+        "component",
+        "integration",
+        "E2E",
+        "visual",
+        "regression",
+        "UI",
+        "Web"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    }
+  ]
+}

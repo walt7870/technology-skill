@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920,height=1080">
+    <title>Angular 深讲：完整框架、组件模板、依赖注入、Signals 与大型应用结构</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./assets/data/episode-data.js"></script>
+    <style>
+      * { box-sizing:border-box; }
+      :root { --bg:#0b1220; --rail:#0e182a; --panel:#121d2f; --panel2:#17243a; --line:#263754; --text:#f3f7ff; --muted:#a9b8d0; --cyan:#4dd4ff; --amber:#ffc66d; --green:#72e0bd; --purple:#c58cff; --red:#ff7f86; --blue:#8da7ff; }
+      @font-face { font-family:"PingFang SC"; src:local("PingFang SC"); }
+      @font-face { font-family:"Noto Sans CJK SC"; src:local("Noto Sans CJK SC"); }
+      @font-face { font-family:"Microsoft YaHei"; src:local("Microsoft YaHei"); }
+      @font-face { font-family:"SF Mono"; src:local("SF Mono"); }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; }
+      #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:linear-gradient(rgba(77,212,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(77,212,255,.045) 1px,transparent 1px),var(--bg); background-size:56px 56px; }
+      .layout { position:absolute; inset:0; display:grid; grid-template-columns:350px 1fr; }
+      .rail { padding:42px 26px; background:var(--rail); border-right:1px solid var(--line); }
+      .eyebrow { color:var(--cyan); font:700 16px/1.2 "SF Mono",ui-monospace,monospace; letter-spacing:1.4px; }
+      .rail h2 { margin:16px 0 10px; max-width:278px; font-size:29px; line-height:1.2; }
+      .rail .meta { color:var(--muted); font-size:15px; line-height:1.5; }
+      .nav { margin:34px 0 0; padding:0; list-style:none; display:grid; gap:6px; }
+      .nav li { display:grid; grid-template-columns:38px 1fr; align-items:center; min-height:42px; padding:7px 10px; border-left:3px solid transparent; border-radius:0 8px 8px 0; color:var(--muted); font-size:15px; line-height:1.18; }
+      .nav li.active { color:var(--text); background:rgba(77,212,255,.1); border-left-color:var(--cyan); }
+      .nav b, code, pre, .mono { font-family:"SF Mono",ui-monospace,monospace; }
+      .nav b { color:var(--cyan); font-size:14px; }
+      .stage { position:relative; padding:42px 58px 210px; overflow:hidden; }
+      .stage-header { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:16px; }
+      .scene { position:absolute; inset:94px 58px 226px; display:grid; grid-template-rows:auto auto minmax(0,1fr); gap:16px; opacity:0; overflow:hidden; }
+      .kicker { color:var(--cyan); font-size:20px; font-weight:700; }
+      h1 { margin:0; max-width:1320px; color:var(--text); font-size:48px; line-height:1.1; }
+      .lead { max-width:1250px; color:var(--muted); font-size:22px; line-height:1.36; }
+      .visual { min-height:0; padding:20px; border:1px solid var(--line); border-radius:16px; background:rgba(18,29,47,.92); box-shadow:0 24px 60px rgba(0,0,0,.24); overflow:hidden; }
+      .cards, .compare { height:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:stretch; }
+      .compare { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .panel { display:grid; align-content:center; gap:10px; padding:20px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); min-height:0; }
+      .panel h3 { margin:0; font-size:27px; }
+      .panel p { margin:0; color:var(--muted); font-size:19px; line-height:1.38; }
+      .panel small { color:var(--cyan); font:700 15px "SF Mono",ui-monospace,monospace; }
+      .split2 { height:100%; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+      .code { margin:0; padding:20px; border:1px solid var(--line); border-radius:12px; background:#0a1020; color:#dbe7ff; font-size:17px; line-height:1.55; white-space:pre-wrap; overflow:hidden; }
+      .flow { height:100%; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:10px; align-items:center; }
+      .node { min-height:120px; display:grid; align-content:center; gap:8px; padding:16px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .node strong { font-size:23px; }
+      .node span { color:var(--muted); font-size:16px; line-height:1.32; }
+      .arrow { display:grid; place-items:center; color:var(--cyan); font:700 24px "SF Mono",ui-monospace,monospace; }
+      .caption { position:absolute; left:408px; right:58px; bottom:52px; min-height:78px; display:grid; place-items:center; padding:14px 28px; border:1px solid rgba(77,212,255,.32); border-radius:10px; background:rgba(8,15,28,.94); color:var(--text); font-size:29px; line-height:1.28; text-align:center; opacity:0; z-index:4; }
+      .progress { position:absolute; left:350px; right:0; bottom:0; height:10px; background:#1c2a42; }
+      .progress i { display:block; width:100%; height:100%; transform:scaleX(0); transform-origin:left center; background:var(--cyan); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="frontend-foundations-ep33" data-start="0" data-duration="553.848" data-width="1920" data-height="1080">
+      <audio id="narration" src="./assets/audio/narration.wav" data-start="0" data-duration="553.848" data-track-index="3"></audio>
+      <div class="layout">
+        <aside class="rail"><div class="eyebrow">FRONTEND FOUNDATIONS / EP33</div><h2>Angular 深讲</h2><div class="meta">component、template、DI、signals、router、forms、RxJS</div><ul class="nav"><li data-nav="overview" class="active"><b>01</b><span>本期内容</span></li><li data-nav="component"><b>02</b><span>组件模板</span></li><li data-nav="binding"><b>03</b><span>模板绑定</span></li><li data-nav="di"><b>04</b><span>依赖注入</span></li><li data-nav="service"><b>05</b><span>Service</span></li><li data-nav="signals"><b>06</b><span>Signals</span></li><li data-nav="router"><b>07</b><span>路由结构</span></li><li data-nav="forms"><b>08</b><span>表单体系</span></li><li data-nav="rxjs"><b>09</b><span>RxJS</span></li><li data-nav="structure"><b>10</b><span>工程结构</span></li><li data-nav="testing"><b>11</b><span>测试</span></li><li data-nav="changedetection"><b>12</b><span>变更检测</span></li><li data-nav="architecture"><b>13</b><span>架构边界</span></li><li data-nav="summary"><b>14</b><span>整体总结</span></li></ul></aside>
+        <main class="stage"><div class="stage-header"><span>框架专项 / Angular</span><span>EP33 · 30fps</span></div>
+          <section class="scene overview" id="scene-overview">
+            <div class="kicker">Angular / full framework</div>
+            <h1>Angular 把 UI、路由、表单、依赖和工程结构一起纳入框架约束</h1>
+            <div class="lead">理解 Angular，要先接受它不是只管组件渲染的轻量 UI 层。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>组件</h3><p>组织 UI 和模板。</p><small>component</small></div><div class="panel"><h3>DI / service</h3><p>组织依赖和业务能力。</p><small>architecture</small></div><div class="panel"><h3>Router / Forms</h3><p>内建应用能力。</p><small>framework</small></div></div></div>
+          </section>
+
+          <section class="scene component" id="scene-component">
+            <div class="kicker">component / template</div>
+            <h1>Angular 组件由 TypeScript 类、模板和样式共同组成</h1>
+            <div class="lead">组件类保存状态和行为，模板把它们绑定到页面。</div>
+            <div class="visual"><div class="split2"><pre class="code">@Component({
+  selector: 'app-counter',
+  template: `&lt;button (click)="inc()"&gt;{{ count() }}&lt;/button&gt;`
+})
+export class CounterComponent {
+  count = signal(0)
+  inc() { this.count.update(v =&gt; v + 1) }
+}</pre><div class="panel"><h3>Angular component</h3><p>模板读取组件状态。</p><p>事件调用组件方法。</p><p>TypeScript 类组织逻辑。</p></div></div></div>
+          </section>
+
+          <section class="scene binding" id="scene-binding">
+            <div class="kicker">template binding</div>
+            <h1>模板绑定让属性、事件和控制流变成显式关系</h1>
+            <div class="lead">Angular 模板不是静态 HTML，而是一张 UI 和组件状态的连接图。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>{{ value }}</h3><p>文本插值。</p><small>text</small></div><div class="panel"><h3>[prop]</h3><p>属性或输入绑定。</p><small>property</small></div><div class="panel"><h3>(event)</h3><p>事件绑定到方法。</p><small>event</small></div></div></div>
+          </section>
+
+          <section class="scene di" id="scene-di">
+            <div class="kicker">dependency injection</div>
+            <h1>依赖注入让组件不用自己创建依赖，而是声明自己需要什么</h1>
+            <div class="lead">DI 是 Angular 大型应用结构的地基。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>component</strong><span>声明需要 AuthService</span></div><div class="arrow">→</div><div class="node"><strong>injector</strong><span>查找提供者</span></div><div class="arrow">→</div><div class="node"><strong>service</strong><span>返回实例</span></div><div class="arrow">→</div><div class="node"><strong>test</strong><span>可替换为 mock</span></div></div></div>
+          </section>
+
+          <section class="scene service" id="scene-service">
+            <div class="kicker">service</div>
+            <h1>service 承载跨组件业务能力，不只是请求接口的工具类</h1>
+            <div class="lead">大型应用里，组件不应该独自承担所有业务规则。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>组件</h3><p>展示状态，响应用户操作。</p><small>UI</small></div><div class="panel"><h3>service</h3><p>封装业务能力和外部通信。</p><small>logic</small></div><div class="panel"><h3>测试</h3><p>替换依赖，验证规则。</p><small>mock</small></div></div></div>
+          </section>
+
+          <section class="scene signals" id="scene-signals">
+            <div class="kicker">signals</div>
+            <h1>signals 用显式状态读写关系表达响应式更新</h1>
+            <div class="lead">状态被读取、被计算、被更新，Angular 能据此安排界面变化。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>signal</strong><span>保存状态值</span></div><div class="arrow">→</div><div class="node"><strong>computed</strong><span>推导派生值</span></div><div class="arrow">→</div><div class="node"><strong>template</strong><span>读取并渲染</span></div><div class="arrow">→</div><div class="node"><strong>effect</strong><span>同步外部副作用</span></div></div></div>
+          </section>
+
+          <section class="scene router" id="scene-router">
+            <div class="kicker">Router</div>
+            <h1>Angular Router 把 URL、页面组件和加载边界连接起来</h1>
+            <div class="lead">在 Angular 里，路由通常不是额外小库，而是应用结构的一部分。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>URL</strong><span>/orders/42</span></div><div class="arrow">→</div><div class="node"><strong>route config</strong><span>匹配页面边界</span></div><div class="arrow">→</div><div class="node"><strong>guard</strong><span>权限和进入条件</span></div><div class="arrow">→</div><div class="node"><strong>component</strong><span>加载组件树</span></div></div></div>
+          </section>
+
+          <section class="scene forms" id="scene-forms">
+            <div class="kicker">Forms</div>
+            <h1>Angular Forms 把输入值、校验状态和提交流程组织成模型</h1>
+            <div class="lead">复杂表单不是几个 input 拼起来，而是一套状态机。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>value</h3><p>字段当前值。</p><small>data</small></div><div class="panel"><h3>valid</h3><p>同步或异步校验结果。</p><small>validation</small></div><div class="panel"><h3>dirty / touched</h3><p>用户是否修改或访问。</p><small>state</small></div></div></div>
+          </section>
+
+          <section class="scene rxjs" id="scene-rxjs">
+            <div class="kicker">RxJS / Observable</div>
+            <h1>RxJS 常用于表达随时间到来的异步数据流</h1>
+            <div class="lead">HTTP、路由参数、表单值变化，都可能不是一次性变量。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>source</strong><span>路由或表单变化</span></div><div class="arrow">→</div><div class="node"><strong>Observable</strong><span>形成数据流</span></div><div class="arrow">→</div><div class="node"><strong>operator</strong><span>转换和取消</span></div><div class="arrow">→</div><div class="node"><strong>subscribe</strong><span>进入 UI 或 service</span></div></div></div>
+          </section>
+
+          <section class="scene structure" id="scene-structure">
+            <div class="kicker">CLI / standalone</div>
+            <h1>CLI、standalone 组件和目录约定把工程结构前置</h1>
+            <div class="lead">Angular 项目通常从一开始就带着明确的工程骨架。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>CLI</h3><p>创建、构建、测试和生成代码。</p><small>tooling</small></div><div class="panel"><h3>standalone</h3><p>组件直接声明依赖。</p><small>component</small></div><div class="panel"><h3>feature folder</h3><p>按业务域组织文件。</p><small>structure</small></div></div></div>
+          </section>
+
+          <section class="scene testing" id="scene-testing">
+            <div class="kicker">testing</div>
+            <h1>Angular 的强结构让组件和 service 更容易替换依赖来测试</h1>
+            <div class="lead">依赖可注入，就意味着测试时可以换成可控实现。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>component</strong><span>被测对象</span></div><div class="arrow">→</div><div class="node"><strong>mock service</strong><span>替换真实依赖</span></div><div class="arrow">→</div><div class="node"><strong>fixture</strong><span>驱动模板更新</span></div><div class="arrow">→</div><div class="node"><strong>assert</strong><span>验证 DOM 和状态</span></div></div></div>
+          </section>
+
+          <section class="scene changedetection" id="scene-changedetection">
+            <div class="kicker">change detection</div>
+            <h1>变更检测决定状态变化后哪些模板需要重新检查</h1>
+            <div class="lead">页面更新不是凭空发生，框架要知道什么时候检查哪些绑定。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>触发</h3><p>事件、异步、输入变化。</p><small>trigger</small></div><div class="panel"><h3>检查</h3><p>模板绑定是否变化。</p><small>check</small></div><div class="panel"><h3>缩小范围</h3><p>OnPush、signals、拆组件。</p><small>optimize</small></div></div></div>
+          </section>
+
+          <section class="scene architecture" id="scene-architecture">
+            <div class="kicker">application architecture</div>
+            <h1>Angular 适合把复杂业务拆成页面、领域 service 和共享基础设施</h1>
+            <div class="lead">大型项目里，真正难的不是写组件，而是长期维护边界。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>page</strong><span>组合页面流程</span></div><div class="arrow">→</div><div class="node"><strong>presenter</strong><span>展示和输入输出</span></div><div class="arrow">→</div><div class="node"><strong>domain service</strong><span>业务规则</span></div><div class="arrow">→</div><div class="node"><strong>api service</strong><span>后端协议</span></div></div></div>
+          </section>
+
+          <section class="scene summary" id="scene-summary">
+            <div class="kicker">summary</div>
+            <h1>Angular 的优势和成本都来自完整框架与强约束</h1>
+            <div class="lead">它把很多决定提前纳入框架，也把学习和治理成本提前摆出来。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>完整</h3><p>路由、表单、DI、测试都有框架方案。</p><small>built-in</small></div><div class="panel"><h3>约束</h3><p>统一结构降低自由组合成本。</p><small>discipline</small></div><div class="panel"><h3>边界</h3><p>适合复杂应用和长期维护。</p><small>fit</small></div></div></div>
+          </section>
+        </main>
+      </div>
+      <div class="caption" id="caption"></div><div class="progress"><i></i></div>
+    </div>
+    <script>
+      const data = window.FRONTEND_EPISODE;
+      const tl = gsap.timeline({ paused: true });
+      const sceneElements = new Map(data.scenes.map((scene) => [scene.id, document.getElementById("scene-" + scene.id)]));
+      const navItems = [...document.querySelectorAll(".nav li")];
+      const showScene = (id) => navItems.forEach((item) => item.classList.toggle("active", item.dataset.nav === id));
+      data.scenes.forEach((scene) => {
+        const element = sceneElements.get(scene.id);
+        tl.set(element, { opacity: 1 }, scene.start);
+        tl.call(() => showScene(scene.id), [], scene.start);
+        tl.from("#" + element.id + " .kicker", { y:20, opacity:0, duration:.45, ease:"power3.out" }, scene.start+.08);
+        tl.from("#" + element.id + " h1", { y:26, opacity:0, duration:.58, ease:"power3.out" }, scene.start+.16);
+        tl.from("#" + element.id + " .lead", { y:18, opacity:0, duration:.48, ease:"power3.out" }, scene.start+.34);
+        tl.from("#" + element.id + " .visual", { y:24, opacity:0, duration:.62, ease:"power3.out" }, scene.start+.5);
+        tl.to(element, { opacity:0, duration:.32, ease:"power1.inOut" }, Math.max(scene.start, scene.end-.32));
+      });
+      const caption = document.getElementById("caption");
+      data.captions.forEach((cue) => { tl.call(() => { caption.textContent = cue.text; }, [], cue.start); tl.set(caption, { opacity:1 }, cue.start); tl.set(caption, { opacity:0 }, cue.end); });
+      tl.to(".progress i", { scaleX:1, duration:data.duration, ease:"none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["frontend-foundations-ep33"] = tl;
+    </script>
+  </body>
+</html>

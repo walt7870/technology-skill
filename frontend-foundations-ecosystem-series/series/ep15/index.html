@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920,height=1080">
+    <title>Fetch 与网络请求：Request、Response、CORS 与错误处理</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./assets/data/episode-data.js"></script>
+    <style>
+      * { box-sizing:border-box; }
+      :root { --bg:#0b1220; --rail:#0e182a; --panel:#121d2f; --panel2:#17243a; --line:#263754; --text:#f3f7ff; --muted:#a9b8d0; --cyan:#4dd4ff; --amber:#ffc66d; --green:#72e0bd; --purple:#c58cff; --red:#ff7f86; --blue:#8da7ff; }
+      @font-face { font-family:"PingFang SC"; src:local("PingFang SC"); }
+      @font-face { font-family:"Noto Sans CJK SC"; src:local("Noto Sans CJK SC"); }
+      @font-face { font-family:"Microsoft YaHei"; src:local("Microsoft YaHei"); }
+      @font-face { font-family:"SF Mono"; src:local("SF Mono"); }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; }
+      #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:linear-gradient(rgba(77,212,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(77,212,255,.045) 1px,transparent 1px),var(--bg); background-size:56px 56px; }
+      .layout { position:absolute; inset:0; display:grid; grid-template-columns:350px 1fr; }
+      .rail { padding:48px 28px; background:var(--rail); border-right:1px solid var(--line); }
+      .eyebrow { color:var(--cyan); font:700 16px/1.2 "SF Mono",ui-monospace,monospace; letter-spacing:1.4px; }
+      .rail h2 { margin:18px 0 10px; max-width:278px; font-size:30px; line-height:1.22; }
+      .rail .meta { color:var(--muted); font-size:16px; line-height:1.6; }
+      .nav { margin:50px 0 0; padding:0; list-style:none; display:grid; gap:10px; }
+      .nav li { display:grid; grid-template-columns:42px 1fr; align-items:center; min-height:56px; padding:10px 12px; border-left:3px solid transparent; border-radius:0 8px 8px 0; color:var(--muted); font-size:17px; line-height:1.25; }
+      .nav li.active { color:var(--text); background:rgba(77,212,255,.1); border-left-color:var(--cyan); }
+      .nav b, code, pre, .mono { font-family:"SF Mono",ui-monospace,monospace; }
+      .nav b { color:var(--cyan); font-size:14px; }
+      .stage { position:relative; padding:50px 58px 176px; overflow:hidden; }
+      .stage-header { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:16px; }
+      .scene { position:absolute; inset:104px 58px 176px; display:grid; grid-template-rows:auto auto 1fr; gap:22px; opacity:0; }
+      .kicker { color:var(--cyan); font-size:22px; font-weight:700; }
+      h1 { margin:0; max-width:1320px; color:var(--text); font-size:56px; line-height:1.14; }
+      .lead { max-width:1250px; color:var(--muted); font-size:25px; line-height:1.45; }
+      .visual { min-height:0; padding:28px; border:1px solid var(--line); border-radius:16px; background:rgba(18,29,47,.92); box-shadow:0 24px 60px rgba(0,0,0,.24); overflow:hidden; }
+      .cards, .compare { height:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:stretch; }
+      .compare { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .panel { display:grid; align-content:center; gap:12px; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .panel h3 { margin:0; font-size:30px; }
+      .panel p { margin:0; color:var(--muted); font-size:21px; line-height:1.45; }
+      .panel small { color:var(--cyan); font:700 17px "SF Mono",ui-monospace,monospace; }
+      .split2 { height:100%; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+      .code { margin:0; padding:24px; border:1px solid var(--line); border-radius:12px; background:#0a1020; color:#dbe7ff; font-size:18px; line-height:1.7; white-space:pre-wrap; }
+      .flow { height:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:center; }
+      .node { min-height:170px; display:grid; align-content:center; gap:10px; padding:20px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .node strong { font-size:26px; }
+      .node span { color:var(--muted); font-size:18px; line-height:1.4; }
+      .arrow { display:grid; place-items:center; color:var(--cyan); font:700 30px "SF Mono",ui-monospace,monospace; }
+      .caption { position:absolute; left:408px; right:58px; bottom:52px; min-height:78px; display:grid; place-items:center; padding:14px 28px; border:1px solid rgba(77,212,255,.32); border-radius:10px; background:rgba(8,15,28,.94); color:var(--text); font-size:29px; line-height:1.28; text-align:center; opacity:0; }
+      .progress { position:absolute; left:350px; right:0; bottom:0; height:10px; background:#1c2a42; }
+      .progress i { display:block; width:100%; height:100%; transform:scaleX(0); transform-origin:left center; background:var(--cyan); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="frontend-foundations-ep15" data-start="0" data-duration="192.456" data-width="1920" data-height="1080">
+      <audio id="narration" src="./assets/audio/narration.wav" data-start="0" data-duration="192.456" data-track-index="3"></audio>
+      <div class="layout">
+        <aside class="rail"><div class="eyebrow">FRONTEND FOUNDATIONS / EP15</div><h2>Fetch 网络请求</h2><div class="meta">fetch、Request、Response、CORS、AbortController</div><ul class="nav"><li data-nav="overview" class="active"><b>01</b><span>本期内容</span></li><li data-nav="basic"><b>02</b><span>基本用法</span></li><li data-nav="request"><b>03</b><span>请求配置</span></li><li data-nav="response"><b>04</b><span>响应解析</span></li><li data-nav="cors"><b>05</b><span>CORS</span></li><li data-nav="errors"><b>06</b><span>错误与取消</span></li><li data-nav="summary"><b>07</b><span>整体总结</span></li></ul></aside>
+        <main class="stage"><div class="stage-header"><span>Web API / 网络</span><span>EP15 · 30fps</span></div>
+          <section class="scene overview" id="scene-overview">
+            <div class="kicker">fetch / HTTP</div>
+            <h1>Fetch 把前端代码连接到网络数据</h1>
+            <div class="lead">页面里的数据列表、登录状态和提交动作，背后大多是请求和响应。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>Request</strong><span>URL、method、headers</span></div><div class="arrow">→</div><div class="node"><strong>Network</strong><span>浏览器发起 HTTP</span></div><div class="arrow">→</div><div class="node"><strong>Response</strong><span>status、headers、body</span></div><div class="arrow">→</div><div class="node"><strong>Parse</strong><span>JSON 或文本解析</span></div></div></div>
+          </section>
+
+          <section class="scene basic" id="scene-basic">
+            <div class="kicker">Promise / Response</div>
+            <h1>fetch 返回的是 Response 的 Promise</h1>
+            <div class="lead">await fetch 只代表拿到响应，不代表业务成功。</div>
+            <div class="visual"><div class="split2"><pre class="code">const response = await fetch("/api/user");
+if (!response.ok) {
+  throw new Error("HTTP " + response.status);
+}
+const data = await response.json();</pre><div class="panel"><h3>读取响应</h3><p>先拿 Response。</p><p>再检查 ok 和 status。</p><p>最后解析 body。</p></div></div></div>
+          </section>
+
+          <section class="scene request" id="scene-request">
+            <div class="kicker">method / headers / body</div>
+            <h1>Request 包含方法、头和请求体</h1>
+            <div class="lead">GET 读取资源，POST 常用于提交数据。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>method</h3><p>GET、POST、PUT、DELETE。</p><small>intent</small></div><div class="panel"><h3>headers</h3><p>内容类型和认证信息。</p><small>metadata</small></div><div class="panel"><h3>body</h3><p>提交 JSON 或 FormData。</p><small>payload</small></div></div></div>
+          </section>
+
+          <section class="scene response" id="scene-response">
+            <div class="kicker">json / text / blob</div>
+            <h1>Response body 只能按一种方式消费</h1>
+            <div class="lead">响应体是流，读取以后就不能重复读同一份。</div>
+            <div class="visual"><div class="compare"><div class="panel"><h3>response.json()</h3><p>把 JSON 文本解析成对象。</p><small>data</small></div><div class="panel"><h3>response.text()</h3><p>按纯文本读取 body。</p><small>debug</small></div></div></div>
+          </section>
+
+          <section class="scene cors" id="scene-cors">
+            <div class="kicker">CORS / origin</div>
+            <h1>CORS 是浏览器保护页面的跨域边界</h1>
+            <div class="lead">跨域失败不一定是服务器没响应，而是浏览器不允许页面读取。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>页面源</strong><span>https://app.example</span></div><div class="arrow">→</div><div class="node"><strong>接口源</strong><span>https://api.example</span></div><div class="arrow">→</div><div class="node"><strong>CORS 头</strong><span>服务器声明允许</span></div><div class="arrow">→</div><div class="node"><strong>读取响应</strong><span>浏览器放行给 JS</span></div></div></div>
+          </section>
+
+          <section class="scene errors" id="scene-errors">
+            <div class="kicker">AbortController</div>
+            <h1>网络错误、HTTP 错误和业务错误要分层处理</h1>
+            <div class="lead">一个请求失败，可能失败在不同层。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>network</h3><p>请求没拿到响应。</p><small>reject</small></div><div class="panel"><h3>HTTP</h3><p>status 不在成功范围。</p><small>status</small></div><div class="panel"><h3>business</h3><p>响应成功但业务失败。</p><small>code</small></div></div></div>
+          </section>
+
+          <section class="scene summary" id="scene-summary">
+            <div class="kicker">下一期：浏览器存储</div>
+            <h1>Fetch 要同时看数据和边界</h1>
+            <div class="lead">发请求只是开始，解析、权限和错误才决定体验。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>请求</h3><p>URL、method、headers、body。</p><small>Request</small></div><div class="panel"><h3>响应</h3><p>status、headers、body。</p><small>Response</small></div><div class="panel"><h3>边界</h3><p>CORS、错误、取消。</p><small>safety</small></div></div></div>
+          </section>
+        </main>
+      </div>
+      <div class="caption" id="caption"></div><div class="progress"><i></i></div>
+    </div>
+    <script>
+      const data = window.FRONTEND_EPISODE;
+      const tl = gsap.timeline({ paused: true });
+      const sceneElements = new Map(data.scenes.map((scene) => [scene.id, document.getElementById("scene-" + scene.id)]));
+      const navItems = [...document.querySelectorAll(".nav li")];
+      const showScene = (id) => navItems.forEach((item) => item.classList.toggle("active", item.dataset.nav === id));
+      data.scenes.forEach((scene) => {
+        const element = sceneElements.get(scene.id);
+        tl.set(element, { opacity: 1 }, scene.start);
+        tl.call(() => showScene(scene.id), [], scene.start);
+        tl.from("#" + element.id + " .kicker", { y:20, opacity:0, duration:.45, ease:"power3.out" }, scene.start+.08);
+        tl.from("#" + element.id + " h1", { y:26, opacity:0, duration:.58, ease:"power3.out" }, scene.start+.16);
+        tl.from("#" + element.id + " .lead", { y:18, opacity:0, duration:.48, ease:"power3.out" }, scene.start+.34);
+        tl.from("#" + element.id + " .visual", { y:24, opacity:0, duration:.62, ease:"power3.out" }, scene.start+.5);
+        tl.to(element, { opacity:0, duration:.32, ease:"power1.inOut" }, Math.max(scene.start, scene.end-.32));
+      });
+      const caption = document.getElementById("caption");
+      data.captions.forEach((cue) => { tl.call(() => { caption.textContent = cue.text; }, [], cue.start); tl.set(caption, { opacity:1 }, cue.start); tl.set(caption, { opacity:0 }, cue.end); });
+      tl.to(".progress i", { scaleX:1, duration:data.duration, ease:"none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["frontend-foundations-ep15"] = tl;
+    </script>
+  </body>
+</html>

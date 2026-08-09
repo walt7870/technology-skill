@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920,height=1080">
+    <title>Vite 构建流水线：原生 ESM、HMR、转换与打包</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./assets/data/episode-data.js"></script>
+    <style>
+      * { box-sizing:border-box; }
+      :root { --bg:#0b1220; --rail:#0e182a; --panel:#121d2f; --panel2:#17243a; --line:#263754; --text:#f3f7ff; --muted:#a9b8d0; --cyan:#4dd4ff; --amber:#ffc66d; --green:#72e0bd; --purple:#c58cff; --red:#ff7f86; --blue:#8da7ff; }
+      @font-face { font-family:"PingFang SC"; src:local("PingFang SC"); }
+      @font-face { font-family:"Noto Sans CJK SC"; src:local("Noto Sans CJK SC"); }
+      @font-face { font-family:"Microsoft YaHei"; src:local("Microsoft YaHei"); }
+      @font-face { font-family:"SF Mono"; src:local("SF Mono"); }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; }
+      #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:linear-gradient(rgba(77,212,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(77,212,255,.045) 1px,transparent 1px),var(--bg); background-size:56px 56px; }
+      .layout { position:absolute; inset:0; display:grid; grid-template-columns:350px 1fr; }
+      .rail { padding:48px 28px; background:var(--rail); border-right:1px solid var(--line); }
+      .eyebrow { color:var(--cyan); font:700 16px/1.2 "SF Mono",ui-monospace,monospace; letter-spacing:1.4px; }
+      .rail h2 { margin:18px 0 10px; max-width:278px; font-size:30px; line-height:1.22; }
+      .rail .meta { color:var(--muted); font-size:16px; line-height:1.6; }
+      .nav { margin:50px 0 0; padding:0; list-style:none; display:grid; gap:10px; }
+      .nav li { display:grid; grid-template-columns:42px 1fr; align-items:center; min-height:56px; padding:10px 12px; border-left:3px solid transparent; border-radius:0 8px 8px 0; color:var(--muted); font-size:17px; line-height:1.25; }
+      .nav li.active { color:var(--text); background:rgba(77,212,255,.1); border-left-color:var(--cyan); }
+      .nav b, code, pre, .mono { font-family:"SF Mono",ui-monospace,monospace; }
+      .nav b { color:var(--cyan); font-size:14px; }
+      .stage { position:relative; padding:50px 58px 176px; overflow:hidden; }
+      .stage-header { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:16px; }
+      .scene { position:absolute; inset:104px 58px 176px; display:grid; grid-template-rows:auto auto 1fr; gap:22px; opacity:0; }
+      .kicker { color:var(--cyan); font-size:22px; font-weight:700; }
+      h1 { margin:0; max-width:1320px; color:var(--text); font-size:56px; line-height:1.14; }
+      .lead { max-width:1250px; color:var(--muted); font-size:25px; line-height:1.45; }
+      .visual { min-height:0; padding:28px; border:1px solid var(--line); border-radius:16px; background:rgba(18,29,47,.92); box-shadow:0 24px 60px rgba(0,0,0,.24); overflow:hidden; }
+      .cards, .compare { height:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:stretch; }
+      .compare { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .panel { display:grid; align-content:center; gap:12px; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .panel h3 { margin:0; font-size:30px; }
+      .panel p { margin:0; color:var(--muted); font-size:21px; line-height:1.45; }
+      .panel small { color:var(--cyan); font:700 17px "SF Mono",ui-monospace,monospace; }
+      .split2 { height:100%; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+      .code { margin:0; padding:24px; border:1px solid var(--line); border-radius:12px; background:#0a1020; color:#dbe7ff; font-size:18px; line-height:1.7; white-space:pre-wrap; }
+      .flow { height:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:center; }
+      .node { min-height:170px; display:grid; align-content:center; gap:10px; padding:20px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .node strong { font-size:26px; }
+      .node span { color:var(--muted); font-size:18px; line-height:1.4; }
+      .arrow { display:grid; place-items:center; color:var(--cyan); font:700 30px "SF Mono",ui-monospace,monospace; }
+      .caption { position:absolute; left:408px; right:58px; bottom:52px; min-height:78px; display:grid; place-items:center; padding:14px 28px; border:1px solid rgba(77,212,255,.32); border-radius:10px; background:rgba(8,15,28,.94); color:var(--text); font-size:29px; line-height:1.28; text-align:center; opacity:0; }
+      .progress { position:absolute; left:350px; right:0; bottom:0; height:10px; background:#1c2a42; }
+      .progress i { display:block; width:100%; height:100%; transform:scaleX(0); transform-origin:left center; background:var(--cyan); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="frontend-foundations-ep20" data-start="0" data-duration="163.104" data-width="1920" data-height="1080">
+      <audio id="narration" src="./assets/audio/narration.wav" data-start="0" data-duration="163.104" data-track-index="3"></audio>
+      <div class="layout">
+        <aside class="rail"><div class="eyebrow">FRONTEND FOUNDATIONS / EP20</div><h2>Vite 构建流水线</h2><div class="meta">ESM、dev server、HMR、transform、bundle</div><ul class="nav"><li data-nav="overview" class="active"><b>01</b><span>本期内容</span></li><li data-nav="dev"><b>02</b><span>开发服务器</span></li><li data-nav="prebundle"><b>03</b><span>依赖预构建</span></li><li data-nav="hmr"><b>04</b><span>HMR</span></li><li data-nav="transform"><b>05</b><span>转换管线</span></li><li data-nav="build"><b>06</b><span>生产构建</span></li><li data-nav="summary"><b>07</b><span>整体总结</span></li></ul></aside>
+        <main class="stage"><div class="stage-header"><span>工程化地基 / 构建</span><span>EP20 · 30fps</span></div>
+          <section class="scene overview" id="scene-overview">
+            <div class="kicker">Vite</div>
+            <h1>Vite 把开发请求和生产构建分成两条路径</h1>
+            <div class="lead">开发时追求即时反馈，发布时追求稳定产物。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>dev server</strong><span>按需模块请求</span></div><div class="arrow">→</div><div class="node"><strong>transform</strong><span>转换源码</span></div><div class="arrow">→</div><div class="node"><strong>HMR</strong><span>热更新变化</span></div><div class="arrow">→</div><div class="node"><strong>build</strong><span>输出生产资源</span></div></div></div>
+          </section>
+
+          <section class="scene dev" id="scene-dev">
+            <div class="kicker">dev server</div>
+            <h1>开发服务器用原生 ESM 按需服务源码</h1>
+            <div class="lead">浏览器请求哪个模块，服务器就处理哪个模块。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>浏览器</strong><span>请求 main.ts</span></div><div class="arrow">→</div><div class="node"><strong>import</strong><span>继续请求模块</span></div><div class="arrow">→</div><div class="node"><strong>Vite</strong><span>按需转换返回</span></div></div></div>
+          </section>
+
+          <section class="scene prebundle" id="scene-prebundle">
+            <div class="kicker">pre-bundle</div>
+            <h1>依赖预构建把第三方包整理成更适合开发的形态</h1>
+            <div class="lead">源码模块按需处理，第三方依赖也要先整理。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>格式统一</h3><p>转换成开发期 ESM。</p><small>format</small></div><div class="panel"><h3>减少请求</h3><p>整理第三方依赖。</p><small>speed</small></div><div class="panel"><h3>缓存复用</h3><p>依赖不常变化。</p><small>cache</small></div></div></div>
+          </section>
+
+          <section class="scene hmr" id="scene-hmr">
+            <div class="kicker">HMR</div>
+            <h1>HMR 让变化模块就地更新</h1>
+            <div class="lead">改一个组件，不必每次刷新整页。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>保存文件</strong><span>源码变化</span></div><div class="arrow">→</div><div class="node"><strong>定位模块</strong><span>模块图更新</span></div><div class="arrow">→</div><div class="node"><strong>推送消息</strong><span>浏览器接收</span></div><div class="arrow">→</div><div class="node"><strong>局部替换</strong><span>状态尽量保留</span></div></div></div>
+          </section>
+
+          <section class="scene transform" id="scene-transform">
+            <div class="kicker">transform</div>
+            <h1>转换管线处理 TypeScript、CSS 和静态资源</h1>
+            <div class="lead">浏览器能运行的产物，往往不是你写下的原始源码。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>TS</h3><p>去掉类型或转语法。</p><small>code</small></div><div class="panel"><h3>CSS</h3><p>预处理和模块化。</p><small>style</small></div><div class="panel"><h3>assets</h3><p>图片字体生成 URL。</p><small>file</small></div></div></div>
+          </section>
+
+          <section class="scene build" id="scene-build">
+            <div class="kicker">bundle</div>
+            <h1>生产构建输出可缓存、可部署的资源</h1>
+            <div class="lead">上线时不只是能跑，还要加载快、缓存稳、版本清楚。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>模块图</strong><span>从入口分析</span></div><div class="arrow">→</div><div class="node"><strong>打包</strong><span>合并与分割</span></div><div class="arrow">→</div><div class="node"><strong>压缩</strong><span>减少体积</span></div><div class="arrow">→</div><div class="node"><strong>输出</strong><span>带 hash 文件</span></div></div></div>
+          </section>
+
+          <section class="scene summary" id="scene-summary">
+            <div class="kicker">下一期：代码质量工具链</div>
+            <h1>Vite 的核心是围绕模块图组织反馈和产物</h1>
+            <div class="lead">开发快和上线稳，是两套目标下的同一张模块图。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>开发</h3><p>按需 + HMR。</p><small>dev</small></div><div class="panel"><h3>转换</h3><p>代码与资源处理。</p><small>pipe</small></div><div class="panel"><h3>生产</h3><p>打包和缓存产物。</p><small>build</small></div></div></div>
+          </section>
+        </main>
+      </div>
+      <div class="caption" id="caption"></div><div class="progress"><i></i></div>
+    </div>
+    <script>
+      const data = window.FRONTEND_EPISODE;
+      const tl = gsap.timeline({ paused: true });
+      const sceneElements = new Map(data.scenes.map((scene) => [scene.id, document.getElementById("scene-" + scene.id)]));
+      const navItems = [...document.querySelectorAll(".nav li")];
+      const showScene = (id) => navItems.forEach((item) => item.classList.toggle("active", item.dataset.nav === id));
+      data.scenes.forEach((scene) => {
+        const element = sceneElements.get(scene.id);
+        tl.set(element, { opacity: 1 }, scene.start);
+        tl.call(() => showScene(scene.id), [], scene.start);
+        tl.from("#" + element.id + " .kicker", { y:20, opacity:0, duration:.45, ease:"power3.out" }, scene.start+.08);
+        tl.from("#" + element.id + " h1", { y:26, opacity:0, duration:.58, ease:"power3.out" }, scene.start+.16);
+        tl.from("#" + element.id + " .lead", { y:18, opacity:0, duration:.48, ease:"power3.out" }, scene.start+.34);
+        tl.from("#" + element.id + " .visual", { y:24, opacity:0, duration:.62, ease:"power3.out" }, scene.start+.5);
+        tl.to(element, { opacity:0, duration:.32, ease:"power1.inOut" }, Math.max(scene.start, scene.end-.32));
+      });
+      const caption = document.getElementById("caption");
+      data.captions.forEach((cue) => { tl.call(() => { caption.textContent = cue.text; }, [], cue.start); tl.set(caption, { opacity:1 }, cue.start); tl.set(caption, { opacity:0 }, cue.end); });
+      tl.to(".progress i", { scaleX:1, duration:data.duration, ease:"none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["frontend-foundations-ep20"] = tl;
+    </script>
+  </body>
+</html>

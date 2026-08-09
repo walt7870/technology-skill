@@ -1,0 +1,148 @@
+{
+  "ok": true,
+  "generatedAt": "2026-08-09T11:26:20.414Z",
+  "method": "Scene text is sent to Edge TTS with --write-subtitles. This report compares normalized scene text, raw TTS SRT text, and final timeline captions, and verifies ASCII technical tokens remain whole in caption cues.",
+  "limitation": "This checks text/timeline identity and subtitle token boundaries. Human listening is still required for pronunciation and cadence.",
+  "scenes": [
+    {
+      "sceneId": "overview",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "92b8f68b041e8fc4cfe214b9969429249e7568af89bc0185794da9b5170e4a18",
+      "rawSrtHash": "92b8f68b041e8fc4cfe214b9969429249e7568af89bc0185794da9b5170e4a18",
+      "timelineHash": "92b8f68b041e8fc4cfe214b9969429249e7568af89bc0185794da9b5170e4a18",
+      "asciiTokens": [
+        "Web",
+        "XSS",
+        "CSRF",
+        "CSP",
+        "cookie",
+        "SameSite",
+        "HttpOnly",
+        "Secure",
+        "npm"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "xss",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "70308dcaf470ac62ed0eb5cf92714fcc69947248e449257692fd20caf1dc0d03",
+      "rawSrtHash": "70308dcaf470ac62ed0eb5cf92714fcc69947248e449257692fd20caf1dc0d03",
+      "timelineHash": "70308dcaf470ac62ed0eb5cf92714fcc69947248e449257692fd20caf1dc0d03",
+      "asciiTokens": [
+        "XSS",
+        "HTML",
+        "innerHTML"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "csrf",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "1f684150d1cc33ae4ab4c2bd550508616765a7ef6c1675bed30343f9b3201c60",
+      "rawSrtHash": "1f684150d1cc33ae4ab4c2bd550508616765a7ef6c1675bed30343f9b3201c60",
+      "timelineHash": "1f684150d1cc33ae4ab4c2bd550508616765a7ef6c1675bed30343f9b3201c60",
+      "asciiTokens": [
+        "CSRF",
+        "Cross-Site",
+        "Request",
+        "Forgery",
+        "cookie",
+        "SameSite",
+        "token",
+        "Origin",
+        "Referer",
+        "GET"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "csp",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "57d5a761b7a64130645c17d07c193cecb17c5fb3d56deb8e3bf143d5ac3709c8",
+      "rawSrtHash": "57d5a761b7a64130645c17d07c193cecb17c5fb3d56deb8e3bf143d5ac3709c8",
+      "timelineHash": "57d5a761b7a64130645c17d07c193cecb17c5fb3d56deb8e3bf143d5ac3709c8",
+      "asciiTokens": [
+        "Content",
+        "Security",
+        "Policy",
+        "inline",
+        "script",
+        "nonce",
+        "CSP",
+        "XSS"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "credentials",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "c5c3c8bd324d2a269d02c7e13abee17cff58bfa68ff8df95a7fabd290b841b81",
+      "rawSrtHash": "c5c3c8bd324d2a269d02c7e13abee17cff58bfa68ff8df95a7fabd290b841b81",
+      "timelineHash": "c5c3c8bd324d2a269d02c7e13abee17cff58bfa68ff8df95a7fabd290b841b81",
+      "asciiTokens": [
+        "HttpOnly",
+        "cookie",
+        "JavaScript",
+        "Secure",
+        "HTTPS",
+        "SameSite",
+        "token",
+        "XSS",
+        "CSRF"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "supply",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "6fb49ff56c4a0c8bd9699a5c3058a6cf1b404341dfb24f869158e15f8d9fd58c",
+      "rawSrtHash": "6fb49ff56c4a0c8bd9699a5c3058a6cf1b404341dfb24f869158e15f8d9fd58c",
+      "timelineHash": "6fb49ff56c4a0c8bd9699a5c3058a6cf1b404341dfb24f869158e15f8d9fd58c",
+      "asciiTokens": [
+        "npm",
+        "lockfile",
+        "CI"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "summary",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "cfd7539c77e2b141298f2d1bb23f640a3731f6f59e6278893302df1ce8adb2a2",
+      "rawSrtHash": "cfd7539c77e2b141298f2d1bb23f640a3731f6f59e6278893302df1ce8adb2a2",
+      "timelineHash": "cfd7539c77e2b141298f2d1bb23f640a3731f6f59e6278893302df1ce8adb2a2",
+      "asciiTokens": [
+        "XSS",
+        "CSRF",
+        "CSP",
+        "cookie",
+        "token",
+        "lockfile",
+        "CI"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    }
+  ]
+}

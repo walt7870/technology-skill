@@ -1,0 +1,128 @@
+{
+  "ok": true,
+  "generatedAt": "2026-08-09T10:31:22.479Z",
+  "method": "Scene text is sent to Edge TTS with --write-subtitles. This report compares normalized scene text, raw TTS SRT text, and final timeline captions, and verifies ASCII technical tokens remain whole in caption cues.",
+  "limitation": "This checks text/timeline identity and subtitle token boundaries. Human listening is still required for pronunciation and cadence.",
+  "scenes": [
+    {
+      "sceneId": "overview",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "b96e8b9eb9413d6d9be172ed9b0a7f330eab4d1ade0b9657acddacf2cfbcb1fc",
+      "rawSrtHash": "b96e8b9eb9413d6d9be172ed9b0a7f330eab4d1ade0b9657acddacf2cfbcb1fc",
+      "timelineHash": "b96e8b9eb9413d6d9be172ed9b0a7f330eab4d1ade0b9657acddacf2cfbcb1fc",
+      "asciiTokens": [
+        "viewport",
+        "media",
+        "query",
+        "container"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "viewport",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "ec9ef2a509714dc03a1a7069669ee8c252dab36dcd7c9a2d58402043506bf000",
+      "rawSrtHash": "ec9ef2a509714dc03a1a7069669ee8c252dab36dcd7c9a2d58402043506bf000",
+      "timelineHash": "ec9ef2a509714dc03a1a7069669ee8c252dab36dcd7c9a2d58402043506bf000",
+      "asciiTokens": [
+        "viewport",
+        "meta",
+        "width",
+        "device-width",
+        "initial-scale",
+        "CSS"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "fluid",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "1f5d7c7aa80add0f57b2b6d46fb08513df40c47f330cc87791fabd51fd65f191",
+      "rawSrtHash": "1f5d7c7aa80add0f57b2b6d46fb08513df40c47f330cc87791fabd51fd65f191",
+      "timelineHash": "1f5d7c7aa80add0f57b2b6d46fb08513df40c47f330cc87791fabd51fd65f191",
+      "asciiTokens": [
+        "max-width",
+        "minmax",
+        "rem",
+        "clamp"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "media",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "54870339a8903e66c746e362436c7acca0934ff97b042ac5955092de0cd25d27",
+      "rawSrtHash": "54870339a8903e66c746e362436c7acca0934ff97b042ac5955092de0cd25d27",
+      "timelineHash": "54870339a8903e66c746e362436c7acca0934ff97b042ac5955092de0cd25d27",
+      "asciiTokens": [
+        "media",
+        "query",
+        "min-width",
+        "pointer",
+        "prefers-reduced-motion"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "container",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "60f09f473f787e64ab2af0e8c2b5118a54ecff7449b18b01074722705aaeb7d9",
+      "rawSrtHash": "60f09f473f787e64ab2af0e8c2b5118a54ecff7449b18b01074722705aaeb7d9",
+      "timelineHash": "60f09f473f787e64ab2af0e8c2b5118a54ecff7449b18b01074722705aaeb7d9",
+      "asciiTokens": [
+        "media",
+        "query",
+        "container"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "assets",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "0be0a949787a475941c9430ff60fb44441120e786158fe7753fe32a2e439f563",
+      "rawSrtHash": "0be0a949787a475941c9430ff60fb44441120e786158fe7753fe32a2e439f563",
+      "timelineHash": "0be0a949787a475941c9430ff60fb44441120e786158fe7753fe32a2e439f563",
+      "asciiTokens": [
+        "srcset",
+        "sizes",
+        "DPR"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "summary",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "2ffbf71bd79a75ab990572a9fe17b33457c189626605f065d4014911f4d4e9bf",
+      "rawSrtHash": "2ffbf71bd79a75ab990572a9fe17b33457c189626605f065d4014911f4d4e9bf",
+      "timelineHash": "2ffbf71bd79a75ab990572a9fe17b33457c189626605f065d4014911f4d4e9bf",
+      "asciiTokens": [
+        "viewport",
+        "media",
+        "query",
+        "container"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    }
+  ]
+}

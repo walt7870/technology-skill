@@ -1,0 +1,122 @@
+{
+  "ok": true,
+  "generatedAt": "2026-08-09T11:16:43.039Z",
+  "method": "Scene text is sent to Edge TTS with --write-subtitles. This report compares normalized scene text, raw TTS SRT text, and final timeline captions, and verifies ASCII technical tokens remain whole in caption cues.",
+  "limitation": "This checks text/timeline identity and subtitle token boundaries. Human listening is still required for pronunciation and cadence.",
+  "scenes": [
+    {
+      "sceneId": "overview",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "d72546558412791eb074ab7c8f049e2ec996e149964e77200c6bf4fcb39ec08f",
+      "rawSrtHash": "d72546558412791eb074ab7c8f049e2ec996e149964e77200c6bf4fcb39ec08f",
+      "timelineHash": "d72546558412791eb074ab7c8f049e2ec996e149964e77200c6bf4fcb39ec08f",
+      "asciiTokens": [
+        "React",
+        "Vue",
+        "Angular",
+        "Svelte"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "react",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "56dbe7f4f49e8195d7cb683a7a3ce5eeba67d7cd0e8b6f94eda6f19666ef7575",
+      "rawSrtHash": "56dbe7f4f49e8195d7cb683a7a3ce5eeba67d7cd0e8b6f94eda6f19666ef7575",
+      "timelineHash": "56dbe7f4f49e8195d7cb683a7a3ce5eeba67d7cd0e8b6f94eda6f19666ef7575",
+      "asciiTokens": [
+        "React",
+        "UI",
+        "JSX"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "vue",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "ab3612def2d6e7bb1d8f4544cfc5011a7411de81bc47b5e70f16dd12f324d967",
+      "rawSrtHash": "ab3612def2d6e7bb1d8f4544cfc5011a7411de81bc47b5e70f16dd12f324d967",
+      "timelineHash": "ab3612def2d6e7bb1d8f4544cfc5011a7411de81bc47b5e70f16dd12f324d967",
+      "asciiTokens": [
+        "Vue",
+        "template",
+        "script",
+        "style"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "angular",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "4544695e08bf13dee6f2eace4363614def2bc4fb0aa382a49b4a975ede3492ef",
+      "rawSrtHash": "4544695e08bf13dee6f2eace4363614def2bc4fb0aa382a49b4a975ede3492ef",
+      "timelineHash": "4544695e08bf13dee6f2eace4363614def2bc4fb0aa382a49b4a975ede3492ef",
+      "asciiTokens": [
+        "Angular",
+        "HTTP"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "svelte",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "a8204e328fbbbb46136adade7a96252d6dc704b20bc59871b837df38a23141c4",
+      "rawSrtHash": "a8204e328fbbbb46136adade7a96252d6dc704b20bc59871b837df38a23141c4",
+      "timelineHash": "a8204e328fbbbb46136adade7a96252d6dc704b20bc59871b837df38a23141c4",
+      "asciiTokens": [
+        "Svelte"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "dimensions",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "859453ad85916704707c9c69d542c48421445dcb99be9258f68064ef0af145eb",
+      "rawSrtHash": "859453ad85916704707c9c69d542c48421445dcb99be9258f68064ef0af145eb",
+      "timelineHash": "859453ad85916704707c9c69d542c48421445dcb99be9258f68064ef0af145eb",
+      "asciiTokens": [],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "summary",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "dcf59af17b882b648567992da3eafd3af8528db70681fe1fb732877605e123e8",
+      "rawSrtHash": "dcf59af17b882b648567992da3eafd3af8528db70681fe1fb732877605e123e8",
+      "timelineHash": "dcf59af17b882b648567992da3eafd3af8528db70681fe1fb732877605e123e8",
+      "asciiTokens": [
+        "React",
+        "UI",
+        "Vue",
+        "Angular",
+        "Svelte",
+        "CSR",
+        "SSR",
+        "SSG",
+        "Hydration",
+        "Islands"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    }
+  ]
+}

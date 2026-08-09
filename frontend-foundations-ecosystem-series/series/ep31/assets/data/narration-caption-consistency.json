@@ -1,0 +1,282 @@
+{
+  "ok": true,
+  "generatedAt": "2026-08-09T12:51:10.870Z",
+  "method": "Scene text is sent to Edge TTS with --write-subtitles. This report compares normalized scene text, raw TTS SRT text, and final timeline captions, and verifies ASCII technical tokens remain whole in caption cues.",
+  "limitation": "This checks text/timeline identity and subtitle token boundaries. Human listening is still required for pronunciation and cadence.",
+  "scenes": [
+    {
+      "sceneId": "overview",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "e66c4ca12a35e156f3812800433bb75dfd23d772432388c344587e4bb5527ef5",
+      "rawSrtHash": "e66c4ca12a35e156f3812800433bb75dfd23d772432388c344587e4bb5527ef5",
+      "timelineHash": "e66c4ca12a35e156f3812800433bb75dfd23d772432388c344587e4bb5527ef5",
+      "asciiTokens": [
+        "React",
+        "UI",
+        "JSX",
+        "HTML",
+        "JavaScript",
+        "props",
+        "state",
+        "Hooks",
+        "useEffect",
+        "key",
+        "effect"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "component",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "f660aed9a33768588d0f5bd2215570eee2da0e5175d5aeeb0b2fa5731bc62c2e",
+      "rawSrtHash": "f660aed9a33768588d0f5bd2215570eee2da0e5175d5aeeb0b2fa5731bc62c2e",
+      "timelineHash": "f660aed9a33768588d0f5bd2215570eee2da0e5175d5aeeb0b2fa5731bc62c2e",
+      "asciiTokens": [
+        "React",
+        "props",
+        "state",
+        "UI",
+        "DOM"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "jsx",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "f63ae15e8c6d27bbed8f3afc0cdc6ac5dfab177c6f68dd7ba4594acbc32e326f",
+      "rawSrtHash": "f63ae15e8c6d27bbed8f3afc0cdc6ac5dfab177c6f68dd7ba4594acbc32e326f",
+      "timelineHash": "f63ae15e8c6d27bbed8f3afc0cdc6ac5dfab177c6f68dd7ba4594acbc32e326f",
+      "asciiTokens": [
+        "JSX",
+        "HTML",
+        "JavaScript",
+        "UI",
+        "class",
+        "className",
+        "React"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "state",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "a0a07b110505bd87a13eee1ec22aafee61230cc2690cefdf222b82675ab5c0df",
+      "rawSrtHash": "a0a07b110505bd87a13eee1ec22aafee61230cc2690cefdf222b82675ab5c0df",
+      "timelineHash": "a0a07b110505bd87a13eee1ec22aafee61230cc2690cefdf222b82675ab5c0df",
+      "asciiTokens": [
+        "useState",
+        "state",
+        "React",
+        "DOM",
+        "setCount",
+        "c",
+        "console"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "hooks",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "f86a19e824dac0a5e2b5d4020bc46b7b2643d376f8def59476c7338a6444ace2",
+      "rawSrtHash": "f86a19e824dac0a5e2b5d4020bc46b7b2643d376f8def59476c7338a6444ace2",
+      "timelineHash": "f86a19e824dac0a5e2b5d4020bc46b7b2643d376f8def59476c7338a6444ace2",
+      "asciiTokens": [
+        "Hooks",
+        "Hook",
+        "React",
+        "useState",
+        "useMemo",
+        "useCallback",
+        "useRef"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "effect",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "f11f935829260f242619873bc363f11a7a517057cdf7e368fea834f34173fbd6",
+      "rawSrtHash": "f11f935829260f242619873bc363f11a7a517057cdf7e368fea834f34173fbd6",
+      "timelineHash": "f11f935829260f242619873bc363f11a7a517057cdf7e368fea834f34173fbd6",
+      "asciiTokens": [
+        "useEffect",
+        "React",
+        "API",
+        "effect"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "dataflow",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "c0a953ba1f73c091eaac3954cd7b7dea7f26bc3c04794440ef63928e4a849168",
+      "rawSrtHash": "c0a953ba1f73c091eaac3954cd7b7dea7f26bc3c04794440ef63928e4a849168",
+      "timelineHash": "c0a953ba1f73c091eaac3954cd7b7dea7f26bc3c04794440ef63928e4a849168",
+      "asciiTokens": [
+        "React",
+        "props",
+        "context"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "list",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "8c16226e65d592f416c289c659f21f700f1dded434e85f4f0f9eef19bde5cfb0",
+      "rawSrtHash": "8c16226e65d592f416c289c659f21f700f1dded434e85f4f0f9eef19bde5cfb0",
+      "timelineHash": "8c16226e65d592f416c289c659f21f700f1dded434e85f4f0f9eef19bde5cfb0",
+      "asciiTokens": [
+        "key",
+        "React",
+        "ID"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "commit",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "ca4ccef667ed15fd16a79c0ef39db246fdd7c5fef20dbd6c0ca33d068b64d7b9",
+      "rawSrtHash": "ca4ccef667ed15fd16a79c0ef39db246fdd7c5fef20dbd6c0ca33d068b64d7b9",
+      "timelineHash": "ca4ccef667ed15fd16a79c0ef39db246fdd7c5fef20dbd6c0ca33d068b64d7b9",
+      "asciiTokens": [
+        "React",
+        "render",
+        "props",
+        "state",
+        "UI",
+        "commit",
+        "DOM",
+        "layout",
+        "effect",
+        "Strict",
+        "Mode"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "form",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "b5c7ac88f16c790615bf0e63ff398acd5f18d3bea23e4cbeeb1734e683a55942",
+      "rawSrtHash": "b5c7ac88f16c790615bf0e63ff398acd5f18d3bea23e4cbeeb1734e683a55942",
+      "timelineHash": "b5c7ac88f16c790615bf0e63ff398acd5f18d3bea23e4cbeeb1734e683a55942",
+      "asciiTokens": [
+        "React",
+        "input",
+        "value",
+        "state",
+        "onChange"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "serverdata",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "143fbcba98a287ca7c83b37c66f3cc95e13fe6618e8e0d8d7e00811d7715cef1",
+      "rawSrtHash": "143fbcba98a287ca7c83b37c66f3cc95e13fe6618e8e0d8d7e00811d7715cef1",
+      "timelineHash": "143fbcba98a287ca7c83b37c66f3cc95e13fe6618e8e0d8d7e00811d7715cef1",
+      "asciiTokens": [
+        "React",
+        "effect",
+        "UI",
+        "state",
+        "server",
+        "loading",
+        "error"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "performance",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "725b2f41a5483bcb4fd669b9de9332ddb2c68d39132de818cd17c31ac43e60da",
+      "rawSrtHash": "725b2f41a5483bcb4fd669b9de9332ddb2c68d39132de818cd17c31ac43e60da",
+      "timelineHash": "725b2f41a5483bcb4fd669b9de9332ddb2c68d39132de818cd17c31ac43e60da",
+      "asciiTokens": [
+        "React",
+        "memo",
+        "Profiler",
+        "Performance",
+        "useMemo",
+        "useCallback",
+        "React.memo"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "frameworks",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "a99528c115483a279e118872c659932791db4937fed9274fd2a7f75f0bb1f2fd",
+      "rawSrtHash": "a99528c115483a279e118872c659932791db4937fed9274fd2a7f75f0bb1f2fd",
+      "timelineHash": "a99528c115483a279e118872c659932791db4937fed9274fd2a7f75f0bb1f2fd",
+      "asciiTokens": [
+        "React",
+        "SEO",
+        "HTML",
+        "Next.js",
+        "Remix",
+        "SSR",
+        "SSG"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "summary",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "b8de3c9c7e111d84557131b45a0d3b8bf7e8d2e2f576e3556d4debf1b86f2508",
+      "rawSrtHash": "b8de3c9c7e111d84557131b45a0d3b8bf7e8d2e2f576e3556d4debf1b86f2508",
+      "timelineHash": "b8de3c9c7e111d84557131b45a0d3b8bf7e8d2e2f576e3556d4debf1b86f2508",
+      "asciiTokens": [
+        "React",
+        "UI",
+        "props",
+        "state",
+        "Hooks",
+        "effect",
+        "key",
+        "SSR"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    }
+  ]
+}

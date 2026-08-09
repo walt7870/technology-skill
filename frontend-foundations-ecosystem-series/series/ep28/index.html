@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920,height=1080">
+    <title>Web 前端安全：XSS、CSRF、CSP 与依赖供应链</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./assets/data/episode-data.js"></script>
+    <style>
+      * { box-sizing:border-box; }
+      :root { --bg:#0b1220; --rail:#0e182a; --panel:#121d2f; --panel2:#17243a; --line:#263754; --text:#f3f7ff; --muted:#a9b8d0; --cyan:#4dd4ff; --amber:#ffc66d; --green:#72e0bd; --purple:#c58cff; --red:#ff7f86; --blue:#8da7ff; }
+      @font-face { font-family:"PingFang SC"; src:local("PingFang SC"); }
+      @font-face { font-family:"Noto Sans CJK SC"; src:local("Noto Sans CJK SC"); }
+      @font-face { font-family:"Microsoft YaHei"; src:local("Microsoft YaHei"); }
+      @font-face { font-family:"SF Mono"; src:local("SF Mono"); }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; }
+      #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:linear-gradient(rgba(77,212,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(77,212,255,.045) 1px,transparent 1px),var(--bg); background-size:56px 56px; }
+      .layout { position:absolute; inset:0; display:grid; grid-template-columns:350px 1fr; }
+      .rail { padding:48px 28px; background:var(--rail); border-right:1px solid var(--line); }
+      .eyebrow { color:var(--cyan); font:700 16px/1.2 "SF Mono",ui-monospace,monospace; letter-spacing:1.4px; }
+      .rail h2 { margin:18px 0 10px; max-width:278px; font-size:30px; line-height:1.22; }
+      .rail .meta { color:var(--muted); font-size:16px; line-height:1.6; }
+      .nav { margin:50px 0 0; padding:0; list-style:none; display:grid; gap:10px; }
+      .nav li { display:grid; grid-template-columns:42px 1fr; align-items:center; min-height:56px; padding:10px 12px; border-left:3px solid transparent; border-radius:0 8px 8px 0; color:var(--muted); font-size:17px; line-height:1.25; }
+      .nav li.active { color:var(--text); background:rgba(77,212,255,.1); border-left-color:var(--cyan); }
+      .nav b, code, pre, .mono { font-family:"SF Mono",ui-monospace,monospace; }
+      .nav b { color:var(--cyan); font-size:14px; }
+      .stage { position:relative; padding:50px 58px 176px; overflow:hidden; }
+      .stage-header { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:16px; }
+      .scene { position:absolute; inset:104px 58px 176px; display:grid; grid-template-rows:auto auto 1fr; gap:22px; opacity:0; }
+      .kicker { color:var(--cyan); font-size:22px; font-weight:700; }
+      h1 { margin:0; max-width:1320px; color:var(--text); font-size:56px; line-height:1.14; }
+      .lead { max-width:1250px; color:var(--muted); font-size:25px; line-height:1.45; }
+      .visual { min-height:0; padding:28px; border:1px solid var(--line); border-radius:16px; background:rgba(18,29,47,.92); box-shadow:0 24px 60px rgba(0,0,0,.24); overflow:hidden; }
+      .cards, .compare { height:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:stretch; }
+      .compare { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .panel { display:grid; align-content:center; gap:12px; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .panel h3 { margin:0; font-size:30px; }
+      .panel p { margin:0; color:var(--muted); font-size:21px; line-height:1.45; }
+      .panel small { color:var(--cyan); font:700 17px "SF Mono",ui-monospace,monospace; }
+      .split2 { height:100%; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+      .code { margin:0; padding:24px; border:1px solid var(--line); border-radius:12px; background:#0a1020; color:#dbe7ff; font-size:18px; line-height:1.7; white-space:pre-wrap; }
+      .flow { height:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:center; }
+      .node { min-height:170px; display:grid; align-content:center; gap:10px; padding:20px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .node strong { font-size:26px; }
+      .node span { color:var(--muted); font-size:18px; line-height:1.4; }
+      .arrow { display:grid; place-items:center; color:var(--cyan); font:700 30px "SF Mono",ui-monospace,monospace; }
+      .caption { position:absolute; left:408px; right:58px; bottom:52px; min-height:78px; display:grid; place-items:center; padding:14px 28px; border:1px solid rgba(77,212,255,.32); border-radius:10px; background:rgba(8,15,28,.94); color:var(--text); font-size:29px; line-height:1.28; text-align:center; opacity:0; }
+      .progress { position:absolute; left:350px; right:0; bottom:0; height:10px; background:#1c2a42; }
+      .progress i { display:block; width:100%; height:100%; transform:scaleX(0); transform-origin:left center; background:var(--cyan); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="frontend-foundations-ep28" data-start="0" data-duration="167.736" data-width="1920" data-height="1080">
+      <audio id="narration" src="./assets/audio/narration.wav" data-start="0" data-duration="167.736" data-track-index="3"></audio>
+      <div class="layout">
+        <aside class="rail"><div class="eyebrow">FRONTEND FOUNDATIONS / EP28</div><h2>Web 前端安全</h2><div class="meta">XSS、CSRF、CSP、cookie、supply chain</div><ul class="nav"><li data-nav="overview" class="active"><b>01</b><span>本期内容</span></li><li data-nav="xss"><b>02</b><span>XSS</span></li><li data-nav="csrf"><b>03</b><span>CSRF</span></li><li data-nav="csp"><b>04</b><span>CSP</span></li><li data-nav="credentials"><b>05</b><span>凭据</span></li><li data-nav="supply"><b>06</b><span>供应链</span></li><li data-nav="summary"><b>07</b><span>整体总结</span></li></ul></aside>
+        <main class="stage"><div class="stage-header"><span>质量与交付 / 安全</span><span>EP28 · 30fps</span></div>
+          <section class="scene overview" id="scene-overview">
+            <div class="kicker">security</div>
+            <h1>前端安全从不可信输入和用户凭据开始</h1>
+            <div class="lead">页面越接近用户，越要认真处理输入、脚本和请求边界。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>输入</strong><span>不可信内容</span></div><div class="arrow">→</div><div class="node"><strong>凭据</strong><span>cookie 和 token</span></div><div class="arrow">→</div><div class="node"><strong>策略</strong><span>浏览器安全头</span></div><div class="arrow">→</div><div class="node"><strong>依赖</strong><span>第三方包风险</span></div></div></div>
+          </section>
+
+          <section class="scene xss" id="scene-xss">
+            <div class="kicker">XSS</div>
+            <h1>XSS 是不可信内容被当成脚本执行</h1>
+            <div class="lead">用户输入、接口返回和富文本内容都不能天然相信。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>输入</strong><span>恶意内容</span></div><div class="arrow">→</div><div class="node"><strong>插入 DOM</strong><span>未转义</span></div><div class="arrow">→</div><div class="node"><strong>执行脚本</strong><span>窃取或操作</span></div><div class="arrow">→</div><div class="node"><strong>防护</strong><span>转义和清洗</span></div></div></div>
+          </section>
+
+          <section class="scene csrf" id="scene-csrf">
+            <div class="kicker">CSRF</div>
+            <h1>CSRF 利用浏览器自动携带凭据发起请求</h1>
+            <div class="lead">用户登录状态本身，也可能被恶意页面借用。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>SameSite</h3><p>限制跨站携带 cookie。</p><small>cookie</small></div><div class="panel"><h3>token</h3><p>请求带随机令牌。</p><small>proof</small></div><div class="panel"><h3>Origin</h3><p>校验请求来源。</p><small>source</small></div></div></div>
+          </section>
+
+          <section class="scene csp" id="scene-csp">
+            <div class="kicker">CSP</div>
+            <h1>CSP 用浏览器策略限制资源和脚本来源</h1>
+            <div class="lead">即使出现注入漏洞，也尽量降低脚本执行机会。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>响应头</strong><span>声明策略</span></div><div class="arrow">→</div><div class="node"><strong>浏览器</strong><span>检查资源来源</span></div><div class="arrow">→</div><div class="node"><strong>阻止</strong><span>拦截违规脚本</span></div></div></div>
+          </section>
+
+          <section class="scene credentials" id="scene-credentials">
+            <div class="kicker">cookie / token</div>
+            <h1>cookie 和 token 要根据威胁模型选择存放方式</h1>
+            <div class="lead">凭据不是放哪都一样，攻击面不同。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>HttpOnly</h3><p>JS 不能直接读取。</p><small>XSS</small></div><div class="panel"><h3>Secure</h3><p>只走 HTTPS。</p><small>TLS</small></div><div class="panel"><h3>SameSite</h3><p>限制跨站携带。</p><small>CSRF</small></div></div></div>
+          </section>
+
+          <section class="scene supply" id="scene-supply">
+            <div class="kicker">supply chain</div>
+            <h1>依赖供应链风险来自第三方包和构建过程</h1>
+            <div class="lead">前端项目安装的不只是源码，还有一整条信任链。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>依赖声明</strong><span>package.json</span></div><div class="arrow">→</div><div class="node"><strong>解析</strong><span>lockfile</span></div><div class="arrow">→</div><div class="node"><strong>安装</strong><span>脚本和包内容</span></div><div class="arrow">→</div><div class="node"><strong>CI</strong><span>构建与发布凭据</span></div></div></div>
+          </section>
+
+          <section class="scene summary" id="scene-summary">
+            <div class="kicker">下一期：交付与可观测性</div>
+            <h1>前端安全是在输入、凭据、策略和依赖上建立边界</h1>
+            <div class="lead">安全不是最后补一层，而是每条链路都要有默认边界。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>输入</h3><p>转义和清洗。</p><small>XSS</small></div><div class="panel"><h3>凭据</h3><p>SameSite / HttpOnly。</p><small>auth</small></div><div class="panel"><h3>依赖</h3><p>审查和锁定。</p><small>supply</small></div></div></div>
+          </section>
+        </main>
+      </div>
+      <div class="caption" id="caption"></div><div class="progress"><i></i></div>
+    </div>
+    <script>
+      const data = window.FRONTEND_EPISODE;
+      const tl = gsap.timeline({ paused: true });
+      const sceneElements = new Map(data.scenes.map((scene) => [scene.id, document.getElementById("scene-" + scene.id)]));
+      const navItems = [...document.querySelectorAll(".nav li")];
+      const showScene = (id) => navItems.forEach((item) => item.classList.toggle("active", item.dataset.nav === id));
+      data.scenes.forEach((scene) => {
+        const element = sceneElements.get(scene.id);
+        tl.set(element, { opacity: 1 }, scene.start);
+        tl.call(() => showScene(scene.id), [], scene.start);
+        tl.from("#" + element.id + " .kicker", { y:20, opacity:0, duration:.45, ease:"power3.out" }, scene.start+.08);
+        tl.from("#" + element.id + " h1", { y:26, opacity:0, duration:.58, ease:"power3.out" }, scene.start+.16);
+        tl.from("#" + element.id + " .lead", { y:18, opacity:0, duration:.48, ease:"power3.out" }, scene.start+.34);
+        tl.from("#" + element.id + " .visual", { y:24, opacity:0, duration:.62, ease:"power3.out" }, scene.start+.5);
+        tl.to(element, { opacity:0, duration:.32, ease:"power1.inOut" }, Math.max(scene.start, scene.end-.32));
+      });
+      const caption = document.getElementById("caption");
+      data.captions.forEach((cue) => { tl.call(() => { caption.textContent = cue.text; }, [], cue.start); tl.set(caption, { opacity:1 }, cue.start); tl.set(caption, { opacity:0 }, cue.end); });
+      tl.to(".progress i", { scaleX:1, duration:data.duration, ease:"none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["frontend-foundations-ep28"] = tl;
+    </script>
+  </body>
+</html>

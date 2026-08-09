@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920,height=1080">
+    <title>前端代码质量工具链：Formatter、Lint、类型检查与测试</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./assets/data/episode-data.js"></script>
+    <style>
+      * { box-sizing:border-box; }
+      :root { --bg:#0b1220; --rail:#0e182a; --panel:#121d2f; --panel2:#17243a; --line:#263754; --text:#f3f7ff; --muted:#a9b8d0; --cyan:#4dd4ff; --amber:#ffc66d; --green:#72e0bd; --purple:#c58cff; --red:#ff7f86; --blue:#8da7ff; }
+      @font-face { font-family:"PingFang SC"; src:local("PingFang SC"); }
+      @font-face { font-family:"Noto Sans CJK SC"; src:local("Noto Sans CJK SC"); }
+      @font-face { font-family:"Microsoft YaHei"; src:local("Microsoft YaHei"); }
+      @font-face { font-family:"SF Mono"; src:local("SF Mono"); }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; }
+      #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:linear-gradient(rgba(77,212,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(77,212,255,.045) 1px,transparent 1px),var(--bg); background-size:56px 56px; }
+      .layout { position:absolute; inset:0; display:grid; grid-template-columns:350px 1fr; }
+      .rail { padding:48px 28px; background:var(--rail); border-right:1px solid var(--line); }
+      .eyebrow { color:var(--cyan); font:700 16px/1.2 "SF Mono",ui-monospace,monospace; letter-spacing:1.4px; }
+      .rail h2 { margin:18px 0 10px; max-width:278px; font-size:30px; line-height:1.22; }
+      .rail .meta { color:var(--muted); font-size:16px; line-height:1.6; }
+      .nav { margin:50px 0 0; padding:0; list-style:none; display:grid; gap:10px; }
+      .nav li { display:grid; grid-template-columns:42px 1fr; align-items:center; min-height:56px; padding:10px 12px; border-left:3px solid transparent; border-radius:0 8px 8px 0; color:var(--muted); font-size:17px; line-height:1.25; }
+      .nav li.active { color:var(--text); background:rgba(77,212,255,.1); border-left-color:var(--cyan); }
+      .nav b, code, pre, .mono { font-family:"SF Mono",ui-monospace,monospace; }
+      .nav b { color:var(--cyan); font-size:14px; }
+      .stage { position:relative; padding:50px 58px 176px; overflow:hidden; }
+      .stage-header { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:16px; }
+      .scene { position:absolute; inset:104px 58px 176px; display:grid; grid-template-rows:auto auto 1fr; gap:22px; opacity:0; }
+      .kicker { color:var(--cyan); font-size:22px; font-weight:700; }
+      h1 { margin:0; max-width:1320px; color:var(--text); font-size:56px; line-height:1.14; }
+      .lead { max-width:1250px; color:var(--muted); font-size:25px; line-height:1.45; }
+      .visual { min-height:0; padding:28px; border:1px solid var(--line); border-radius:16px; background:rgba(18,29,47,.92); box-shadow:0 24px 60px rgba(0,0,0,.24); overflow:hidden; }
+      .cards, .compare { height:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:stretch; }
+      .compare { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .panel { display:grid; align-content:center; gap:12px; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .panel h3 { margin:0; font-size:30px; }
+      .panel p { margin:0; color:var(--muted); font-size:21px; line-height:1.45; }
+      .panel small { color:var(--cyan); font:700 17px "SF Mono",ui-monospace,monospace; }
+      .split2 { height:100%; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+      .code { margin:0; padding:24px; border:1px solid var(--line); border-radius:12px; background:#0a1020; color:#dbe7ff; font-size:18px; line-height:1.7; white-space:pre-wrap; }
+      .flow { height:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:center; }
+      .node { min-height:170px; display:grid; align-content:center; gap:10px; padding:20px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .node strong { font-size:26px; }
+      .node span { color:var(--muted); font-size:18px; line-height:1.4; }
+      .arrow { display:grid; place-items:center; color:var(--cyan); font:700 30px "SF Mono",ui-monospace,monospace; }
+      .caption { position:absolute; left:408px; right:58px; bottom:52px; min-height:78px; display:grid; place-items:center; padding:14px 28px; border:1px solid rgba(77,212,255,.32); border-radius:10px; background:rgba(8,15,28,.94); color:var(--text); font-size:29px; line-height:1.28; text-align:center; opacity:0; }
+      .progress { position:absolute; left:350px; right:0; bottom:0; height:10px; background:#1c2a42; }
+      .progress i { display:block; width:100%; height:100%; transform:scaleX(0); transform-origin:left center; background:var(--cyan); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="frontend-foundations-ep21" data-start="0" data-duration="164.328" data-width="1920" data-height="1080">
+      <audio id="narration" src="./assets/audio/narration.wav" data-start="0" data-duration="164.328" data-track-index="3"></audio>
+      <div class="layout">
+        <aside class="rail"><div class="eyebrow">FRONTEND FOUNDATIONS / EP21</div><h2>前端代码质量工具链</h2><div class="meta">formatter、lint、type check、unit test</div><ul class="nav"><li data-nav="overview" class="active"><b>01</b><span>本期内容</span></li><li data-nav="formatter"><b>02</b><span>Formatter</span></li><li data-nav="lint"><b>03</b><span>Lint</span></li><li data-nav="typecheck"><b>04</b><span>类型检查</span></li><li data-nav="test"><b>05</b><span>基础测试</span></li><li data-nav="ci"><b>06</b><span>CI 组合</span></li><li data-nav="summary"><b>07</b><span>整体总结</span></li></ul></aside>
+        <main class="stage"><div class="stage-header"><span>工程化地基 / 质量</span><span>EP21 · 30fps</span></div>
+          <section class="scene overview" id="scene-overview">
+            <div class="kicker">quality pipeline</div>
+            <h1>代码质量工具链把问题分层提前暴露</h1>
+            <div class="lead">格式、规则、类型和测试，解决的是不同层次的问题。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>format</strong><span>统一风格</span></div><div class="arrow">→</div><div class="node"><strong>lint</strong><span>检查规则</span></div><div class="arrow">→</div><div class="node"><strong>type check</strong><span>验证类型</span></div><div class="arrow">→</div><div class="node"><strong>test</strong><span>验证行为</span></div></div></div>
+          </section>
+
+          <section class="scene formatter" id="scene-formatter">
+            <div class="kicker">Formatter</div>
+            <h1>Formatter 解决代码长相，不解决业务对错</h1>
+            <div class="lead">自动格式化的目的，是减少无意义争论。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>缩进</h3><p>统一空格和层级。</p><small>shape</small></div><div class="panel"><h3>换行</h3><p>稳定代码布局。</p><small>wrap</small></div><div class="panel"><h3>减少争论</h3><p>风格自动化。</p><small>team</small></div></div></div>
+          </section>
+
+          <section class="scene lint" id="scene-lint">
+            <div class="kicker">Lint</div>
+            <h1>Lint 检查规则、坏味道和潜在问题</h1>
+            <div class="lead">Lint 更像代码里的交通规则。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>错误规则</h3><p>明显问题直接失败。</p><small>error</small></div><div class="panel"><h3>警告规则</h3><p>提醒潜在风险。</p><small>warn</small></div><div class="panel"><h3>团队规则</h3><p>固化协作约定。</p><small>team</small></div></div></div>
+          </section>
+
+          <section class="scene typecheck" id="scene-typecheck">
+            <div class="kicker">type check</div>
+            <h1>类型检查守住数据和函数边界</h1>
+            <div class="lead">它回答的是：这段代码在类型层面能不能成立。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>参数</strong><span>传入是否匹配</span></div><div class="arrow">→</div><div class="node"><strong>返回</strong><span>输出是否符合</span></div><div class="arrow">→</div><div class="node"><strong>对象</strong><span>字段是否存在</span></div><div class="arrow">→</div><div class="node"><strong>泛型</strong><span>关系是否保持</span></div></div></div>
+          </section>
+
+          <section class="scene test" id="scene-test">
+            <div class="kicker">unit test</div>
+            <h1>测试验证行为，不只是验证代码能编译</h1>
+            <div class="lead">能通过类型检查，不代表行为一定正确。</div>
+            <div class="visual"><div class="split2"><pre class="code">expect(formatPrice(12)).toBe("¥12.00");</pre><div class="panel"><h3>行为断言</h3><p>给定输入。</p><p>期待输出。</p><p>失败时提供反馈。</p></div></div></div>
+          </section>
+
+          <section class="scene ci" id="scene-ci">
+            <div class="kicker">CI</div>
+            <h1>本地和 CI 要跑同一套关键检查</h1>
+            <div class="lead">质量工具真正有用，是因为它们能稳定重复执行。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>本地</strong><span>快速反馈</span></div><div class="arrow">→</div><div class="node"><strong>提交前</strong><span>拦截明显问题</span></div><div class="arrow">→</div><div class="node"><strong>CI</strong><span>统一验证</span></div><div class="arrow">→</div><div class="node"><strong>合并</strong><span>带证据进入主线</span></div></div></div>
+          </section>
+
+          <section class="scene summary" id="scene-summary">
+            <div class="kicker">下一期：组件与响应式</div>
+            <h1>质量工具链的关键是职责清楚、反馈稳定</h1>
+            <div class="lead">每类工具回答一个问题，组合起来才像工程。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>格式</h3><p>长相一致。</p><small>format</small></div><div class="panel"><h3>规则</h3><p>风险提前。</p><small>lint</small></div><div class="panel"><h3>行为</h3><p>测试给证据。</p><small>test</small></div></div></div>
+          </section>
+        </main>
+      </div>
+      <div class="caption" id="caption"></div><div class="progress"><i></i></div>
+    </div>
+    <script>
+      const data = window.FRONTEND_EPISODE;
+      const tl = gsap.timeline({ paused: true });
+      const sceneElements = new Map(data.scenes.map((scene) => [scene.id, document.getElementById("scene-" + scene.id)]));
+      const navItems = [...document.querySelectorAll(".nav li")];
+      const showScene = (id) => navItems.forEach((item) => item.classList.toggle("active", item.dataset.nav === id));
+      data.scenes.forEach((scene) => {
+        const element = sceneElements.get(scene.id);
+        tl.set(element, { opacity: 1 }, scene.start);
+        tl.call(() => showScene(scene.id), [], scene.start);
+        tl.from("#" + element.id + " .kicker", { y:20, opacity:0, duration:.45, ease:"power3.out" }, scene.start+.08);
+        tl.from("#" + element.id + " h1", { y:26, opacity:0, duration:.58, ease:"power3.out" }, scene.start+.16);
+        tl.from("#" + element.id + " .lead", { y:18, opacity:0, duration:.48, ease:"power3.out" }, scene.start+.34);
+        tl.from("#" + element.id + " .visual", { y:24, opacity:0, duration:.62, ease:"power3.out" }, scene.start+.5);
+        tl.to(element, { opacity:0, duration:.32, ease:"power1.inOut" }, Math.max(scene.start, scene.end-.32));
+      });
+      const caption = document.getElementById("caption");
+      data.captions.forEach((cue) => { tl.call(() => { caption.textContent = cue.text; }, [], cue.start); tl.set(caption, { opacity:1 }, cue.start); tl.set(caption, { opacity:0 }, cue.end); });
+      tl.to(".progress i", { scaleX:1, duration:data.duration, ease:"none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["frontend-foundations-ep21"] = tl;
+    </script>
+  </body>
+</html>

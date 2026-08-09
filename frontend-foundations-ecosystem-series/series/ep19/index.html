@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920,height=1080">
+    <title>Node.js 与包管理：npm、pnpm、依赖树和 Lockfile</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./assets/data/episode-data.js"></script>
+    <style>
+      * { box-sizing:border-box; }
+      :root { --bg:#0b1220; --rail:#0e182a; --panel:#121d2f; --panel2:#17243a; --line:#263754; --text:#f3f7ff; --muted:#a9b8d0; --cyan:#4dd4ff; --amber:#ffc66d; --green:#72e0bd; --purple:#c58cff; --red:#ff7f86; --blue:#8da7ff; }
+      @font-face { font-family:"PingFang SC"; src:local("PingFang SC"); }
+      @font-face { font-family:"Noto Sans CJK SC"; src:local("Noto Sans CJK SC"); }
+      @font-face { font-family:"Microsoft YaHei"; src:local("Microsoft YaHei"); }
+      @font-face { font-family:"SF Mono"; src:local("SF Mono"); }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; }
+      #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:linear-gradient(rgba(77,212,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(77,212,255,.045) 1px,transparent 1px),var(--bg); background-size:56px 56px; }
+      .layout { position:absolute; inset:0; display:grid; grid-template-columns:350px 1fr; }
+      .rail { padding:48px 28px; background:var(--rail); border-right:1px solid var(--line); }
+      .eyebrow { color:var(--cyan); font:700 16px/1.2 "SF Mono",ui-monospace,monospace; letter-spacing:1.4px; }
+      .rail h2 { margin:18px 0 10px; max-width:278px; font-size:30px; line-height:1.22; }
+      .rail .meta { color:var(--muted); font-size:16px; line-height:1.6; }
+      .nav { margin:50px 0 0; padding:0; list-style:none; display:grid; gap:10px; }
+      .nav li { display:grid; grid-template-columns:42px 1fr; align-items:center; min-height:56px; padding:10px 12px; border-left:3px solid transparent; border-radius:0 8px 8px 0; color:var(--muted); font-size:17px; line-height:1.25; }
+      .nav li.active { color:var(--text); background:rgba(77,212,255,.1); border-left-color:var(--cyan); }
+      .nav b, code, pre, .mono { font-family:"SF Mono",ui-monospace,monospace; }
+      .nav b { color:var(--cyan); font-size:14px; }
+      .stage { position:relative; padding:50px 58px 176px; overflow:hidden; }
+      .stage-header { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:16px; }
+      .scene { position:absolute; inset:104px 58px 176px; display:grid; grid-template-rows:auto auto 1fr; gap:22px; opacity:0; }
+      .kicker { color:var(--cyan); font-size:22px; font-weight:700; }
+      h1 { margin:0; max-width:1320px; color:var(--text); font-size:56px; line-height:1.14; }
+      .lead { max-width:1250px; color:var(--muted); font-size:25px; line-height:1.45; }
+      .visual { min-height:0; padding:28px; border:1px solid var(--line); border-radius:16px; background:rgba(18,29,47,.92); box-shadow:0 24px 60px rgba(0,0,0,.24); overflow:hidden; }
+      .cards, .compare { height:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:stretch; }
+      .compare { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .panel { display:grid; align-content:center; gap:12px; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .panel h3 { margin:0; font-size:30px; }
+      .panel p { margin:0; color:var(--muted); font-size:21px; line-height:1.45; }
+      .panel small { color:var(--cyan); font:700 17px "SF Mono",ui-monospace,monospace; }
+      .split2 { height:100%; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+      .code { margin:0; padding:24px; border:1px solid var(--line); border-radius:12px; background:#0a1020; color:#dbe7ff; font-size:18px; line-height:1.7; white-space:pre-wrap; }
+      .flow { height:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:center; }
+      .node { min-height:170px; display:grid; align-content:center; gap:10px; padding:20px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .node strong { font-size:26px; }
+      .node span { color:var(--muted); font-size:18px; line-height:1.4; }
+      .arrow { display:grid; place-items:center; color:var(--cyan); font:700 30px "SF Mono",ui-monospace,monospace; }
+      .caption { position:absolute; left:408px; right:58px; bottom:52px; min-height:78px; display:grid; place-items:center; padding:14px 28px; border:1px solid rgba(77,212,255,.32); border-radius:10px; background:rgba(8,15,28,.94); color:var(--text); font-size:29px; line-height:1.28; text-align:center; opacity:0; }
+      .progress { position:absolute; left:350px; right:0; bottom:0; height:10px; background:#1c2a42; }
+      .progress i { display:block; width:100%; height:100%; transform:scaleX(0); transform-origin:left center; background:var(--cyan); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="frontend-foundations-ep19" data-start="0" data-duration="169.176" data-width="1920" data-height="1080">
+      <audio id="narration" src="./assets/audio/narration.wav" data-start="0" data-duration="169.176" data-track-index="3"></audio>
+      <div class="layout">
+        <aside class="rail"><div class="eyebrow">FRONTEND FOUNDATIONS / EP19</div><h2>Node.js 与包管理</h2><div class="meta">Node.js、npm、pnpm、dependency tree、lockfile</div><ul class="nav"><li data-nav="overview" class="active"><b>01</b><span>本期内容</span></li><li data-nav="runtime"><b>02</b><span>运行时</span></li><li data-nav="package"><b>03</b><span>package.json</span></li><li data-nav="install"><b>04</b><span>安装依赖</span></li><li data-nav="lockfile"><b>05</b><span>Lockfile</span></li><li data-nav="scripts"><b>06</b><span>脚本流水线</span></li><li data-nav="summary"><b>07</b><span>整体总结</span></li></ul></aside>
+        <main class="stage"><div class="stage-header"><span>工程化地基 / 依赖</span><span>EP19 · 30fps</span></div>
+          <section class="scene overview" id="scene-overview">
+            <div class="kicker">Node.js</div>
+            <h1>Node.js 让前端工具跑在浏览器之外</h1>
+            <div class="lead">现代前端项目的很多工作发生在开发机和 CI 里。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>package.json</strong><span>声明项目和依赖</span></div><div class="arrow">→</div><div class="node"><strong>registry</strong><span>下载包</span></div><div class="arrow">→</div><div class="node"><strong>lockfile</strong><span>锁定解析结果</span></div><div class="arrow">→</div><div class="node"><strong>scripts</strong><span>执行工程任务</span></div></div></div>
+          </section>
+
+          <section class="scene runtime" id="scene-runtime">
+            <div class="kicker">runtime</div>
+            <h1>Node.js 是浏览器外的 JavaScript 运行时</h1>
+            <div class="lead">构建工具、脚本和服务端能力通常跑在 Node.js 上。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>Browser</h3><p>DOM、渲染、用户交互。</p><small>page</small></div><div class="panel"><h3>Node.js</h3><p>文件、进程、工具脚本。</p><small>tool</small></div><div class="panel"><h3>CI</h3><p>自动安装、检查和构建。</p><small>pipeline</small></div></div></div>
+          </section>
+
+          <section class="scene package" id="scene-package">
+            <div class="kicker">package.json</div>
+            <h1>package.json 是项目的依赖和脚本说明书</h1>
+            <div class="lead">它告诉工具这个项目叫什么、依赖什么、能执行哪些命令。</div>
+            <div class="visual"><div class="split2"><pre class="code">"scripts": {
+  "dev": "vite",
+  "build": "vite build",
+  "test": "vitest"
+}</pre><div class="panel"><h3>脚本入口</h3><p>命令被固定在项目里。</p><p>CI 和本地使用同一入口。</p></div></div></div>
+          </section>
+
+          <section class="scene install" id="scene-install">
+            <div class="kicker">npm / pnpm</div>
+            <h1>包管理器从 registry 解析并安装依赖</h1>
+            <div class="lead">安装不是简单下载一个文件，而是解析一整棵依赖树。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>声明</strong><span>依赖版本范围</span></div><div class="arrow">→</div><div class="node"><strong>解析</strong><span>计算依赖树</span></div><div class="arrow">→</div><div class="node"><strong>下载</strong><span>从 registry 获取</span></div><div class="arrow">→</div><div class="node"><strong>链接</strong><span>写入 node_modules</span></div></div></div>
+          </section>
+
+          <section class="scene lockfile" id="scene-lockfile">
+            <div class="kicker">lockfile</div>
+            <h1>lockfile 锁住依赖树的具体版本</h1>
+            <div class="lead">没有锁文件，同一个项目下次安装可能得到不同结果。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>版本范围</h3><p>^1.2.0 表示允许兼容更新。</p><small>range</small></div><div class="panel"><h3>锁定结果</h3><p>lockfile 记录具体版本。</p><small>lock</small></div><div class="panel"><h3>可复现</h3><p>CI 按锁文件安装。</p><small>repeat</small></div></div></div>
+          </section>
+
+          <section class="scene scripts" id="scene-scripts">
+            <div class="kicker">npm scripts</div>
+            <h1>scripts 把开发、构建和检查串成统一入口</h1>
+            <div class="lead">工程化不是工具越多越好，而是反馈路径清楚。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>dev</strong><span>本地开发</span></div><div class="arrow">→</div><div class="node"><strong>lint</strong><span>代码检查</span></div><div class="arrow">→</div><div class="node"><strong>test</strong><span>自动验证</span></div><div class="arrow">→</div><div class="node"><strong>build</strong><span>生产产物</span></div></div></div>
+          </section>
+
+          <section class="scene summary" id="scene-summary">
+            <div class="kicker">下一期：Vite 构建流水线</div>
+            <h1>包管理把前端项目变成可复现的工程</h1>
+            <div class="lead">依赖、脚本和锁文件共同决定项目能否稳定安装和构建。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>运行工具</h3><p>Node.js。</p><small>runtime</small></div><div class="panel"><h3>管理依赖</h3><p>npm / pnpm。</p><small>package</small></div><div class="panel"><h3>保证复现</h3><p>lockfile。</p><small>CI</small></div></div></div>
+          </section>
+        </main>
+      </div>
+      <div class="caption" id="caption"></div><div class="progress"><i></i></div>
+    </div>
+    <script>
+      const data = window.FRONTEND_EPISODE;
+      const tl = gsap.timeline({ paused: true });
+      const sceneElements = new Map(data.scenes.map((scene) => [scene.id, document.getElementById("scene-" + scene.id)]));
+      const navItems = [...document.querySelectorAll(".nav li")];
+      const showScene = (id) => navItems.forEach((item) => item.classList.toggle("active", item.dataset.nav === id));
+      data.scenes.forEach((scene) => {
+        const element = sceneElements.get(scene.id);
+        tl.set(element, { opacity: 1 }, scene.start);
+        tl.call(() => showScene(scene.id), [], scene.start);
+        tl.from("#" + element.id + " .kicker", { y:20, opacity:0, duration:.45, ease:"power3.out" }, scene.start+.08);
+        tl.from("#" + element.id + " h1", { y:26, opacity:0, duration:.58, ease:"power3.out" }, scene.start+.16);
+        tl.from("#" + element.id + " .lead", { y:18, opacity:0, duration:.48, ease:"power3.out" }, scene.start+.34);
+        tl.from("#" + element.id + " .visual", { y:24, opacity:0, duration:.62, ease:"power3.out" }, scene.start+.5);
+        tl.to(element, { opacity:0, duration:.32, ease:"power1.inOut" }, Math.max(scene.start, scene.end-.32));
+      });
+      const caption = document.getElementById("caption");
+      data.captions.forEach((cue) => { tl.call(() => { caption.textContent = cue.text; }, [], cue.start); tl.set(caption, { opacity:1 }, cue.start); tl.set(caption, { opacity:0 }, cue.end); });
+      tl.to(".progress i", { scaleX:1, duration:data.duration, ease:"none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["frontend-foundations-ep19"] = tl;
+    </script>
+  </body>
+</html>

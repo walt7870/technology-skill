@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920,height=1080">
+    <title>Web 渲染架构：CSR、SSR、SSG、Hydration 与 Islands</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./assets/data/episode-data.js"></script>
+    <style>
+      * { box-sizing:border-box; }
+      :root { --bg:#0b1220; --rail:#0e182a; --panel:#121d2f; --panel2:#17243a; --line:#263754; --text:#f3f7ff; --muted:#a9b8d0; --cyan:#4dd4ff; --amber:#ffc66d; --green:#72e0bd; --purple:#c58cff; --red:#ff7f86; --blue:#8da7ff; }
+      @font-face { font-family:"PingFang SC"; src:local("PingFang SC"); }
+      @font-face { font-family:"Noto Sans CJK SC"; src:local("Noto Sans CJK SC"); }
+      @font-face { font-family:"Microsoft YaHei"; src:local("Microsoft YaHei"); }
+      @font-face { font-family:"SF Mono"; src:local("SF Mono"); }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; }
+      #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:linear-gradient(rgba(77,212,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(77,212,255,.045) 1px,transparent 1px),var(--bg); background-size:56px 56px; }
+      .layout { position:absolute; inset:0; display:grid; grid-template-columns:350px 1fr; }
+      .rail { padding:48px 28px; background:var(--rail); border-right:1px solid var(--line); }
+      .eyebrow { color:var(--cyan); font:700 16px/1.2 "SF Mono",ui-monospace,monospace; letter-spacing:1.4px; }
+      .rail h2 { margin:18px 0 10px; max-width:278px; font-size:30px; line-height:1.22; }
+      .rail .meta { color:var(--muted); font-size:16px; line-height:1.6; }
+      .nav { margin:50px 0 0; padding:0; list-style:none; display:grid; gap:10px; }
+      .nav li { display:grid; grid-template-columns:42px 1fr; align-items:center; min-height:56px; padding:10px 12px; border-left:3px solid transparent; border-radius:0 8px 8px 0; color:var(--muted); font-size:17px; line-height:1.25; }
+      .nav li.active { color:var(--text); background:rgba(77,212,255,.1); border-left-color:var(--cyan); }
+      .nav b, code, pre, .mono { font-family:"SF Mono",ui-monospace,monospace; }
+      .nav b { color:var(--cyan); font-size:14px; }
+      .stage { position:relative; padding:50px 58px 176px; overflow:hidden; }
+      .stage-header { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:16px; }
+      .scene { position:absolute; inset:104px 58px 176px; display:grid; grid-template-rows:auto auto 1fr; gap:22px; opacity:0; }
+      .kicker { color:var(--cyan); font-size:22px; font-weight:700; }
+      h1 { margin:0; max-width:1320px; color:var(--text); font-size:56px; line-height:1.14; }
+      .lead { max-width:1250px; color:var(--muted); font-size:25px; line-height:1.45; }
+      .visual { min-height:0; padding:28px; border:1px solid var(--line); border-radius:16px; background:rgba(18,29,47,.92); box-shadow:0 24px 60px rgba(0,0,0,.24); overflow:hidden; }
+      .cards, .compare { height:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:stretch; }
+      .compare { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .panel { display:grid; align-content:center; gap:12px; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .panel h3 { margin:0; font-size:30px; }
+      .panel p { margin:0; color:var(--muted); font-size:21px; line-height:1.45; }
+      .panel small { color:var(--cyan); font:700 17px "SF Mono",ui-monospace,monospace; }
+      .split2 { height:100%; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+      .code { margin:0; padding:24px; border:1px solid var(--line); border-radius:12px; background:#0a1020; color:#dbe7ff; font-size:18px; line-height:1.7; white-space:pre-wrap; }
+      .flow { height:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:center; }
+      .node { min-height:170px; display:grid; align-content:center; gap:10px; padding:20px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .node strong { font-size:26px; }
+      .node span { color:var(--muted); font-size:18px; line-height:1.4; }
+      .arrow { display:grid; place-items:center; color:var(--cyan); font:700 30px "SF Mono",ui-monospace,monospace; }
+      .caption { position:absolute; left:408px; right:58px; bottom:52px; min-height:78px; display:grid; place-items:center; padding:14px 28px; border:1px solid rgba(77,212,255,.32); border-radius:10px; background:rgba(8,15,28,.94); color:var(--text); font-size:29px; line-height:1.28; text-align:center; opacity:0; }
+      .progress { position:absolute; left:350px; right:0; bottom:0; height:10px; background:#1c2a42; }
+      .progress i { display:block; width:100%; height:100%; transform:scaleX(0); transform-origin:left center; background:var(--cyan); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="frontend-foundations-ep24" data-start="0" data-duration="174.672" data-width="1920" data-height="1080">
+      <audio id="narration" src="./assets/audio/narration.wav" data-start="0" data-duration="174.672" data-track-index="3"></audio>
+      <div class="layout">
+        <aside class="rail"><div class="eyebrow">FRONTEND FOUNDATIONS / EP24</div><h2>Web 渲染架构</h2><div class="meta">CSR、SSR、SSG、Hydration、Islands</div><ul class="nav"><li data-nav="overview" class="active"><b>01</b><span>本期内容</span></li><li data-nav="csr"><b>02</b><span>CSR</span></li><li data-nav="ssr"><b>03</b><span>SSR</span></li><li data-nav="ssg"><b>04</b><span>SSG</span></li><li data-nav="hydration"><b>05</b><span>Hydration</span></li><li data-nav="islands"><b>06</b><span>Islands</span></li><li data-nav="summary"><b>07</b><span>整体总结</span></li></ul></aside>
+        <main class="stage"><div class="stage-header"><span>框架与架构 / 渲染</span><span>EP24 · 30fps</span></div>
+          <section class="scene overview" id="scene-overview">
+            <div class="kicker">rendering architecture</div>
+            <h1>渲染架构决定 HTML 从哪里来、交互何时接上</h1>
+            <div class="lead">同样是一个页面，生成位置和接管方式可以完全不同。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>生成 HTML</strong><span>浏览器、服务器或构建时</span></div><div class="arrow">→</div><div class="node"><strong>传输</strong><span>网络和缓存</span></div><div class="arrow">→</div><div class="node"><strong>接管</strong><span>JS 绑定交互</span></div><div class="arrow">→</div><div class="node"><strong>体验</strong><span>加载与响应</span></div></div></div>
+          </section>
+
+          <section class="scene csr" id="scene-csr">
+            <div class="kicker">CSR</div>
+            <h1>CSR 把主要渲染工作放在浏览器里</h1>
+            <div class="lead">服务器先给容器和脚本，页面内容由客户端 JavaScript 生成。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>HTML shell</strong><span>空容器</span></div><div class="arrow">→</div><div class="node"><strong>下载 JS</strong><span>加载应用</span></div><div class="arrow">→</div><div class="node"><strong>请求数据</strong><span>获取内容</span></div><div class="arrow">→</div><div class="node"><strong>渲染 UI</strong><span>客户端生成</span></div></div></div>
+          </section>
+
+          <section class="scene ssr" id="scene-ssr">
+            <div class="kicker">SSR</div>
+            <h1>SSR 在服务器生成首屏 HTML</h1>
+            <div class="lead">浏览器更早看到内容，但交互还要等待客户端接管。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>请求页面</strong><span>到服务器</span></div><div class="arrow">→</div><div class="node"><strong>生成 HTML</strong><span>包含内容</span></div><div class="arrow">→</div><div class="node"><strong>浏览器展示</strong><span>更早可见</span></div><div class="arrow">→</div><div class="node"><strong>Hydration</strong><span>接上交互</span></div></div></div>
+          </section>
+
+          <section class="scene ssg" id="scene-ssg">
+            <div class="kicker">SSG</div>
+            <h1>SSG 在构建时预生成静态 HTML</h1>
+            <div class="lead">内容变化不频繁时，提前生成可以换来缓存和稳定性。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>构建时</strong><span>生成 HTML</span></div><div class="arrow">→</div><div class="node"><strong>部署</strong><span>上传静态资源</span></div><div class="arrow">→</div><div class="node"><strong>CDN</strong><span>缓存分发</span></div><div class="arrow">→</div><div class="node"><strong>浏览器</strong><span>直接读取</span></div></div></div>
+          </section>
+
+          <section class="scene hydration" id="scene-hydration">
+            <div class="kicker">Hydration</div>
+            <h1>Hydration 让静态 HTML 接上事件和状态</h1>
+            <div class="lead">看见内容和能交互，不一定是同一时刻。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>可见</h3><p>HTML 已显示。</p><small>content</small></div><div class="panel"><h3>加载</h3><p>JS 下载执行。</p><small>script</small></div><div class="panel"><h3>可交互</h3><p>事件和状态接上。</p><small>ready</small></div></div></div>
+          </section>
+
+          <section class="scene islands" id="scene-islands">
+            <div class="kicker">Islands</div>
+            <h1>Islands 把交互限制在真正需要的区域</h1>
+            <div class="lead">不是整页都需要变成客户端应用。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>文章正文</h3><p>静态 HTML。</p><small>static</small></div><div class="panel"><h3>评论框</h3><p>交互 island。</p><small>interactive</small></div><div class="panel"><h3>搜索</h3><p>按需加载。</p><small>lazy</small></div></div></div>
+          </section>
+
+          <section class="scene summary" id="scene-summary">
+            <div class="kicker">下一期：应用层架构</div>
+            <h1>渲染架构是在内容、交互和性能之间分配成本</h1>
+            <div class="lead">先决定 HTML 在哪里生成，再决定 JavaScript 接管多少。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>生成位置</h3><p>浏览器、服务器、构建时。</p><small>where</small></div><div class="panel"><h3>接管成本</h3><p>Hydration 和 JS。</p><small>cost</small></div><div class="panel"><h3>页面目标</h3><p>内容与交互权衡。</p><small>goal</small></div></div></div>
+          </section>
+        </main>
+      </div>
+      <div class="caption" id="caption"></div><div class="progress"><i></i></div>
+    </div>
+    <script>
+      const data = window.FRONTEND_EPISODE;
+      const tl = gsap.timeline({ paused: true });
+      const sceneElements = new Map(data.scenes.map((scene) => [scene.id, document.getElementById("scene-" + scene.id)]));
+      const navItems = [...document.querySelectorAll(".nav li")];
+      const showScene = (id) => navItems.forEach((item) => item.classList.toggle("active", item.dataset.nav === id));
+      data.scenes.forEach((scene) => {
+        const element = sceneElements.get(scene.id);
+        tl.set(element, { opacity: 1 }, scene.start);
+        tl.call(() => showScene(scene.id), [], scene.start);
+        tl.from("#" + element.id + " .kicker", { y:20, opacity:0, duration:.45, ease:"power3.out" }, scene.start+.08);
+        tl.from("#" + element.id + " h1", { y:26, opacity:0, duration:.58, ease:"power3.out" }, scene.start+.16);
+        tl.from("#" + element.id + " .lead", { y:18, opacity:0, duration:.48, ease:"power3.out" }, scene.start+.34);
+        tl.from("#" + element.id + " .visual", { y:24, opacity:0, duration:.62, ease:"power3.out" }, scene.start+.5);
+        tl.to(element, { opacity:0, duration:.32, ease:"power1.inOut" }, Math.max(scene.start, scene.end-.32));
+      });
+      const caption = document.getElementById("caption");
+      data.captions.forEach((cue) => { tl.call(() => { caption.textContent = cue.text; }, [], cue.start); tl.set(caption, { opacity:1 }, cue.start); tl.set(caption, { opacity:0 }, cue.end); });
+      tl.to(".progress i", { scaleX:1, duration:data.duration, ease:"none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["frontend-foundations-ep24"] = tl;
+    </script>
+  </body>
+</html>

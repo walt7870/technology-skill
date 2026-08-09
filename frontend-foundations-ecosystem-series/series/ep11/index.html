@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920,height=1080">
+    <title>JavaScript 语言基础：值、函数、对象与作用域</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./assets/data/episode-data.js"></script>
+    <style>
+      * { box-sizing:border-box; }
+      :root { --bg:#0b1220; --rail:#0e182a; --panel:#121d2f; --panel2:#17243a; --line:#263754; --text:#f3f7ff; --muted:#a9b8d0; --cyan:#4dd4ff; --amber:#ffc66d; --green:#72e0bd; --purple:#c58cff; --red:#ff7f86; --blue:#8da7ff; }
+      @font-face { font-family:"PingFang SC"; src:local("PingFang SC"); }
+      @font-face { font-family:"Noto Sans CJK SC"; src:local("Noto Sans CJK SC"); }
+      @font-face { font-family:"Microsoft YaHei"; src:local("Microsoft YaHei"); }
+      @font-face { font-family:"SF Mono"; src:local("SF Mono"); }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; }
+      #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:linear-gradient(rgba(77,212,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(77,212,255,.045) 1px,transparent 1px),var(--bg); background-size:56px 56px; }
+      .layout { position:absolute; inset:0; display:grid; grid-template-columns:350px 1fr; }
+      .rail { padding:48px 28px; background:var(--rail); border-right:1px solid var(--line); }
+      .eyebrow { color:var(--cyan); font:700 16px/1.2 "SF Mono",ui-monospace,monospace; letter-spacing:1.4px; }
+      .rail h2 { margin:18px 0 10px; max-width:278px; font-size:30px; line-height:1.22; }
+      .rail .meta { color:var(--muted); font-size:16px; line-height:1.6; }
+      .nav { margin:50px 0 0; padding:0; list-style:none; display:grid; gap:10px; }
+      .nav li { display:grid; grid-template-columns:42px 1fr; align-items:center; min-height:56px; padding:10px 12px; border-left:3px solid transparent; border-radius:0 8px 8px 0; color:var(--muted); font-size:17px; line-height:1.25; }
+      .nav li.active { color:var(--text); background:rgba(77,212,255,.1); border-left-color:var(--cyan); }
+      .nav b, code, pre, .mono { font-family:"SF Mono",ui-monospace,monospace; }
+      .nav b { color:var(--cyan); font-size:14px; }
+      .stage { position:relative; padding:50px 58px 176px; overflow:hidden; }
+      .stage-header { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:16px; }
+      .scene { position:absolute; inset:104px 58px 176px; display:grid; grid-template-rows:auto auto 1fr; gap:22px; opacity:0; }
+      .kicker { color:var(--cyan); font-size:22px; font-weight:700; }
+      h1 { margin:0; max-width:1320px; color:var(--text); font-size:56px; line-height:1.14; }
+      .lead { max-width:1250px; color:var(--muted); font-size:25px; line-height:1.45; }
+      .visual { min-height:0; padding:28px; border:1px solid var(--line); border-radius:16px; background:rgba(18,29,47,.92); box-shadow:0 24px 60px rgba(0,0,0,.24); overflow:hidden; }
+      .cards, .compare { height:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:stretch; }
+      .compare { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .panel { display:grid; align-content:center; gap:12px; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .panel h3 { margin:0; font-size:30px; }
+      .panel p { margin:0; color:var(--muted); font-size:21px; line-height:1.45; }
+      .panel small { color:var(--cyan); font:700 17px "SF Mono",ui-monospace,monospace; }
+      .split2 { height:100%; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+      .code { margin:0; padding:24px; border:1px solid var(--line); border-radius:12px; background:#0a1020; color:#dbe7ff; font-size:18px; line-height:1.7; white-space:pre-wrap; }
+      .flow { height:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:center; }
+      .node { min-height:170px; display:grid; align-content:center; gap:10px; padding:20px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .node strong { font-size:26px; }
+      .node span { color:var(--muted); font-size:18px; line-height:1.4; }
+      .arrow { display:grid; place-items:center; color:var(--cyan); font:700 30px "SF Mono",ui-monospace,monospace; }
+      .caption { position:absolute; left:408px; right:58px; bottom:52px; min-height:78px; display:grid; place-items:center; padding:14px 28px; border:1px solid rgba(77,212,255,.32); border-radius:10px; background:rgba(8,15,28,.94); color:var(--text); font-size:29px; line-height:1.28; text-align:center; opacity:0; }
+      .progress { position:absolute; left:350px; right:0; bottom:0; height:10px; background:#1c2a42; }
+      .progress i { display:block; width:100%; height:100%; transform:scaleX(0); transform-origin:left center; background:var(--cyan); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="frontend-foundations-ep11" data-start="0" data-duration="182.16" data-width="1920" data-height="1080">
+      <audio id="narration" src="./assets/audio/narration.wav" data-start="0" data-duration="182.16" data-track-index="3"></audio>
+      <div class="layout">
+        <aside class="rail"><div class="eyebrow">FRONTEND FOUNDATIONS / EP11</div><h2>JavaScript 语言基础</h2><div class="meta">value、function、object、scope 与 closure</div><ul class="nav"><li data-nav="overview" class="active"><b>01</b><span>本期内容</span></li><li data-nav="values"><b>02</b><span>值与类型</span></li><li data-nav="functions"><b>03</b><span>函数</span></li><li data-nav="objects"><b>04</b><span>对象</span></li><li data-nav="scope"><b>05</b><span>作用域</span></li><li data-nav="this_proto"><b>06</b><span>this 与原型</span></li><li data-nav="summary"><b>07</b><span>整体总结</span></li></ul></aside>
+        <main class="stage"><div class="stage-header"><span>JavaScript 地基 / 语言模型</span><span>EP11 · 30fps</span></div>
+          <section class="scene overview" id="scene-overview">
+            <div class="kicker">value / function / object</div>
+            <h1>JavaScript 负责页面里的逻辑和状态变化</h1>
+            <div class="lead">理解语言本身，后面操作 DOM、请求数据和写框架才会稳。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>值</strong><span>数据进入程序</span></div><div class="arrow">→</div><div class="node"><strong>函数</strong><span>逻辑处理数据</span></div><div class="arrow">→</div><div class="node"><strong>对象</strong><span>组织状态和行为</span></div><div class="arrow">→</div><div class="node"><strong>作用域</strong><span>决定变量可见性</span></div></div></div>
+          </section>
+
+          <section class="scene values" id="scene-values">
+            <div class="kicker">number / string / boolean</div>
+            <h1>值有类型，变量只是绑定名字</h1>
+            <div class="lead">变量不是盒子本身，更像指向某个值的名字。</div>
+            <div class="visual"><div class="compare"><div class="panel"><h3>原始值</h3><p>数字、字符串、布尔值更像不可变数据。</p><small>primitive</small></div><div class="panel"><h3>对象值</h3><p>数组、函数、普通对象通过引用访问。</p><small>reference</small></div></div></div>
+          </section>
+
+          <section class="scene functions" id="scene-functions">
+            <div class="kicker">function / return</div>
+            <h1>函数把输入变成输出，也能保留上下文</h1>
+            <div class="lead">函数是 JavaScript 组织逻辑的基本单位。</div>
+            <div class="visual"><div class="split2"><pre class="code">function formatPrice(value) {
+  return "¥" + value.toFixed(2);
+}
+
+button.addEventListener("click", onClick);</pre><div class="panel"><h3>函数是一等值</h3><p>可以命名后调用。</p><p>可以作为回调传递。</p><p>执行时才读取当前输入。</p></div></div></div>
+          </section>
+
+          <section class="scene objects" id="scene-objects">
+            <div class="kicker">object / array</div>
+            <h1>对象把相关数据和行为放在一起</h1>
+            <div class="lead">数组、DOM 节点、配置项，本质上都在组织对象关系。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>plain object</h3><p>用键值组织业务数据。</p><small>data</small></div><div class="panel"><h3>array</h3><p>用顺序组织列表。</p><small>list</small></div><div class="panel"><h3>function</h3><p>既能调用，也能被传递。</p><small>callable</small></div></div></div>
+          </section>
+
+          <section class="scene scope" id="scene-scope">
+            <div class="kicker">scope / closure</div>
+            <h1>作用域决定变量从哪里找</h1>
+            <div class="lead">代码能访问哪些变量，不靠感觉，靠词法作用域。</div>
+            <div class="visual"><div class="split2"><pre class="code">function createCounter() {
+  let count = 0;
+  return function add() {
+    count++;
+    return count;
+  };
+}</pre><div class="panel"><h3>闭包</h3><p>add 记住外层 count。</p><p>count 不在全局暴露。</p><p>多次调用共享同一环境。</p></div></div></div>
+          </section>
+
+          <section class="scene this_proto" id="scene-this_proto">
+            <div class="kicker">this / prototype</div>
+            <h1>this 看调用方式，prototype 负责共享能力</h1>
+            <div class="lead">这两块不用一开始钻太深，但要知道它们解决什么问题。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>this</h3><p>和函数怎么被调用有关。</p><small>call site</small></div><div class="panel"><h3>arrow</h3><p>捕获外层 this。</p><small>lexical</small></div><div class="panel"><h3>prototype</h3><p>共享方法和查找链。</p><small>lookup</small></div></div></div>
+          </section>
+
+          <section class="scene summary" id="scene-summary">
+            <div class="kicker">下一期：DOM</div>
+            <h1>JavaScript 的核心是值、函数和作用域</h1>
+            <div class="lead">语言模型清楚了，操作页面才不会乱。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>值</h3><p>类型和引用。</p><small>value</small></div><div class="panel"><h3>函数</h3><p>调用和回调。</p><small>function</small></div><div class="panel"><h3>作用域</h3><p>变量查找和闭包。</p><small>scope</small></div></div></div>
+          </section>
+        </main>
+      </div>
+      <div class="caption" id="caption"></div><div class="progress"><i></i></div>
+    </div>
+    <script>
+      const data = window.FRONTEND_EPISODE;
+      const tl = gsap.timeline({ paused: true });
+      const sceneElements = new Map(data.scenes.map((scene) => [scene.id, document.getElementById("scene-" + scene.id)]));
+      const navItems = [...document.querySelectorAll(".nav li")];
+      const showScene = (id) => navItems.forEach((item) => item.classList.toggle("active", item.dataset.nav === id));
+      data.scenes.forEach((scene) => {
+        const element = sceneElements.get(scene.id);
+        tl.set(element, { opacity: 1 }, scene.start);
+        tl.call(() => showScene(scene.id), [], scene.start);
+        tl.from("#" + element.id + " .kicker", { y:20, opacity:0, duration:.45, ease:"power3.out" }, scene.start+.08);
+        tl.from("#" + element.id + " h1", { y:26, opacity:0, duration:.58, ease:"power3.out" }, scene.start+.16);
+        tl.from("#" + element.id + " .lead", { y:18, opacity:0, duration:.48, ease:"power3.out" }, scene.start+.34);
+        tl.from("#" + element.id + " .visual", { y:24, opacity:0, duration:.62, ease:"power3.out" }, scene.start+.5);
+        tl.to(element, { opacity:0, duration:.32, ease:"power1.inOut" }, Math.max(scene.start, scene.end-.32));
+      });
+      const caption = document.getElementById("caption");
+      data.captions.forEach((cue) => { tl.call(() => { caption.textContent = cue.text; }, [], cue.start); tl.set(caption, { opacity:1 }, cue.start); tl.set(caption, { opacity:0 }, cue.end); });
+      tl.to(".progress i", { scaleX:1, duration:data.duration, ease:"none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["frontend-foundations-ep11"] = tl;
+    </script>
+  </body>
+</html>

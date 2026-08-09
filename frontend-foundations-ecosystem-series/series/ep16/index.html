@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920,height=1080">
+    <title>浏览器存储：Cookie、localStorage、IndexedDB 与 Cache</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./assets/data/episode-data.js"></script>
+    <style>
+      * { box-sizing:border-box; }
+      :root { --bg:#0b1220; --rail:#0e182a; --panel:#121d2f; --panel2:#17243a; --line:#263754; --text:#f3f7ff; --muted:#a9b8d0; --cyan:#4dd4ff; --amber:#ffc66d; --green:#72e0bd; --purple:#c58cff; --red:#ff7f86; --blue:#8da7ff; }
+      @font-face { font-family:"PingFang SC"; src:local("PingFang SC"); }
+      @font-face { font-family:"Noto Sans CJK SC"; src:local("Noto Sans CJK SC"); }
+      @font-face { font-family:"Microsoft YaHei"; src:local("Microsoft YaHei"); }
+      @font-face { font-family:"SF Mono"; src:local("SF Mono"); }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; }
+      #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:linear-gradient(rgba(77,212,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(77,212,255,.045) 1px,transparent 1px),var(--bg); background-size:56px 56px; }
+      .layout { position:absolute; inset:0; display:grid; grid-template-columns:350px 1fr; }
+      .rail { padding:48px 28px; background:var(--rail); border-right:1px solid var(--line); }
+      .eyebrow { color:var(--cyan); font:700 16px/1.2 "SF Mono",ui-monospace,monospace; letter-spacing:1.4px; }
+      .rail h2 { margin:18px 0 10px; max-width:278px; font-size:30px; line-height:1.22; }
+      .rail .meta { color:var(--muted); font-size:16px; line-height:1.6; }
+      .nav { margin:50px 0 0; padding:0; list-style:none; display:grid; gap:10px; }
+      .nav li { display:grid; grid-template-columns:42px 1fr; align-items:center; min-height:56px; padding:10px 12px; border-left:3px solid transparent; border-radius:0 8px 8px 0; color:var(--muted); font-size:17px; line-height:1.25; }
+      .nav li.active { color:var(--text); background:rgba(77,212,255,.1); border-left-color:var(--cyan); }
+      .nav b, code, pre, .mono { font-family:"SF Mono",ui-monospace,monospace; }
+      .nav b { color:var(--cyan); font-size:14px; }
+      .stage { position:relative; padding:50px 58px 176px; overflow:hidden; }
+      .stage-header { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:16px; }
+      .scene { position:absolute; inset:104px 58px 176px; display:grid; grid-template-rows:auto auto 1fr; gap:22px; opacity:0; }
+      .kicker { color:var(--cyan); font-size:22px; font-weight:700; }
+      h1 { margin:0; max-width:1320px; color:var(--text); font-size:56px; line-height:1.14; }
+      .lead { max-width:1250px; color:var(--muted); font-size:25px; line-height:1.45; }
+      .visual { min-height:0; padding:28px; border:1px solid var(--line); border-radius:16px; background:rgba(18,29,47,.92); box-shadow:0 24px 60px rgba(0,0,0,.24); overflow:hidden; }
+      .cards, .compare { height:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:stretch; }
+      .compare { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .panel { display:grid; align-content:center; gap:12px; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .panel h3 { margin:0; font-size:30px; }
+      .panel p { margin:0; color:var(--muted); font-size:21px; line-height:1.45; }
+      .panel small { color:var(--cyan); font:700 17px "SF Mono",ui-monospace,monospace; }
+      .split2 { height:100%; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+      .code { margin:0; padding:24px; border:1px solid var(--line); border-radius:12px; background:#0a1020; color:#dbe7ff; font-size:18px; line-height:1.7; white-space:pre-wrap; }
+      .flow { height:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:center; }
+      .node { min-height:170px; display:grid; align-content:center; gap:10px; padding:20px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .node strong { font-size:26px; }
+      .node span { color:var(--muted); font-size:18px; line-height:1.4; }
+      .arrow { display:grid; place-items:center; color:var(--cyan); font:700 30px "SF Mono",ui-monospace,monospace; }
+      .caption { position:absolute; left:408px; right:58px; bottom:52px; min-height:78px; display:grid; place-items:center; padding:14px 28px; border:1px solid rgba(77,212,255,.32); border-radius:10px; background:rgba(8,15,28,.94); color:var(--text); font-size:29px; line-height:1.28; text-align:center; opacity:0; }
+      .progress { position:absolute; left:350px; right:0; bottom:0; height:10px; background:#1c2a42; }
+      .progress i { display:block; width:100%; height:100%; transform:scaleX(0); transform-origin:left center; background:var(--cyan); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="frontend-foundations-ep16" data-start="0" data-duration="184.896" data-width="1920" data-height="1080">
+      <audio id="narration" src="./assets/audio/narration.wav" data-start="0" data-duration="184.896" data-track-index="3"></audio>
+      <div class="layout">
+        <aside class="rail"><div class="eyebrow">FRONTEND FOUNDATIONS / EP16</div><h2>浏览器存储</h2><div class="meta">Cookie、Web Storage、IndexedDB、Cache API 与隐私边界</div><ul class="nav"><li data-nav="overview" class="active"><b>01</b><span>本期内容</span></li><li data-nav="cookie"><b>02</b><span>Cookie</span></li><li data-nav="webstorage"><b>03</b><span>Web Storage</span></li><li data-nav="indexeddb"><b>04</b><span>IndexedDB</span></li><li data-nav="cache"><b>05</b><span>Cache API</span></li><li data-nav="privacy"><b>06</b><span>隐私与配额</span></li><li data-nav="summary"><b>07</b><span>整体总结</span></li></ul></aside>
+        <main class="stage"><div class="stage-header"><span>Web API / 存储</span><span>EP16 · 30fps</span></div>
+          <section class="scene overview" id="scene-overview">
+            <div class="kicker">Cookie / Storage</div>
+            <h1>浏览器存储不是一个万能抽屉</h1>
+            <div class="lead">登录态、偏好设置、离线缓存和大量结构化数据，应该放在不同地方。</div>
+            <div class="visual"><div class="compare"><div class="panel"><h3>小而敏感</h3><p>登录态通常交给 Cookie 和服务端策略。</p><small>Cookie</small></div><div class="panel"><h3>大而结构化</h3><p>离线数据和索引更适合 IndexedDB。</p><small>IndexedDB</small></div></div></div>
+          </section>
+
+          <section class="scene cookie" id="scene-cookie">
+            <div class="kicker">Cookie / HttpOnly</div>
+            <h1>Cookie 会自动随请求发送</h1>
+            <div class="lead">它适合会话和服务端识别，但也最需要安全属性。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>自动发送</h3><p>请求会带上匹配 Cookie。</p><small>HTTP</small></div><div class="panel"><h3>HttpOnly</h3><p>阻止 JS 直接读取。</p><small>XSS</small></div><div class="panel"><h3>SameSite</h3><p>限制跨站发送场景。</p><small>CSRF</small></div></div></div>
+          </section>
+
+          <section class="scene webstorage" id="scene-webstorage">
+            <div class="kicker">localStorage / sessionStorage</div>
+            <h1>localStorage 和 sessionStorage 适合少量非敏感数据</h1>
+            <div class="lead">它们简单，但同步 API 和容量限制不能忽略。</div>
+            <div class="visual"><div class="compare"><div class="panel"><h3>localStorage</h3><p>同源持久保存，关闭页面后仍在。</p><small>persistent</small></div><div class="panel"><h3>sessionStorage</h3><p>跟随当前标签页会话。</p><small>tab session</small></div></div></div>
+          </section>
+
+          <section class="scene indexeddb" id="scene-indexeddb">
+            <div class="kicker">IndexedDB</div>
+            <h1>IndexedDB 适合大量结构化数据</h1>
+            <div class="lead">离线应用、草稿箱和复杂缓存，需要异步数据库。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>object store</h3><p>按仓库存储对象。</p><small>table-like</small></div><div class="panel"><h3>index</h3><p>按字段查询数据。</p><small>query</small></div><div class="panel"><h3>async</h3><p>不阻塞主线程。</p><small>performance</small></div></div></div>
+          </section>
+
+          <section class="scene cache" id="scene-cache">
+            <div class="kicker">Cache API</div>
+            <h1>Cache API 保存的是请求和响应</h1>
+            <div class="lead">它更像网络资源缓存，不是业务数据库。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>Request</strong><span>资源请求</span></div><div class="arrow">→</div><div class="node"><strong>Cache</strong><span>匹配缓存响应</span></div><div class="arrow">→</div><div class="node"><strong>Network</strong><span>必要时走网络</span></div><div class="arrow">→</div><div class="node"><strong>Response</strong><span>返回页面可用内容</span></div></div></div>
+          </section>
+
+          <section class="scene privacy" id="scene-privacy">
+            <div class="kicker">quota / privacy</div>
+            <h1>存储会受到配额、清理和隐私策略影响</h1>
+            <div class="lead">本地保存不等于永久保存。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>quota</h3><p>每个来源有容量限制。</p><small>limit</small></div><div class="panel"><h3>cleanup</h3><p>用户或浏览器可能清理。</p><small>lifecycle</small></div><div class="panel"><h3>privacy</h3><p>第三方和跨站更受限制。</p><small>policy</small></div></div></div>
+          </section>
+
+          <section class="scene summary" id="scene-summary">
+            <div class="kicker">下一期：模块系统</div>
+            <h1>存储方案要按数据性质选择</h1>
+            <div class="lead">看数据大小、敏感度、生命周期和访问方式。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>会话</h3><p>Cookie。</p><small>auth</small></div><div class="panel"><h3>偏好</h3><p>Web Storage。</p><small>settings</small></div><div class="panel"><h3>离线</h3><p>IndexedDB 和 Cache。</p><small>offline</small></div></div></div>
+          </section>
+        </main>
+      </div>
+      <div class="caption" id="caption"></div><div class="progress"><i></i></div>
+    </div>
+    <script>
+      const data = window.FRONTEND_EPISODE;
+      const tl = gsap.timeline({ paused: true });
+      const sceneElements = new Map(data.scenes.map((scene) => [scene.id, document.getElementById("scene-" + scene.id)]));
+      const navItems = [...document.querySelectorAll(".nav li")];
+      const showScene = (id) => navItems.forEach((item) => item.classList.toggle("active", item.dataset.nav === id));
+      data.scenes.forEach((scene) => {
+        const element = sceneElements.get(scene.id);
+        tl.set(element, { opacity: 1 }, scene.start);
+        tl.call(() => showScene(scene.id), [], scene.start);
+        tl.from("#" + element.id + " .kicker", { y:20, opacity:0, duration:.45, ease:"power3.out" }, scene.start+.08);
+        tl.from("#" + element.id + " h1", { y:26, opacity:0, duration:.58, ease:"power3.out" }, scene.start+.16);
+        tl.from("#" + element.id + " .lead", { y:18, opacity:0, duration:.48, ease:"power3.out" }, scene.start+.34);
+        tl.from("#" + element.id + " .visual", { y:24, opacity:0, duration:.62, ease:"power3.out" }, scene.start+.5);
+        tl.to(element, { opacity:0, duration:.32, ease:"power1.inOut" }, Math.max(scene.start, scene.end-.32));
+      });
+      const caption = document.getElementById("caption");
+      data.captions.forEach((cue) => { tl.call(() => { caption.textContent = cue.text; }, [], cue.start); tl.set(caption, { opacity:1 }, cue.start); tl.set(caption, { opacity:0 }, cue.end); });
+      tl.to(".progress i", { scaleX:1, duration:data.duration, ease:"none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["frontend-foundations-ep16"] = tl;
+    </script>
+  </body>
+</html>

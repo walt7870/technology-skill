@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920,height=1080">
+    <title>JavaScript 模块系统：import、export、依赖图与加载策略</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./assets/data/episode-data.js"></script>
+    <style>
+      * { box-sizing:border-box; }
+      :root { --bg:#0b1220; --rail:#0e182a; --panel:#121d2f; --panel2:#17243a; --line:#263754; --text:#f3f7ff; --muted:#a9b8d0; --cyan:#4dd4ff; --amber:#ffc66d; --green:#72e0bd; --purple:#c58cff; --red:#ff7f86; --blue:#8da7ff; }
+      @font-face { font-family:"PingFang SC"; src:local("PingFang SC"); }
+      @font-face { font-family:"Noto Sans CJK SC"; src:local("Noto Sans CJK SC"); }
+      @font-face { font-family:"Microsoft YaHei"; src:local("Microsoft YaHei"); }
+      @font-face { font-family:"SF Mono"; src:local("SF Mono"); }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; }
+      #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:linear-gradient(rgba(77,212,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(77,212,255,.045) 1px,transparent 1px),var(--bg); background-size:56px 56px; }
+      .layout { position:absolute; inset:0; display:grid; grid-template-columns:350px 1fr; }
+      .rail { padding:48px 28px; background:var(--rail); border-right:1px solid var(--line); }
+      .eyebrow { color:var(--cyan); font:700 16px/1.2 "SF Mono",ui-monospace,monospace; letter-spacing:1.4px; }
+      .rail h2 { margin:18px 0 10px; max-width:278px; font-size:30px; line-height:1.22; }
+      .rail .meta { color:var(--muted); font-size:16px; line-height:1.6; }
+      .nav { margin:50px 0 0; padding:0; list-style:none; display:grid; gap:10px; }
+      .nav li { display:grid; grid-template-columns:42px 1fr; align-items:center; min-height:56px; padding:10px 12px; border-left:3px solid transparent; border-radius:0 8px 8px 0; color:var(--muted); font-size:17px; line-height:1.25; }
+      .nav li.active { color:var(--text); background:rgba(77,212,255,.1); border-left-color:var(--cyan); }
+      .nav b, code, pre, .mono { font-family:"SF Mono",ui-monospace,monospace; }
+      .nav b { color:var(--cyan); font-size:14px; }
+      .stage { position:relative; padding:50px 58px 176px; overflow:hidden; }
+      .stage-header { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:16px; }
+      .scene { position:absolute; inset:104px 58px 176px; display:grid; grid-template-rows:auto auto 1fr; gap:22px; opacity:0; }
+      .kicker { color:var(--cyan); font-size:22px; font-weight:700; }
+      h1 { margin:0; max-width:1320px; color:var(--text); font-size:56px; line-height:1.14; }
+      .lead { max-width:1250px; color:var(--muted); font-size:25px; line-height:1.45; }
+      .visual { min-height:0; padding:28px; border:1px solid var(--line); border-radius:16px; background:rgba(18,29,47,.92); box-shadow:0 24px 60px rgba(0,0,0,.24); overflow:hidden; }
+      .cards, .compare { height:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:stretch; }
+      .compare { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .panel { display:grid; align-content:center; gap:12px; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .panel h3 { margin:0; font-size:30px; }
+      .panel p { margin:0; color:var(--muted); font-size:21px; line-height:1.45; }
+      .panel small { color:var(--cyan); font:700 17px "SF Mono",ui-monospace,monospace; }
+      .split2 { height:100%; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+      .code { margin:0; padding:24px; border:1px solid var(--line); border-radius:12px; background:#0a1020; color:#dbe7ff; font-size:18px; line-height:1.7; white-space:pre-wrap; }
+      .flow { height:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:center; }
+      .node { min-height:170px; display:grid; align-content:center; gap:10px; padding:20px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .node strong { font-size:26px; }
+      .node span { color:var(--muted); font-size:18px; line-height:1.4; }
+      .arrow { display:grid; place-items:center; color:var(--cyan); font:700 30px "SF Mono",ui-monospace,monospace; }
+      .caption { position:absolute; left:408px; right:58px; bottom:52px; min-height:78px; display:grid; place-items:center; padding:14px 28px; border:1px solid rgba(77,212,255,.32); border-radius:10px; background:rgba(8,15,28,.94); color:var(--text); font-size:29px; line-height:1.28; text-align:center; opacity:0; }
+      .progress { position:absolute; left:350px; right:0; bottom:0; height:10px; background:#1c2a42; }
+      .progress i { display:block; width:100%; height:100%; transform:scaleX(0); transform-origin:left center; background:var(--cyan); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="frontend-foundations-ep17" data-start="0" data-duration="191.328" data-width="1920" data-height="1080">
+      <audio id="narration" src="./assets/audio/narration.wav" data-start="0" data-duration="191.328" data-track-index="3"></audio>
+      <div class="layout">
+        <aside class="rail"><div class="eyebrow">FRONTEND FOUNDATIONS / EP17</div><h2>JavaScript 模块系统</h2><div class="meta">ESM、import/export、dependency graph、dynamic import</div><ul class="nav"><li data-nav="overview" class="active"><b>01</b><span>本期内容</span></li><li data-nav="export"><b>02</b><span>导出导入</span></li><li data-nav="scope"><b>03</b><span>模块作用域</span></li><li data-nav="graph"><b>04</b><span>依赖图</span></li><li data-nav="dynamic"><b>05</b><span>动态导入</span></li><li data-nav="bundler"><b>06</b><span>打包器</span></li><li data-nav="summary"><b>07</b><span>整体总结</span></li></ul></aside>
+        <main class="stage"><div class="stage-header"><span>JavaScript 地基 / 模块</span><span>EP17 · 30fps</span></div>
+          <section class="scene overview" id="scene-overview">
+            <div class="kicker">ESM / import</div>
+            <h1>模块系统让前端代码从脚本变成依赖图</h1>
+            <div class="lead">现代前端项目不是一个巨大文件，而是一组互相依赖的模块。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>拆分</strong><span>每个文件一个模块</span></div><div class="arrow">→</div><div class="node"><strong>导出</strong><span>export 暴露能力</span></div><div class="arrow">→</div><div class="node"><strong>导入</strong><span>import 建立依赖</span></div><div class="arrow">→</div><div class="node"><strong>加载</strong><span>浏览器或打包器处理图</span></div></div></div>
+          </section>
+
+          <section class="scene export" id="scene-export">
+            <div class="kicker">export / import</div>
+            <h1>export 暴露能力，import 使用能力</h1>
+            <div class="lead">模块之间通过明确接口连接。</div>
+            <div class="visual"><div class="split2"><pre class="code">// price.js
+export function formatPrice(value) {
+  return "¥" + value.toFixed(2);
+}
+
+// app.js
+import { formatPrice } from "./price.js";</pre><div class="panel"><h3>显式接口</h3><p>export 暴露函数。</p><p>import 建立依赖。</p><p>路径和名称都清楚。</p></div></div></div>
+          </section>
+
+          <section class="scene scope" id="scene-scope">
+            <div class="kicker">module scope</div>
+            <h1>模块有自己的作用域，并且只执行一次</h1>
+            <div class="lead">模块顶层变量不会自动变成全局变量。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>private</h3><p>顶层变量默认模块内私有。</p><small>scope</small></div><div class="panel"><h3>once</h3><p>模块通常只初始化一次。</p><small>instance</small></div><div class="panel"><h3>side effect</h3><p>顶层副作用要谨慎。</p><small>risk</small></div></div></div>
+          </section>
+
+          <section class="scene graph" id="scene-graph">
+            <div class="kicker">dependency graph</div>
+            <h1>import 会形成模块依赖图</h1>
+            <div class="lead">浏览器和打包器都要沿着图找到代码。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>main.js</strong><span>入口模块</span></div><div class="arrow">→</div><div class="node"><strong>router.js</strong><span>页面路由</span></div><div class="arrow">→</div><div class="node"><strong>api.js</strong><span>请求封装</span></div><div class="arrow">→</div><div class="node"><strong>ui.js</strong><span>界面组件</span></div></div></div>
+          </section>
+
+          <section class="scene dynamic" id="scene-dynamic">
+            <div class="kicker">dynamic import</div>
+            <h1>dynamic import 用 Promise 按需加载模块</h1>
+            <div class="lead">不是所有代码都要首屏一次加载。</div>
+            <div class="visual"><div class="split2"><pre class="code">button.addEventListener("click", async () =&gt; {
+  const { openEditor } = await import("./editor.js");
+  openEditor();
+});</pre><div class="panel"><h3>按需加载</h3><p>点击后再加载模块。</p><p>返回 Promise。</p><p>适合大而非首屏代码。</p></div></div></div>
+          </section>
+
+          <section class="scene bundler" id="scene-bundler">
+            <div class="kicker">bundle / tree shaking</div>
+            <h1>打包器基于模块图做转换和优化</h1>
+            <div class="lead">Vite、webpack、Rollup 都离不开模块图分析。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>transform</h3><p>转换 TS、CSS 和资源。</p><small>compile</small></div><div class="panel"><h3>bundle</h3><p>合并或拆分输出文件。</p><small>output</small></div><div class="panel"><h3>tree shaking</h3><p>移除未使用导出。</p><small>optimize</small></div></div></div>
+          </section>
+
+          <section class="scene summary" id="scene-summary">
+            <div class="kicker">下一期：TypeScript 与 Node</div>
+            <h1>模块系统是现代前端工程的骨架</h1>
+            <div class="lead">代码被拆成模块，工程工具才有分析和优化入口。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>接口</h3><p>import/export。</p><small>API</small></div><div class="panel"><h3>图</h3><p>dependency graph。</p><small>graph</small></div><div class="panel"><h3>工程</h3><p>打包、分割、优化。</p><small>tooling</small></div></div></div>
+          </section>
+        </main>
+      </div>
+      <div class="caption" id="caption"></div><div class="progress"><i></i></div>
+    </div>
+    <script>
+      const data = window.FRONTEND_EPISODE;
+      const tl = gsap.timeline({ paused: true });
+      const sceneElements = new Map(data.scenes.map((scene) => [scene.id, document.getElementById("scene-" + scene.id)]));
+      const navItems = [...document.querySelectorAll(".nav li")];
+      const showScene = (id) => navItems.forEach((item) => item.classList.toggle("active", item.dataset.nav === id));
+      data.scenes.forEach((scene) => {
+        const element = sceneElements.get(scene.id);
+        tl.set(element, { opacity: 1 }, scene.start);
+        tl.call(() => showScene(scene.id), [], scene.start);
+        tl.from("#" + element.id + " .kicker", { y:20, opacity:0, duration:.45, ease:"power3.out" }, scene.start+.08);
+        tl.from("#" + element.id + " h1", { y:26, opacity:0, duration:.58, ease:"power3.out" }, scene.start+.16);
+        tl.from("#" + element.id + " .lead", { y:18, opacity:0, duration:.48, ease:"power3.out" }, scene.start+.34);
+        tl.from("#" + element.id + " .visual", { y:24, opacity:0, duration:.62, ease:"power3.out" }, scene.start+.5);
+        tl.to(element, { opacity:0, duration:.32, ease:"power1.inOut" }, Math.max(scene.start, scene.end-.32));
+      });
+      const caption = document.getElementById("caption");
+      data.captions.forEach((cue) => { tl.call(() => { caption.textContent = cue.text; }, [], cue.start); tl.set(caption, { opacity:1 }, cue.start); tl.set(caption, { opacity:0 }, cue.end); });
+      tl.to(".progress i", { scaleX:1, duration:data.duration, ease:"none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["frontend-foundations-ep17"] = tl;
+    </script>
+  </body>
+</html>

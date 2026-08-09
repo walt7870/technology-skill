@@ -1,0 +1,123 @@
+{
+  "ok": true,
+  "generatedAt": "2026-08-09T11:29:45.189Z",
+  "method": "Scene text is sent to Edge TTS with --write-subtitles. This report compares normalized scene text, raw TTS SRT text, and final timeline captions, and verifies ASCII technical tokens remain whole in caption cues.",
+  "limitation": "This checks text/timeline identity and subtitle token boundaries. Human listening is still required for pronunciation and cadence.",
+  "scenes": [
+    {
+      "sceneId": "overview",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "f6b798c5bff61686e54b9c66360fb4e14913ead6944113ff1ed96eb800f00e57",
+      "rawSrtHash": "f6b798c5bff61686e54b9c66360fb4e14913ead6944113ff1ed96eb800f00e57",
+      "timelineHash": "f6b798c5bff61686e54b9c66360fb4e14913ead6944113ff1ed96eb800f00e57",
+      "asciiTokens": [
+        "AI",
+        "API",
+        "Web"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "uses",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "d72908dd4c0ecb53da64c5529c4d86064167b921a4ffbef18e81565f4691d1b1",
+      "rawSrtHash": "d72908dd4c0ecb53da64c5529c4d86064167b921a4ffbef18e81565f4691d1b1",
+      "timelineHash": "d72908dd4c0ecb53da64c5529c4d86064167b921a4ffbef18e81565f4691d1b1",
+      "asciiTokens": [
+        "AI"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "risks",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "da4fe4908d53c2657be0b8fff9683780de358ed8b4994193dc002fadd9e7994e",
+      "rawSrtHash": "da4fe4908d53c2657be0b8fff9683780de358ed8b4994193dc002fadd9e7994e",
+      "timelineHash": "da4fe4908d53c2657be0b8fff9683780de358ed8b4994193dc002fadd9e7994e",
+      "asciiTokens": [
+        "AI",
+        "API"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "quality",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "79c8b5e9dc24c1756bc2399590050433f502d34633fbf60f41523063a22bef29",
+      "rawSrtHash": "79c8b5e9dc24c1756bc2399590050433f502d34633fbf60f41523063a22bef29",
+      "timelineHash": "79c8b5e9dc24c1756bc2399590050433f502d34633fbf60f41523063a22bef29",
+      "asciiTokens": [
+        "AI",
+        "TypeScript",
+        "Lint",
+        "review",
+        "UI"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "workflow",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "21ed77b8faafa22a9f8f0cbb1badbcdecdc18ab64a62fc374ff99932dd1c0a6b",
+      "rawSrtHash": "21ed77b8faafa22a9f8f0cbb1badbcdecdc18ab64a62fc374ff99932dd1c0a6b",
+      "timelineHash": "21ed77b8faafa22a9f8f0cbb1badbcdecdc18ab64a62fc374ff99932dd1c0a6b",
+      "asciiTokens": [
+        "AI"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "learning",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "7e9fa87efacf9f6800519f2a8e857417873a01477adae04619011932eaeb4e5a",
+      "rawSrtHash": "7e9fa87efacf9f6800519f2a8e857417873a01477adae04619011932eaeb4e5a",
+      "timelineHash": "7e9fa87efacf9f6800519f2a8e857417873a01477adae04619011932eaeb4e5a",
+      "asciiTokens": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "DevTools",
+        "DOM",
+        "Fetch",
+        "TypeScript",
+        "Node",
+        "Vite"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "summary",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "1c9622460497e7f7e980538cf7c5a37e112e073fc8aee6b1548100fbe4da864b",
+      "rawSrtHash": "1c9622460497e7f7e980538cf7c5a37e112e073fc8aee6b1548100fbe4da864b",
+      "timelineHash": "1c9622460497e7f7e980538cf7c5a37e112e073fc8aee6b1548100fbe4da864b",
+      "asciiTokens": [
+        "AI",
+        "Lint",
+        "Web"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    }
+  ]
+}

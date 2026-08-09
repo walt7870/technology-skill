@@ -1,0 +1,126 @@
+{
+  "ok": true,
+  "generatedAt": "2026-08-09T11:04:51.352Z",
+  "method": "Scene text is sent to Edge TTS with --write-subtitles. This report compares normalized scene text, raw TTS SRT text, and final timeline captions, and verifies ASCII technical tokens remain whole in caption cues.",
+  "limitation": "This checks text/timeline identity and subtitle token boundaries. Human listening is still required for pronunciation and cadence.",
+  "scenes": [
+    {
+      "sceneId": "overview",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "6b898e54a2dc7b1270c8234988a2584606c9040cbf8ec48250f17810bf307d50",
+      "rawSrtHash": "6b898e54a2dc7b1270c8234988a2584606c9040cbf8ec48250f17810bf307d50",
+      "timelineHash": "6b898e54a2dc7b1270c8234988a2584606c9040cbf8ec48250f17810bf307d50",
+      "asciiTokens": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "inference",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "e3a41d4ee59cf47bc450809ee6a21283090e0626263d7486837f500f5bc3da37",
+      "rawSrtHash": "e3a41d4ee59cf47bc450809ee6a21283090e0626263d7486837f500f5bc3da37",
+      "timelineHash": "e3a41d4ee59cf47bc450809ee6a21283090e0626263d7486837f500f5bc3da37",
+      "asciiTokens": [
+        "TypeScript",
+        "string",
+        "API"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "narrowing",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "192c67c7c3cbd0a96b51bd7acd32bea40a07782c78ee246737f6613fbef896fe",
+      "rawSrtHash": "192c67c7c3cbd0a96b51bd7acd32bea40a07782c78ee246737f6613fbef896fe",
+      "timelineHash": "192c67c7c3cbd0a96b51bd7acd32bea40a07782c78ee246737f6613fbef896fe",
+      "asciiTokens": [
+        "string",
+        "number",
+        "typeof",
+        "in",
+        "TypeScript"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "generic",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "28ffa8e2639c342beb1deb022277ae4dc0848db002b9125d0bf61658a4f4eae9",
+      "rawSrtHash": "28ffa8e2639c342beb1deb022277ae4dc0848db002b9125d0bf61658a4f4eae9",
+      "timelineHash": "28ffa8e2639c342beb1deb022277ae4dc0848db002b9125d0bf61658a4f4eae9",
+      "asciiTokens": [
+        "Promise",
+        "props",
+        "identity",
+        "T",
+        "fetchJson"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "shape",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "5ad378acfaadaa1610e31022141ea4e10d42693b7900c7ec6a63a7e64099e635",
+      "rawSrtHash": "5ad378acfaadaa1610e31022141ea4e10d42693b7900c7ec6a63a7e64099e635",
+      "timelineHash": "5ad378acfaadaa1610e31022141ea4e10d42693b7900c7ec6a63a7e64099e635",
+      "asciiTokens": [
+        "interface",
+        "type"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "erasure",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "f0c122af4ebca71fe215aacdf10a5656007c0a28280ebb7acc01ac87c3ea72bc",
+      "rawSrtHash": "f0c122af4ebca71fe215aacdf10a5656007c0a28280ebb7acc01ac87c3ea72bc",
+      "timelineHash": "f0c122af4ebca71fe215aacdf10a5656007c0a28280ebb7acc01ac87c3ea72bc",
+      "asciiTokens": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "summary",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "4b07fa9e5c4af216af516a7b890363ac99461483f735f4265c390398e9addfec",
+      "rawSrtHash": "4b07fa9e5c4af216af516a7b890363ac99461483f735f4265c390398e9addfec",
+      "timelineHash": "4b07fa9e5c4af216af516a7b890363ac99461483f735f4265c390398e9addfec",
+      "asciiTokens": [
+        "interface",
+        "type",
+        "TypeScript",
+        "JavaScript",
+        "Node.js",
+        "npm",
+        "pnpm",
+        "lockfile"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    }
+  ]
+}

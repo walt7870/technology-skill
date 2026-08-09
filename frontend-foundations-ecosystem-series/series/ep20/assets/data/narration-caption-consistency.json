@@ -1,0 +1,131 @@
+{
+  "ok": true,
+  "generatedAt": "2026-08-09T11:08:19.731Z",
+  "method": "Scene text is sent to Edge TTS with --write-subtitles. This report compares normalized scene text, raw TTS SRT text, and final timeline captions, and verifies ASCII technical tokens remain whole in caption cues.",
+  "limitation": "This checks text/timeline identity and subtitle token boundaries. Human listening is still required for pronunciation and cadence.",
+  "scenes": [
+    {
+      "sceneId": "overview",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "0d8e6f2a82b10c8ed3f82df668116836542cbaf628f5dd22baf586bbce180be0",
+      "rawSrtHash": "0d8e6f2a82b10c8ed3f82df668116836542cbaf628f5dd22baf586bbce180be0",
+      "timelineHash": "0d8e6f2a82b10c8ed3f82df668116836542cbaf628f5dd22baf586bbce180be0",
+      "asciiTokens": [
+        "Vite",
+        "ESM",
+        "HMR",
+        "TypeScript",
+        "CSS"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "dev",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "9561edc0c0a6fda39306cba40fb2b6b5f0f4021e85743e65c3bc6b2fa903bfb6",
+      "rawSrtHash": "9561edc0c0a6fda39306cba40fb2b6b5f0f4021e85743e65c3bc6b2fa903bfb6",
+      "timelineHash": "9561edc0c0a6fda39306cba40fb2b6b5f0f4021e85743e65c3bc6b2fa903bfb6",
+      "asciiTokens": [
+        "Vite",
+        "ESM",
+        "import"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "prebundle",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "2feabfeaac3e92ac4bf4c67779000d94f98298846c481e78ccf19729b4975d1d",
+      "rawSrtHash": "2feabfeaac3e92ac4bf4c67779000d94f98298846c481e78ccf19729b4975d1d",
+      "timelineHash": "2feabfeaac3e92ac4bf4c67779000d94f98298846c481e78ccf19729b4975d1d",
+      "asciiTokens": [
+        "Vite",
+        "ESM"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "hmr",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "a8056ed25b121a401061ed027c22483890222a53aba962e2b58e341dafcb4787",
+      "rawSrtHash": "a8056ed25b121a401061ed027c22483890222a53aba962e2b58e341dafcb4787",
+      "timelineHash": "a8056ed25b121a401061ed027c22483890222a53aba962e2b58e341dafcb4787",
+      "asciiTokens": [
+        "HMR",
+        "Hot",
+        "Module",
+        "Replacement",
+        "Vite"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "transform",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "031f8dd7b17d85ef51b93daf549dd4b506d370fecb07a53f0f5308240c6969da",
+      "rawSrtHash": "031f8dd7b17d85ef51b93daf549dd4b506d370fecb07a53f0f5308240c6969da",
+      "timelineHash": "031f8dd7b17d85ef51b93daf549dd4b506d370fecb07a53f0f5308240c6969da",
+      "asciiTokens": [
+        "Vite",
+        "TypeScript",
+        "JavaScript",
+        "CSS"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "build",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "4e6089fbdb109b0856a6891abbe5e7d3067b688c036a11e549f495d5d517d1cc",
+      "rawSrtHash": "4e6089fbdb109b0856a6891abbe5e7d3067b688c036a11e549f495d5d517d1cc",
+      "timelineHash": "4e6089fbdb109b0856a6891abbe5e7d3067b688c036a11e549f495d5d517d1cc",
+      "asciiTokens": [
+        "Rollup",
+        "hash",
+        "JavaScript",
+        "CSS",
+        "chunk",
+        "CDN"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "summary",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "8a2cd5232320340e33a044a877b23fce87b01f7c905c33af22e580f71e8cbb86",
+      "rawSrtHash": "8a2cd5232320340e33a044a877b23fce87b01f7c905c33af22e580f71e8cbb86",
+      "timelineHash": "8a2cd5232320340e33a044a877b23fce87b01f7c905c33af22e580f71e8cbb86",
+      "asciiTokens": [
+        "Vite",
+        "ESM",
+        "HMR",
+        "TypeScript",
+        "CSS",
+        "Formatter",
+        "Lint"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    }
+  ]
+}

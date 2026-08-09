@@ -1,0 +1,281 @@
+{
+  "ok": true,
+  "generatedAt": "2026-08-09T12:58:40.263Z",
+  "method": "Scene text is sent to Edge TTS with --write-subtitles. This report compares normalized scene text, raw TTS SRT text, and final timeline captions, and verifies ASCII technical tokens remain whole in caption cues.",
+  "limitation": "This checks text/timeline identity and subtitle token boundaries. Human listening is still required for pronunciation and cadence.",
+  "scenes": [
+    {
+      "sceneId": "overview",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "5b7648c15fe41e3f0dbfdd75654d0876fe128ff633a772bd2c526280879c86f5",
+      "rawSrtHash": "5b7648c15fe41e3f0dbfdd75654d0876fe128ff633a772bd2c526280879c86f5",
+      "timelineHash": "5b7648c15fe41e3f0dbfdd75654d0876fe128ff633a772bd2c526280879c86f5",
+      "asciiTokens": [
+        "Vue",
+        "template",
+        "script",
+        "style",
+        "ref",
+        "reactive",
+        "computed",
+        "watch",
+        "API",
+        "Composition",
+        "Router",
+        "Pinia"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "sfc",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "cc81b268aa219317c3d93544d9e03133b7ec24acab2276c6cc433d3815c63461",
+      "rawSrtHash": "cc81b268aa219317c3d93544d9e03133b7ec24acab2276c6cc433d3815c63461",
+      "timelineHash": "cc81b268aa219317c3d93544d9e03133b7ec24acab2276c6cc433d3815c63461",
+      "asciiTokens": [
+        "Vue",
+        "SFC",
+        "vue",
+        "template",
+        "script",
+        "style",
+        "HTML"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "template",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "384cf3c30b304b7ac7df4524fd26f3e8a734947ff068885840217d093cec709e",
+      "rawSrtHash": "384cf3c30b304b7ac7df4524fd26f3e8a734947ff068885840217d093cec709e",
+      "timelineHash": "384cf3c30b304b7ac7df4524fd26f3e8a734947ff068885840217d093cec709e",
+      "asciiTokens": [
+        "Vue",
+        "v-bind",
+        "v-if",
+        "v-for",
+        "v-on",
+        "DOM",
+        "UI",
+        "HTML",
+        "watcher"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "reactivity",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "14e406a71e9ea6aba55d78acfa072bfbb11c11be6023ebf665c039e0a8dbc111",
+      "rawSrtHash": "14e406a71e9ea6aba55d78acfa072bfbb11c11be6023ebf665c039e0a8dbc111",
+      "timelineHash": "14e406a71e9ea6aba55d78acfa072bfbb11c11be6023ebf665c039e0a8dbc111",
+      "asciiTokens": [
+        "Vue",
+        "computed",
+        "ref",
+        "reactive",
+        "JavaScript",
+        "value"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "computed",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "64429cec9fa07d174cc47c9fb5602b8fe6787822ba01b2aa720fc502228c6972",
+      "rawSrtHash": "64429cec9fa07d174cc47c9fb5602b8fe6787822ba01b2aa720fc502228c6972",
+      "timelineHash": "64429cec9fa07d174cc47c9fb5602b8fe6787822ba01b2aa720fc502228c6972",
+      "asciiTokens": [
+        "computed",
+        "watch",
+        "localStorage",
+        "Vue",
+        "watcher",
+        "watchEffect"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "composition",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "ad68c5dbe0ab4bf10624f5e9fcc16aded19ece6eb79289844344536f76179581",
+      "rawSrtHash": "ad68c5dbe0ab4bf10624f5e9fcc16aded19ece6eb79289844344536f76179581",
+      "timelineHash": "ad68c5dbe0ab4bf10624f5e9fcc16aded19ece6eb79289844344536f76179581",
+      "asciiTokens": [
+        "Options",
+        "API",
+        "data",
+        "methods",
+        "computed",
+        "watch",
+        "Composition",
+        "useSomething"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "communication",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "9073b3160f99e3a47d80edea35906ee07e8da1780b93f451b3a5846a7dcef415",
+      "rawSrtHash": "9073b3160f99e3a47d80edea35906ee07e8da1780b93f451b3a5846a7dcef415",
+      "timelineHash": "9073b3160f99e3a47d80edea35906ee07e8da1780b93f451b3a5846a7dcef415",
+      "asciiTokens": [
+        "Vue",
+        "props",
+        "emit",
+        "provide",
+        "inject",
+        "Pinia",
+        "React"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "progressive",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "9e6c75df4ca901b435b87d377df650ef5e0c8bed61902405cdf766ae289d23b6",
+      "rawSrtHash": "9e6c75df4ca901b435b87d377df650ef5e0c8bed61902405cdf766ae289d23b6",
+      "timelineHash": "9e6c75df4ca901b435b87d377df650ef5e0c8bed61902405cdf766ae289d23b6",
+      "asciiTokens": [
+        "Vue",
+        "SFC",
+        "Router",
+        "Pinia",
+        "Vite"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "lifecycle",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "ed0e6a334b9dceea827b60bcf96bdae94fed373193d03ee1d66e1f0c1455d237",
+      "rawSrtHash": "ed0e6a334b9dceea827b60bcf96bdae94fed373193d03ee1d66e1f0c1455d237",
+      "timelineHash": "ed0e6a334b9dceea827b60bcf96bdae94fed373193d03ee1d66e1f0c1455d237",
+      "asciiTokens": [
+        "Vue",
+        "onMounted",
+        "DOM",
+        "onUpdated",
+        "onUnmounted",
+        "computed"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "slots",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "2aec069d688207799d9410e55b6b98eaddde50b861e8408e218b8d2c51a8678f",
+      "rawSrtHash": "2aec069d688207799d9410e55b6b98eaddde50b861e8408e218b8d2c51a8678f",
+      "timelineHash": "2aec069d688207799d9410e55b6b98eaddde50b861e8408e218b8d2c51a8678f",
+      "asciiTokens": [
+        "Vue",
+        "slot",
+        "Card",
+        "props",
+        "API"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "router",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "8eb44f35c8a549d50c20118f0561b9b9717409c09d5255c8a46c8505d02a9b3c",
+      "rawSrtHash": "8eb44f35c8a549d50c20118f0561b9b9717409c09d5255c8a46c8505d02a9b3c",
+      "timelineHash": "8eb44f35c8a549d50c20118f0561b9b9717409c09d5255c8a46c8505d02a9b3c",
+      "asciiTokens": [
+        "Vue",
+        "Router",
+        "URL",
+        "id"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "pinia",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "53e54d985aed41308b8e740b3553739eb1aab8652f3d8172ca1f5318cf029e82",
+      "rawSrtHash": "53e54d985aed41308b8e740b3553739eb1aab8652f3d8172ca1f5318cf029e82",
+      "timelineHash": "53e54d985aed41308b8e740b3553739eb1aab8652f3d8172ca1f5318cf029e82",
+      "asciiTokens": [
+        "Pinia",
+        "Vue",
+        "props",
+        "emit",
+        "provide/inject",
+        "store"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "compiler",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "258c9cbf1869754152856deaaf27b4316ffd32417869b0d6276c07745f5f21f8",
+      "rawSrtHash": "258c9cbf1869754152856deaaf27b4316ffd32417869b0d6276c07745f5f21f8",
+      "timelineHash": "258c9cbf1869754152856deaaf27b4316ffd32417869b0d6276c07745f5f21f8",
+      "asciiTokens": [
+        "Vue"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "summary",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "1683010fdc9c163da366957b59466ae47e92298e05cecb3b081923564cf7d312",
+      "rawSrtHash": "1683010fdc9c163da366957b59466ae47e92298e05cecb3b081923564cf7d312",
+      "timelineHash": "1683010fdc9c163da366957b59466ae47e92298e05cecb3b081923564cf7d312",
+      "asciiTokens": [
+        "Vue",
+        "SFC",
+        "UI",
+        "ref",
+        "reactive",
+        "computed",
+        "watch",
+        "Composition",
+        "API"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    }
+  ]
+}

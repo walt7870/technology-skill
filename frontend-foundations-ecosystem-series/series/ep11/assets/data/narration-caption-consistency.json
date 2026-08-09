@@ -1,0 +1,126 @@
+{
+  "ok": true,
+  "generatedAt": "2026-08-09T10:43:50.564Z",
+  "method": "Scene text is sent to Edge TTS with --write-subtitles. This report compares normalized scene text, raw TTS SRT text, and final timeline captions, and verifies ASCII technical tokens remain whole in caption cues.",
+  "limitation": "This checks text/timeline identity and subtitle token boundaries. Human listening is still required for pronunciation and cadence.",
+  "scenes": [
+    {
+      "sceneId": "overview",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "a5c83512239641e37c26bf5d0864463aa4370619e1090578fb7012a3d74e19b2",
+      "rawSrtHash": "a5c83512239641e37c26bf5d0864463aa4370619e1090578fb7012a3d74e19b2",
+      "timelineHash": "a5c83512239641e37c26bf5d0864463aa4370619e1090578fb7012a3d74e19b2",
+      "asciiTokens": [
+        "JavaScript",
+        "this",
+        "prototype"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "values",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "a24ea57feaebe2eb2b57dc489eddea07948786eef1bad9d0b448f07d8ae46c7c",
+      "rawSrtHash": "a24ea57feaebe2eb2b57dc489eddea07948786eef1bad9d0b448f07d8ae46c7c",
+      "timelineHash": "a24ea57feaebe2eb2b57dc489eddea07948786eef1bad9d0b448f07d8ae46c7c",
+      "asciiTokens": [
+        "JavaScript",
+        "number",
+        "string",
+        "boolean",
+        "null",
+        "undefined",
+        "symbol",
+        "bigint",
+        "let",
+        "const"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "functions",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "e267278711459c31f10a2cfe48c908a7adab3948b08c593d71195d434ec97fed",
+      "rawSrtHash": "e267278711459c31f10a2cfe48c908a7adab3948b08c593d71195d434ec97fed",
+      "timelineHash": "e267278711459c31f10a2cfe48c908a7adab3948b08c593d71195d434ec97fed",
+      "asciiTokens": [
+        "map",
+        "Promise"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "objects",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "8496434eb3abb8eecf595e7c94440717e96901e01b9d93c1df70dc04d5c8b65e",
+      "rawSrtHash": "8496434eb3abb8eecf595e7c94440717e96901e01b9d93c1df70dc04d5c8b65e",
+      "timelineHash": "8496434eb3abb8eecf595e7c94440717e96901e01b9d93c1df70dc04d5c8b65e",
+      "asciiTokens": [
+        "props",
+        "DOM"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "scope",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "86e433e14c858664963da68bd75fe5350ef44a3388af73e5f606ae00f8863e13",
+      "rawSrtHash": "86e433e14c858664963da68bd75fe5350ef44a3388af73e5f606ae00f8863e13",
+      "timelineHash": "86e433e14c858664963da68bd75fe5350ef44a3388af73e5f606ae00f8863e13",
+      "asciiTokens": [
+        "JavaScript",
+        "React",
+        "Hooks"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "this_proto",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "3b2c7e963366ccacf75bfc6551aaf4d1cc0edfe3f7b426dcb5ff47fea05d1cbf",
+      "rawSrtHash": "3b2c7e963366ccacf75bfc6551aaf4d1cc0edfe3f7b426dcb5ff47fea05d1cbf",
+      "timelineHash": "3b2c7e963366ccacf75bfc6551aaf4d1cc0edfe3f7b426dcb5ff47fea05d1cbf",
+      "asciiTokens": [
+        "this",
+        "prototype",
+        "class"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "summary",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "4dbee56d885b24cf2451a68db433471defbebd988203cea801abe89befe530cf",
+      "rawSrtHash": "4dbee56d885b24cf2451a68db433471defbebd988203cea801abe89befe530cf",
+      "timelineHash": "4dbee56d885b24cf2451a68db433471defbebd988203cea801abe89befe530cf",
+      "asciiTokens": [
+        "JavaScript",
+        "this",
+        "prototype",
+        "DOM"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    }
+  ]
+}

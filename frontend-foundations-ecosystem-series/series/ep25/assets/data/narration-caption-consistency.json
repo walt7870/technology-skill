@@ -1,0 +1,107 @@
+{
+  "ok": true,
+  "generatedAt": "2026-08-09T11:20:14.922Z",
+  "method": "Scene text is sent to Edge TTS with --write-subtitles. This report compares normalized scene text, raw TTS SRT text, and final timeline captions, and verifies ASCII technical tokens remain whole in caption cues.",
+  "limitation": "This checks text/timeline identity and subtitle token boundaries. Human listening is still required for pronunciation and cadence.",
+  "scenes": [
+    {
+      "sceneId": "overview",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "acb84185bf1b1d285945d14897b97c8a47647b0266285e7d16db399c404d8262",
+      "rawSrtHash": "acb84185bf1b1d285945d14897b97c8a47647b0266285e7d16db399c404d8262",
+      "timelineHash": "acb84185bf1b1d285945d14897b97c8a47647b0266285e7d16db399c404d8262",
+      "asciiTokens": [
+        "URL"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "router",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "b07e2b2aa4c358d5e032ba6fadafc430483e5bfde71000090c45f8c503170369",
+      "rawSrtHash": "b07e2b2aa4c358d5e032ba6fadafc430483e5bfde71000090c45f8c503170369",
+      "timelineHash": "b07e2b2aa4c358d5e032ba6fadafc430483e5bfde71000090c45f8c503170369",
+      "asciiTokens": [
+        "id",
+        "keyword",
+        "page",
+        "URL"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "data",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "6ae43845fbb07fe66863ecda2ee0f006ce8d5b08d136e7c8e7e517518eeb9c0d",
+      "rawSrtHash": "6ae43845fbb07fe66863ecda2ee0f006ce8d5b08d136e7c8e7e517518eeb9c0d",
+      "timelineHash": "6ae43845fbb07fe66863ecda2ee0f006ce8d5b08d136e7c8e7e517518eeb9c0d",
+      "asciiTokens": [
+        "loading",
+        "success",
+        "error"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "state",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "6b9979ba03d48cdaa3e114a424d1422f7deb5b2e4e62ddf04bcf3f5f3ab374c1",
+      "rawSrtHash": "6b9979ba03d48cdaa3e114a424d1422f7deb5b2e4e62ddf04bcf3f5f3ab374c1",
+      "timelineHash": "6b9979ba03d48cdaa3e114a424d1422f7deb5b2e4e62ddf04bcf3f5f3ab374c1",
+      "asciiTokens": [],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "form",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "be43b674a5cdc522602efc72024d5c05b458246af50de804ae32e611ed3e562a",
+      "rawSrtHash": "be43b674a5cdc522602efc72024d5c05b458246af50de804ae32e611ed3e562a",
+      "timelineHash": "be43b674a5cdc522602efc72024d5c05b458246af50de804ae32e611ed3e562a",
+      "asciiTokens": [],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "chain",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "cc5d1eb73b945a954d9a3b4ef7ae78ca880b34b1f8ff8c19d57296aea5482386",
+      "rawSrtHash": "cc5d1eb73b945a954d9a3b4ef7ae78ca880b34b1f8ff8c19d57296aea5482386",
+      "timelineHash": "cc5d1eb73b945a954d9a3b4ef7ae78ca880b34b1f8ff8c19d57296aea5482386",
+      "asciiTokens": [
+        "id"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "summary",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "8e7116ad6eefdc9468069e5e143c6628fb8f2d66c3f73091076f4ef4f733e171",
+      "rawSrtHash": "8e7116ad6eefdc9468069e5e143c6628fb8f2d66c3f73091076f4ef4f733e171",
+      "timelineHash": "8e7116ad6eefdc9468069e5e143c6628fb8f2d66c3f73091076f4ef4f733e171",
+      "asciiTokens": [
+        "URL"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    }
+  ]
+}

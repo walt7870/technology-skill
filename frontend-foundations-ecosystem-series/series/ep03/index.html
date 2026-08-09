@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920,height=1080">
+    <title>Web 平台的三门语言：HTML、CSS 与 JavaScript</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./assets/data/episode-data.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      :root { --bg:#0b1220; --rail:#0e182a; --panel:#121d2f; --panel2:#17243a; --line:#263754; --text:#f3f7ff; --muted:#a9b8d0; --cyan:#4dd4ff; --amber:#ffc66d; --green:#72e0bd; --purple:#c58cff; --red:#ff7f86; --blue:#8da7ff; }
+      @font-face { font-family:"PingFang SC"; src:local("PingFang SC"); }
+      @font-face { font-family:"Noto Sans CJK SC"; src:local("Noto Sans CJK SC"); }
+      @font-face { font-family:"Microsoft YaHei"; src:local("Microsoft YaHei"); }
+      @font-face { font-family:"SF Mono"; src:local("SF Mono"); }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; }
+      #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:linear-gradient(rgba(77,212,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(77,212,255,.045) 1px,transparent 1px),var(--bg); background-size:56px 56px; }
+      .layout { position:absolute; inset:0; display:grid; grid-template-columns:350px 1fr; }
+      .rail { padding:48px 28px; background:var(--rail); border-right:1px solid var(--line); }
+      .eyebrow { color:var(--cyan); font:700 16px/1.2 "SF Mono",ui-monospace,monospace; letter-spacing:1.4px; }
+      .rail h2 { margin:18px 0 10px; max-width:278px; font-size:30px; line-height:1.22; }
+      .rail .meta { color:var(--muted); font-size:16px; line-height:1.6; }
+      .nav { margin:50px 0 0; padding:0; list-style:none; display:grid; gap:10px; }
+      .nav li { display:grid; grid-template-columns:42px 1fr; align-items:center; min-height:56px; padding:10px 12px; border-left:3px solid transparent; border-radius:0 8px 8px 0; color:var(--muted); font-size:17px; line-height:1.25; }
+      .nav li.active { color:var(--text); background:rgba(77,212,255,.1); border-left-color:var(--cyan); }
+      .nav b { color:var(--cyan); font:700 14px/1 "SF Mono",ui-monospace,monospace; }
+      .stage { position:relative; padding:50px 58px 176px; overflow:hidden; }
+      .stage-header { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:16px; }
+      .stage-header span:last-child, .mono, code, pre { font-family:"SF Mono",ui-monospace,monospace; }
+      .scene { position:absolute; inset:104px 58px 176px; display:grid; grid-template-rows:auto auto 1fr; gap:22px; opacity:0; }
+      .kicker { color:var(--cyan); font-size:22px; font-weight:700; }
+      h1 { margin:0; max-width:1320px; color:var(--text); font-size:56px; line-height:1.14; }
+      .lead { max-width:1250px; color:var(--muted); font-size:25px; line-height:1.45; }
+      .visual { min-height:0; padding:28px; border:1px solid var(--line); border-radius:16px; background:rgba(18,29,47,.92); box-shadow:0 24px 60px rgba(0,0,0,.24); overflow:hidden; }
+      .caption { position:absolute; left:408px; right:58px; bottom:52px; min-height:78px; display:grid; place-items:center; padding:14px 28px; border:1px solid rgba(77,212,255,.32); border-radius:10px; background:rgba(8,15,28,.94); color:var(--text); font-size:29px; line-height:1.28; text-align:center; opacity:0; }
+      .progress { position:absolute; left:350px; right:0; bottom:0; height:10px; background:#1c2a42; }
+      .progress i { display:block; width:100%; height:100%; transform:scaleX(0); transform-origin:left center; background:var(--cyan); }
+      .cards3 { height:100%; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:stretch; }
+      .role-card { display:grid; grid-template-rows:auto auto 1fr; gap:14px; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .role-card strong { font-size:32px; }
+      .role-card span { color:var(--muted); font-size:17px; line-height:1.35; }
+      .role-card ul { margin:6px 0 0; padding-left:22px; color:var(--text); font-size:18px; line-height:1.45; }
+      .role-card.html { border-top:5px solid var(--cyan); }
+      .role-card.css { border-top:5px solid var(--purple); }
+      .role-card.js { border-top:5px solid var(--amber); }
+      .mini-tests { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:4px; }
+      .mini-tests div { padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#0f1a2b; color:var(--muted); font-size:15px; line-height:1.2; }
+      .split { height:100%; display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:stretch; }
+      .code { padding:22px; border:1px solid var(--line); border-radius:12px; background:#0a1020; color:#dbe7ff; font-size:18px; line-height:1.7; white-space:pre-wrap; }
+      .browser { display:grid; grid-template-rows:auto 1fr; border:1px solid var(--line); border-radius:12px; background:var(--panel2); color:var(--text); overflow:hidden; }
+      .browser-top { display:flex; gap:8px; align-items:center; padding:12px 16px; background:#0f1a2b; border-bottom:1px solid #20304a; }
+      .dot { width:12px; height:12px; border-radius:50%; background:#94a3b8; }
+      .page { padding:30px; display:grid; align-content:center; gap:18px; }
+      .page h3 { margin:0; font-size:34px; color:var(--text); }
+      .page p { margin:0; color:var(--muted); font-size:21px; }
+      .button { display:inline-flex; width:max-content; align-items:center; justify-content:center; padding:12px 20px; border-radius:8px; background:#0ea5e9; color:white; font-size:22px; font-weight:700; box-shadow:0 8px 18px rgba(14,165,233,.25); }
+      .focus-ring { outline:4px solid #fbbf24; outline-offset:4px; }
+      .pill-row { display:flex; flex-wrap:wrap; gap:12px; }
+      .pill { padding:10px 14px; border-radius:999px; background:#15253a; color:#9edcff; border:1px solid #274663; font-weight:700; font-size:18px; }
+      .style-grid { height:100%; display:grid; grid-template-columns:1fr .2fr 1fr .2fr 1fr; gap:16px; align-items:center; }
+      .style-box { min-height:250px; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .style-box h3 { margin:0 0 18px; font-size:26px; }
+      .style-box p { margin:9px 0; color:var(--muted); font:18px/1.55 "SF Mono",ui-monospace,monospace; }
+      .style-box.final { border-color:var(--purple); background:rgba(197,140,255,.11); }
+      .arrow { display:grid; place-items:center; color:var(--cyan); font:700 34px/1 "SF Mono",ui-monospace,monospace; }
+      .event-flow { height:100%; display:grid; grid-template-columns:1fr .25fr 1fr .25fr 1fr; gap:14px; align-items:center; }
+      .event-card { min-height:230px; display:grid; align-content:center; gap:16px; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .event-card strong { font-size:30px; }
+      .event-card span { color:var(--muted); font-size:19px; line-height:1.45; }
+      .event-card.now { border-color:var(--amber); background:rgba(255,198,109,.11); }
+      .model-map { height:100%; display:grid; grid-template-columns:1fr .9fr 1fr; gap:26px; align-items:center; }
+      .stack { display:grid; gap:18px; }
+      .stack .block { padding:18px 22px; border:1px solid var(--line); border-radius:10px; background:var(--panel2); }
+      .block strong { display:block; font-size:25px; }
+      .block span { display:block; margin-top:8px; color:var(--muted); font-size:17px; line-height:1.35; }
+      .center-model { display:grid; place-items:center; min-height:360px; border:1px solid var(--cyan); border-radius:18px; background:#10243a; text-align:center; padding:24px; }
+      .center-model strong { font-size:42px; }
+      .center-model span { margin-top:16px; color:var(--muted); font-size:20px; line-height:1.5; }
+      .experiment-grid { height:100%; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+      .experiment { display:grid; grid-template-rows:auto 1fr auto; gap:14px; padding:22px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .experiment h3 { margin:0; font-size:28px; }
+      .experiment .result { display:grid; align-content:center; gap:12px; padding:18px; border-radius:10px; background:#0f1a2b; color:var(--muted); font-size:19px; line-height:1.45; }
+      .experiment b { color:var(--text); font-size:21px; }
+      .tag { width:max-content; padding:8px 12px; border:1px solid rgba(77,212,255,.35); border-radius:999px; color:var(--cyan); font:700 15px/1 "SF Mono",ui-monospace,monospace; }
+      .summary-cards { height:100%; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:stretch; }
+      .summary-card { display:grid; align-content:center; gap:18px; padding:28px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .summary-card strong { font-size:34px; }
+      .summary-card span { color:var(--muted); font-size:21px; line-height:1.45; }
+      .summary-card small { color:var(--cyan); font:700 18px "SF Mono",ui-monospace,monospace; }
+      .scene.css .kicker { color:var(--purple); } .scene.javascript .kicker { color:var(--amber); } .scene.browser .kicker { color:var(--green); } .scene.experiments .kicker { color:var(--red); } .scene.summary .kicker { color:var(--green); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="frontend-foundations-ep03" data-start="0" data-duration="396.072" data-width="1920" data-height="1080">
+      <audio id="narration" src="./assets/audio/narration.wav" data-start="0" data-duration="396.072" data-track-index="3"></audio>
+      <div class="layout">
+        <aside class="rail">
+          <div class="eyebrow">FRONTEND FOUNDATIONS / EP03</div>
+          <h2>HTML、CSS 与 JavaScript</h2>
+          <div class="meta">结构、表现与运行逻辑的边界</div>
+          <ul class="nav">
+            <li data-nav="overview" class="active"><b>01</b><span>本期内容</span></li>
+            <li data-nav="html"><b>02</b><span>HTML 语义</span></li>
+            <li data-nav="css"><b>03</b><span>CSS 样式</span></li>
+            <li data-nav="javascript"><b>04</b><span>JavaScript 运行</span></li>
+            <li data-nav="browser"><b>05</b><span>浏览器模型</span></li>
+            <li data-nav="experiments"><b>06</b><span>三个实验</span></li>
+            <li data-nav="summary"><b>07</b><span>整体总结</span></li>
+          </ul>
+        </aside>
+        <main class="stage">
+          <div class="stage-header"><span>Web 平台 / 页面责任拆分</span><span>EP03 · 30fps</span></div>
+          <section class="scene overview" id="scene-overview">
+            <div class="kicker">HTML / CSS / JavaScript</div>
+            <h1>一个网页由哪三类责任组成</h1>
+            <div class="lead">同一页面的结构、视觉和交互分别来自三门平台语言，并在浏览器模型里连接。</div>
+            <div class="visual">
+              <div class="cards3">
+                <div class="role-card html"><strong>HTML</strong><span>组织内容结构和语义</span><ul><li>标题、段落、表单</li><li>DOM 节点</li><li>原生控件行为</li></ul></div>
+                <div class="role-card css"><strong>CSS</strong><span>计算样式和布局</span><ul><li>选择器与层叠</li><li>Computed Style</li><li>Flexbox / Grid</li></ul></div>
+                <div class="role-card js"><strong>JavaScript</strong><span>处理事件、数据和状态</span><ul><li>click 事件</li><li>DOM API</li><li>fetch / Storage</li></ul></div>
+              </div>
+              <div class="mini-tests" data-layout-allow-overflow><div>关闭 CSS：结构保留，视觉回到默认</div><div>关闭 JavaScript：内容保留，增强交互停止</div><div>button 换 div：外观可像，语义和键盘行为变化</div></div>
+            </div>
+          </section>
+          <section class="scene html" id="scene-html">
+            <div class="kicker">文档结构进入 DOM</div>
+            <h1>HTML 把内容组织成有语义的文档</h1>
+            <div class="lead">元素标签进入 DOM 后，还会携带默认语义、键盘行为和辅助技术入口。</div>
+            <div class="visual split">
+              <pre class="code">&lt;main&gt;
+  &lt;h1&gt;商品详情&lt;/h1&gt;
+  &lt;p&gt;库存充足&lt;/p&gt;
+  &lt;button type="button"&gt;
+    加入购物车
+  &lt;/button&gt;
+&lt;/main&gt;</pre>
+              <div class="browser"><div class="browser-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="mono">DOM result</span></div><div class="page"><h3>商品详情</h3><p>库存充足，支持当天发货。</p><div class="button focus-ring">加入购物车</div><div class="pill-row"><span class="pill">role: button</span><span class="pill">keyboard focus</span><span class="pill">native activation</span></div></div></div>
+            </div>
+          </section>
+          <section class="scene css" id="scene-css">
+            <div class="kicker">selector / cascade / computed</div>
+            <h1>CSS 把规则计算成最终样式和布局</h1>
+            <div class="lead">选择器找到元素，层叠和继承决定声明，布局算法决定空间关系。</div>
+            <div class="visual">
+              <div class="style-grid">
+                <div class="style-box"><h3>Selector</h3><p>button</p><p>.card &gt; button</p><p>@media (min-width)</p></div>
+                <div class="arrow">→</div>
+                <div class="style-box"><h3>Cascade</h3><p>background: #0ea5e9</p><p>display: inline-flex</p><p>padding: 12px 20px</p></div>
+                <div class="arrow">→</div>
+                <div class="style-box final"><h3>Computed</h3><p>color: rgb(255 255 255)</p><p>font-size: 22px</p><p>layout: flex item</p></div>
+              </div>
+            </div>
+          </section>
+          <section class="scene javascript" id="scene-javascript">
+            <div class="kicker">events / DOM API / Web API</div>
+            <h1>JavaScript 让页面在运行时响应变化</h1>
+            <div class="lead">脚本把用户事件、DOM 更新、网络请求和本地状态连成运行时行为。</div>
+            <div class="visual">
+              <div class="event-flow">
+                <div class="event-card now"><strong>click</strong><span>用户点击“加入购物车”</span><code>button.addEventListener()</code></div>
+                <div class="arrow">→</div>
+                <div class="event-card"><strong>DOM update</strong><span>数量从 0 改成 1，按钮文字变成已加入</span><code>textContent = "购物车：1"</code></div>
+                <div class="arrow">→</div>
+                <div class="event-card"><strong>Web API</strong><span>发送请求、存储状态、安排异步任务</span><code>fetch() · Storage · Promise</code></div>
+              </div>
+            </div>
+          </section>
+          <section class="scene browser" id="scene-browser">
+            <div class="kicker">DOM / CSSOM / Web API</div>
+            <h1>DOM、样式模型和 Web API 把三者接在一起</h1>
+            <div class="lead">浏览器把源码变成可读取、可计算、可调用的模型，框架也要落到这些能力上。</div>
+            <div class="visual">
+              <div class="model-map">
+                <div class="stack"><div class="block"><strong>HTML</strong><span>解析成 DOM 节点</span></div><div class="block"><strong>CSS</strong><span>解析成规则并参与 Computed Style</span></div><div class="block"><strong>JavaScript</strong><span>在运行时读取和修改模型</span></div></div>
+                <div class="center-model"><strong>Browser Models</strong><span>DOM · CSSOM · Computed Style<br>事件目标 · 文档状态 · 样式结果</span></div>
+                <div class="stack"><div class="block"><strong>DOM API</strong><span>querySelector、createElement、addEventListener</span></div><div class="block"><strong>Web API</strong><span>fetch、Storage、History、Clipboard</span></div><div class="block"><strong>Frameworks</strong><span>组件、样式方案和事件处理最终进入平台</span></div></div>
+              </div>
+            </div>
+          </section>
+          <section class="scene experiments" id="scene-experiments">
+            <div class="kicker">Disable CSS / Disable JavaScript / button vs div</div>
+            <h1>三个实验能快速定位责任边界</h1>
+            <div class="lead">用浏览器现象判断问题属于结构、呈现，还是运行时交互。</div>
+            <div class="visual">
+              <div class="experiment-grid">
+                <div class="experiment"><h3>禁用 CSS</h3><div class="result"><b>观察</b>内容和控件还在，排版、颜色、间距消失。</div><div class="tag">structure ok / style lost</div></div>
+                <div class="experiment"><h3>禁用 JavaScript</h3><div class="result"><b>观察</b>首屏内容还在，计数、弹窗、局部刷新停止。</div><div class="tag">content ok / runtime stopped</div></div>
+                <div class="experiment"><h3>button 换 div</h3><div class="result"><b>观察</b>外观可以相似，键盘焦点、默认激活、角色信息变化。</div><div class="tag">visual same / semantics changed</div></div>
+              </div>
+            </div>
+          </section>
+          <section class="scene summary" id="scene-summary">
+            <div class="kicker">下一期：DevTools 证据链</div>
+            <h1>结构、表现和行为要分清</h1>
+            <div class="lead">先判断页面结果来自哪一类责任，再进入对应的浏览器模型和 DevTools 面板。</div>
+            <div class="visual">
+              <div class="summary-cards">
+                <div class="summary-card"><small>HTML</small><strong>结构与语义</strong><span>产物是浏览器可以理解的文档树。</span></div>
+                <div class="summary-card"><small>CSS</small><strong>表现与布局</strong><span>产物是最终样式、空间占据和视觉结果。</span></div>
+                <div class="summary-card"><small>JavaScript</small><strong>行为与运行逻辑</strong><span>产物是加载后的事件响应、数据流和状态变化。</span></div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+      <div class="caption" id="caption"></div>
+      <div class="progress"><i></i></div>
+    </div>
+    <script>
+      const data = window.FRONTEND_EP03;
+      const tl = gsap.timeline({ paused: true });
+      const sceneElements = new Map(data.scenes.map((scene) => [scene.id, document.getElementById(`scene-${scene.id}`)]));
+      const navItems = [...document.querySelectorAll(".nav li")];
+      const showScene = (id) => navItems.forEach((item) => item.classList.toggle("active", item.dataset.nav === id));
+      data.scenes.forEach((scene) => {
+        const element = sceneElements.get(scene.id);
+        tl.set(element, { opacity: 1 }, scene.start);
+        tl.call(() => showScene(scene.id), [], scene.start);
+        tl.from(`#${element.id} .kicker`, { y:20, opacity:0, duration:.45, ease:"power3.out" }, scene.start+.08);
+        tl.from(`#${element.id} h1`, { y:26, opacity:0, duration:.58, ease:"power3.out" }, scene.start+.16);
+        tl.from(`#${element.id} .lead`, { y:18, opacity:0, duration:.48, ease:"power3.out" }, scene.start+.34);
+        tl.from(`#${element.id} .visual`, { y:24, opacity:0, duration:.62, ease:"power3.out" }, scene.start+.5);
+        tl.to(element, { opacity:0, duration:.32, ease:"power1.inOut" }, Math.max(scene.start, scene.end-.32));
+      });
+      const caption = document.getElementById("caption");
+      data.captions.forEach((cue) => {
+        tl.call(() => { caption.textContent = cue.text; }, [], cue.start);
+        tl.set(caption, { opacity:1 }, cue.start);
+        tl.set(caption, { opacity:0 }, cue.end);
+      });
+      tl.to(".progress i", { scaleX:1, duration:data.duration, ease:"none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["frontend-foundations-ep03"] = tl;
+    </script>
+  </body>
+</html>

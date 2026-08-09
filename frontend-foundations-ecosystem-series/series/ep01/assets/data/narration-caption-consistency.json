@@ -1,0 +1,149 @@
+{
+  "ok": true,
+  "generatedAt": "2026-08-09T11:33:51.299Z",
+  "method": "Scene text is sent to Edge TTS with --write-subtitles. This report compares normalized scene text, raw TTS SRT text, and final timeline captions, and verifies ASCII technical tokens remain whole in caption cues.",
+  "limitation": "This checks text/timeline identity and subtitle token boundaries. Human listening is still required for pronunciation and cadence.",
+  "scenes": [
+    {
+      "sceneId": "overview",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "57695527c3f1e9d4400c35297dd03fb25706b71a429a35e3b0efb8e44a5b659e",
+      "rawSrtHash": "57695527c3f1e9d4400c35297dd03fb25706b71a429a35e3b0efb8e44a5b659e",
+      "timelineHash": "57695527c3f1e9d4400c35297dd03fb25706b71a429a35e3b0efb8e44a5b659e",
+      "asciiTokens": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Web",
+        "API",
+        "TypeScript",
+        "Node",
+        "Vite"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "browser",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "5160ecf248d11dfbe29a6d4218a79b7b9af38e29ff02abe1b4a41c80ab67b996",
+      "rawSrtHash": "5160ecf248d11dfbe29a6d4218a79b7b9af38e29ff02abe1b4a41c80ab67b996",
+      "timelineHash": "5160ecf248d11dfbe29a6d4218a79b7b9af38e29ff02abe1b4a41c80ab67b996",
+      "asciiTokens": [
+        "URL",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "DOM",
+        "CSSOM",
+        "DevTools"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "platform",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "0bb9c28c9c7d30e1decdb0e1ba47bb15d4ea2715682fb6e4173acc917792aa79",
+      "rawSrtHash": "0bb9c28c9c7d30e1decdb0e1ba47bb15d4ea2715682fb6e4173acc917792aa79",
+      "timelineHash": "0bb9c28c9c7d30e1decdb0e1ba47bb15d4ea2715682fb6e4173acc917792aa79",
+      "asciiTokens": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Web",
+        "API",
+        "DOM"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "webapi",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "11895cf3cb81312df002c441c14ddb70fd03e91c616d5c9dad69ccce62534022",
+      "rawSrtHash": "11895cf3cb81312df002c441c14ddb70fd03e91c616d5c9dad69ccce62534022",
+      "timelineHash": "11895cf3cb81312df002c441c14ddb70fd03e91c616d5c9dad69ccce62534022",
+      "asciiTokens": [
+        "DOM",
+        "API",
+        "Fetch",
+        "storage",
+        "IndexedDB",
+        "EP11",
+        "EP17"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "tooling",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "3801876c0c34947c0841af61eedd857f9f6984fd5afd5e079f879a84f73e25df",
+      "rawSrtHash": "3801876c0c34947c0841af61eedd857f9f6984fd5afd5e079f879a84f73e25df",
+      "timelineHash": "3801876c0c34947c0841af61eedd857f9f6984fd5afd5e079f879a84f73e25df",
+      "asciiTokens": [
+        "TypeScript",
+        "Node.js",
+        "lockfile",
+        "Vite",
+        "HMR",
+        "Formatter",
+        "Lint"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "framework",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "e3714a473745cc7d43e632b3906300c5ce673f700f2f19aad9293a4cd19af257",
+      "rawSrtHash": "e3714a473745cc7d43e632b3906300c5ce673f700f2f19aad9293a4cd19af257",
+      "timelineHash": "e3714a473745cc7d43e632b3906300c5ce673f700f2f19aad9293a4cd19af257",
+      "asciiTokens": [
+        "UI",
+        "CSR",
+        "SSR",
+        "SSG",
+        "Hydration",
+        "Islands"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "summary",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "dcd0394f6ebea16f6f685a6930eecd9e15047e784bd277fca0392cf455b1c7a0",
+      "rawSrtHash": "dcd0394f6ebea16f6f685a6930eecd9e15047e784bd277fca0392cf455b1c7a0",
+      "timelineHash": "dcd0394f6ebea16f6f685a6930eecd9e15047e784bd277fca0392cf455b1c7a0",
+      "asciiTokens": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Web",
+        "API",
+        "TypeScript",
+        "Node",
+        "Vite",
+        "URL"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    }
+  ]
+}

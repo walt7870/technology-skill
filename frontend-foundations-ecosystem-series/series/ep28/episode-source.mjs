@@ -1,0 +1,22 @@
+export default {
+  ep: "ep28",
+  title: "Web 前端安全：XSS、CSRF、CSP 与依赖供应链",
+  shortTitle: "Web 前端安全",
+  subtitle: "XSS、CSRF、CSP、cookie、supply chain",
+  stageLabel: "质量与交付 / 安全",
+  articleFile: "28-web-frontend-security.md",
+  pronunciation: "保留 XSS、CSRF、CSP、cookie、SameSite、token、supply chain、npm 等术语原始拼写。",
+  articleIntro: "这期解释前端安全里最常见的输入、凭据、浏览器策略和依赖风险。",
+  scenes: [
+    { id: "overview", nav: "本期内容", title: "前端安全从不可信输入和用户凭据开始", kicker: "security", lead: "页面越接近用户，越要认真处理输入、脚本和请求边界。", text: `这一期看 Web 前端安全。我们会讲 XSS 为什么来自不可信内容进入页面，CSRF 为什么和浏览器自动携带凭据有关，CSP 怎样限制脚本执行来源，cookie 的 SameSite、HttpOnly、Secure 这些属性解决什么问题，以及 npm 依赖供应链为什么也是前端安全的一部分。`, keywords: ["XSS", "CSRF", "CSP", "supply chain"], visual: { type: "flow", steps: [{ title: "输入", text: "不可信内容" }, { title: "凭据", text: "cookie 和 token" }, { title: "策略", text: "浏览器安全头" }, { title: "依赖", text: "第三方包风险" }] } },
+    { id: "xss", nav: "XSS", title: "XSS 是不可信内容被当成脚本执行", kicker: "XSS", lead: "用户输入、接口返回和富文本内容都不能天然相信。", text: `XSS 的核心，是攻击者让恶意脚本进入页面并执行。常见来源包括未转义的 HTML、危险的 innerHTML、富文本编辑器和第三方内容。防护思路是默认转义、谨慎插入 HTML、做内容清洗，并避免把用户输入拼进脚本上下文。`, keywords: ["XSS", "innerHTML", "sanitize"], visual: { type: "flow", steps: [{ title: "输入", text: "恶意内容" }, { title: "插入 DOM", text: "未转义" }, { title: "执行脚本", text: "窃取或操作" }, { title: "防护", text: "转义和清洗" }] } },
+    { id: "csrf", nav: "CSRF", title: "CSRF 利用浏览器自动携带凭据发起请求", kicker: "CSRF", lead: "用户登录状态本身，也可能被恶意页面借用。", text: `CSRF 是 Cross-Site Request Forgery。用户登录了某个站点后，浏览器可能会自动带上 cookie。恶意页面如果诱导浏览器向目标站点发请求，就可能借用用户身份。防护通常包括 SameSite cookie、CSRF token、校验 Origin 或 Referer，以及避免用 GET 执行敏感修改。`, keywords: ["CSRF", "SameSite", "token", "Origin"], visual: { type: "cards", cards: [{ title: "SameSite", text: "限制跨站携带 cookie。", tag: "cookie" }, { title: "token", text: "请求带随机令牌。", tag: "proof" }, { title: "Origin", text: "校验请求来源。", tag: "source" }] } },
+    { id: "csp", nav: "CSP", title: "CSP 用浏览器策略限制资源和脚本来源", kicker: "CSP", lead: "即使出现注入漏洞，也尽量降低脚本执行机会。", text: `Content Security Policy 可以限制脚本、样式、图片和连接来源。比如只允许加载本站脚本，禁止 inline script，或要求 nonce。CSP 不是替代转义和清洗的万能盾牌，但它能作为重要的浏览器级防线，减少 XSS 成功后的破坏范围。`, keywords: ["CSP", "nonce", "inline script"], visual: { type: "flow", steps: [{ title: "响应头", text: "声明策略" }, { title: "浏览器", text: "检查资源来源" }, { title: "阻止", text: "拦截违规脚本" }] } },
+    { id: "credentials", nav: "凭据", title: "cookie 和 token 要根据威胁模型选择存放方式", kicker: "cookie / token", lead: "凭据不是放哪都一样，攻击面不同。", text: `HttpOnly cookie 可以避免 JavaScript 直接读取，Secure 要求 HTTPS 传输，SameSite 降低跨站请求风险。token 放在内存、本地存储或 cookie 中，各有取舍。安全设计要结合 XSS、CSRF、会话过期、刷新机制和后端校验，不要只套一个固定答案。`, keywords: ["HttpOnly", "Secure", "SameSite", "token"], visual: { type: "cards", cards: [{ title: "HttpOnly", text: "JS 不能直接读取。", tag: "XSS" }, { title: "Secure", text: "只走 HTTPS。", tag: "TLS" }, { title: "SameSite", text: "限制跨站携带。", tag: "CSRF" }] } },
+    { id: "supply", nav: "供应链", title: "依赖供应链风险来自第三方包和构建过程", kicker: "supply chain", lead: "前端项目安装的不只是源码，还有一整条信任链。", text: `npm 依赖可能包含维护者变更、恶意版本、被劫持账号、安装脚本和传递依赖风险。降低风险可以从锁定 lockfile、审查依赖变化、减少不必要包、使用安全扫描、限制发布权限和保护 CI 凭据开始。供应链安全不是恐慌，而是让依赖更新有证据。`, keywords: ["npm", "lockfile", "security audit", "CI"], visual: { type: "flow", steps: [{ title: "依赖声明", text: "package.json" }, { title: "解析", text: "lockfile" }, { title: "安装", text: "脚本和包内容" }, { title: "CI", text: "构建与发布凭据" }] } },
+    { id: "summary", nav: "整体总结", title: "前端安全是在输入、凭据、策略和依赖上建立边界", kicker: "下一期：交付与可观测性", lead: "安全不是最后补一层，而是每条链路都要有默认边界。", text: `这一期收一下：XSS 来自不可信内容被当成脚本执行；CSRF 借用浏览器自动携带凭据；CSP 用浏览器策略限制资源来源；cookie 和 token 要按威胁模型设计；依赖供应链需要 lockfile、审查和 CI 凭据保护。下一期看前端交付与可观测性。`, keywords: ["security", "deployment", "monitoring"], visual: { type: "cards", cards: [{ title: "输入", text: "转义和清洗。", tag: "XSS" }, { title: "凭据", text: "SameSite / HttpOnly。", tag: "auth" }, { title: "依赖", text: "审查和锁定。", tag: "supply" }] } }
+  ],
+  research: { center: "前端安全如何围绕输入、凭据、浏览器策略和依赖供应链建立边界？", answers: ["XSS 防护关注不可信内容进入页面。", "CSRF 防护关注自动携带凭据。", "CSP 限制脚本和资源来源。", "供应链安全关注依赖和 CI 信任链。"], outOfScope: ["密码学细节。", "后端认证全流程。", "漏洞利用演示。"], sources: [["Web 安全", "OWASP / MDN Web Security", "XSS、CSRF、CSP 基线"], ["浏览器策略", "Cookie attributes / CSP", "凭据和响应头"], ["供应链", "npm security / lockfile / CI", "依赖风险"]], risks: ["不要给可直接滥用的攻击步骤。", "不要把安全讲成单一工具能解决。"] },
+  articleSections: [{ title: "XSS", body: "不可信内容进入页面并被当成脚本执行，是 XSS 的核心风险。" }, { title: "CSRF", body: "CSRF 利用浏览器自动携带凭据，需要 SameSite、token 和来源校验。" }, { title: "CSP 与凭据", body: "CSP 限制资源来源，cookie 属性影响凭据暴露面。" }, { title: "供应链", body: "第三方包、lockfile、CI 凭据都是前端安全的一部分。" }],
+  articleSummary: "前端安全不是一个开关，而是在输入、凭据、浏览器策略和依赖链路上持续建立边界。"
+};

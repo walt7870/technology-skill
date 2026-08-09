@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920,height=1080">
+    <title>前端测试分层：单元、组件、集成、E2E 与视觉回归</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./assets/data/episode-data.js"></script>
+    <style>
+      * { box-sizing:border-box; }
+      :root { --bg:#0b1220; --rail:#0e182a; --panel:#121d2f; --panel2:#17243a; --line:#263754; --text:#f3f7ff; --muted:#a9b8d0; --cyan:#4dd4ff; --amber:#ffc66d; --green:#72e0bd; --purple:#c58cff; --red:#ff7f86; --blue:#8da7ff; }
+      @font-face { font-family:"PingFang SC"; src:local("PingFang SC"); }
+      @font-face { font-family:"Noto Sans CJK SC"; src:local("Noto Sans CJK SC"); }
+      @font-face { font-family:"Microsoft YaHei"; src:local("Microsoft YaHei"); }
+      @font-face { font-family:"SF Mono"; src:local("SF Mono"); }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; }
+      #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:linear-gradient(rgba(77,212,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(77,212,255,.045) 1px,transparent 1px),var(--bg); background-size:56px 56px; }
+      .layout { position:absolute; inset:0; display:grid; grid-template-columns:350px 1fr; }
+      .rail { padding:48px 28px; background:var(--rail); border-right:1px solid var(--line); }
+      .eyebrow { color:var(--cyan); font:700 16px/1.2 "SF Mono",ui-monospace,monospace; letter-spacing:1.4px; }
+      .rail h2 { margin:18px 0 10px; max-width:278px; font-size:30px; line-height:1.22; }
+      .rail .meta { color:var(--muted); font-size:16px; line-height:1.6; }
+      .nav { margin:50px 0 0; padding:0; list-style:none; display:grid; gap:10px; }
+      .nav li { display:grid; grid-template-columns:42px 1fr; align-items:center; min-height:56px; padding:10px 12px; border-left:3px solid transparent; border-radius:0 8px 8px 0; color:var(--muted); font-size:17px; line-height:1.25; }
+      .nav li.active { color:var(--text); background:rgba(77,212,255,.1); border-left-color:var(--cyan); }
+      .nav b, code, pre, .mono { font-family:"SF Mono",ui-monospace,monospace; }
+      .nav b { color:var(--cyan); font-size:14px; }
+      .stage { position:relative; padding:50px 58px 176px; overflow:hidden; }
+      .stage-header { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:16px; }
+      .scene { position:absolute; inset:104px 58px 176px; display:grid; grid-template-rows:auto auto 1fr; gap:22px; opacity:0; }
+      .kicker { color:var(--cyan); font-size:22px; font-weight:700; }
+      h1 { margin:0; max-width:1320px; color:var(--text); font-size:56px; line-height:1.14; }
+      .lead { max-width:1250px; color:var(--muted); font-size:25px; line-height:1.45; }
+      .visual { min-height:0; padding:28px; border:1px solid var(--line); border-radius:16px; background:rgba(18,29,47,.92); box-shadow:0 24px 60px rgba(0,0,0,.24); overflow:hidden; }
+      .cards, .compare { height:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:stretch; }
+      .compare { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .panel { display:grid; align-content:center; gap:12px; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .panel h3 { margin:0; font-size:30px; }
+      .panel p { margin:0; color:var(--muted); font-size:21px; line-height:1.45; }
+      .panel small { color:var(--cyan); font:700 17px "SF Mono",ui-monospace,monospace; }
+      .split2 { height:100%; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+      .code { margin:0; padding:24px; border:1px solid var(--line); border-radius:12px; background:#0a1020; color:#dbe7ff; font-size:18px; line-height:1.7; white-space:pre-wrap; }
+      .flow { height:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:center; }
+      .node { min-height:170px; display:grid; align-content:center; gap:10px; padding:20px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .node strong { font-size:26px; }
+      .node span { color:var(--muted); font-size:18px; line-height:1.4; }
+      .arrow { display:grid; place-items:center; color:var(--cyan); font:700 30px "SF Mono",ui-monospace,monospace; }
+      .caption { position:absolute; left:408px; right:58px; bottom:52px; min-height:78px; display:grid; place-items:center; padding:14px 28px; border:1px solid rgba(77,212,255,.32); border-radius:10px; background:rgba(8,15,28,.94); color:var(--text); font-size:29px; line-height:1.28; text-align:center; opacity:0; }
+      .progress { position:absolute; left:350px; right:0; bottom:0; height:10px; background:#1c2a42; }
+      .progress i { display:block; width:100%; height:100%; transform:scaleX(0); transform-origin:left center; background:var(--cyan); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="frontend-foundations-ep26" data-start="0" data-duration="162.432" data-width="1920" data-height="1080">
+      <audio id="narration" src="./assets/audio/narration.wav" data-start="0" data-duration="162.432" data-track-index="3"></audio>
+      <div class="layout">
+        <aside class="rail"><div class="eyebrow">FRONTEND FOUNDATIONS / EP26</div><h2>前端测试分层</h2><div class="meta">unit test、component test、integration、E2E、visual regression</div><ul class="nav"><li data-nav="overview" class="active"><b>01</b><span>本期内容</span></li><li data-nav="unit"><b>02</b><span>单元测试</span></li><li data-nav="component"><b>03</b><span>组件测试</span></li><li data-nav="integration"><b>04</b><span>集成测试</span></li><li data-nav="e2e"><b>05</b><span>E2E</span></li><li data-nav="visual"><b>06</b><span>视觉回归</span></li><li data-nav="summary"><b>07</b><span>整体总结</span></li></ul></aside>
+        <main class="stage"><div class="stage-header"><span>质量与交付 / 测试</span><span>EP26 · 30fps</span></div>
+          <section class="scene overview" id="scene-overview">
+            <div class="kicker">testing layers</div>
+            <h1>测试分层让不同风险在合适位置被发现</h1>
+            <div class="lead">不是所有问题都适合用同一种测试抓。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>unit</strong><span>小逻辑</span></div><div class="arrow">→</div><div class="node"><strong>component</strong><span>组件交互</span></div><div class="arrow">→</div><div class="node"><strong>integration</strong><span>模块协作</span></div><div class="arrow">→</div><div class="node"><strong>E2E</strong><span>用户路径</span></div></div></div>
+          </section>
+
+          <section class="scene unit" id="scene-unit">
+            <div class="kicker">unit test</div>
+            <h1>unit test 适合验证纯逻辑和边界条件</h1>
+            <div class="lead">它反馈快，失败原因通常也最清楚。</div>
+            <div class="visual"><div class="split2"><pre class="code">expect(canEdit({ role: "admin" })).toBe(true);</pre><div class="panel"><h3>小逻辑快速反馈</h3><p>输入明确。</p><p>断言直接。</p><p>失败定位清楚。</p></div></div></div>
+          </section>
+
+          <section class="scene component" id="scene-component">
+            <div class="kicker">component test</div>
+            <h1>component test 验证组件在用户操作下的表现</h1>
+            <div class="lead">组件不只是函数输出，还包含状态、事件和可访问交互。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>render</strong><span>渲染组件</span></div><div class="arrow">→</div><div class="node"><strong>user event</strong><span>模拟操作</span></div><div class="arrow">→</div><div class="node"><strong>assert UI</strong><span>检查界面反馈</span></div></div></div>
+          </section>
+
+          <section class="scene integration" id="scene-integration">
+            <div class="kicker">integration</div>
+            <h1>integration test 关注多个模块能不能协作</h1>
+            <div class="lead">很多缺陷不在单个函数里，而在连接处。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>路由</h3><p>进入正确页面。</p><small>route</small></div><div class="panel"><h3>数据</h3><p>请求和缓存。</p><small>data</small></div><div class="panel"><h3>组件</h3><p>展示结果。</p><small>view</small></div></div></div>
+          </section>
+
+          <section class="scene e2e" id="scene-e2e">
+            <div class="kicker">E2E</div>
+            <h1>E2E test 验证真实用户路径</h1>
+            <div class="lead">它覆盖面大，但成本和不稳定性也更高。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>打开页面</strong><span>真实浏览器</span></div><div class="arrow">→</div><div class="node"><strong>执行操作</strong><span>像用户一样点击输入</span></div><div class="arrow">→</div><div class="node"><strong>检查结果</strong><span>验证关键路径</span></div></div></div>
+          </section>
+
+          <section class="scene visual" id="scene-visual">
+            <div class="kicker">visual regression</div>
+            <h1>visual regression 捕捉截图层面的 UI 变化</h1>
+            <div class="lead">有些问题代码能跑，但界面已经歪了。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>baseline</h3><p>已有正确截图。</p><small>base</small></div><div class="panel"><h3>diff</h3><p>比较像素差异。</p><small>compare</small></div><div class="panel"><h3>review</h3><p>人工确认变化。</p><small>QA</small></div></div></div>
+          </section>
+
+          <section class="scene summary" id="scene-summary">
+            <div class="kicker">下一期：性能工程</div>
+            <h1>测试策略是速度、成本和证据的平衡</h1>
+            <div class="lead">低层测试给快速反馈，高层测试验证真实路径。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>快</h3><p>unit / component。</p><small>fast</small></div><div class="panel"><h3>准</h3><p>integration。</p><small>connect</small></div><div class="panel"><h3>真</h3><p>E2E / visual。</p><small>real</small></div></div></div>
+          </section>
+        </main>
+      </div>
+      <div class="caption" id="caption"></div><div class="progress"><i></i></div>
+    </div>
+    <script>
+      const data = window.FRONTEND_EPISODE;
+      const tl = gsap.timeline({ paused: true });
+      const sceneElements = new Map(data.scenes.map((scene) => [scene.id, document.getElementById("scene-" + scene.id)]));
+      const navItems = [...document.querySelectorAll(".nav li")];
+      const showScene = (id) => navItems.forEach((item) => item.classList.toggle("active", item.dataset.nav === id));
+      data.scenes.forEach((scene) => {
+        const element = sceneElements.get(scene.id);
+        tl.set(element, { opacity: 1 }, scene.start);
+        tl.call(() => showScene(scene.id), [], scene.start);
+        tl.from("#" + element.id + " .kicker", { y:20, opacity:0, duration:.45, ease:"power3.out" }, scene.start+.08);
+        tl.from("#" + element.id + " h1", { y:26, opacity:0, duration:.58, ease:"power3.out" }, scene.start+.16);
+        tl.from("#" + element.id + " .lead", { y:18, opacity:0, duration:.48, ease:"power3.out" }, scene.start+.34);
+        tl.from("#" + element.id + " .visual", { y:24, opacity:0, duration:.62, ease:"power3.out" }, scene.start+.5);
+        tl.to(element, { opacity:0, duration:.32, ease:"power1.inOut" }, Math.max(scene.start, scene.end-.32));
+      });
+      const caption = document.getElementById("caption");
+      data.captions.forEach((cue) => { tl.call(() => { caption.textContent = cue.text; }, [], cue.start); tl.set(caption, { opacity:1 }, cue.start); tl.set(caption, { opacity:0 }, cue.end); });
+      tl.to(".progress i", { scaleX:1, duration:data.duration, ease:"none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["frontend-foundations-ep26"] = tl;
+    </script>
+  </body>
+</html>

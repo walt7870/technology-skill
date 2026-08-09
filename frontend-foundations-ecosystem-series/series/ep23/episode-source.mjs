@@ -1,0 +1,22 @@
+export default {
+  ep: "ep23",
+  title: "前端框架架构比较：React、Vue、Angular 与 Svelte",
+  shortTitle: "前端框架架构比较",
+  subtitle: "React、Vue、Angular、Svelte、runtime、compiler",
+  stageLabel: "框架与架构 / 框架",
+  articleFile: "23-framework-architecture-comparison.md",
+  pronunciation: "保留 React、Vue、Angular、Svelte、runtime、compiler、JSX、template、signal 等术语原始拼写。",
+  articleIntro: "这期用统一维度比较四类主流前端框架，重点看更新模型、约束程度和生态边界。",
+  scenes: [
+    { id: "overview", nav: "本期内容", title: "比较框架先看架构维度，而不是问谁最好", kicker: "frameworks", lead: "框架选择往往是约束、团队和场景的组合题。", text: `这一期比较 React、Vue、Angular 和 Svelte。我们会用同一组维度来看：组件表达方式，响应式和更新模型，运行时与编译器分工，工程约束程度，生态集成方式，以及适用场景。这里不做排行榜，重点是建立选型地图。`, keywords: ["React", "Vue", "Angular", "Svelte"], visual: { type: "cards", cards: [{ title: "表达", text: "JSX、template、组件文件。", tag: "syntax" }, { title: "更新", text: "状态变化到 UI。", tag: "render" }, { title: "约束", text: "自由度和规范。", tag: "team" }] } },
+    { id: "react", nav: "React", title: "React 以组件函数和状态更新为核心", kicker: "React", lead: "React 的强项是生态和组合能力，代价是很多选择留给团队。", text: `React 用组件描述 UI，常见表达是 JSX。状态变化会触发组件重新计算 UI，框架再把差异同步到界面。React 本身偏 UI 层，路由、数据请求、状态管理、构建方案通常由生态组合完成。这给了很高自由度，也要求团队有清晰约定。`, keywords: ["React", "JSX", "ecosystem"], visual: { type: "flow", steps: [{ title: "state", text: "状态变化" }, { title: "component", text: "函数重新计算" }, { title: "render", text: "同步界面" }, { title: "ecosystem", text: "路由和数据由生态补齐" }] } },
+    { id: "vue", nav: "Vue", title: "Vue 用渐进式模型连接模板和响应式状态", kicker: "Vue", lead: "Vue 的设计更强调渐进采用和模板可读性。", text: `Vue 常用单文件组件组织 template、script 和 style。它的响应式系统会追踪状态读取和变化，让模板随状态更新。Vue 可以从简单页面增强开始，也可以配合路由、状态和构建工具做完整应用。它在约束和灵活之间取了一个比较平衡的位置。`, keywords: ["Vue", "template", "reactivity"], visual: { type: "cards", cards: [{ title: "template", text: "模板描述结构。", tag: "view" }, { title: "reactivity", text: "追踪状态依赖。", tag: "state" }, { title: "progressive", text: "渐进式采用。", tag: "adopt" }] } },
+    { id: "angular", nav: "Angular", title: "Angular 提供完整框架和强约束工程结构", kicker: "Angular", lead: "它不是只解决 UI，而是把大型应用常见能力一起纳入框架。", text: `Angular 通常包含路由、表单、HTTP、依赖注入、构建和测试等完整方案。它的约束更强，学习成本也更集中。对于大型团队和长期维护项目，统一架构能减少自由组合带来的不确定性；对于小项目，它可能显得偏重。`, keywords: ["Angular", "DI", "framework"], visual: { type: "cards", cards: [{ title: "DI", text: "依赖注入组织服务。", tag: "service" }, { title: "Router", text: "路由内建方案。", tag: "app" }, { title: "Forms", text: "表单体系完整。", tag: "data" }] } },
+    { id: "svelte", nav: "Svelte", title: "Svelte 更强调编译期，把部分框架工作提前完成", kicker: "Svelte", lead: "它让写法接近组件文件，编译器负责生成更新代码。", text: `Svelte 的一个突出特点，是把很多响应式和更新逻辑放到编译阶段处理。开发者写组件，编译器分析状态使用关系，生成更直接的运行时代码。这样可以减少部分运行时框架负担，但也意味着你要理解它的编译规则和生态边界。`, keywords: ["Svelte", "compiler", "runtime"], visual: { type: "flow", steps: [{ title: "组件源码", text: "声明状态和模板" }, { title: "compiler", text: "分析依赖" }, { title: "输出 JS", text: "生成更新逻辑" }] } },
+    { id: "dimensions", nav: "选型维度", title: "框架选型要看团队、项目和约束", kicker: "trade-off", lead: "同一个框架，在不同团队里可能是优势，也可能是成本。", text: `比较框架时，可以看四个问题：团队熟悉哪种表达方式；项目需要多少内建能力；性能瓶颈在首屏、交互还是开发效率；生态和招聘是否匹配。选型不是找绝对最强，而是让约束、能力和维护成本匹配。`, keywords: ["team", "constraint", "ecosystem"], visual: { type: "cards", cards: [{ title: "团队", text: "经验和协作方式。", tag: "people" }, { title: "项目", text: "复杂度和生命周期。", tag: "scope" }, { title: "生态", text: "库、工具、招聘。", tag: "market" }] } },
+    { id: "summary", nav: "整体总结", title: "框架差异来自表达方式、更新模型和约束程度", kicker: "下一期：Web 渲染架构", lead: "看懂维度，比记住结论更能支撑选型。", text: `这一期收一下：React 偏 UI 层和生态组合；Vue 强调渐进式和响应式模板；Angular 提供完整框架和强约束结构；Svelte 把更多工作放到编译期。框架没有孤立的最好，只有更适合某个团队和场景。下一期看 CSR、SSR、SSG、Hydration 和 Islands。`, keywords: ["framework", "CSR", "SSR"], visual: { type: "cards", cards: [{ title: "表达方式", text: "代码怎么写。", tag: "syntax" }, { title: "更新模型", text: "状态怎么到 UI。", tag: "render" }, { title: "约束程度", text: "框架管多少。", tag: "govern" }] } }
+  ],
+  research: { center: "如何用统一维度理解 React、Vue、Angular 和 Svelte 的架构差异？", answers: ["React 偏 UI 层和生态组合。", "Vue 强调渐进式响应式。", "Angular 提供完整框架约束。", "Svelte 更依赖编译期分析。"], outOfScope: ["框架 API 教程。", "性能排行榜。", "版本细节争议。"], sources: [["官方文档", "React / Vue / Angular / Svelte Docs", "框架定位"], ["工程实践", "framework selection", "团队约束"], ["Web 架构", "rendering models", "与下一集衔接"]], risks: ["不要做武断排名。", "不要用过时刻板印象概括框架。"] },
+  articleSections: [{ title: "比较维度", body: "从表达方式、更新模型、运行时/编译器和约束程度比较框架。" }, { title: "React 与 Vue", body: "React 偏组合生态，Vue 更强调渐进式响应式。" }, { title: "Angular 与 Svelte", body: "Angular 强约束完整框架，Svelte 把更多工作提前到编译期。" }, { title: "选型不是排名", body: "框架适配团队经验、项目复杂度和生态需求。" }],
+  articleSummary: "前端框架的差异不是谁更高级，而是它们在表达、更新、约束和生态上的取舍不同。"
+};

@@ -1,0 +1,280 @@
+{
+  "ok": true,
+  "generatedAt": "2026-08-09T13:02:49.452Z",
+  "method": "Scene text is sent to Edge TTS with --write-subtitles. This report compares normalized scene text, raw TTS SRT text, and final timeline captions, and verifies ASCII technical tokens remain whole in caption cues.",
+  "limitation": "This checks text/timeline identity and subtitle token boundaries. Human listening is still required for pronunciation and cadence.",
+  "scenes": [
+    {
+      "sceneId": "overview",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "6285796486e9bb04a7c71563ec03745389c3468f0b592d4b8e733be083a4c6d1",
+      "rawSrtHash": "6285796486e9bb04a7c71563ec03745389c3468f0b592d4b8e733be083a4c6d1",
+      "timelineHash": "6285796486e9bb04a7c71563ec03745389c3468f0b592d4b8e733be083a4c6d1",
+      "asciiTokens": [
+        "Angular",
+        "dependency",
+        "injection",
+        "service",
+        "signals",
+        "Router",
+        "Forms",
+        "RxJS",
+        "Observable"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "component",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "b1f59c45a371ff27991d64a2e0f7966704b9bab545922955f5880ba4c8722db3",
+      "rawSrtHash": "b1f59c45a371ff27991d64a2e0f7966704b9bab545922955f5880ba4c8722db3",
+      "timelineHash": "b1f59c45a371ff27991d64a2e0f7966704b9bab545922955f5880ba4c8722db3",
+      "asciiTokens": [
+        "Angular",
+        "TypeScript",
+        "React",
+        "JSX",
+        "Vue",
+        "SFC",
+        "UI",
+        "HTML"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "binding",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "285a1b802c9192dca00bd7a5976d3ad3b581866134f759c92f4f9ec927825fdd",
+      "rawSrtHash": "285a1b802c9192dca00bd7a5976d3ad3b581866134f759c92f4f9ec927825fdd",
+      "timelineHash": "285a1b802c9192dca00bd7a5976d3ad3b581866134f759c92f4f9ec927825fdd",
+      "asciiTokens": [
+        "Angular",
+        "DOM",
+        "UI",
+        "service",
+        "HTML"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "di",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "95683bac6d649aa07e518476e2764ac0430a7a7560149bd87ee50f68dfda0ab4",
+      "rawSrtHash": "95683bac6d649aa07e518476e2764ac0430a7a7560149bd87ee50f68dfda0ab4",
+      "timelineHash": "95683bac6d649aa07e518476e2764ac0430a7a7560149bd87ee50f68dfda0ab4",
+      "asciiTokens": [
+        "dependency",
+        "injection",
+        "DI",
+        "service",
+        "new",
+        "Angular",
+        "injector",
+        "AuthService"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "service",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "1668c6fdd8e2861172255717708fd2ad4b5be17bf7dc563239f80a6557c8ac8b",
+      "rawSrtHash": "1668c6fdd8e2861172255717708fd2ad4b5be17bf7dc563239f80a6557c8ac8b",
+      "timelineHash": "1668c6fdd8e2861172255717708fd2ad4b5be17bf7dc563239f80a6557c8ac8b",
+      "asciiTokens": [
+        "Angular",
+        "service",
+        "AppService"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "signals",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "4d4d207135941a37337b2b505460d27a9d209b5f4ff04c26ff13b2c676463801",
+      "rawSrtHash": "4d4d207135941a37337b2b505460d27a9d209b5f4ff04c26ff13b2c676463801",
+      "timelineHash": "4d4d207135941a37337b2b505460d27a9d209b5f4ff04c26ff13b2c676463801",
+      "asciiTokens": [
+        "Angular",
+        "signals",
+        "signal",
+        "computed",
+        "effect",
+        "UI"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "router",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "3cdf8b007a22811d7ef779507755f9be255e4a568e6558d07c7cf6d436fc0682",
+      "rawSrtHash": "3cdf8b007a22811d7ef779507755f9be255e4a568e6558d07c7cf6d436fc0682",
+      "timelineHash": "3cdf8b007a22811d7ef779507755f9be255e4a568e6558d07c7cf6d436fc0682",
+      "asciiTokens": [
+        "Angular",
+        "Router",
+        "URL"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "forms",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "21c875d9bbf1a956c551299b81e89c91dc3126f03d5074d02f4f148202fd00cb",
+      "rawSrtHash": "21c875d9bbf1a956c551299b81e89c91dc3126f03d5074d02f4f148202fd00cb",
+      "timelineHash": "21c875d9bbf1a956c551299b81e89c91dc3126f03d5074d02f4f148202fd00cb",
+      "asciiTokens": [
+        "Angular",
+        "FormControl",
+        "FormGroup",
+        "TypeScript",
+        "touched",
+        "dirty",
+        "valid",
+        "UI"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "rxjs",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "14ab6d238694928a43418ac468463d5b524f3d058022ef8bc1fc7b1b286ad440",
+      "rawSrtHash": "14ab6d238694928a43418ac468463d5b524f3d058022ef8bc1fc7b1b286ad440",
+      "timelineHash": "14ab6d238694928a43418ac468463d5b524f3d058022ef8bc1fc7b1b286ad440",
+      "asciiTokens": [
+        "Angular",
+        "RxJS",
+        "Observable",
+        "HTTP",
+        "valueChanges",
+        "WebSocket",
+        "map",
+        "switchMap",
+        "catchError"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "structure",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "365b8c2fd86c9b80bfc640bf4e81e1958a95cdfc1647a08e1eefbd24b9167ca7",
+      "rawSrtHash": "365b8c2fd86c9b80bfc640bf4e81e1958a95cdfc1647a08e1eefbd24b9167ca7",
+      "timelineHash": "365b8c2fd86c9b80bfc640bf4e81e1958a95cdfc1647a08e1eefbd24b9167ca7",
+      "asciiTokens": [
+        "Angular",
+        "CLI",
+        "service",
+        "standalone",
+        "NgModule"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "testing",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "2bb46a769222e860ae3e8ea01d010f3d37e946a6b514157110afe59f5451bd9f",
+      "rawSrtHash": "2bb46a769222e860ae3e8ea01d010f3d37e946a6b514157110afe59f5451bd9f",
+      "timelineHash": "2bb46a769222e860ae3e8ea01d010f3d37e946a6b514157110afe59f5451bd9f",
+      "asciiTokens": [
+        "Angular",
+        "DI",
+        "service",
+        "HTTP",
+        "FormControl",
+        "value",
+        "valid",
+        "errors",
+        "new"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "changedetection",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "92bbf4bf93077995ecc9bcc8e591162bfa647d2866c9c55769c25e74bf1f322d",
+      "rawSrtHash": "92bbf4bf93077995ecc9bcc8e591162bfa647d2866c9c55769c25e74bf1f322d",
+      "timelineHash": "92bbf4bf93077995ecc9bcc8e591162bfa647d2866c9c55769c25e74bf1f322d",
+      "asciiTokens": [
+        "Angular",
+        "signals",
+        "OnPush",
+        "track"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "architecture",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "1028d5ad9651c5716f23cec5b34f87f8722fcb6dedf38677753d63e65496e0bd",
+      "rawSrtHash": "1028d5ad9651c5716f23cec5b34f87f8722fcb6dedf38677753d63e65496e0bd",
+      "timelineHash": "1028d5ad9651c5716f23cec5b34f87f8722fcb6dedf38677753d63e65496e0bd",
+      "asciiTokens": [
+        "Angular",
+        "service",
+        "API",
+        "UI",
+        "HTTP"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "summary",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "58d982c9b2fa1ceb9d87a3f7b25209f88dc86367a49402eb91aac08ea555b795",
+      "rawSrtHash": "58d982c9b2fa1ceb9d87a3f7b25209f88dc86367a49402eb91aac08ea555b795",
+      "timelineHash": "58d982c9b2fa1ceb9d87a3f7b25209f88dc86367a49402eb91aac08ea555b795",
+      "asciiTokens": [
+        "Angular",
+        "UI",
+        "dependency",
+        "injection",
+        "service",
+        "signals",
+        "Router",
+        "Forms"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    }
+  ]
+}

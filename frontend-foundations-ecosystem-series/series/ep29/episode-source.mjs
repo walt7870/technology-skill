@@ -1,0 +1,22 @@
+export default {
+  ep: "ep29",
+  title: "前端交付与可观测性：构建产物、CDN、缓存、Source Map 与监控",
+  shortTitle: "前端交付与可观测性",
+  subtitle: "deployment、CDN、cache、Source Map、monitoring",
+  stageLabel: "质量与交付 / 发布",
+  articleFile: "29-frontend-delivery-observability.md",
+  pronunciation: "保留 deployment、CDN、cache、hash、Source Map、monitoring、rollback、release 等术语原始拼写。",
+  articleIntro: "这期解释前端从构建产物到线上监控的交付链路，以及如何定位和回滚问题。",
+  scenes: [
+    { id: "overview", nav: "本期内容", title: "前端交付不是上传文件，而是管理版本、缓存和线上证据", kicker: "delivery", lead: "上线以后，代码还要能被定位、监控和回滚。", text: `这一期看前端交付与可观测性。我们会讲构建产物怎样带 hash，CDN 和缓存头怎样影响用户拿到的版本，Source Map 如何帮助定位压缩后的错误，错误监控和性能监控记录什么，以及发布、灰度和回滚为什么都需要版本标识。`, keywords: ["CDN", "cache", "Source Map", "monitoring"], visual: { type: "flow", steps: [{ title: "build", text: "生成产物" }, { title: "deploy", text: "发布到 CDN" }, { title: "observe", text: "收集错误和性能" }, { title: "rollback", text: "按版本回退" }] } },
+    { id: "artifacts", nav: "构建产物", title: "构建产物通常用 hash 标识内容版本", kicker: "hash", lead: "文件名带 hash，是为了让缓存和版本更新同时成立。", text: `生产构建会输出 JavaScript、CSS、图片和字体等静态资源。内容 hash 让文件名随内容变化而变化：代码没变，文件名不变，可以长期缓存；代码变了，hash 改变，浏览器会请求新文件。入口 HTML 通常缓存更短，用来指向最新资源。`, keywords: ["hash", "asset", "HTML"], visual: { type: "cards", cards: [{ title: "app.8f3a.js", text: "内容变，hash 变。", tag: "asset" }, { title: "index.html", text: "指向最新资源。", tag: "entry" }, { title: "manifest", text: "记录资源映射。", tag: "map" }] } },
+    { id: "cdn-cache", nav: "CDN/缓存", title: "CDN 和缓存头决定用户什么时候拿到新版本", kicker: "CDN / cache", lead: "缓存能让页面更快，也可能让旧资源留得太久。", text: `静态资源常放在 CDN 上，通过 Cache-Control 控制缓存时间。带 hash 的资源可以长缓存，HTML 入口要谨慎缓存，否则可能引用旧资源或新旧混搭。发布时要考虑缓存失效、资源原子性和跨地区传播延迟。很多线上问题，其实不是代码错，而是版本和缓存没对齐。`, keywords: ["CDN", "Cache-Control", "version"], visual: { type: "flow", steps: [{ title: "用户请求", text: "到边缘节点" }, { title: "CDN cache", text: "命中或回源" }, { title: "资源版本", text: "hash 对齐" }, { title: "浏览器缓存", text: "再次复用" }] } },
+    { id: "sourcemap", nav: "Source Map", title: "Source Map 把线上压缩错误映射回源码", kicker: "Source Map", lead: "没有映射，线上报错只剩一行压缩代码。", text: `生产 JavaScript 通常会压缩、合并和混淆。Source Map 记录压缩后代码和源码之间的映射，让错误监控平台能显示原始文件、行列和函数位置。Source Map 也有安全和访问控制问题，公开还是私有上传，要按项目风险决定。`, keywords: ["Source Map", "minify", "stack trace"], visual: { type: "flow", steps: [{ title: "线上错误", text: "压缩栈" }, { title: "Source Map", text: "映射关系" }, { title: "源码位置", text: "定位文件行列" }] } },
+    { id: "monitoring", nav: "监控", title: "监控记录错误、性能和用户环境", kicker: "monitoring", lead: "上线后的真实情况，不能只靠用户反馈。", text: `前端监控通常记录 JavaScript 错误、资源加载失败、接口错误、页面性能、用户设备和版本信息。错误要能聚合、去重、关联 release。性能要区分实验室分数和真实用户数据。监控不是为了制造数字，而是让线上问题能被发现、定位和评估影响面。`, keywords: ["error", "RUM", "release"], visual: { type: "cards", cards: [{ title: "error", text: "JS 和资源错误。", tag: "bug" }, { title: "performance", text: "真实用户指标。", tag: "RUM" }, { title: "release", text: "关联版本。", tag: "version" }] } },
+    { id: "release", nav: "发布回滚", title: "发布和回滚都要围绕版本标识设计", kicker: "release / rollback", lead: "能快速回退，前提是知道当前用户拿到哪个版本。", text: `可靠发布通常包含构建编号、提交哈希、产物清单和监控 release。灰度发布可以先让一部分用户拿到新版本，观察错误率和性能。发现问题时，要能切回上一个稳定产物，并确认 CDN 和 HTML 入口也回到一致状态。`, keywords: ["release", "rollback", "version"], visual: { type: "flow", steps: [{ title: "release A", text: "当前稳定版本" }, { title: "release B", text: "灰度上线" }, { title: "observe", text: "监控指标" }, { title: "rollback", text: "回退到 A" }] } },
+    { id: "summary", nav: "整体总结", title: "交付闭环让前端上线后仍然可控", kicker: "下一期：AI 与学习路线", lead: "发布不是终点，能观察、定位和回滚才是闭环。", text: `这一期收一下：构建产物用 hash 管理版本；CDN 和缓存头决定资源更新节奏；Source Map 帮助把线上错误映射回源码；监控记录错误、性能和用户环境；发布和回滚都要围绕 release 标识。下一期收束全系列，讲 AI 辅助前端工程和后续学习路线。`, keywords: ["deployment", "AI", "learning"], visual: { type: "cards", cards: [{ title: "版本", text: "hash 和 release。", tag: "version" }, { title: "缓存", text: "CDN 与浏览器。", tag: "cache" }, { title: "证据", text: "Source Map 和监控。", tag: "observe" }] } }
+  ],
+  research: { center: "前端交付如何管理构建产物、缓存、Source Map、监控和回滚？", answers: ["hash 资源支撑长期缓存和版本更新。", "CDN 与缓存头影响用户拿到的版本。", "Source Map 映射线上错误。", "监控和 release 标识支撑定位与回滚。"], outOfScope: ["具体云厂商配置。", "复杂灰度平台实现。", "隐私合规深度专题。"], sources: [["构建工具", "Vite build / asset hashing", "产物机制"], ["Web 缓存", "HTTP Cache-Control / CDN", "缓存策略"], ["可观测性", "Source Map / RUM / error monitoring", "线上定位"]], risks: ["不要把上传成功当成交付完成。", "不要忽略 Source Map 访问控制。"] },
+  articleSections: [{ title: "构建产物和 hash", body: "内容 hash 让静态资源可长期缓存，同时支持版本更新。" }, { title: "CDN 与缓存", body: "缓存策略决定用户什么时候拿到新版本。" }, { title: "Source Map", body: "Source Map 把压缩错误映射回源码。" }, { title: "监控与回滚", body: "错误、性能和 release 标识构成交付闭环。" }],
+  articleSummary: "前端交付的关键不是上传文件，而是让版本、缓存、错误定位、性能观察和回滚形成闭环。"
+};

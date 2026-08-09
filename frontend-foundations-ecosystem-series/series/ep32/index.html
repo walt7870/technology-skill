@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920,height=1080">
+    <title>Vue 深讲：单文件组件、响应式系统、Composition API 与渐进式架构</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./assets/data/episode-data.js"></script>
+    <style>
+      * { box-sizing:border-box; }
+      :root { --bg:#0b1220; --rail:#0e182a; --panel:#121d2f; --panel2:#17243a; --line:#263754; --text:#f3f7ff; --muted:#a9b8d0; --cyan:#4dd4ff; --amber:#ffc66d; --green:#72e0bd; --purple:#c58cff; --red:#ff7f86; --blue:#8da7ff; }
+      @font-face { font-family:"PingFang SC"; src:local("PingFang SC"); }
+      @font-face { font-family:"Noto Sans CJK SC"; src:local("Noto Sans CJK SC"); }
+      @font-face { font-family:"Microsoft YaHei"; src:local("Microsoft YaHei"); }
+      @font-face { font-family:"SF Mono"; src:local("SF Mono"); }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; }
+      #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:linear-gradient(rgba(77,212,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(77,212,255,.045) 1px,transparent 1px),var(--bg); background-size:56px 56px; }
+      .layout { position:absolute; inset:0; display:grid; grid-template-columns:350px 1fr; }
+      .rail { padding:42px 26px; background:var(--rail); border-right:1px solid var(--line); }
+      .eyebrow { color:var(--cyan); font:700 16px/1.2 "SF Mono",ui-monospace,monospace; letter-spacing:1.4px; }
+      .rail h2 { margin:16px 0 10px; max-width:278px; font-size:29px; line-height:1.2; }
+      .rail .meta { color:var(--muted); font-size:15px; line-height:1.5; }
+      .nav { margin:34px 0 0; padding:0; list-style:none; display:grid; gap:6px; }
+      .nav li { display:grid; grid-template-columns:38px 1fr; align-items:center; min-height:42px; padding:7px 10px; border-left:3px solid transparent; border-radius:0 8px 8px 0; color:var(--muted); font-size:15px; line-height:1.18; }
+      .nav li.active { color:var(--text); background:rgba(77,212,255,.1); border-left-color:var(--cyan); }
+      .nav b, code, pre, .mono { font-family:"SF Mono",ui-monospace,monospace; }
+      .nav b { color:var(--cyan); font-size:14px; }
+      .stage { position:relative; padding:42px 58px 210px; overflow:hidden; }
+      .stage-header { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:16px; }
+      .scene { position:absolute; inset:94px 58px 226px; display:grid; grid-template-rows:auto auto minmax(0,1fr); gap:16px; opacity:0; overflow:hidden; }
+      .kicker { color:var(--cyan); font-size:20px; font-weight:700; }
+      h1 { margin:0; max-width:1320px; color:var(--text); font-size:48px; line-height:1.1; }
+      .lead { max-width:1250px; color:var(--muted); font-size:22px; line-height:1.36; }
+      .visual { min-height:0; padding:20px; border:1px solid var(--line); border-radius:16px; background:rgba(18,29,47,.92); box-shadow:0 24px 60px rgba(0,0,0,.24); overflow:hidden; }
+      .cards, .compare { height:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:stretch; }
+      .compare { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .panel { display:grid; align-content:center; gap:10px; padding:20px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); min-height:0; }
+      .panel h3 { margin:0; font-size:27px; }
+      .panel p { margin:0; color:var(--muted); font-size:19px; line-height:1.38; }
+      .panel small { color:var(--cyan); font:700 15px "SF Mono",ui-monospace,monospace; }
+      .split2 { height:100%; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+      .code { margin:0; padding:20px; border:1px solid var(--line); border-radius:12px; background:#0a1020; color:#dbe7ff; font-size:17px; line-height:1.55; white-space:pre-wrap; overflow:hidden; }
+      .flow { height:100%; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:10px; align-items:center; }
+      .node { min-height:120px; display:grid; align-content:center; gap:8px; padding:16px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .node strong { font-size:23px; }
+      .node span { color:var(--muted); font-size:16px; line-height:1.32; }
+      .arrow { display:grid; place-items:center; color:var(--cyan); font:700 24px "SF Mono",ui-monospace,monospace; }
+      .caption { position:absolute; left:408px; right:58px; bottom:52px; min-height:78px; display:grid; place-items:center; padding:14px 28px; border:1px solid rgba(77,212,255,.32); border-radius:10px; background:rgba(8,15,28,.94); color:var(--text); font-size:29px; line-height:1.28; text-align:center; opacity:0; z-index:4; }
+      .progress { position:absolute; left:350px; right:0; bottom:0; height:10px; background:#1c2a42; }
+      .progress i { display:block; width:100%; height:100%; transform:scaleX(0); transform-origin:left center; background:var(--cyan); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="frontend-foundations-ep32" data-start="0" data-duration="535.56" data-width="1920" data-height="1080">
+      <audio id="narration" src="./assets/audio/narration.wav" data-start="0" data-duration="535.56" data-track-index="3"></audio>
+      <div class="layout">
+        <aside class="rail"><div class="eyebrow">FRONTEND FOUNDATIONS / EP32</div><h2>Vue 深讲</h2><div class="meta">SFC、template、reactivity、Composition API、directive</div><ul class="nav"><li data-nav="overview" class="active"><b>01</b><span>本期内容</span></li><li data-nav="sfc"><b>02</b><span>单文件组件</span></li><li data-nav="template"><b>03</b><span>模板指令</span></li><li data-nav="reactivity"><b>04</b><span>响应式</span></li><li data-nav="computed"><b>05</b><span>派生状态</span></li><li data-nav="composition"><b>06</b><span>Composition API</span></li><li data-nav="communication"><b>07</b><span>组件通信</span></li><li data-nav="progressive"><b>08</b><span>渐进式</span></li><li data-nav="lifecycle"><b>09</b><span>生命周期</span></li><li data-nav="slots"><b>10</b><span>Slot</span></li><li data-nav="router"><b>11</b><span>路由</span></li><li data-nav="pinia"><b>12</b><span>状态库</span></li><li data-nav="compiler"><b>13</b><span>编译优化</span></li><li data-nav="summary"><b>14</b><span>整体总结</span></li></ul></aside>
+        <main class="stage"><div class="stage-header"><span>框架专项 / Vue</span><span>EP32 · 30fps</span></div>
+          <section class="scene overview" id="scene-overview">
+            <div class="kicker">Vue / mental model</div>
+            <h1>Vue 用模板和响应式状态，把页面变化组织成可追踪的组件</h1>
+            <div class="lead">Vue 的重点不是语法糖多，而是让状态、模板和工程结构保持清晰距离。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>state</strong><span>响应式状态</span></div><div class="arrow">→</div><div class="node"><strong>template</strong><span>声明页面结构</span></div><div class="arrow">→</div><div class="node"><strong>tracking</strong><span>追踪依赖</span></div><div class="arrow">→</div><div class="node"><strong>update</strong><span>按需更新 DOM</span></div></div></div>
+          </section>
+
+          <section class="scene sfc" id="scene-sfc">
+            <div class="kicker">Single-File Component</div>
+            <h1>SFC 把结构、逻辑和样式收在同一个组件边界里</h1>
+            <div class="lead">一个组件文件不是把三层混乱地塞在一起，而是明确同一块 UI 的边界。</div>
+            <div class="visual"><div class="split2"><pre class="code">&lt;template&gt;
+  &lt;button @click="count++"&gt;{{ count }}&lt;/button&gt;
+&lt;/template&gt;
+
+&lt;script setup&gt;
+import { ref } from 'vue'
+const count = ref(0)
+&lt;/script&gt;</pre><div class="panel"><h3>Vue SFC</h3><p>template 描述结构。</p><p>script setup 声明状态和逻辑。</p><p>style 可限定组件样式。</p></div></div></div>
+          </section>
+
+          <section class="scene template" id="scene-template">
+            <div class="kicker">template directives</div>
+            <h1>模板指令把数据绑定、条件、列表和事件写成声明式关系</h1>
+            <div class="lead">Vue 模板更像一份带绑定关系的页面蓝图。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>v-bind</h3><p>变量绑定到属性。</p><small>attribute</small></div><div class="panel"><h3>v-if / v-for</h3><p>控制结构和列表。</p><small>structure</small></div><div class="panel"><h3>v-on</h3><p>把事件接到函数。</p><small>event</small></div></div></div>
+          </section>
+
+          <section class="scene reactivity" id="scene-reactivity">
+            <div class="kicker">reactivity</div>
+            <h1>Vue 响应式系统会追踪谁读取了状态，再在变化时通知更新</h1>
+            <div class="lead">数据变了页面会变，是因为读取和写入被框架记录下来。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>read</strong><span>渲染时读取状态</span></div><div class="arrow">→</div><div class="node"><strong>track</strong><span>记录依赖关系</span></div><div class="arrow">→</div><div class="node"><strong>write</strong><span>状态被修改</span></div><div class="arrow">→</div><div class="node"><strong>trigger</strong><span>通知相关更新</span></div></div></div>
+          </section>
+
+          <section class="scene computed" id="scene-computed">
+            <div class="kicker">computed / watch</div>
+            <h1>computed 适合派生结果，watch 适合同步外部副作用</h1>
+            <div class="lead">不是所有“数据变了要做事”的场景都应该写 watch。</div>
+            <div class="visual"><div class="compare"><div class="panel"><h3>computed</h3><p>从响应式状态推导页面需要的值。</p><small>derived state</small></div><div class="panel"><h3>watch</h3><p>监听变化并同步外部动作。</p><small>side effect</small></div></div></div>
+          </section>
+
+          <section class="scene composition" id="scene-composition">
+            <div class="kicker">Composition API</div>
+            <h1>Composition API 按业务逻辑组织代码，而不是按选项分类</h1>
+            <div class="lead">复杂组件里，相关状态、计算和方法应该靠在一起。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>Options API</h3><p>按 data、methods 等选项分组。</p><small>category</small></div><div class="panel"><h3>Composition API</h3><p>按一组业务逻辑聚合。</p><small>feature</small></div><div class="panel"><h3>composable</h3><p>抽出可复用逻辑。</p><small>reuse</small></div></div></div>
+          </section>
+
+          <section class="scene communication" id="scene-communication">
+            <div class="kicker">props / emit</div>
+            <h1>Vue 组件通信从 props 和 emit 开始，再扩展到 provide 与状态库</h1>
+            <div class="lead">数据从父组件下来，事件从子组件上去，这是最基础也最可追踪的路径。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>props</strong><span>父传子</span></div><div class="arrow">→</div><div class="node"><strong>emit</strong><span>子发事件</span></div><div class="arrow">→</div><div class="node"><strong>provide</strong><span>跨层上下文</span></div><div class="arrow">→</div><div class="node"><strong>Pinia</strong><span>应用级共享状态</span></div></div></div>
+          </section>
+
+          <section class="scene progressive" id="scene-progressive">
+            <div class="kicker">progressive framework</div>
+            <h1>Vue 的渐进式不是只适合小项目，而是允许从不同入口采用</h1>
+            <div class="lead">你可以用它增强一块页面，也可以用它组织完整应用。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>增强页面</strong><span>局部交互</span></div><div class="arrow">→</div><div class="node"><strong>SFC</strong><span>组件化开发</span></div><div class="arrow">→</div><div class="node"><strong>Router/Pinia</strong><span>应用结构</span></div><div class="arrow">→</div><div class="node"><strong>SSR</strong><span>服务端渲染方案</span></div></div></div>
+          </section>
+
+          <section class="scene lifecycle" id="scene-lifecycle">
+            <div class="kicker">lifecycle</div>
+            <h1>生命周期钩子用来接入组件创建、挂载、更新和卸载时机</h1>
+            <div class="lead">组件不是只有“出现”和“消失”，中间还有可观察的更新时机。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>create</strong><span>建立组件实例</span></div><div class="arrow">→</div><div class="node"><strong>mount</strong><span>进入 DOM</span></div><div class="arrow">→</div><div class="node"><strong>update</strong><span>响应状态变化</span></div><div class="arrow">→</div><div class="node"><strong>unmount</strong><span>清理外部资源</span></div></div></div>
+          </section>
+
+          <section class="scene slots" id="scene-slots">
+            <div class="kicker">slots</div>
+            <h1>slot 让组件暴露结构插槽，而不是把所有内容写死</h1>
+            <div class="lead">可复用组件不应该只靠 props 堆配置，也需要让调用方传入结构。</div>
+            <div class="visual"><div class="compare"><div class="panel"><h3>props</h3><p>传递数据、开关和配置。</p><small>data</small></div><div class="panel"><h3>slot</h3><p>传递一块可渲染结构。</p><small>structure</small></div></div></div>
+          </section>
+
+          <section class="scene router" id="scene-router">
+            <div class="kicker">Vue Router</div>
+            <h1>Vue Router 把 URL 映射到组件树和页面状态</h1>
+            <div class="lead">前端路由不是隐藏地址栏，而是让 URL 成为应用状态的一部分。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>URL</strong><span>/products/42</span></div><div class="arrow">→</div><div class="node"><strong>route</strong><span>匹配配置</span></div><div class="arrow">→</div><div class="node"><strong>params</strong><span>提取 id</span></div><div class="arrow">→</div><div class="node"><strong>component</strong><span>渲染页面组件</span></div></div></div>
+          </section>
+
+          <section class="scene pinia" id="scene-pinia">
+            <div class="kicker">Pinia</div>
+            <h1>Pinia 适合管理跨页面共享状态，但不该替代局部 state</h1>
+            <div class="lead">状态库越全局，越需要清楚状态属于谁、什么时候失效。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>局部 state</h3><p>组件自己的输入和开关。</p><small>local</small></div><div class="panel"><h3>父子通信</h3><p>props 和 emit。</p><small>tree</small></div><div class="panel"><h3>store</h3><p>跨页面共享事实。</p><small>global</small></div></div></div>
+          </section>
+
+          <section class="scene compiler" id="scene-compiler">
+            <div class="kicker">compiler</div>
+            <h1>Vue 编译器会利用模板结构，帮助运行时更精确地更新</h1>
+            <div class="lead">模板不是限制表达力，它也给编译器留下了分析空间。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>template</strong><span>模板结构</span></div><div class="arrow">→</div><div class="node"><strong>compiler</strong><span>分析静态与动态</span></div><div class="arrow">→</div><div class="node"><strong>render fn</strong><span>生成渲染函数</span></div><div class="arrow">→</div><div class="node"><strong>patch</strong><span>精确更新</span></div></div></div>
+          </section>
+
+          <section class="scene summary" id="scene-summary">
+            <div class="kicker">summary</div>
+            <h1>Vue 的核心是模板可读性、响应式追踪和渐进式应用边界</h1>
+            <div class="lead">看懂响应式，Vue 的很多 API 就不再是孤立名词。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>模板</h3><p>声明数据和页面关系。</p><small>template</small></div><div class="panel"><h3>响应式</h3><p>读取追踪，写入触发。</p><small>reactivity</small></div><div class="panel"><h3>渐进式</h3><p>从局部到完整应用。</p><small>architecture</small></div></div></div>
+          </section>
+        </main>
+      </div>
+      <div class="caption" id="caption"></div><div class="progress"><i></i></div>
+    </div>
+    <script>
+      const data = window.FRONTEND_EPISODE;
+      const tl = gsap.timeline({ paused: true });
+      const sceneElements = new Map(data.scenes.map((scene) => [scene.id, document.getElementById("scene-" + scene.id)]));
+      const navItems = [...document.querySelectorAll(".nav li")];
+      const showScene = (id) => navItems.forEach((item) => item.classList.toggle("active", item.dataset.nav === id));
+      data.scenes.forEach((scene) => {
+        const element = sceneElements.get(scene.id);
+        tl.set(element, { opacity: 1 }, scene.start);
+        tl.call(() => showScene(scene.id), [], scene.start);
+        tl.from("#" + element.id + " .kicker", { y:20, opacity:0, duration:.45, ease:"power3.out" }, scene.start+.08);
+        tl.from("#" + element.id + " h1", { y:26, opacity:0, duration:.58, ease:"power3.out" }, scene.start+.16);
+        tl.from("#" + element.id + " .lead", { y:18, opacity:0, duration:.48, ease:"power3.out" }, scene.start+.34);
+        tl.from("#" + element.id + " .visual", { y:24, opacity:0, duration:.62, ease:"power3.out" }, scene.start+.5);
+        tl.to(element, { opacity:0, duration:.32, ease:"power1.inOut" }, Math.max(scene.start, scene.end-.32));
+      });
+      const caption = document.getElementById("caption");
+      data.captions.forEach((cue) => { tl.call(() => { caption.textContent = cue.text; }, [], cue.start); tl.set(caption, { opacity:1 }, cue.start); tl.set(caption, { opacity:0 }, cue.end); });
+      tl.to(".progress i", { scaleX:1, duration:data.duration, ease:"none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["frontend-foundations-ep32"] = tl;
+    </script>
+  </body>
+</html>

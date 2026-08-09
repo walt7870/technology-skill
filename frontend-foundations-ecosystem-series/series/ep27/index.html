@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920,height=1080">
+    <title>Web 性能工程：加载、渲染、交互与 Core Web Vitals</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./assets/data/episode-data.js"></script>
+    <style>
+      * { box-sizing:border-box; }
+      :root { --bg:#0b1220; --rail:#0e182a; --panel:#121d2f; --panel2:#17243a; --line:#263754; --text:#f3f7ff; --muted:#a9b8d0; --cyan:#4dd4ff; --amber:#ffc66d; --green:#72e0bd; --purple:#c58cff; --red:#ff7f86; --blue:#8da7ff; }
+      @font-face { font-family:"PingFang SC"; src:local("PingFang SC"); }
+      @font-face { font-family:"Noto Sans CJK SC"; src:local("Noto Sans CJK SC"); }
+      @font-face { font-family:"Microsoft YaHei"; src:local("Microsoft YaHei"); }
+      @font-face { font-family:"SF Mono"; src:local("SF Mono"); }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; }
+      #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:linear-gradient(rgba(77,212,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(77,212,255,.045) 1px,transparent 1px),var(--bg); background-size:56px 56px; }
+      .layout { position:absolute; inset:0; display:grid; grid-template-columns:350px 1fr; }
+      .rail { padding:48px 28px; background:var(--rail); border-right:1px solid var(--line); }
+      .eyebrow { color:var(--cyan); font:700 16px/1.2 "SF Mono",ui-monospace,monospace; letter-spacing:1.4px; }
+      .rail h2 { margin:18px 0 10px; max-width:278px; font-size:30px; line-height:1.22; }
+      .rail .meta { color:var(--muted); font-size:16px; line-height:1.6; }
+      .nav { margin:50px 0 0; padding:0; list-style:none; display:grid; gap:10px; }
+      .nav li { display:grid; grid-template-columns:42px 1fr; align-items:center; min-height:56px; padding:10px 12px; border-left:3px solid transparent; border-radius:0 8px 8px 0; color:var(--muted); font-size:17px; line-height:1.25; }
+      .nav li.active { color:var(--text); background:rgba(77,212,255,.1); border-left-color:var(--cyan); }
+      .nav b, code, pre, .mono { font-family:"SF Mono",ui-monospace,monospace; }
+      .nav b { color:var(--cyan); font-size:14px; }
+      .stage { position:relative; padding:50px 58px 176px; overflow:hidden; }
+      .stage-header { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:16px; }
+      .scene { position:absolute; inset:104px 58px 176px; display:grid; grid-template-rows:auto auto 1fr; gap:22px; opacity:0; }
+      .kicker { color:var(--cyan); font-size:22px; font-weight:700; }
+      h1 { margin:0; max-width:1320px; color:var(--text); font-size:56px; line-height:1.14; }
+      .lead { max-width:1250px; color:var(--muted); font-size:25px; line-height:1.45; }
+      .visual { min-height:0; padding:28px; border:1px solid var(--line); border-radius:16px; background:rgba(18,29,47,.92); box-shadow:0 24px 60px rgba(0,0,0,.24); overflow:hidden; }
+      .cards, .compare { height:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:stretch; }
+      .compare { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .panel { display:grid; align-content:center; gap:12px; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .panel h3 { margin:0; font-size:30px; }
+      .panel p { margin:0; color:var(--muted); font-size:21px; line-height:1.45; }
+      .panel small { color:var(--cyan); font:700 17px "SF Mono",ui-monospace,monospace; }
+      .split2 { height:100%; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+      .code { margin:0; padding:24px; border:1px solid var(--line); border-radius:12px; background:#0a1020; color:#dbe7ff; font-size:18px; line-height:1.7; white-space:pre-wrap; }
+      .flow { height:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:center; }
+      .node { min-height:170px; display:grid; align-content:center; gap:10px; padding:20px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .node strong { font-size:26px; }
+      .node span { color:var(--muted); font-size:18px; line-height:1.4; }
+      .arrow { display:grid; place-items:center; color:var(--cyan); font:700 30px "SF Mono",ui-monospace,monospace; }
+      .caption { position:absolute; left:408px; right:58px; bottom:52px; min-height:78px; display:grid; place-items:center; padding:14px 28px; border:1px solid rgba(77,212,255,.32); border-radius:10px; background:rgba(8,15,28,.94); color:var(--text); font-size:29px; line-height:1.28; text-align:center; opacity:0; }
+      .progress { position:absolute; left:350px; right:0; bottom:0; height:10px; background:#1c2a42; }
+      .progress i { display:block; width:100%; height:100%; transform:scaleX(0); transform-origin:left center; background:var(--cyan); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="frontend-foundations-ep27" data-start="0" data-duration="158.088" data-width="1920" data-height="1080">
+      <audio id="narration" src="./assets/audio/narration.wav" data-start="0" data-duration="158.088" data-track-index="3"></audio>
+      <div class="layout">
+        <aside class="rail"><div class="eyebrow">FRONTEND FOUNDATIONS / EP27</div><h2>Web 性能工程</h2><div class="meta">loading、rendering、interaction、Core Web Vitals</div><ul class="nav"><li data-nav="overview" class="active"><b>01</b><span>本期内容</span></li><li data-nav="loading"><b>02</b><span>加载路径</span></li><li data-nav="rendering"><b>03</b><span>渲染路径</span></li><li data-nav="interaction"><b>04</b><span>交互响应</span></li><li data-nav="vitals"><b>05</b><span>核心指标</span></li><li data-nav="evidence"><b>06</b><span>优化证据</span></li><li data-nav="summary"><b>07</b><span>整体总结</span></li></ul></aside>
+        <main class="stage"><div class="stage-header"><span>质量与交付 / 性能</span><span>EP27 · 30fps</span></div>
+          <section class="scene overview" id="scene-overview">
+            <div class="kicker">performance</div>
+            <h1>性能工程把用户等待拆成可定位的链路</h1>
+            <div class="lead">页面慢，可能慢在网络、资源、主线程，也可能慢在布局和交互。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>加载</strong><span>网络和资源</span></div><div class="arrow">→</div><div class="node"><strong>渲染</strong><span>布局和绘制</span></div><div class="arrow">→</div><div class="node"><strong>交互</strong><span>主线程响应</span></div><div class="arrow">→</div><div class="node"><strong>指标</strong><span>体验证据</span></div></div></div>
+          </section>
+
+          <section class="scene loading" id="scene-loading">
+            <div class="kicker">Waterfall</div>
+            <h1>加载性能先看关键资源什么时候到达</h1>
+            <div class="lead">浏览器不是一次拿到所有东西，而是按依赖逐步请求。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>HTML</strong><span>发现资源</span></div><div class="arrow">→</div><div class="node"><strong>CSS</strong><span>影响渲染</span></div><div class="arrow">→</div><div class="node"><strong>JS</strong><span>下载执行</span></div><div class="arrow">→</div><div class="node"><strong>image</strong><span>影响内容可见</span></div></div></div>
+          </section>
+
+          <section class="scene rendering" id="scene-rendering">
+            <div class="kicker">rendering</div>
+            <h1>渲染性能受样式、布局、绘制和合成影响</h1>
+            <div class="lead">代码执行完，不代表画面马上稳定。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>style</h3><p>计算样式。</p><small>CSS</small></div><div class="panel"><h3>layout</h3><p>计算位置尺寸。</p><small>box</small></div><div class="panel"><h3>paint</h3><p>绘制像素。</p><small>draw</small></div></div></div>
+          </section>
+
+          <section class="scene interaction" id="scene-interaction">
+            <div class="kicker">Long Task</div>
+            <h1>交互卡顿常常来自主线程 Long Task</h1>
+            <div class="lead">点击后没反应，很多时候是主线程忙不过来。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>click</strong><span>用户输入</span></div><div class="arrow">→</div><div class="node"><strong>main thread</strong><span>被长任务占用</span></div><div class="arrow">→</div><div class="node"><strong>delay</strong><span>响应变慢</span></div><div class="arrow">→</div><div class="node"><strong>split</strong><span>拆分和延后</span></div></div></div>
+          </section>
+
+          <section class="scene vitals" id="scene-vitals">
+            <div class="kicker">LCP / INP / CLS</div>
+            <h1>Core Web Vitals 用用户视角衡量关键体验</h1>
+            <div class="lead">指标不是为了刷分，而是帮你定位体验问题。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>LCP</h3><p>主要内容出现。</p><small>load</small></div><div class="panel"><h3>INP</h3><p>交互响应。</p><small>input</small></div><div class="panel"><h3>CLS</h3><p>布局稳定。</p><small>stable</small></div></div></div>
+          </section>
+
+          <section class="scene evidence" id="scene-evidence">
+            <div class="kicker">measure</div>
+            <h1>性能优化要先量测，再定位，再验证</h1>
+            <div class="lead">没有证据的优化，容易变成猜谜。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>measure</strong><span>量测指标</span></div><div class="arrow">→</div><div class="node"><strong>diagnose</strong><span>定位瓶颈</span></div><div class="arrow">→</div><div class="node"><strong>change</strong><span>做优化</span></div><div class="arrow">→</div><div class="node"><strong>verify</strong><span>复测确认</span></div></div></div>
+          </section>
+
+          <section class="scene summary" id="scene-summary">
+            <div class="kicker">下一期：前端安全</div>
+            <h1>性能工程是从证据出发改善真实体验</h1>
+            <div class="lead">优化不是背技巧，而是知道时间花在哪里。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>加载</h3><p>资源路径。</p><small>load</small></div><div class="panel"><h3>交互</h3><p>主线程。</p><small>input</small></div><div class="panel"><h3>验证</h3><p>指标复测。</p><small>proof</small></div></div></div>
+          </section>
+        </main>
+      </div>
+      <div class="caption" id="caption"></div><div class="progress"><i></i></div>
+    </div>
+    <script>
+      const data = window.FRONTEND_EPISODE;
+      const tl = gsap.timeline({ paused: true });
+      const sceneElements = new Map(data.scenes.map((scene) => [scene.id, document.getElementById("scene-" + scene.id)]));
+      const navItems = [...document.querySelectorAll(".nav li")];
+      const showScene = (id) => navItems.forEach((item) => item.classList.toggle("active", item.dataset.nav === id));
+      data.scenes.forEach((scene) => {
+        const element = sceneElements.get(scene.id);
+        tl.set(element, { opacity: 1 }, scene.start);
+        tl.call(() => showScene(scene.id), [], scene.start);
+        tl.from("#" + element.id + " .kicker", { y:20, opacity:0, duration:.45, ease:"power3.out" }, scene.start+.08);
+        tl.from("#" + element.id + " h1", { y:26, opacity:0, duration:.58, ease:"power3.out" }, scene.start+.16);
+        tl.from("#" + element.id + " .lead", { y:18, opacity:0, duration:.48, ease:"power3.out" }, scene.start+.34);
+        tl.from("#" + element.id + " .visual", { y:24, opacity:0, duration:.62, ease:"power3.out" }, scene.start+.5);
+        tl.to(element, { opacity:0, duration:.32, ease:"power1.inOut" }, Math.max(scene.start, scene.end-.32));
+      });
+      const caption = document.getElementById("caption");
+      data.captions.forEach((cue) => { tl.call(() => { caption.textContent = cue.text; }, [], cue.start); tl.set(caption, { opacity:1 }, cue.start); tl.set(caption, { opacity:0 }, cue.end); });
+      tl.to(".progress i", { scaleX:1, duration:data.duration, ease:"none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["frontend-foundations-ep27"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+assets/audio/
+output/
+qa/frames/
+qa/samples/
+qa/*.mp4
+qa/*.mov
+qa/*.wav
+qa/*.mp3

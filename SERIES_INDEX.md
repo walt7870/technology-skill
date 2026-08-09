@@ -1,11 +1,12 @@
 # 技术科普系列索引
 
-更新时间：2026-08-07。状态来自仓库内最近的项目说明、QA 与发布记录；远程状态只采信有平台核验证据的报告。
+更新时间：2026-08-09。状态来自仓库内最近的项目说明、QA 与发布记录；远程状态只采信有平台核验证据的报告。
 
 | 系列 | 当前状态 | 权威入口 |
 |---|---|---|
 | 声学与智能语音 | EP01–EP14 本地成片与 QA 记录完成；未见发布证据，按 `local-only` | `acoustics-speech-course/README.md`、`course-plan.md`、`qa-report-ep05-ep14.md` |
 | AI 编程系列 | 13 集本地成片均通过 QA；前 11 集记录为 B 站定时队列，第 12–13 集 `local-only`；前 14 篇博客已发布，第 15–16 篇本地 | `ai-coding-tutorial/qa-report.md`、`series-plan.md`、`publish/` |
+| 前端全链路 | EP01–EP33 本地基础处理完成：原主线 30 集加 React、Vue、Angular 三集框架专项长视频；脚本、深度博客、真实配音、真实时间轴、HyperFrames 工程、draft 成片、字幕/语音一致性检查、自动 QA 和抽帧复核记录均已生成；JD 博客系列导读、33 篇正文和 33 张 SVG 技术流程图已发布并完成 HTTPS 核验；B 站本地发布包、封面、排期表和上传脚本已准备；视频全 33 集仍为 `rendered`、`QA passed`、`local-only`，平台上传、定时和合集绑定待元数据确认后执行 | `frontend-foundations-ecosystem-series/README.md`、`production-status.md`、`series-plan.md`、`coverage-matrix.md`、`research/source-matrix.md`、`series/ep01/`、`series/ep33/`、`articles/`、`frontend-foundations-ecosystem-series/qa/`、`frontend-foundations-ecosystem-series/publishing/bilibili/`、`frontend-foundations-ecosystem-series/publishing/blog-jd/` |
 | Git 从原理到协作 | EP01–EP18 QA 通过并已发布；18 个 BV 链接有记录 | `git-science/series-qa-report.md`、`bilibili-publish-report.md` |
 | JPA 单集科普 | 单集成片与 QA 完成，`local-only` | `jpa-science/README.md`、`qa-report.md` |
 | Kubernetes 进阶 | EP01–EP24 成片 QA 通过并已发布，分集均记录“开放浏览” | `kubernetes-advanced-series/README.md`、`delivery-report.md`、`bilibili-publish-report.md` |

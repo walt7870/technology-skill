@@ -1,0 +1,171 @@
+{
+  "generatedAt": "2026-08-09T13:21:11.641Z",
+  "count": 33,
+  "articles": [
+    {
+      "ep": "ep01",
+      "articleFile": "01-modern-frontend-overview.md",
+      "bytes": 10316
+    },
+    {
+      "ep": "ep02",
+      "articleFile": "02-browser-navigation-pipeline.md",
+      "bytes": 10410
+    },
+    {
+      "ep": "ep03",
+      "articleFile": "03-html-css-javascript-responsibilities.md",
+      "bytes": 16456
+    },
+    {
+      "ep": "ep04",
+      "articleFile": "04-devtools-evidence-chain.md",
+      "bytes": 12720
+    },
+    {
+      "ep": "ep05",
+      "articleFile": "05-semantic-html-dom-structure.md",
+      "bytes": 10597
+    },
+    {
+      "ep": "ep06",
+      "articleFile": "06-html-form-model.md",
+      "bytes": 10173
+    },
+    {
+      "ep": "ep07",
+      "articleFile": "07-css-cascade-specificity.md",
+      "bytes": 10173
+    },
+    {
+      "ep": "ep08",
+      "articleFile": "08-css-layout-flex-grid.md",
+      "bytes": 9712
+    },
+    {
+      "ep": "ep09",
+      "articleFile": "09-responsive-design.md",
+      "bytes": 9906
+    },
+    {
+      "ep": "ep10",
+      "articleFile": "10-web-accessibility-basics.md",
+      "bytes": 10028
+    },
+    {
+      "ep": "ep11",
+      "articleFile": "11-javascript-language-model.md",
+      "bytes": 10004
+    },
+    {
+      "ep": "ep12",
+      "articleFile": "12-dom-programming.md",
+      "bytes": 9945
+    },
+    {
+      "ep": "ep13",
+      "articleFile": "13-browser-event-system.md",
+      "bytes": 10035
+    },
+    {
+      "ep": "ep14",
+      "articleFile": "14-javascript-event-loop.md",
+      "bytes": 9847
+    },
+    {
+      "ep": "ep15",
+      "articleFile": "15-fetch-network-requests.md",
+      "bytes": 10026
+    },
+    {
+      "ep": "ep16",
+      "articleFile": "16-browser-storage.md",
+      "bytes": 9705
+    },
+    {
+      "ep": "ep17",
+      "articleFile": "17-javascript-modules.md",
+      "bytes": 9994
+    },
+    {
+      "ep": "ep18",
+      "articleFile": "18-typescript-static-types.md",
+      "bytes": 9647
+    },
+    {
+      "ep": "ep19",
+      "articleFile": "19-node-package-management.md",
+      "bytes": 9436
+    },
+    {
+      "ep": "ep20",
+      "articleFile": "20-vite-build-pipeline.md",
+      "bytes": 9924
+    },
+    {
+      "ep": "ep21",
+      "articleFile": "21-frontend-quality-toolchain.md",
+      "bytes": 9362
+    },
+    {
+      "ep": "ep22",
+      "articleFile": "22-component-reactive-ui.md",
+      "bytes": 9502
+    },
+    {
+      "ep": "ep23",
+      "articleFile": "23-framework-architecture-comparison.md",
+      "bytes": 9820
+    },
+    {
+      "ep": "ep24",
+      "articleFile": "24-web-rendering-architecture.md",
+      "bytes": 10064
+    },
+    {
+      "ep": "ep25",
+      "articleFile": "25-frontend-application-architecture.md",
+      "bytes": 9417
+    },
+    {
+      "ep": "ep26",
+      "articleFile": "26-frontend-testing-layers.md",
+      "bytes": 9097
+    },
+    {
+      "ep": "ep27",
+      "articleFile": "27-web-performance-engineering.md",
+      "bytes": 9219
+    },
+    {
+      "ep": "ep28",
+      "articleFile": "28-web-frontend-security.md",
+      "bytes": 9425
+    },
+    {
+      "ep": "ep29",
+      "articleFile": "29-frontend-delivery-observability.md",
+      "bytes": 9438
+    },
+    {
+      "ep": "ep30",
+      "articleFile": "30-ai-assisted-frontend-learning-path.md",
+      "bytes": 9830
+    },
+    {
+      "ep": "ep31",
+      "articleFile": "31-react-components-hooks-state.md",
+      "bytes": 20830
+    },
+    {
+      "ep": "ep32",
+      "articleFile": "32-vue-sfc-reactivity-composition.md",
+      "bytes": 20631
+    },
+    {
+      "ep": "ep33",
+      "articleFile": "33-angular-di-signals-application-structure.md",
+      "bytes": 20922
+    }
+  ]
+}

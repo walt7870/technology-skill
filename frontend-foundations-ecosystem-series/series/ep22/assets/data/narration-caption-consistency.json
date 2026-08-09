@@ -1,0 +1,123 @@
+{
+  "ok": true,
+  "generatedAt": "2026-08-09T11:14:55.639Z",
+  "method": "Scene text is sent to Edge TTS with --write-subtitles. This report compares normalized scene text, raw TTS SRT text, and final timeline captions, and verifies ASCII technical tokens remain whole in caption cues.",
+  "limitation": "This checks text/timeline identity and subtitle token boundaries. Human listening is still required for pronunciation and cadence.",
+  "scenes": [
+    {
+      "sceneId": "overview",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "93fe34a52f1973452f1453ef4f09afd663e2d061225a77b4897655a1c61dd35b",
+      "rawSrtHash": "93fe34a52f1973452f1453ef4f09afd663e2d061225a77b4897655a1c61dd35b",
+      "timelineHash": "93fe34a52f1973452f1453ef4f09afd663e2d061225a77b4897655a1c61dd35b",
+      "asciiTokens": [
+        "UI",
+        "props",
+        "state",
+        "React",
+        "Vue",
+        "Angular",
+        "Svelte"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "component",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "3437c8694f00be27069ff0b9ee0d45b6b9970767e27b0f38d111c1d2b81dc53f",
+      "rawSrtHash": "3437c8694f00be27069ff0b9ee0d45b6b9970767e27b0f38d111c1d2b81dc53f",
+      "timelineHash": "3437c8694f00be27069ff0b9ee0d45b6b9970767e27b0f38d111c1d2b81dc53f",
+      "asciiTokens": [
+        "HTML",
+        "UI",
+        "DOM"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "props-state",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "7e14fee72a26c45097fd3a64d5164cc0e20f4879457628816631f292a30440e5",
+      "rawSrtHash": "7e14fee72a26c45097fd3a64d5164cc0e20f4879457628816631f292a30440e5",
+      "timelineHash": "7e14fee72a26c45097fd3a64d5164cc0e20f4879457628816631f292a30440e5",
+      "asciiTokens": [
+        "props",
+        "state"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "declarative",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "07819750eb138fd49d2668b108b6a5bbc010f3893ff4159e91d936f2cd6f19ed",
+      "rawSrtHash": "07819750eb138fd49d2668b108b6a5bbc010f3893ff4159e91d936f2cd6f19ed",
+      "timelineHash": "07819750eb138fd49d2668b108b6a5bbc010f3893ff4159e91d936f2cd6f19ed",
+      "asciiTokens": [
+        "DOM",
+        "UI",
+        "count"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "reactivity",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "6c933e092eae95e11917fbc0569edbbf29b9f376ef5eae49c7fb7b5c20dad938",
+      "rawSrtHash": "6c933e092eae95e11917fbc0569edbbf29b9f376ef5eae49c7fb7b5c20dad938",
+      "timelineHash": "6c933e092eae95e11917fbc0569edbbf29b9f376ef5eae49c7fb7b5c20dad938",
+      "asciiTokens": [
+        "UI"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "scheduler",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "29e5d46cdb01069e7dfb85d434fc118163ef2f03ba993547e6ba7fc94acb9bbd",
+      "rawSrtHash": "29e5d46cdb01069e7dfb85d434fc118163ef2f03ba993547e6ba7fc94acb9bbd",
+      "timelineHash": "29e5d46cdb01069e7dfb85d434fc118163ef2f03ba993547e6ba7fc94acb9bbd",
+      "asciiTokens": [
+        "DOM"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    },
+    {
+      "sceneId": "summary",
+      "sourceRawSrtMatch": true,
+      "sourceTimelineMatch": true,
+      "asciiTokensAtomic": true,
+      "sourceHash": "2b4d949ac417d72e2088e12bbe1913ac76507a114b221ca447cd4566ececccd9",
+      "rawSrtHash": "2b4d949ac417d72e2088e12bbe1913ac76507a114b221ca447cd4566ececccd9",
+      "timelineHash": "2b4d949ac417d72e2088e12bbe1913ac76507a114b221ca447cd4566ececccd9",
+      "asciiTokens": [
+        "UI",
+        "props",
+        "state",
+        "React",
+        "Vue",
+        "Angular",
+        "Svelte"
+      ],
+      "splitTokens": [],
+      "missingWholeTokens": []
+    }
+  ]
+}

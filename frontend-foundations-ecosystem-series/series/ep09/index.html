@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920,height=1080">
+    <title>响应式设计：视口、媒体查询与容器查询</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./assets/data/episode-data.js"></script>
+    <style>
+      * { box-sizing:border-box; }
+      :root { --bg:#0b1220; --rail:#0e182a; --panel:#121d2f; --panel2:#17243a; --line:#263754; --text:#f3f7ff; --muted:#a9b8d0; --cyan:#4dd4ff; --amber:#ffc66d; --green:#72e0bd; --purple:#c58cff; --red:#ff7f86; --blue:#8da7ff; }
+      @font-face { font-family:"PingFang SC"; src:local("PingFang SC"); }
+      @font-face { font-family:"Noto Sans CJK SC"; src:local("Noto Sans CJK SC"); }
+      @font-face { font-family:"Microsoft YaHei"; src:local("Microsoft YaHei"); }
+      @font-face { font-family:"SF Mono"; src:local("SF Mono"); }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; }
+      #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:linear-gradient(rgba(77,212,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(77,212,255,.045) 1px,transparent 1px),var(--bg); background-size:56px 56px; }
+      .layout { position:absolute; inset:0; display:grid; grid-template-columns:350px 1fr; }
+      .rail { padding:48px 28px; background:var(--rail); border-right:1px solid var(--line); }
+      .eyebrow { color:var(--cyan); font:700 16px/1.2 "SF Mono",ui-monospace,monospace; letter-spacing:1.4px; }
+      .rail h2 { margin:18px 0 10px; max-width:278px; font-size:30px; line-height:1.22; }
+      .rail .meta { color:var(--muted); font-size:16px; line-height:1.6; }
+      .nav { margin:50px 0 0; padding:0; list-style:none; display:grid; gap:10px; }
+      .nav li { display:grid; grid-template-columns:42px 1fr; align-items:center; min-height:56px; padding:10px 12px; border-left:3px solid transparent; border-radius:0 8px 8px 0; color:var(--muted); font-size:17px; line-height:1.25; }
+      .nav li.active { color:var(--text); background:rgba(77,212,255,.1); border-left-color:var(--cyan); }
+      .nav b, code, pre, .mono { font-family:"SF Mono",ui-monospace,monospace; }
+      .nav b { color:var(--cyan); font-size:14px; }
+      .stage { position:relative; padding:50px 58px 176px; overflow:hidden; }
+      .stage-header { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:16px; }
+      .scene { position:absolute; inset:104px 58px 176px; display:grid; grid-template-rows:auto auto 1fr; gap:22px; opacity:0; }
+      .kicker { color:var(--cyan); font-size:22px; font-weight:700; }
+      h1 { margin:0; max-width:1320px; color:var(--text); font-size:56px; line-height:1.14; }
+      .lead { max-width:1250px; color:var(--muted); font-size:25px; line-height:1.45; }
+      .visual { min-height:0; padding:28px; border:1px solid var(--line); border-radius:16px; background:rgba(18,29,47,.92); box-shadow:0 24px 60px rgba(0,0,0,.24); overflow:hidden; }
+      .cards, .compare { height:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:stretch; }
+      .compare { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .panel { display:grid; align-content:center; gap:12px; padding:24px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .panel h3 { margin:0; font-size:30px; }
+      .panel p { margin:0; color:var(--muted); font-size:21px; line-height:1.45; }
+      .panel small { color:var(--cyan); font:700 17px "SF Mono",ui-monospace,monospace; }
+      .split2 { height:100%; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+      .code { margin:0; padding:24px; border:1px solid var(--line); border-radius:12px; background:#0a1020; color:#dbe7ff; font-size:18px; line-height:1.7; white-space:pre-wrap; }
+      .flow { height:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:center; }
+      .node { min-height:170px; display:grid; align-content:center; gap:10px; padding:20px; border:1px solid var(--line); border-radius:12px; background:var(--panel2); }
+      .node strong { font-size:26px; }
+      .node span { color:var(--muted); font-size:18px; line-height:1.4; }
+      .arrow { display:grid; place-items:center; color:var(--cyan); font:700 30px "SF Mono",ui-monospace,monospace; }
+      .caption { position:absolute; left:408px; right:58px; bottom:52px; min-height:78px; display:grid; place-items:center; padding:14px 28px; border:1px solid rgba(77,212,255,.32); border-radius:10px; background:rgba(8,15,28,.94); color:var(--text); font-size:29px; line-height:1.28; text-align:center; opacity:0; }
+      .progress { position:absolute; left:350px; right:0; bottom:0; height:10px; background:#1c2a42; }
+      .progress i { display:block; width:100%; height:100%; transform:scaleX(0); transform-origin:left center; background:var(--cyan); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="frontend-foundations-ep09" data-start="0" data-duration="179.472" data-width="1920" data-height="1080">
+      <audio id="narration" src="./assets/audio/narration.wav" data-start="0" data-duration="179.472" data-track-index="3"></audio>
+      <div class="layout">
+        <aside class="rail"><div class="eyebrow">FRONTEND FOUNDATIONS / EP09</div><h2>响应式设计</h2><div class="meta">viewport、media query、container query 与流式布局</div><ul class="nav"><li data-nav="overview" class="active"><b>01</b><span>本期内容</span></li><li data-nav="viewport"><b>02</b><span>视口</span></li><li data-nav="fluid"><b>03</b><span>流式尺寸</span></li><li data-nav="media"><b>04</b><span>媒体查询</span></li><li data-nav="container"><b>05</b><span>容器查询</span></li><li data-nav="assets"><b>06</b><span>资源适配</span></li><li data-nav="summary"><b>07</b><span>整体总结</span></li></ul></aside>
+        <main class="stage"><div class="stage-header"><span>CSS 地基 / 响应式</span><span>EP09 · 30fps</span></div>
+          <section class="scene overview" id="scene-overview">
+            <div class="kicker">viewport / media query</div>
+            <h1>响应式设计处理的是环境变化</h1>
+            <div class="lead">屏幕宽度只是其中一个变量，输入方式和容器空间也会影响界面。</div>
+            <div class="visual"><div class="flow"><div class="node"><strong>环境</strong><span>视口、容器、输入方式</span></div><div class="arrow">→</div><div class="node"><strong>规则</strong><span>媒体和容器查询</span></div><div class="arrow">→</div><div class="node"><strong>布局</strong><span>流式尺寸和断点</span></div><div class="arrow">→</div><div class="node"><strong>体验</strong><span>图片、字体和触控</span></div></div></div>
+          </section>
+
+          <section class="scene viewport" id="scene-viewport">
+            <div class="kicker">viewport meta</div>
+            <h1>viewport 决定页面可用窗口</h1>
+            <div class="lead">移动端页面先要告诉浏览器按设备宽度布局。</div>
+            <div class="visual"><div class="split2"><pre class="code">&lt;meta
+  name="viewport"
+  content="width=device-width, initial-scale=1"&gt;</pre><div class="panel"><h3>移动端基线</h3><p>按设备宽度布局。</p><p>避免整页缩放。</p><p>后续断点才有意义。</p></div></div></div>
+          </section>
+
+          <section class="scene fluid" id="scene-fluid">
+            <div class="kicker">percent / rem / clamp</div>
+            <h1>先让布局自然伸缩，再设置断点</h1>
+            <div class="lead">好的响应式不是到处写断点，而是默认就能伸缩。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>max-width</h3><p>限制大屏阅读宽度。</p><small>container</small></div><div class="panel"><h3>rem</h3><p>跟随根字号和用户偏好。</p><small>scale</small></div><div class="panel"><h3>clamp</h3><p>在最小和最大值之间流动。</p><small>fluid</small></div></div></div>
+          </section>
+
+          <section class="scene media" id="scene-media">
+            <div class="kicker">min-width / pointer</div>
+            <h1>media query 根据设备环境切换规则</h1>
+            <div class="lead">断点可以看宽度，也可以看输入能力。</div>
+            <div class="visual"><div class="split2"><pre class="code">@media (min-width: 768px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none; }
+}</pre><div class="panel"><h3>环境条件</h3><p>宽度断点切换布局。</p><p>用户偏好影响动效。</p><p>输入方式影响交互尺寸。</p></div></div></div>
+          </section>
+
+          <section class="scene container" id="scene-container">
+            <div class="kicker">container query</div>
+            <h1>container query 让组件响应自己的空间</h1>
+            <div class="lead">同一个组件放在侧栏和主栏，应该按容器宽度变化。</div>
+            <div class="visual"><div class="compare"><div class="panel"><h3>media query</h3><p>根据整个 viewport 切换。</p><small>page</small></div><div class="panel"><h3>container query</h3><p>根据组件容器空间切换。</p><small>component</small></div></div></div>
+          </section>
+
+          <section class="scene assets" id="scene-assets">
+            <div class="kicker">srcset / DPR</div>
+            <h1>图片和字体也要响应环境</h1>
+            <div class="lead">布局变了，资源策略也要跟着变。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>image</h3><p>按宽度和 DPR 选择资源。</p><small>srcset</small></div><div class="panel"><h3>text</h3><p>控制字号、行高和行长。</p><small>readability</small></div><div class="panel"><h3>touch</h3><p>保证按钮和链接足够可点。</p><small>input</small></div></div></div>
+          </section>
+
+          <section class="scene summary" id="scene-summary">
+            <div class="kicker">下一期：可访问性</div>
+            <h1>响应式是让页面适应使用环境</h1>
+            <div class="lead">从视口到容器，从布局到资源，都要围绕可用性调整。</div>
+            <div class="visual"><div class="cards"><div class="panel"><h3>页面</h3><p>viewport 和 media query。</p><small>screen</small></div><div class="panel"><h3>组件</h3><p>container query。</p><small>container</small></div><div class="panel"><h3>体验</h3><p>资源、文字和触控。</p><small>usable</small></div></div></div>
+          </section>
+        </main>
+      </div>
+      <div class="caption" id="caption"></div><div class="progress"><i></i></div>
+    </div>
+    <script>
+      const data = window.FRONTEND_EPISODE;
+      const tl = gsap.timeline({ paused: true });
+      const sceneElements = new Map(data.scenes.map((scene) => [scene.id, document.getElementById("scene-" + scene.id)]));
+      const navItems = [...document.querySelectorAll(".nav li")];
+      const showScene = (id) => navItems.forEach((item) => item.classList.toggle("active", item.dataset.nav === id));
+      data.scenes.forEach((scene) => {
+        const element = sceneElements.get(scene.id);
+        tl.set(element, { opacity: 1 }, scene.start);
+        tl.call(() => showScene(scene.id), [], scene.start);
+        tl.from("#" + element.id + " .kicker", { y:20, opacity:0, duration:.45, ease:"power3.out" }, scene.start+.08);
+        tl.from("#" + element.id + " h1", { y:26, opacity:0, duration:.58, ease:"power3.out" }, scene.start+.16);
+        tl.from("#" + element.id + " .lead", { y:18, opacity:0, duration:.48, ease:"power3.out" }, scene.start+.34);
+        tl.from("#" + element.id + " .visual", { y:24, opacity:0, duration:.62, ease:"power3.out" }, scene.start+.5);
+        tl.to(element, { opacity:0, duration:.32, ease:"power1.inOut" }, Math.max(scene.start, scene.end-.32));
+      });
+      const caption = document.getElementById("caption");
+      data.captions.forEach((cue) => { tl.call(() => { caption.textContent = cue.text; }, [], cue.start); tl.set(caption, { opacity:1 }, cue.start); tl.set(caption, { opacity:0 }, cue.end); });
+      tl.to(".progress i", { scaleX:1, duration:data.duration, ease:"none" }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["frontend-foundations-ep09"] = tl;
+    </script>
+  </body>
+</html>
