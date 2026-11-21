@@ -1,0 +1,8 @@
+{
+  "timeline": "assets/data/timeline.json",
+  "scenes": 6,
+  "captions": 36,
+  "max_line": 31,
+  "warnings": [],
+  "errors": []
+}

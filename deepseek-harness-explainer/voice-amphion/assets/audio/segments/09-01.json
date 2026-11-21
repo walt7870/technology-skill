@@ -1,0 +1,8 @@
+{
+  "text": "要接入新的模型服务，可以提供模型适配器；要增加模型可用的能力，可以注册工具。",
+  "voice": "preset_ts-050-cn-neutral-17000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "d4e3cf1510ca21643d648c45b909772e",
+  "durationMs": "7520",
+  "contentType": "audio/wav"
+}

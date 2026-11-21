@@ -1,0 +1,3 @@
+DeskLab 调用 mainWindow.loadFile('index.html') 后，日志记录 renderer-navigation-start。Renderer 正在导航到项目里的 file:// 页面。发送方 URL 也让 Main 可以确认请求来自预期的本地页面。
+
+随后出现 window-ready-to-show、renderer-dom-ready 和 renderer-finish-load。它们分别对应窗口可显示、页面 DOM 建立和资源加载完成。Renderer PID 与 Main PID 不同，说明页面执行发生在独立的系统进程中。最后一条已有日志，是定位下一步最直接的入口。

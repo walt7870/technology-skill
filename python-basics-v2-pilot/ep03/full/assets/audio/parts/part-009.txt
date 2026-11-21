@@ -1,0 +1,5 @@
+一个最小但清楚的项目，大概长这样。
+hello_project 下面有 app.py、.venv 和 requirements.txt。
+app.py 是入口代码，.venv 是项目自己的环境，requirements.txt 记录依赖。
+刚开始可以只写 app.py，但你要知道后面为什么会出现这些文件。
+它们不是额外负担，而是在帮项目变得可重复。

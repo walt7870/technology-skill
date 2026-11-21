@@ -1,0 +1,8 @@
+{
+  "text": "它可以执行命令、加载第三方插件，并访问授权范围内的文件或网络。",
+  "voice": "preset_ts-004-cn-neutral-000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "71c780b2e11318b5256dc049edb376d9",
+  "durationMs": "7520",
+  "contentType": "audio/wav"
+}

@@ -2189,6 +2189,596 @@
       "state": 0,
       "stateDesc": "开放浏览",
       "checkedAt": "2026-08-01T00:14:05.790Z"
+    },
+    "BV1ueu56UEFd": {
+      "aid": 117062521326009,
+      "cid": 40732789925,
+      "bvid": "BV1ueu56UEFd",
+      "title": "EP00 Python 并发工程全景图：先看资源边界，再谈工具选择",
+      "cover": "http://i0.hdslb.com/bfs/archive/bd82d72d1847ba78afa87f734e23434c4e3c9eaa.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:26.305Z"
+    },
+    "BV1uYu56JErn": {
+      "aid": 117062538102843,
+      "cid": 40732852696,
+      "bvid": "BV1uYu56JErn",
+      "title": "EP01 先判断瓶颈：I/O、CPU、API、GPU、内存",
+      "cover": "http://i0.hdslb.com/bfs/archive/529762a087b0aacb5d3f8530779b96ab077a2bcc.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:27.281Z"
+    },
+    "BV18Yu56JEyb": {
+      "aid": 117062538166461,
+      "cid": 40732854166,
+      "bvid": "BV18Yu56JEyb",
+      "title": "EP02 并发、并行、异步、流水线：四个词不要混着用",
+      "cover": "http://i1.hdslb.com/bfs/archive/022d82c0c92a965f8facde4893306e0ff720304a.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:28.267Z"
+    },
+    "BV1Sju76oERy": {
+      "aid": 117062554880318,
+      "cid": 40732855340,
+      "bvid": "BV1Sju76oERy",
+      "title": "EP03 Python 并发工具地图：先诊断瓶颈，再选择工具",
+      "cover": "http://i1.hdslb.com/bfs/archive/16d566e9710ac4fee937448445e4b399dd5f1963.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:29.269Z"
+    },
+    "BV1Dju76oEu9": {
+      "aid": 117062554879425,
+      "cid": 40732918444,
+      "bvid": "BV1Dju76oEu9",
+      "title": "EP04 线程与线程池实战：线程池能叠等待，不能制造算力",
+      "cover": "http://i2.hdslb.com/bfs/archive/c51f8a7f43839563158d1b08b494b0743d5915c6.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:30.292Z"
+    },
+    "BV1QLu76tEfa": {
+      "aid": 117062571662146,
+      "cid": 40732919830,
+      "bvid": "BV1QLu76tEfa",
+      "title": "EP05 线程安全与共享状态：别让任务完成但结果写错",
+      "cover": "http://i0.hdslb.com/bfs/archive/4b0a8cb4bcbed48540cd9b801fa6037c522ee782.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:31.348Z"
+    },
+    "BV1QLu76tEK1": {
+      "aid": 117062571655363,
+      "cid": 40732921520,
+      "bvid": "BV1QLu76tEK1",
+      "title": "EP06 asyncio 的事件循环模型：速度来自等待时让出控制权",
+      "cover": "http://i0.hdslb.com/bfs/archive/020aeaf4614f2d4801afbef33e88331610ccc227.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:32.390Z"
+    },
+    "BV1UJu76REqA": {
+      "aid": 117062588435268,
+      "cid": 40732984773,
+      "bvid": "BV1UJu76REqA",
+      "title": "EP07 异步任务编排：成功、失败、超时和取消怎么收束",
+      "cover": "http://i0.hdslb.com/bfs/archive/01d616a798d7a70916eaa95b28ef737ebedc294e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:33.431Z"
+    },
+    "BV1UJu76REeS": {
+      "aid": 117062588435397,
+      "cid": 40732986317,
+      "bvid": "BV1UJu76REeS",
+      "title": "EP08 同步库与异步系统的边界：写了 async，不代表系统真的异步",
+      "cover": "http://i1.hdslb.com/bfs/archive/9c949a5a8b46deeedb9ebceee6f049a456c8cc65.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:34.443Z"
+    },
+    "BV1QEu76xEFi": {
+      "aid": 117062605214024,
+      "cid": 40733049509,
+      "bvid": "BV1QEu76xEFi",
+      "title": "EP09 进程池与 CPU 密集任务：多核机会，也有工程成本",
+      "cover": "http://i0.hdslb.com/bfs/archive/e324cd91bbb787e4c4ffa174224e65ab4e10eab3.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:35.446Z"
+    },
+    "BV1uEu764EYA": {
+      "aid": 117062605277388,
+      "cid": 40733051358,
+      "bvid": "BV1uEu764EYA",
+      "title": "EP10 生产者-消费者与任务队列：从一个并发池，走向可观察流水线",
+      "cover": "http://i0.hdslb.com/bfs/archive/f4984cfef43d35659a7d513848c935b1c245ca2d.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:36.698Z"
+    },
+    "BV193u76cEVb": {
+      "aid": 117062621988685,
+      "cid": 40733114565,
+      "bvid": "BV193u76cEVb",
+      "title": "EP11 并发控制：限流、背压、重试：让系统稳定推进，而不是瞬间冲垮下游",
+      "cover": "http://i2.hdslb.com/bfs/archive/954e6dbeb4c1242b4c98204619663bd07e845280.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:37.983Z"
+    },
+    "BV1X3u76cEUw": {
+      "aid": 117062621989591,
+      "cid": 40733116117,
+      "bvid": "BV1X3u76cEUw",
+      "title": "EP12 批量文件处理实战：跑几个小时，也要能恢复、能跳过、能定位坏文件",
+      "cover": "http://i1.hdslb.com/bfs/archive/a2fef110144244248835380f9a075f906386b951.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:39.149Z"
+    },
+    "BV1Ruu76aEW7": {
+      "aid": 117062638771544,
+      "cid": 40733117694,
+      "bvid": "BV1Ruu76aEW7",
+      "title": "EP13 批量语音转码与预处理：用 ffmpeg 有界命令池，把输入先标准化",
+      "cover": "http://i1.hdslb.com/bfs/archive/f9528bb66fc2a1a2fcc9b03e1e6603cdef2eba86.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:40.308Z"
+    },
+    "BV1duu76aE3i": {
+      "aid": 117062638768346,
+      "cid": 40733180885,
+      "bvid": "BV1duu76aE3i",
+      "title": "EP14 ASR/TTS API 并发实战：把服务端配额当成系统的一部分",
+      "cover": "http://i1.hdslb.com/bfs/archive/f4c4d84d8215a75ef7c8d1cb75a72cc25c6340fe.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:41.443Z"
+    },
+    "BV1XVu76fEqH": {
+      "aid": 117062655547994,
+      "cid": 40733182413,
+      "bvid": "BV1XVu76fEqH",
+      "title": "EP15 本地模型/GPU 推理并发：管理 batch、显存和等待队列，而不是盲目多开 worker",
+      "cover": "http://i1.hdslb.com/bfs/archive/72257094f2f59eac1d11288a3769eccd86cc0cc7.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:42.460Z"
+    },
+    "BV19Vu76fETw": {
+      "aid": 117062655545819,
+      "cid": 40733183931,
+      "bvid": "BV19Vu76fETw",
+      "title": "EP16 实时语音流水线：把录音、VAD、上传、识别放进延迟预算",
+      "cover": "http://i2.hdslb.com/bfs/archive/0e427d4347bd42dc7773e6b498e0d66314fee1b5.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:43.487Z"
+    },
+    "BV1VGu76hEvU": {
+      "aid": 117062672392028,
+      "cid": 40733247058,
+      "bvid": "BV1VGu76hEvU",
+      "title": "EP17 性能观测与压测：别只看平均耗时，用证据证明并发真的变好",
+      "cover": "http://i1.hdslb.com/bfs/archive/4c55eef782791e9ce51610b590c301f46e78f436.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:44.565Z"
+    },
+    "BV1QGu768Ed4": {
+      "aid": 117062672320733,
+      "cid": 40733248434,
+      "bvid": "BV1QGu768Ed4",
+      "title": "EP18 GIL、free-threading 与未来选型：运行时会变，工程判断顺序不会变",
+      "cover": "http://i1.hdslb.com/bfs/archive/7ad1ce57865f8838465759326ff65a9251387058.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-09T00:21:45.851Z"
+    },
+    "BV1Q3bz6uEs2": {
+      "aid": 117113993825574,
+      "cid": 41011970732,
+      "bvid": "BV1Q3bz6uEs2",
+      "title": "新手先导｜Electron 基础使用：做出第一个可操作窗口",
+      "cover": "http://i0.hdslb.com/bfs/archive/a14de7295dd7cba38f08c1fdc57f1ae02c4cf171.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-18T02:51:59.259Z"
+    },
+    "BV1Rubz66EKK": {
+      "aid": 117114010605413,
+      "cid": 41012038232,
+      "bvid": "BV1Rubz66EKK",
+      "title": "Electron 学习地图｜看什么证据，解决什么问题",
+      "cover": "http://i2.hdslb.com/bfs/archive/4c4c4c7b16311d93d805d0f6cc186afee9cd78c5.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-18T02:52:00.830Z"
+    },
+    "BV1Zwbz6LExG": {
+      "aid": 117114027381909,
+      "cid": 41012169391,
+      "bvid": "BV1Zwbz6LExG",
+      "title": "Electron 启动链｜从 npm run start 到页面出现",
+      "cover": "http://i0.hdslb.com/bfs/archive/0407448daa0bb4cad15199fcd6cfab9063133128.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-18T02:52:03.020Z"
+    },
+    "BV1ZFbz62EuK": {
+      "aid": 117114044155875,
+      "cid": 41012301055,
+      "bvid": "BV1ZFbz62EuK",
+      "title": "Electron 进程模型｜一个窗口的四类进程",
+      "cover": "http://i2.hdslb.com/bfs/archive/bb3d05553d3116d9774f5a8690d7c7bc21e95268.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-18T02:52:06.856Z"
+    },
+    "BV1RNbz6VEka": {
+      "aid": 117114060934062,
+      "cid": 41012429148,
+      "bvid": "BV1RNbz6VEka",
+      "title": "Electron IPC 安全｜一次点击怎样受控读取文件",
+      "cover": "http://i2.hdslb.com/bfs/archive/f9ab089f6c0680edb51686838a2310b6e274cd25.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-18T02:52:08.920Z"
+    },
+    "BV1oAbz6yE9J": {
+      "aid": 117114077714020,
+      "cid": 41012495801,
+      "bvid": "BV1oAbz6yE9J",
+      "title": "Electron 生命周期｜关闭窗口以后，应用还剩下什么",
+      "cover": "http://i2.hdslb.com/bfs/archive/4f25d8d2841cbe8a670d3255f0549fe95b593033.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-18T02:52:10.991Z"
+    },
+    "BV1B1br69EjT": {
+      "aid": 117114111269088,
+      "cid": 41012758902,
+      "bvid": "BV1B1br69EjT",
+      "title": "Electron 打包｜Package、Make、Publish 到底差在哪",
+      "cover": "http://i0.hdslb.com/bfs/archive/975b8724dba62763812980e42cc311681b6d3326.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-18T02:52:13.435Z"
+    },
+    "BV1vDbr6HEPv": {
+      "aid": 117114128239729,
+      "cid": 41012825226,
+      "bvid": "BV1vDbr6HEPv",
+      "title": "Electron ASAR｜为什么有些文件必须放在归档外",
+      "cover": "http://i1.hdslb.com/bfs/archive/f02cbc4c26b4e0bbbc24f9c750536c26f257410a.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-18T02:52:15.699Z"
+    },
+    "BV1iUbr6QETE": {
+      "aid": 117114144818703,
+      "cid": 41012953210,
+      "bvid": "BV1iUbr6QETE",
+      "title": "Electron 原生模块｜先找二进制，再看 ABI",
+      "cover": "http://i0.hdslb.com/bfs/archive/6ff89ccfd438f821b57ef5af2c6c29160507227b.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-18T02:52:18.049Z"
+    },
+    "BV1qUbr6QEVG": {
+      "aid": 117114144822677,
+      "cid": 41013019146,
+      "bvid": "BV1qUbr6QEVG",
+      "title": "Electron 交付｜为什么能运行仍不等于能交付",
+      "cover": "http://i2.hdslb.com/bfs/archive/e30705711128f042c25c8ea61aac04cc090b8c52.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-18T02:52:19.904Z"
+    },
+    "BV1crbr6tEb7": {
+      "aid": 117114161665822,
+      "cid": 41013084393,
+      "bvid": "BV1crbr6tEb7",
+      "title": "Electron 自动更新｜为什么不是下载一个 ZIP",
+      "cover": "http://i2.hdslb.com/bfs/archive/699700bfd2a00037f0492c6723f42d3fb67b7f4a.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-18T02:52:21.498Z"
+    },
+    "BV1zrbr64EA4": {
+      "aid": 117114161598187,
+      "cid": 41013149783,
+      "bvid": "BV1zrbr64EA4",
+      "title": "Electron 性能｜为什么卡、占内存，应该怎么测",
+      "cover": "http://i0.hdslb.com/bfs/archive/d789fe2ca14d4ec01f683b9dbcdad4e1b9d0be07.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-18T02:52:23.292Z"
+    },
+    "BV1zzbr6ZEBQ": {
+      "aid": 117114178374743,
+      "cid": 41013218000,
+      "bvid": "BV1zzbr6ZEBQ",
+      "title": "Electron 总结｜从网页交互到可交付桌面应用",
+      "cover": "http://i2.hdslb.com/bfs/archive/8d3b5baed5813089c41280a81e8b63abf5b74ebd.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-18T02:52:25.392Z"
+    },
+    "BV1Xs8J6QERn": {
+      "aid": 117122600540137,
+      "cid": 41071608388,
+      "bvid": "BV1Xs8J6QERn",
+      "title": "EP00｜这套 Python 基础课会带你从哪里走到哪里",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:13:56.241Z"
+    },
+    "BV1R78J64EYv": {
+      "aid": 117122617314637,
+      "cid": 41071673493,
+      "bvid": "BV1R78J64EYv",
+      "title": "EP01｜客户名单为什么要先变成 Python 数据",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:13:56.843Z"
+    },
+    "BV1o78J64EG9": {
+      "aid": 117122617318323,
+      "cid": 41071676692,
+      "bvid": "BV1o78J64EG9",
+      "title": "EP02｜脚本明明在电脑里，Python 为什么说找不到",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:13:57.614Z"
+    },
+    "BV1ZL8J6ZE3s": {
+      "aid": 117122634094109,
+      "cid": 41071741103,
+      "bvid": "BV1ZL8J6ZE3s",
+      "title": "EP03｜同一个 123，为什么有时能算、有时不能算",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:13:58.366Z"
+    },
+    "BV1jL8J6fEsd": {
+      "aid": 117122634155653,
+      "cid": 41071805657,
+      "bvid": "BV1jL8J6fEsd",
+      "title": "EP04｜一张客户表怎样在内存里站稳脚跟",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:13:58.886Z"
+    },
+    "BV1iL8J6fEzy": {
+      "aid": 117122634222576,
+      "cid": 41071870181,
+      "bvid": "BV1iL8J6fEzy",
+      "title": "EP05｜高价值、需回访、资料待补同时命中怎么办",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:13:59.502Z"
+    },
+    "BV1dn8J6sEN6": {
+      "aid": 117122650871642,
+      "cid": 41071873212,
+      "bvid": "BV1dn8J6sEN6",
+      "title": "EP06｜一条正确规则遇到两千行数据会发生什么",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:00.495Z"
+    },
+    "BV19n8J6sESf": {
+      "aid": 117122650867666,
+      "cid": 41071937718,
+      "bvid": "BV19n8J6sESf",
+      "title": "EP07｜官网、空格官网和 Web 为什么统计成三路",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:01.031Z"
+    },
+    "BV1dE8J6dEGW": {
+      "aid": 117122667650892,
+      "cid": 41072002709,
+      "bvid": "BV1dE8J6dEGW",
+      "title": "EP08｜昨天导出的日期和金额为什么一算就报错",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:01.560Z"
+    },
+    "BV1dE8J6dE2i": {
+      "aid": 117122667648966,
+      "cid": 41072067809,
+      "bvid": "BV1dE8J6dE2i",
+      "title": "EP09｜复制三次的检查规则，为什么会给出三个答案",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:02.062Z"
+    },
+    "BV1iA8p6eErj": {
+      "aid": 117122684427071,
+      "cid": 41072132234,
+      "bvid": "BV1iA8p6eErj",
+      "title": "EP10｜300 行脚本里，改一条规则为什么会让人害怕",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:02.780Z"
+    },
+    "BV1qw8p6NEYw": {
+      "aid": 117122701202785,
+      "cid": 41072263444,
+      "bvid": "BV1qw8p6NEYw",
+      "title": "EP11｜表格看着正常，脚本为什么读出空列",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:03.364Z"
+    },
+    "BV1Zw8p6NETQ": {
+      "aid": 117122701268939,
+      "cid": 41072266437,
+      "bvid": "BV1Zw8p6NETQ",
+      "title": "EP12｜一大段 JSON 里，客户列表究竟藏在哪",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:03.872Z"
+    },
+    "BV1eK8p6aELU": {
+      "aid": 117122717976106,
+      "cid": 41072330231,
+      "bvid": "BV1eK8p6aELU",
+      "title": "EP13｜新客户表拿到手，为什么不能立刻跑规则",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:04.508Z"
+    },
+    "BV1eK8p6aEVu": {
+      "aid": 117122717976204,
+      "cid": 41072332582,
+      "bvid": "BV1eK8p6aEVu",
+      "title": "EP14｜三行客户明细，怎样回答“哪个来源最多”",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:05.010Z"
+    },
+    "BV1eK8p6aEA1": {
+      "aid": 117122717975789,
+      "cid": 41072396269,
+      "bvid": "BV1eK8p6aEA1",
+      "title": "EP15｜订单显示已付款，金额却是 0，该相信哪个字段",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:05.839Z"
+    },
+    "BV1eN8p6AE8w": {
+      "aid": 117122734753883,
+      "cid": 41072460363,
+      "bvid": "BV1eN8p6AE8w",
+      "title": "EP16｜日报不是把四个数字粘在一起，怎样让人看懂今天发生了什么",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:06.342Z"
+    },
+    "BV19N8p6AEBh": {
+      "aid": 117122734820547,
+      "cid": 41072463286,
+      "bvid": "BV19N8p6AEBh",
+      "title": "EP17｜同一脚本在同事电脑找不到库，问题到底出在哪",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:06.863Z"
+    },
+    "BV1qo8H6BEZx": {
+      "aid": 117122751532586,
+      "cid": 41072527354,
+      "bvid": "BV1qo8H6BEZx",
+      "title": "EP18｜一屏红字出现时，第一眼到底该看哪里",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:07.330Z"
+    },
+    "BV1zo8H6BE6P": {
+      "aid": 117122751534481,
+      "cid": 41072591480,
+      "bvid": "BV1zo8H6BE6P",
+      "title": "EP19｜一行脏日期，为什么不该让两千行任务半途停掉",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:08.099Z"
+    },
+    "BV1fd8H6uE2c": {
+      "aid": 117122768373252,
+      "cid": 41072594181,
+      "bvid": "BV1fd8H6uE2c",
+      "title": "EP20｜脚本昨晚跑过，今天为什么没人知道它做了什么",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:08.756Z"
+    },
+    "BV16d8H6uEhb": {
+      "aid": 117122768312279,
+      "cid": 41072723102,
+      "bvid": "BV16d8H6uEhb",
+      "title": "EP22｜文件夹里几十份日报，怎样不重名也不漏掉",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:09.248Z"
+    },
+    "BV1fF8p6iEPc": {
+      "aid": 117122785153342,
+      "cid": 41072725967,
+      "bvid": "BV1fF8p6iEPc",
+      "title": "EP23｜每换一个文件就改代码，风险究竟藏在哪里",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:09.859Z"
+    },
+    "BV1iF8p6iEXF": {
+      "aid": 117122785086377,
+      "cid": 41072790267,
+      "bvid": "BV1iF8p6iEXF",
+      "title": "EP24｜作者不在场时，同事怎样判断这个工具能不能用",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:10.457Z"
+    },
+    "BV1Bf8H6TEfD": {
+      "aid": 117122801865996,
+      "cid": 41072854328,
+      "bvid": "BV1Bf8H6TEfD",
+      "title": "EP25｜什么时候该用类，把数据和动作放进同一个对象",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:11.017Z"
+    },
+    "BV1ff8H6TEPd": {
+      "aid": 117122801932401,
+      "cid": 41072856884,
+      "bvid": "BV1ff8H6TEPd",
+      "title": "EP26｜学完 Python 基础后，怎样从空目录做出第一个可用工具",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:14:11.910Z"
+    },
+    "BV1fd8H6uEuc": {
+      "aid": 117122768375404,
+      "cid": 41072658916,
+      "bvid": "BV1fd8H6uEuc",
+      "title": "EP21｜接口返回 200，为什么客户数据仍然不能直接用",
+      "cover": "http://i2.hdslb.com/bfs/archive/4d2f51609f867f79641d6ad4b44187220d1f3e6e.jpg",
+      "state": -40,
+      "stateDesc": "通过审核，等待发布",
+      "checkedAt": "2026-08-19T15:16:36.189Z"
     }
   },
   "seasons": {
@@ -2344,6 +2934,33 @@
       "verifiedCount": 1,
       "status": "verified",
       "checkedAt": "2026-08-01T06:41:23.317Z"
+    },
+    "python-concurrency-practice": {
+      "id": 8787437,
+      "title": "Python 并发实战：从基础模型到语音工程",
+      "sectionId": 9794805,
+      "episodeCount": 19,
+      "verifiedCount": 19,
+      "status": "verified",
+      "checkedAt": "2026-08-09T00:21:52.854Z"
+    },
+    "electron-v2": {
+      "id": 8865185,
+      "title": "Electron 实战：从网页交互到可交付桌面应用",
+      "sectionId": 9884759,
+      "episodeCount": 13,
+      "verifiedCount": 13,
+      "status": "verified",
+      "checkedAt": "2026-08-18T02:52:33.915Z"
+    },
+    "python-basics-customer-course": {
+      "id": 8879714,
+      "title": "Python 基础客户教程：从会运行到能交付（27集）",
+      "sectionId": 9901750,
+      "episodeCount": 27,
+      "verifiedCount": 27,
+      "status": "verified",
+      "checkedAt": "2026-08-19T15:19:00.000Z"
     }
   },
   "runs": [
@@ -3474,6 +4091,420 @@
           "verifiedCount": 5,
           "status": "verified",
           "seasonId": 8719311
+        }
+      ]
+    },
+    {
+      "mode": "dry-run",
+      "updatedAt": "2026-08-09T00:06:54.297Z",
+      "results": [
+        {
+          "key": "git",
+          "title": "Git 从原理到协作",
+          "matchedCount": 18,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719301
+        },
+        {
+          "key": "springboot-source",
+          "title": "Spring Boot 源码全流程",
+          "matchedCount": 20,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719302
+        },
+        {
+          "key": "kubernetes-advanced",
+          "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+          "matchedCount": 24,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719303
+        },
+        {
+          "key": "ai-coding",
+          "title": "AI 编程深度系列",
+          "matchedCount": 11,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719304
+        },
+        {
+          "key": "maven-deep",
+          "title": "Maven 深入教程（12P）",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719342
+        },
+        {
+          "key": "gradle-deep",
+          "title": "Gradle 深入教程（12P）",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719346
+        },
+        {
+          "key": "kafka-core",
+          "title": "Kafka 核心原理科普",
+          "matchedCount": 16,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719379
+        },
+        {
+          "key": "rocketmq-core",
+          "title": "RocketMQ 核心原理科普",
+          "matchedCount": 21,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719380
+        },
+        {
+          "key": "springboot-deep",
+          "title": "Spring Boot 深入原理教程（12P）",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719381
+        },
+        {
+          "key": "jvm-deep",
+          "title": "JVM 深入教程（12P）",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719384
+        },
+        {
+          "key": "container-management",
+          "title": "容器与容器管理系统课（14P）",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719385
+        },
+        {
+          "key": "flutter-deep",
+          "title": "Flutter 从新手到高手（18P）",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719387
+        },
+        {
+          "key": "togaf-enterprise-architecture",
+          "title": "TOGAF 企业架构系统课（11P）",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719389
+        },
+        {
+          "key": "independent-cognition",
+          "title": "独立认知心法",
+          "matchedCount": 80,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719307
+        },
+        {
+          "key": "dao-de-jing",
+          "title": "道德经现实启发",
+          "matchedCount": 12,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719309
+        },
+        {
+          "key": "su-shu",
+          "title": "素书处世心法",
+          "matchedCount": 5,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719310
+        },
+        {
+          "key": "psychology-books",
+          "title": "心理成长书单拆解",
+          "matchedCount": 5,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719311
+        }
+      ]
+    },
+    {
+      "mode": "dry-run",
+      "updatedAt": "2026-08-09T00:20:58.838Z",
+      "results": [
+        {
+          "key": "python-concurrency-practice",
+          "title": "Python 并发实战：从基础模型到语音工程",
+          "matchedCount": 19,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        }
+      ]
+    },
+    {
+      "mode": "apply",
+      "updatedAt": "2026-08-09T00:21:17.589Z",
+      "results": [
+        {
+          "key": "python-concurrency-practice",
+          "title": "Python 并发实战：从基础模型到语音工程",
+          "matchedCount": 19,
+          "verifiedCount": 19,
+          "status": "verified",
+          "seasonId": 8787437
+        }
+      ]
+    },
+    {
+      "mode": "dry-run",
+      "updatedAt": "2026-08-09T00:22:06.461Z",
+      "results": [
+        {
+          "key": "python-concurrency-practice",
+          "title": "Python 并发实战：从基础模型到语音工程",
+          "matchedCount": 19,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8787437
+        }
+      ]
+    },
+    {
+      "mode": "dry-run",
+      "updatedAt": "2026-08-18T02:43:05.876Z",
+      "results": []
+    },
+    {
+      "mode": "dry-run",
+      "updatedAt": "2026-08-18T02:45:17.832Z",
+      "results": [
+        {
+          "key": "electron-v2",
+          "title": "Electron 实战：从网页交互到可交付桌面应用",
+          "matchedCount": 12,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        }
+      ]
+    },
+    {
+      "mode": "dry-run",
+      "updatedAt": "2026-08-18T02:50:05.451Z",
+      "results": [
+        {
+          "key": "electron-v2",
+          "title": "Electron 实战：从网页交互到可交付桌面应用",
+          "matchedCount": 13,
+          "verifiedCount": 0,
+          "status": "dry_run_create"
+        }
+      ]
+    },
+    {
+      "mode": "apply",
+      "updatedAt": "2026-08-18T02:51:12.037Z",
+      "results": [
+        {
+          "key": "electron-v2",
+          "title": "Electron 实战：从网页交互到可交付桌面应用",
+          "matchedCount": 13,
+          "verifiedCount": 13,
+          "status": "verified",
+          "seasonId": 8865185
+        }
+      ]
+    },
+    {
+      "mode": "dry-run",
+      "updatedAt": "2026-08-19T15:11:03.364Z",
+      "results": [
+        {
+          "key": "python-concurrency-practice",
+          "title": "Python 并发实战：从基础模型到语音工程",
+          "matchedCount": 19,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8787437
+        },
+        {
+          "key": "git",
+          "title": "Git 从原理到协作",
+          "matchedCount": 18,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719301
+        },
+        {
+          "key": "springboot-source",
+          "title": "Spring Boot 源码全流程",
+          "matchedCount": 20,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719302
+        },
+        {
+          "key": "kubernetes-advanced",
+          "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+          "matchedCount": 24,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719303
+        },
+        {
+          "key": "ai-coding",
+          "title": "AI 编程深度系列",
+          "matchedCount": 11,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719304
+        },
+        {
+          "key": "electron-v2",
+          "title": "Electron 实战：从网页交互到可交付桌面应用",
+          "matchedCount": 13,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8865185
+        },
+        {
+          "key": "maven-deep",
+          "title": "Maven 深入教程（12P）",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719342
+        },
+        {
+          "key": "gradle-deep",
+          "title": "Gradle 深入教程（12P）",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719346
+        },
+        {
+          "key": "kafka-core",
+          "title": "Kafka 核心原理科普",
+          "matchedCount": 16,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719379
+        },
+        {
+          "key": "rocketmq-core",
+          "title": "RocketMQ 核心原理科普",
+          "matchedCount": 21,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719380
+        },
+        {
+          "key": "springboot-deep",
+          "title": "Spring Boot 深入原理教程（12P）",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719381
+        },
+        {
+          "key": "jvm-deep",
+          "title": "JVM 深入教程（12P）",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719384
+        },
+        {
+          "key": "container-management",
+          "title": "容器与容器管理系统课（14P）",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719385
+        },
+        {
+          "key": "flutter-deep",
+          "title": "Flutter 从新手到高手（18P）",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719387
+        },
+        {
+          "key": "togaf-enterprise-architecture",
+          "title": "TOGAF 企业架构系统课（11P）",
+          "matchedCount": 1,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719389
+        },
+        {
+          "key": "independent-cognition",
+          "title": "独立认知心法",
+          "matchedCount": 80,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719307
+        },
+        {
+          "key": "dao-de-jing",
+          "title": "道德经现实启发",
+          "matchedCount": 12,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719309
+        },
+        {
+          "key": "su-shu",
+          "title": "素书处世心法",
+          "matchedCount": 5,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719310
+        },
+        {
+          "key": "psychology-books",
+          "title": "心理成长书单拆解",
+          "matchedCount": 5,
+          "verifiedCount": 0,
+          "status": "dry_run_existing",
+          "seasonId": 8719311
+        }
+      ]
+    },
+    {
+      "mode": "apply",
+      "updatedAt": "2026-08-19T15:13:20.479Z",
+      "results": [
+        {
+          "key": "python-basics-customer-course",
+          "title": "Python 基础客户教程：从会运行到能交付（27集）",
+          "matchedCount": 26,
+          "verifiedCount": 26,
+          "status": "verified",
+          "seasonId": 8879714
+        }
+      ]
+    },
+    {
+      "mode": "apply",
+      "updatedAt": "2026-08-19T15:16:01.419Z",
+      "results": [
+        {
+          "key": "python-basics-customer-course",
+          "title": "Python 基础客户教程：从会运行到能交付（27集）",
+          "matchedCount": 27,
+          "verifiedCount": 26,
+          "status": "created_or_updated_with_missing",
+          "seasonId": 8879714
         }
       ]
     }

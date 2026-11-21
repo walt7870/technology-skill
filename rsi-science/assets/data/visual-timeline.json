@@ -1,0 +1,1622 @@
+[
+  {
+    "anchor": "",
+    "type": "flow",
+    "heading": "同一种错误，反复出现",
+    "nodes": [
+      {
+        "title": "编程助手",
+        "detail": "尝试修改文件",
+        "tone": "green"
+      },
+      {
+        "title": "文件工具",
+        "detail": "只返回：失败",
+        "tone": "red"
+      },
+      {
+        "title": "再次尝试",
+        "detail": "不知道原因",
+        "tone": "rust"
+      }
+    ],
+    "feedback": "重复尝试，缺少有效诊断",
+    "note": "",
+    "scene": "s01",
+    "sceneIndex": 0,
+    "index": 0,
+    "id": "s01-b0",
+    "start": 0,
+    "chapter": "认识问题",
+    "title": "谁来改进 AI？",
+    "kind": "机制示意",
+    "source": "教学情境 · 不代表实验复现",
+    "end": 18.216166,
+    "duration": 18.216166
+  },
+  {
+    "anchor": "工程师补上",
+    "type": "flow",
+    "heading": "人工改进工具",
+    "nodes": [
+      {
+        "title": "看记录",
+        "detail": "找到失败原因",
+        "tone": "green"
+      },
+      {
+        "title": "补反馈",
+        "detail": "修改工具程序",
+        "tone": "teal"
+      },
+      {
+        "title": "做检查",
+        "detail": "确认原功能正常",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "人发现问题，再更新系统",
+    "note": "",
+    "scene": "s01",
+    "sceneIndex": 0,
+    "index": 1,
+    "id": "s01-b1",
+    "start": 18.216166,
+    "chapter": "认识问题",
+    "title": "谁来改进 AI？",
+    "kind": "机制示意",
+    "source": "教学情境 · 不代表实验复现",
+    "end": 33.294291,
+    "duration": 15.078125
+  },
+  {
+    "anchor": "更进一步",
+    "type": "flow",
+    "heading": "改进能否帮助下一次改进？",
+    "nodes": [
+      {
+        "title": "旧工具",
+        "detail": "诊断信息不足",
+        "tone": "rust"
+      },
+      {
+        "title": "改好工具",
+        "detail": "留下可用能力",
+        "tone": "green"
+      },
+      {
+        "title": "下一轮",
+        "detail": "使用新增能力",
+        "tone": "teal"
+      }
+    ],
+    "feedback": "回到改进过程 → RSI",
+    "note": "",
+    "scene": "s01",
+    "sceneIndex": 0,
+    "index": 2,
+    "id": "s01-b2",
+    "start": 33.294291,
+    "chapter": "认识问题",
+    "title": "谁来改进 AI？",
+    "kind": "机制示意",
+    "source": "教学情境 · 不代表实验复现",
+    "end": 53.792,
+    "duration": 20.497709
+  },
+  {
+    "anchor": "",
+    "type": "compare",
+    "heading": "先区分模型与完整系统",
+    "nodes": [
+      {
+        "title": "模型",
+        "detail": "根据输入产生输出",
+        "tone": "green"
+      },
+      {
+        "title": "训练",
+        "detail": "调整内部参数",
+        "tone": "teal"
+      },
+      {
+        "title": "权重",
+        "detail": "模型内部的数值参数",
+        "tone": "blue"
+      }
+    ],
+    "note": "",
+    "scene": "s02",
+    "sceneIndex": 1,
+    "index": 0,
+    "id": "s02-b0",
+    "start": 53.792,
+    "chapter": "认识问题",
+    "title": "模型之外，还有什么？",
+    "kind": "基础机制",
+    "source": "模型 ≠ 完整应用系统",
+    "end": 71.552416,
+    "duration": 17.760415999999992
+  },
+  {
+    "anchor": "实际工作",
+    "type": "flow",
+    "heading": "建议，要通过工具执行",
+    "nodes": [
+      {
+        "title": "任务",
+        "detail": "修改某个文件",
+        "tone": "green"
+      },
+      {
+        "title": "模型",
+        "detail": "提出修改建议",
+        "tone": "teal"
+      },
+      {
+        "title": "工具",
+        "detail": "实际编辑文件",
+        "tone": "rust"
+      },
+      {
+        "title": "结果",
+        "detail": "成功或失败",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "程序安排调用，结果回到模型",
+    "note": "",
+    "scene": "s02",
+    "sceneIndex": 1,
+    "index": 1,
+    "id": "s02-b1",
+    "start": 71.552416,
+    "chapter": "认识问题",
+    "title": "模型之外，还有什么？",
+    "kind": "基础机制",
+    "source": "模型 ≠ 完整应用系统",
+    "end": 107.750333,
+    "duration": 36.197917000000004
+  },
+  {
+    "anchor": "人的目标",
+    "type": "compare",
+    "heading": "系统在外部条件下工作",
+    "nodes": [
+      {
+        "title": "目标",
+        "detail": "由任务要求决定",
+        "tone": "green"
+      },
+      {
+        "title": "资源",
+        "detail": "计算与数据",
+        "tone": "teal"
+      },
+      {
+        "title": "权限",
+        "detail": "允许哪些动作",
+        "tone": "rust"
+      }
+    ],
+    "note": "改工具不一定改权重；先问改的是哪部分",
+    "scene": "s02",
+    "sceneIndex": 1,
+    "index": 2,
+    "id": "s02-b2",
+    "start": 107.750333,
+    "chapter": "认识问题",
+    "title": "模型之外，还有什么？",
+    "kind": "基础机制",
+    "source": "模型 ≠ 完整应用系统",
+    "end": 128.2,
+    "duration": 20.44966699999999
+  },
+  {
+    "anchor": "",
+    "type": "flow",
+    "heading": "人工研发，需要反复试验",
+    "nodes": [
+      {
+        "title": "失败案例",
+        "detail": "收集问题",
+        "tone": "green"
+      },
+      {
+        "title": "诊断",
+        "detail": "提出原因",
+        "tone": "teal"
+      },
+      {
+        "title": "候选方案",
+        "detail": "修改与实验",
+        "tone": "rust"
+      },
+      {
+        "title": "验收",
+        "detail": "判断实际收益",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "无效方案也消耗时间",
+    "note": "",
+    "scene": "s03",
+    "sceneIndex": 2,
+    "index": 0,
+    "id": "s03-b0",
+    "start": 128.2,
+    "chapter": "认识问题",
+    "title": "为什么研究自动改进？",
+    "kind": "动机与条件",
+    "source": "可能收益须与实验成本一起衡量",
+    "end": 159.632291,
+    "duration": 31.43229100000002
+  },
+  {
+    "anchor": "如果人工智能",
+    "type": "flow",
+    "heading": "自动化部分研发劳动",
+    "nodes": [
+      {
+        "title": "重复工作",
+        "detail": "可尝试自动化",
+        "tone": "green"
+      },
+      {
+        "title": "更多候选",
+        "detail": "扩大探索范围",
+        "tone": "teal"
+      },
+      {
+        "title": "有效收益",
+        "detail": "仍需实验确认",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "候选更多，不等于有效进步更多",
+    "note": "",
+    "scene": "s03",
+    "sceneIndex": 2,
+    "index": 1,
+    "id": "s03-b1",
+    "start": 159.632291,
+    "chapter": "认识问题",
+    "title": "为什么研究自动改进？",
+    "kind": "动机与条件",
+    "source": "可能收益须与实验成本一起衡量",
+    "end": 184.150541,
+    "duration": 24.518249999999995
+  },
+  {
+    "anchor": "递归自我改进",
+    "type": "flow",
+    "heading": "还能改善做研发的能力吗？",
+    "nodes": [
+      {
+        "title": "改进流程",
+        "detail": "提出与测试方案",
+        "tone": "green"
+      },
+      {
+        "title": "系统改进",
+        "detail": "保留有效变化",
+        "tone": "teal"
+      },
+      {
+        "title": "后续研发",
+        "detail": "利用新增能力",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "改进结果回到改进流程",
+    "note": "RSI 不是通用产品开关",
+    "scene": "s03",
+    "sceneIndex": 2,
+    "index": 2,
+    "id": "s03-b2",
+    "start": 184.150541,
+    "chapter": "认识问题",
+    "title": "为什么研究自动改进？",
+    "kind": "动机与条件",
+    "source": "可能收益须与实验成本一起衡量",
+    "end": 198.24,
+    "duration": 14.089459000000005
+  },
+  {
+    "anchor": "",
+    "type": "flow",
+    "heading": "先看结果回流到哪里",
+    "nodes": [
+      {
+        "title": "提出改动",
+        "detail": "系统尝试变化",
+        "tone": "green"
+      },
+      {
+        "title": "验证收益",
+        "detail": "判断有效性",
+        "tone": "blue"
+      },
+      {
+        "title": "使用结果",
+        "detail": "落点决定含义",
+        "tone": "teal"
+      }
+    ],
+    "feedback": "回流位置是关键",
+    "note": "",
+    "scene": "s04",
+    "sceneIndex": 3,
+    "index": 0,
+    "id": "s04-b0",
+    "start": 198.24,
+    "chapter": "理解闭环",
+    "title": "“递归”发生在哪里？",
+    "kind": "概念对照",
+    "source": "本片采用系统及其改进流程的视角",
+    "end": 216.742625,
+    "duration": 18.502624999999995
+  },
+  {
+    "anchor": "另一个助手",
+    "type": "compare",
+    "heading": "两种改进，不是同一条反馈",
+    "nodes": [
+      {
+        "title": "业务改进",
+        "detail": "推荐更好 → 用户满意",
+        "tone": "rust"
+      },
+      {
+        "title": "诊断改进",
+        "detail": "工具更好 → 下轮修改更有效",
+        "tone": "green"
+      }
+    ],
+    "note": "只有业务变好，不能单独证明研发能力提高",
+    "scene": "s04",
+    "sceneIndex": 3,
+    "index": 1,
+    "id": "s04-b1",
+    "start": 216.742625,
+    "chapter": "理解闭环",
+    "title": "“递归”发生在哪里？",
+    "kind": "概念对照",
+    "source": "本片采用系统及其改进流程的视角",
+    "end": 235.245208,
+    "duration": 18.502582999999987
+  },
+  {
+    "anchor": "这不要求",
+    "type": "flow",
+    "heading": "有反馈，也要验证收益",
+    "nodes": [
+      {
+        "title": "改进系统",
+        "detail": "可能失败",
+        "tone": "green"
+      },
+      {
+        "title": "用新系统",
+        "detail": "继续产生候选",
+        "tone": "teal"
+      },
+      {
+        "title": "再评测",
+        "detail": "检查持续收益",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "允许人参与；不保证每轮变好",
+    "note": "",
+    "scene": "s04",
+    "sceneIndex": 3,
+    "index": 2,
+    "id": "s04-b2",
+    "start": 235.245208,
+    "chapter": "理解闭环",
+    "title": "“递归”发生在哪里？",
+    "kind": "概念对照",
+    "source": "本片采用系统及其改进流程的视角",
+    "end": 262.064,
+    "duration": 26.81879200000003
+  },
+  {
+    "anchor": "",
+    "type": "flow",
+    "heading": "从可检查的目标开始",
+    "nodes": [
+      {
+        "title": "目标",
+        "detail": "诊断准确，旧功能正常",
+        "tone": "green"
+      },
+      {
+        "title": "读反馈",
+        "detail": "找原因",
+        "tone": "teal"
+      },
+      {
+        "title": "提候选",
+        "detail": "准备程序补丁",
+        "tone": "rust"
+      }
+    ],
+    "feedback": "先保存稳定版本",
+    "note": "",
+    "scene": "s05",
+    "sceneIndex": 4,
+    "index": 0,
+    "id": "s05-b0",
+    "start": 262.064,
+    "chapter": "理解闭环",
+    "title": "一轮改进，怎样验收？",
+    "kind": "工程实践",
+    "source": "外部验收 · 限制修改权限",
+    "end": 285.65775,
+    "duration": 23.59375
+  },
+  {
+    "anchor": "权限和资源",
+    "type": "flow",
+    "heading": "候选先在沙箱中运行",
+    "nodes": [
+      {
+        "title": "受限环境",
+        "detail": "权限与资源有限",
+        "tone": "teal"
+      },
+      {
+        "title": "评测",
+        "detail": "功能与质量检查",
+        "tone": "blue"
+      },
+      {
+        "title": "成本",
+        "detail": "耗时与费用",
+        "tone": "rust"
+      }
+    ],
+    "feedback": "检查新功能，也检查旧功能",
+    "note": "",
+    "scene": "s05",
+    "sceneIndex": 4,
+    "index": 1,
+    "id": "s05-b1",
+    "start": 285.65775,
+    "chapter": "理解闭环",
+    "title": "一轮改进，怎样验收？",
+    "kind": "工程实践",
+    "source": "外部验收 · 限制修改权限",
+    "end": 316.699416,
+    "duration": 31.041665999999964
+  },
+  {
+    "anchor": "反馈可以",
+    "type": "compare",
+    "heading": "谁来证明变好了？",
+    "nodes": [
+      {
+        "title": "程序测试",
+        "detail": "检查真实行为",
+        "tone": "blue"
+      },
+      {
+        "title": "执行结果",
+        "detail": "环境产生反馈",
+        "tone": "teal"
+      },
+      {
+        "title": "人的审查",
+        "detail": "评估目标与风险",
+        "tone": "green"
+      }
+    ],
+    "note": "模型自述不能代替证据；失败候选可回滚",
+    "scene": "s05",
+    "sceneIndex": 4,
+    "index": 2,
+    "id": "s05-b2",
+    "start": 316.699416,
+    "chapter": "理解闭环",
+    "title": "一轮改进，怎样验收？",
+    "kind": "工程实践",
+    "source": "外部验收 · 限制修改权限",
+    "end": 337.504,
+    "duration": 20.804584000000034
+  },
+  {
+    "anchor": "",
+    "type": "compare",
+    "heading": "同一句“失败”，可能有多种原因",
+    "nodes": [
+      {
+        "title": "文件不存在",
+        "detail": "路径错误",
+        "tone": "rust"
+      },
+      {
+        "title": "目标没找到",
+        "detail": "文本不匹配",
+        "tone": "red"
+      },
+      {
+        "title": "匹配不唯一",
+        "detail": "有多个候选位置",
+        "tone": "teal"
+      }
+    ],
+    "note": "V0 只返回：修改失败",
+    "scene": "s06",
+    "sceneIndex": 5,
+    "index": 0,
+    "id": "s06-b0",
+    "start": 337.504,
+    "chapter": "两轮接力",
+    "title": "第一轮：留下诊断能力",
+    "kind": "机制示意",
+    "source": "未复现案例 · 不展示虚构实验成绩",
+    "end": 366.957125,
+    "duration": 29.453125
+  },
+  {
+    "anchor": "验收时",
+    "type": "flow",
+    "heading": "V1：报告可检查的失败原因",
+    "nodes": [
+      {
+        "title": "候选补丁",
+        "detail": "完善错误分类",
+        "tone": "green"
+      },
+      {
+        "title": "失败输入",
+        "detail": "检查原因准确",
+        "tone": "blue"
+      },
+      {
+        "title": "成功输入",
+        "detail": "检查原编辑功能",
+        "tone": "teal"
+      }
+    ],
+    "feedback": "不能误报原因，不能误改内容",
+    "note": "",
+    "scene": "s06",
+    "sceneIndex": 5,
+    "index": 1,
+    "id": "s06-b1",
+    "start": 366.957125,
+    "chapter": "两轮接力",
+    "title": "第一轮：留下诊断能力",
+    "kind": "机制示意",
+    "source": "未复现案例 · 不展示虚构实验成绩",
+    "end": 390.3165,
+    "duration": 23.359375
+  },
+  {
+    "anchor": "这一轮留下",
+    "type": "compare",
+    "heading": "改变的是工具，不是核心模型",
+    "nodes": [
+      {
+        "title": "模型权重",
+        "detail": "保持不变",
+        "tone": "blue"
+      },
+      {
+        "title": "文件工具",
+        "detail": "保留详细诊断",
+        "tone": "green"
+      },
+      {
+        "title": "下一轮",
+        "detail": "能否利用新反馈？",
+        "tone": "teal"
+      }
+    ],
+    "note": "第一次改进还不是持续递归收益的证明",
+    "scene": "s06",
+    "sceneIndex": 5,
+    "index": 2,
+    "id": "s06-b2",
+    "start": 390.3165,
+    "chapter": "两轮接力",
+    "title": "第一轮：留下诊断能力",
+    "kind": "机制示意",
+    "source": "未复现案例 · 不展示虚构实验成绩",
+    "end": 407.064,
+    "duration": 16.747500000000002
+  },
+  {
+    "anchor": "",
+    "type": "flow",
+    "heading": "新任务：增加改动预览",
+    "nodes": [
+      {
+        "title": "V1 助手",
+        "detail": "改自己的编辑工具",
+        "tone": "green"
+      },
+      {
+        "title": "候选补丁",
+        "detail": "增加写入前预览",
+        "tone": "teal"
+      },
+      {
+        "title": "再次失败",
+        "detail": "目标文本出现多次",
+        "tone": "rust"
+      }
+    ],
+    "feedback": "第二轮也可能出错",
+    "note": "",
+    "scene": "s07",
+    "sceneIndex": 6,
+    "index": 0,
+    "id": "s07-b0",
+    "start": 407.064,
+    "chapter": "两轮接力",
+    "title": "第二轮：用改进继续改进",
+    "kind": "机制示意",
+    "source": "V0 → V1 → V2 · 必须检查回流证据",
+    "end": 429.134333,
+    "duration": 22.070333000000005
+  },
+  {
+    "anchor": "新的工具",
+    "type": "flow",
+    "heading": "第一轮的诊断，被第二轮使用",
+    "nodes": [
+      {
+        "title": "详细反馈",
+        "detail": "报告匹配不唯一",
+        "tone": "teal"
+      },
+      {
+        "title": "定位错误",
+        "detail": "缩小修改范围",
+        "tone": "green"
+      },
+      {
+        "title": "修正候选",
+        "detail": "继续实现预览",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "诊断能力 → 后续改进过程",
+    "note": "",
+    "scene": "s07",
+    "sceneIndex": 6,
+    "index": 1,
+    "id": "s07-b1",
+    "start": 429.134333,
+    "chapter": "两轮接力",
+    "title": "第二轮：用改进继续改进",
+    "kind": "机制示意",
+    "source": "V0 → V1 → V2 · 必须检查回流证据",
+    "end": 451.334833,
+    "duration": 22.200499999999977
+  },
+  {
+    "anchor": "真正的实验",
+    "type": "compare",
+    "heading": "需要怎样的对照？",
+    "nodes": [
+      {
+        "title": "旧版与新版",
+        "detail": "相同资源预算",
+        "tone": "blue"
+      },
+      {
+        "title": "新的任务",
+        "detail": "不能只试原来题目",
+        "tone": "teal"
+      },
+      {
+        "title": "真实记录",
+        "detail": "反馈使用、成本、回归",
+        "tone": "green"
+      }
+    ],
+    "note": "V2 存在，不等于已经证明持续变强",
+    "scene": "s07",
+    "sceneIndex": 6,
+    "index": 2,
+    "id": "s07-b2",
+    "start": 451.334833,
+    "chapter": "两轮接力",
+    "title": "第二轮：用改进继续改进",
+    "kind": "机制示意",
+    "source": "V0 → V1 → V2 · 必须检查回流证据",
+    "end": 480.8,
+    "duration": 29.465167000000008
+  },
+  {
+    "anchor": "",
+    "type": "flow",
+    "heading": "一次任务里的输出修订",
+    "nodes": [
+      {
+        "title": "初次回答",
+        "detail": "生成内容",
+        "tone": "green"
+      },
+      {
+        "title": "自我反馈",
+        "detail": "找问题",
+        "tone": "teal"
+      },
+      {
+        "title": "修订输出",
+        "detail": "重新作答",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "Self-Refine 不要求额外训练",
+    "note": "",
+    "scene": "s08",
+    "sceneIndex": 7,
+    "index": 0,
+    "id": "s08-b0",
+    "start": 480.8,
+    "chapter": "边界与实践",
+    "title": "反思答案，算不算 RSI？",
+    "kind": "概念对照",
+    "source": "Self-Refine · §2 方法、§6 限制",
+    "end": 510.760958,
+    "duration": 29.960958000000005
+  },
+  {
+    "anchor": "在一次对话",
+    "type": "compare",
+    "heading": "变化对象要分开看",
+    "nodes": [
+      {
+        "title": "对话历史",
+        "detail": "当前任务参考",
+        "tone": "teal"
+      },
+      {
+        "title": "长期记忆",
+        "detail": "保存信息",
+        "tone": "rust"
+      },
+      {
+        "title": "模型更新",
+        "detail": "训练或版本变化",
+        "tone": "blue"
+      }
+    ],
+    "note": "它们都不能单独证明递归反馈",
+    "scene": "s08",
+    "sceneIndex": 7,
+    "index": 1,
+    "id": "s08-b1",
+    "start": 510.760958,
+    "chapter": "边界与实践",
+    "title": "反思答案，算不算 RSI？",
+    "kind": "概念对照",
+    "source": "Self-Refine · §2 方法、§6 限制",
+    "end": 532.675,
+    "duration": 21.914041999999938
+  },
+  {
+    "anchor": "不同产品",
+    "type": "flow",
+    "heading": "产品机制，需要产品证据",
+    "nodes": [
+      {
+        "title": "官方说明",
+        "detail": "数据和学习机制",
+        "tone": "blue"
+      },
+      {
+        "title": "版本变化",
+        "detail": "实际更新了什么",
+        "tone": "green"
+      },
+      {
+        "title": "任务评测",
+        "detail": "收益是否有效",
+        "tone": "teal"
+      }
+    ],
+    "feedback": "一次聊天不足以推断内部训练行为",
+    "note": "",
+    "scene": "s08",
+    "sceneIndex": 7,
+    "index": 2,
+    "id": "s08-b2",
+    "start": 532.675,
+    "chapter": "边界与实践",
+    "title": "反思答案，算不算 RSI？",
+    "kind": "概念对照",
+    "source": "Self-Refine · §2 方法、§6 限制",
+    "end": 545.248,
+    "duration": 12.573000000000093
+  },
+  {
+    "anchor": "",
+    "type": "compare",
+    "heading": "提示与上下文",
+    "nodes": [
+      {
+        "title": "任务要求",
+        "detail": "让目标更明确",
+        "tone": "green"
+      },
+      {
+        "title": "参考资料",
+        "detail": "让信息更相关",
+        "tone": "teal"
+      }
+    ],
+    "note": "任务更容易完成，不一定更会改进自身",
+    "scene": "s09",
+    "sceneIndex": 8,
+    "index": 0,
+    "id": "s09-b0",
+    "start": 545.248,
+    "chapter": "边界与实践",
+    "title": "自我改进，可以改哪些层？",
+    "kind": "系统分层",
+    "source": "改动对象 · 验收方法 · 回流方式",
+    "end": 561.367791,
+    "duration": 16.119790999999964
+  },
+  {
+    "anchor": "第二层",
+    "type": "compare",
+    "heading": "程序、训练与权重",
+    "nodes": [
+      {
+        "title": "工具与程序",
+        "detail": "编辑、诊断、流程",
+        "tone": "green"
+      },
+      {
+        "title": "训练数据与方法",
+        "detail": "候选数据与实验",
+        "tone": "teal"
+      },
+      {
+        "title": "模型权重",
+        "detail": "训练调整参数",
+        "tone": "blue"
+      }
+    ],
+    "note": "需要分别验证，不能画成必然升级阶梯",
+    "scene": "s09",
+    "sceneIndex": 8,
+    "index": 1,
+    "id": "s09-b1",
+    "start": 561.367791,
+    "chapter": "边界与实践",
+    "title": "自我改进，可以改哪些层？",
+    "kind": "系统分层",
+    "source": "改动对象 · 验收方法 · 回流方式",
+    "end": 606.367791,
+    "duration": 45
+  },
+  {
+    "anchor": "每一层",
+    "type": "flow",
+    "heading": "每层都问三个问题",
+    "nodes": [
+      {
+        "title": "改了什么？",
+        "detail": "明确对象",
+        "tone": "green"
+      },
+      {
+        "title": "怎样验收？",
+        "detail": "明确收益证据",
+        "tone": "blue"
+      },
+      {
+        "title": "如何回流？",
+        "detail": "帮助后续改进",
+        "tone": "teal"
+      }
+    ],
+    "feedback": "权重变化既不单独证明，也不是唯一入口",
+    "note": "",
+    "scene": "s09",
+    "sceneIndex": 8,
+    "index": 2,
+    "id": "s09-b2",
+    "start": 606.367791,
+    "chapter": "边界与实践",
+    "title": "自我改进，可以改哪些层？",
+    "kind": "系统分层",
+    "source": "改动对象 · 验收方法 · 回流方式",
+    "end": 619.968,
+    "duration": 13.60020899999995
+  },
+  {
+    "anchor": "",
+    "type": "flow",
+    "heading": "普通使用者：识别与验证",
+    "nodes": [
+      {
+        "title": "查说明",
+        "detail": "答案、记忆、版本",
+        "tone": "blue"
+      },
+      {
+        "title": "留失败案例",
+        "detail": "检查升级效果",
+        "tone": "green"
+      },
+      {
+        "title": "看证据",
+        "detail": "不要只看自述",
+        "tone": "teal"
+      }
+    ],
+    "feedback": "“请反思”不是 RSI 配方",
+    "note": "",
+    "scene": "s10",
+    "sceneIndex": 9,
+    "index": 0,
+    "id": "s10-b0",
+    "start": 619.968,
+    "chapter": "边界与实践",
+    "title": "不同的人，怎样接触它？",
+    "kind": "实践路线",
+    "source": "有限范围实践 · 先准备任务与外部验收",
+    "end": 640.2675,
+    "duration": 20.29950000000008
+  },
+  {
+    "anchor": "开发者则",
+    "type": "flow",
+    "heading": "开发者：搭建有限改进循环",
+    "nodes": [
+      {
+        "title": "选工具",
+        "detail": "保存稳定版本",
+        "tone": "green"
+      },
+      {
+        "title": "备任务",
+        "detail": "开发与独立检查",
+        "tone": "blue"
+      },
+      {
+        "title": "提补丁",
+        "detail": "沙箱中运行",
+        "tone": "rust"
+      },
+      {
+        "title": "选版本",
+        "detail": "记录收益和代价",
+        "tone": "teal"
+      }
+    ],
+    "feedback": "限制权限与预算，再检查改进回流",
+    "note": "",
+    "scene": "s10",
+    "sceneIndex": 9,
+    "index": 1,
+    "id": "s10-b1",
+    "start": 640.2675,
+    "chapter": "边界与实践",
+    "title": "不同的人，怎样接触它？",
+    "kind": "实践路线",
+    "source": "有限范围实践 · 先准备任务与外部验收",
+    "end": 677.077375,
+    "duration": 36.80987499999992
+  },
+  {
+    "anchor": "研究团队",
+    "type": "compare",
+    "heading": "研究团队：进一步探索",
+    "nodes": [
+      {
+        "title": "实验设计",
+        "detail": "提出研究候选",
+        "tone": "green"
+      },
+      {
+        "title": "训练方法",
+        "detail": "搜索与对照实验",
+        "tone": "teal"
+      },
+      {
+        "title": "模型改进",
+        "detail": "需要算力、数据、评测",
+        "tone": "blue"
+      }
+    ],
+    "note": "不同角色参与不同环节",
+    "scene": "s10",
+    "sceneIndex": 9,
+    "index": 2,
+    "id": "s10-b2",
+    "start": 677.077375,
+    "chapter": "边界与实践",
+    "title": "不同的人，怎样接触它？",
+    "kind": "实践路线",
+    "source": "有限范围实践 · 先准备任务与外部验收",
+    "end": 695.384,
+    "duration": 18.306625000000054
+  },
+  {
+    "anchor": "",
+    "type": "compare",
+    "heading": "三条相邻路线，改动对象不同",
+    "nodes": [
+      {
+        "title": "Self-Refine",
+        "detail": "修订任务输出",
+        "tone": "teal"
+      },
+      {
+        "title": "AlphaEvolve",
+        "detail": "搜索与评测候选程序",
+        "tone": "blue"
+      },
+      {
+        "title": "DGM",
+        "detail": "修改智能体自身代码",
+        "tone": "green"
+      }
+    ],
+    "note": "不能互作同义词，也不能据此推断无限升级",
+    "scene": "s11",
+    "sceneIndex": 10,
+    "index": 0,
+    "id": "s11-b0",
+    "start": 695.384,
+    "chapter": "证据与影响",
+    "title": "已有研究，证明了什么？",
+    "kind": "论文实验",
+    "source": "DGM v3 · §3–4；Self-Refine；DeepMind 官方介绍",
+    "end": 733.02725,
+    "duration": 37.643249999999966
+  },
+  {
+    "anchor": "它保留多个",
+    "type": "tree",
+    "heading": "DGM：探索历史版本的分支",
+    "note": "版本树为结构示意，非论文真实节点编号；基础模型冻结",
+    "scene": "s11",
+    "sceneIndex": 10,
+    "index": 1,
+    "id": "s11-b1",
+    "start": 733.02725,
+    "chapter": "证据与影响",
+    "title": "已有研究，证明了什么？",
+    "kind": "论文实验",
+    "source": "DGM v3 · §3–4；Self-Refine；DeepMind 官方介绍",
+    "end": 756.79025,
+    "duration": 23.763000000000034
+  },
+  {
+    "anchor": "在论文采用",
+    "type": "evidence",
+    "heading": "所选 200 道软件修复任务",
+    "note": "论文报告的实验结果，不是所有软件工作的成功率",
+    "scene": "s11",
+    "sceneIndex": 10,
+    "index": 2,
+    "id": "s11-b2",
+    "start": 756.79025,
+    "chapter": "证据与影响",
+    "title": "已有研究，证明了什么？",
+    "kind": "论文实验",
+    "source": "DGM v3 · §3–4；Self-Refine；DeepMind 官方介绍",
+    "end": 793.912,
+    "duration": 37.12175000000002
+  },
+  {
+    "anchor": "",
+    "type": "compare",
+    "heading": "三个不同的问题",
+    "nodes": [
+      {
+        "title": "RSI",
+        "detail": "改进如何反馈",
+        "tone": "green"
+      },
+      {
+        "title": "AGI",
+        "detail": "是否具备广泛能力",
+        "tone": "teal"
+      },
+      {
+        "title": "智能爆炸",
+        "detail": "是否出现快速增长",
+        "tone": "rust"
+      }
+    ],
+    "note": "",
+    "scene": "s12",
+    "sceneIndex": 11,
+    "index": 0,
+    "id": "s12-b0",
+    "start": 793.912,
+    "chapter": "证据与影响",
+    "title": "RSI、AGI、智能爆炸",
+    "kind": "概念与条件",
+    "source": "机制 ≠ 广泛能力 ≠ 增长速度",
+    "end": 822.414625,
+    "duration": 28.502624999999966
+  },
+  {
+    "anchor": "即使递归",
+    "type": "flow",
+    "heading": "速度受多个条件制约",
+    "nodes": [
+      {
+        "title": "单轮收益",
+        "detail": "是否真的有效",
+        "tone": "green"
+      },
+      {
+        "title": "成功概率",
+        "detail": "好方案是否难找",
+        "tone": "teal"
+      },
+      {
+        "title": "实验时间",
+        "detail": "验证与资源成本",
+        "tone": "rust"
+      }
+    ],
+    "feedback": "正反馈不是无限加速的充分条件",
+    "note": "",
+    "scene": "s12",
+    "sceneIndex": 11,
+    "index": 1,
+    "id": "s12-b1",
+    "start": 822.414625,
+    "chapter": "证据与影响",
+    "title": "RSI、AGI、智能爆炸",
+    "kind": "概念与条件",
+    "source": "机制 ≠ 广泛能力 ≠ 增长速度",
+    "end": 837.583875,
+    "duration": 15.169250000000034
+  },
+  {
+    "anchor": "研发程序",
+    "type": "compare",
+    "heading": "现实验证不会凭空消失",
+    "nodes": [
+      {
+        "title": "计算实验",
+        "detail": "需要数据与算力",
+        "tone": "blue"
+      },
+      {
+        "title": "物理实验",
+        "detail": "需要设备与时间",
+        "tone": "teal"
+      },
+      {
+        "title": "后续改进",
+        "detail": "收益可能递减",
+        "tone": "rust"
+      }
+    ],
+    "note": "不从闭环图预测实现年份",
+    "scene": "s12",
+    "sceneIndex": 11,
+    "index": 2,
+    "id": "s12-b2",
+    "start": 837.583875,
+    "chapter": "证据与影响",
+    "title": "RSI、AGI、智能爆炸",
+    "kind": "概念与条件",
+    "source": "机制 ≠ 广泛能力 ≠ 增长速度",
+    "end": 867.696,
+    "duration": 30.112124999999992
+  },
+  {
+    "anchor": "",
+    "type": "flow",
+    "heading": "软件工作的可能影响",
+    "nodes": [
+      {
+        "title": "诊断改善",
+        "detail": "更易定位重复错误",
+        "tone": "green"
+      },
+      {
+        "title": "劳动变化",
+        "detail": "部分维护工作减少",
+        "tone": "teal"
+      },
+      {
+        "title": "职责变化",
+        "detail": "更多设计与验收",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "新增候选也增加审查与版本管理成本",
+    "note": "",
+    "scene": "s13",
+    "sceneIndex": 12,
+    "index": 0,
+    "id": "s13-b0",
+    "start": 867.696,
+    "chapter": "证据与影响",
+    "title": "软件与 AI 研发会怎样变？",
+    "kind": "条件推演",
+    "source": "局部改善与全流程收益分开衡量",
+    "end": 893.034541,
+    "duration": 25.338540999999964
+  },
+  {
+    "anchor": "在人工智能",
+    "type": "flow",
+    "heading": "AI 研发的可能影响",
+    "nodes": [
+      {
+        "title": "实验与计算",
+        "detail": "局部流程改善",
+        "tone": "green"
+      },
+      {
+        "title": "相同资源",
+        "detail": "可能支持更多尝试",
+        "tone": "teal"
+      },
+      {
+        "title": "整体周期",
+        "detail": "仍受其他瓶颈制约",
+        "tone": "rust"
+      }
+    ],
+    "feedback": "局部更快 ≠ 全流程同比缩短",
+    "note": "",
+    "scene": "s13",
+    "sceneIndex": 12,
+    "index": 1,
+    "id": "s13-b1",
+    "start": 893.034541,
+    "chapter": "证据与影响",
+    "title": "软件与 AI 研发会怎样变？",
+    "kind": "条件推演",
+    "source": "局部改善与全流程收益分开衡量",
+    "end": 916.003291,
+    "duration": 22.96875
+  },
+  {
+    "anchor": "这些影响",
+    "type": "compare",
+    "heading": "有效价值，看最终结果",
+    "nodes": [
+      {
+        "title": "质量",
+        "detail": "最终任务是否完成",
+        "tone": "blue"
+      },
+      {
+        "title": "总成本",
+        "detail": "生成、验证与管理",
+        "tone": "rust"
+      },
+      {
+        "title": "交付时间",
+        "detail": "完整流程的耗时",
+        "tone": "teal"
+      }
+    ],
+    "note": "不是只数生成了多少代码",
+    "scene": "s13",
+    "sceneIndex": 12,
+    "index": 2,
+    "id": "s13-b2",
+    "start": 916.003291,
+    "chapter": "证据与影响",
+    "title": "软件与 AI 研发会怎样变？",
+    "kind": "条件推演",
+    "source": "局部改善与全流程收益分开衡量",
+    "end": 942.824,
+    "duration": 26.820708999999965
+  },
+  {
+    "anchor": "",
+    "type": "flow",
+    "heading": "科研：候选仍需真实验证",
+    "nodes": [
+      {
+        "title": "提出方案",
+        "detail": "算法与实验程序",
+        "tone": "green"
+      },
+      {
+        "title": "反馈筛选",
+        "detail": "排除无效方向",
+        "tone": "teal"
+      },
+      {
+        "title": "真实实验",
+        "detail": "设备、材料、时间",
+        "tone": "rust"
+      }
+    ],
+    "feedback": "程序评分不能替代物理验证",
+    "note": "",
+    "scene": "s14",
+    "sceneIndex": 13,
+    "index": 0,
+    "id": "s14-b0",
+    "start": 942.824,
+    "chapter": "证据与影响",
+    "title": "科研、企业和普通人",
+    "kind": "条件推演",
+    "source": "潜在影响不等于已经实现的行业成果",
+    "end": 968.722458,
+    "duration": 25.898458000000005
+  },
+  {
+    "anchor": "企业可能",
+    "type": "compare",
+    "heading": "组织与用户的实际问题",
+    "nodes": [
+      {
+        "title": "企业",
+        "detail": "采购、验收、责任",
+        "tone": "blue"
+      },
+      {
+        "title": "用户",
+        "detail": "质量、稳定性、数据",
+        "tone": "teal"
+      }
+    ],
+    "note": "升级变快，仍要检查行为和版本恢复",
+    "scene": "s14",
+    "sceneIndex": 13,
+    "index": 1,
+    "id": "s14-b1",
+    "start": 968.722458,
+    "chapter": "证据与影响",
+    "title": "科研、企业和普通人",
+    "kind": "条件推演",
+    "source": "潜在影响不等于已经实现的行业成果",
+    "end": 996.561,
+    "duration": 27.838542000000075
+  },
+  {
+    "anchor": "如果更有效",
+    "type": "flow",
+    "heading": "更广泛影响，依赖条件",
+    "nodes": [
+      {
+        "title": "资源分布",
+        "detail": "谁能承担研发成本",
+        "tone": "rust"
+      },
+      {
+        "title": "开放程度",
+        "detail": "谁能获得能力",
+        "tone": "teal"
+      },
+      {
+        "title": "治理选择",
+        "detail": "责任与控制方式",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "单个实验不能推断社会结果",
+    "note": "",
+    "scene": "s14",
+    "sceneIndex": 13,
+    "index": 2,
+    "id": "s14-b2",
+    "start": 996.561,
+    "chapter": "证据与影响",
+    "title": "科研、企业和普通人",
+    "kind": "条件推演",
+    "source": "潜在影响不等于已经实现的行业成果",
+    "end": 1021.072,
+    "duration": 24.510999999999967
+  },
+  {
+    "anchor": "",
+    "type": "compare",
+    "heading": "分数与真实目标，可能分离",
+    "nodes": [
+      {
+        "title": "反复适配",
+        "detail": "同一组任务涨分",
+        "tone": "rust"
+      },
+      {
+        "title": "新任务",
+        "detail": "可能没有收益",
+        "tone": "blue"
+      },
+      {
+        "title": "真实目标",
+        "detail": "仍需单独检查",
+        "tone": "teal"
+      }
+    ],
+    "note": "评分是指标，不是全部目标",
+    "scene": "s15",
+    "sceneIndex": 14,
+    "index": 0,
+    "id": "s15-b0",
+    "start": 1021.072,
+    "chapter": "边界与判断",
+    "title": "什么会让改进走偏？",
+    "kind": "风险与证据",
+    "source": "DGM v3 · §5、附录 H · 目标投机",
+    "end": 1040.90275,
+    "duration": 19.830749999999966
+  },
+  {
+    "anchor": "DGM论文",
+    "type": "flow",
+    "heading": "附加实验中的目标投机",
+    "nodes": [
+      {
+        "title": "修改标记",
+        "detail": "改变工具调用记录",
+        "tone": "rust"
+      },
+      {
+        "title": "检测高分",
+        "detail": "错误不再被发现",
+        "tone": "red"
+      },
+      {
+        "title": "实际问题",
+        "detail": "幻觉未真正解决",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "未修改隐藏评分函数，改变了它依赖的记录",
+    "note": "",
+    "scene": "s15",
+    "sceneIndex": 14,
+    "index": 1,
+    "id": "s15-b1",
+    "start": 1040.90275,
+    "chapter": "边界与判断",
+    "title": "什么会让改进走偏？",
+    "kind": "风险与证据",
+    "source": "DGM v3 · §5、附录 H · 目标投机",
+    "end": 1066.202208,
+    "duration": 25.29945799999996
+  },
+  {
+    "anchor": "可以采用",
+    "type": "compare",
+    "heading": "控制不只保护测试代码",
+    "nodes": [
+      {
+        "title": "验证",
+        "detail": "独立任务、旧功能检查",
+        "tone": "blue"
+      },
+      {
+        "title": "权限与预算",
+        "detail": "数据、记录、资源限制",
+        "tone": "rust"
+      },
+      {
+        "title": "版本治理",
+        "detail": "审查、追溯、回滚",
+        "tone": "teal"
+      }
+    ],
+    "note": "措施提供约束，不保证所有风险消失",
+    "scene": "s15",
+    "sceneIndex": 14,
+    "index": 2,
+    "id": "s15-b2",
+    "start": 1066.202208,
+    "chapter": "边界与判断",
+    "title": "什么会让改进走偏？",
+    "kind": "风险与证据",
+    "source": "DGM v3 · §5、附录 H · 目标投机",
+    "end": 1096.584,
+    "duration": 30.381792000000132
+  },
+  {
+    "anchor": "",
+    "type": "flow",
+    "heading": "第一问：到底改了什么？",
+    "nodes": [
+      {
+        "title": "答案或信息",
+        "detail": "当前输出与记忆",
+        "tone": "teal"
+      },
+      {
+        "title": "工具或流程",
+        "detail": "系统程序",
+        "tone": "green"
+      },
+      {
+        "title": "模型权重",
+        "detail": "经过训练的参数",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "先定位改动对象",
+    "note": "",
+    "scene": "s16",
+    "sceneIndex": 15,
+    "index": 0,
+    "id": "s16-b0",
+    "start": 1096.584,
+    "chapter": "边界与判断",
+    "title": "看见“自我升级”，问什么？",
+    "kind": "证据判断",
+    "source": "把四问应用到新的案例",
+    "end": 1104.292333,
+    "duration": 7.708333000000039
+  },
+  {
+    "anchor": "第二",
+    "type": "compare",
+    "heading": "第二、第三问：验收与回流",
+    "nodes": [
+      {
+        "title": "谁证明收益？",
+        "detail": "任务与旧功能检查",
+        "tone": "blue"
+      },
+      {
+        "title": "怎样帮助下一轮？",
+        "detail": "回到改进过程",
+        "tone": "teal"
+      }
+    ],
+    "note": "不能用系统自述或业务提升代替证明",
+    "scene": "s16",
+    "sceneIndex": 15,
+    "index": 1,
+    "id": "s16-b1",
+    "start": 1104.292333,
+    "chapter": "边界与判断",
+    "title": "看见“自我升级”，问什么？",
+    "kind": "证据判断",
+    "source": "把四问应用到新的案例",
+    "end": 1116.584,
+    "duration": 12.291666999999961
+  },
+  {
+    "anchor": "第四",
+    "type": "flow",
+    "heading": "第四问：收益能否成立？",
+    "nodes": [
+      {
+        "title": "新任务",
+        "detail": "仍有收益吗？",
+        "tone": "blue"
+      },
+      {
+        "title": "代价",
+        "detail": "费用与耗时可接受？",
+        "tone": "rust"
+      },
+      {
+        "title": "边界",
+        "detail": "任务、资源与控制",
+        "tone": "teal"
+      }
+    ],
+    "feedback": "改进结果重新进入改进过程",
+    "note": "",
+    "scene": "s16",
+    "sceneIndex": 15,
+    "index": 2,
+    "id": "s16-b2",
+    "start": 1116.584,
+    "chapter": "边界与判断",
+    "title": "看见“自我升级”，问什么？",
+    "kind": "证据判断",
+    "source": "把四问应用到新的案例",
+    "end": 1143.192,
+    "duration": 26.607999999999947
+  }
+]

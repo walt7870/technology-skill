@@ -1,0 +1,4 @@
+file '/Users/niu/project/AI/技术科普/deepseek-harness-explainer/voice-amphion/assets/audio/segments/01-01.wav'
+file '/Users/niu/project/AI/技术科普/deepseek-harness-explainer/voice-amphion/assets/audio/segments/01-02.wav'
+file '/Users/niu/project/AI/技术科普/deepseek-harness-explainer/voice-amphion/assets/audio/segments/01-03.wav'
+file '/Users/niu/project/AI/技术科普/deepseek-harness-explainer/voice-amphion/assets/audio/segments/01-04.wav'

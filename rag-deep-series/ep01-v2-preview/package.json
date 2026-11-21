@@ -1,0 +1,13 @@
+{
+  "name": "rag-ep01-v2-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:audio": "node scripts/build-audio.mjs",
+    "build:composition": "node scripts/build-composition.mjs",
+    "build": "npm run build:audio && npm run build:composition",
+    "check": "npx --yes hyperframes@0.7.77 check --json",
+    "inspect": "npx --yes hyperframes@0.7.77 inspect --json --samples 12",
+    "render": "npx --yes hyperframes@0.7.77 render --output output/rag-ep01-v2-preview.mp4 --quality high --fps 30"
+  }
+}

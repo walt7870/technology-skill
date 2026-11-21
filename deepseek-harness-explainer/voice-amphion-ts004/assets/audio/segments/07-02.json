@@ -1,0 +1,8 @@
+{
+  "text": "官方提供 web、headless、sdk 等不同 profile，适合不同运行方式。",
+  "voice": "preset_ts-004-cn-neutral-000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "022da81a406c7de19d4f08bf3cd2ff2b",
+  "durationMs": "7440",
+  "contentType": "audio/wav"
+}

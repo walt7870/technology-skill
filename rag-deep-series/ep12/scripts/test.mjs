@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {verifyLesson} from "../../tools/build-lesson.mjs";
+verifyLesson({scenes:8,cues:48,required:["133","503","returns-current","ceil","十一天","十二天"]});
+const e=JSON.parse(fs.readFileSync("assets/data/evidence-snapshot.json"));
+assert.equal(e.report.summary.http_requests,68);
+assert.equal(e.report.summary.real_generations,34);
+assert.equal(e.report.summary.uncached_requests,30);
+assert.equal(e.report.latency.uncached_knowledge.http_failures,12);
+assert.equal(e.tests.total_tests,133);
+const text=JSON.parse(fs.readFileSync("assets/data/cues.json")).map(x=>x.narration).join("\n");
+assert.ok(text.startsWith("今天把整个系列连起来"));
+assert.ok(text.includes("十一天已超过十二天"));
+assert.ok(text.includes("缓存把一份错误答案"));
+assert.ok(!/参考某|引用某|karpathy|arxiv/.test(text));
+console.log("PASS: isolated evidence, preserved first failures and measured latency boundaries");

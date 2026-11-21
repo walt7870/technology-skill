@@ -1,0 +1,20 @@
+1
+00:00:00,050 --> 00:00:11,487
+这一集跟踪 DeskLab 的一次真实启动：npm run start 怎样进入 Electron，Main 怎样创建 BrowserWindow，loadFile 怎样让 Renderer 加载页面。
+
+2
+00:00:11,487 --> 00:00:18,812
+画面读取启动日志中的时间、PID 和版本，把窗口出现拆成可以逐步验证的节点。
+
+3
+00:00:18,812 --> 00:00:24,012
+DeskLab 用 DESKLAB_SMOKE=1 npm run start 运行。
+
+4
+00:00:24,012 --> 00:00:36,112
+第一条记录是 main-module-loaded，带着 Main PID、darwin/arm64、Electron 43.3.0、Chromium 150 和 Node.js 24 的本次实验运行时。
+
+5
+00:00:36,112 --> 00:00:40,300
+数字属于这次机器；启动链的结构才可以复用。
+

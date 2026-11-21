@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S01",
+    "title": "Electron 用来完成什么",
+    "textFile": "scene-01.txt",
+    "characters": 290
+  },
+  {
+    "id": "S02",
+    "title": "一个最小项目怎样启动",
+    "textFile": "scene-02.txt",
+    "characters": 324
+  },
+  {
+    "id": "S03",
+    "title": "谁创建窗口，谁显示页面",
+    "textFile": "scene-03.txt",
+    "characters": 343
+  },
+  {
+    "id": "S04",
+    "title": "一个按钮怎样读取本地内容",
+    "textFile": "scene-04.txt",
+    "characters": 341
+  },
+  {
+    "id": "S05",
+    "title": "怎样打成可以双击的应用",
+    "textFile": "scene-05.txt",
+    "characters": 359
+  },
+  {
+    "id": "S06",
+    "title": "用这套最小闭环继续学习",
+    "textFile": "scene-06.txt",
+    "characters": 339
+  }
+]

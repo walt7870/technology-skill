@@ -1,0 +1,8 @@
+{
+  "text": "插件装载时可以注册能力；卸载时，相关注册可以随之撤销。",
+  "voice": "preset_ts-004-cn-neutral-000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "d8607c432cf3904e2f9b026d1e397abc",
+  "durationMs": "4960",
+  "contentType": "audio/wav"
+}

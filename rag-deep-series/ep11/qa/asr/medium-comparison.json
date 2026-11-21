@@ -1,0 +1,227 @@
+{
+  "scope": "Independent ASR listening triage; source narration WAV, not final MP4 audio; no automatic caption edits",
+  "model_type": "medium",
+  "segments": 260,
+  "segment_integrity_passed": true,
+  "out_of_bounds_segments": [],
+  "expected_characters": 4265,
+  "recognized_characters": 4275,
+  "global_string_similarity": 0.9471,
+  "candidate_threshold": 0.9,
+  "candidates": [
+    {
+      "cue": "s00-c1",
+      "start": 23.652,
+      "end": 47.94,
+      "expected": "顾客说杯子仅拆封、未使用、完好、配件齐全，签收十一天，能不能直接退款？按旧规则，十一天已经超出申请期限；按新规则，仍在十二天内，但也只能申请审核，不能直接批准。版本不同会改变解释，审核与批准仍然是不同动作。",
+      "recognized": "顾客说杯子紧拆封为使用完好配件齐全迁收11天能不能直接退款按旧规则11天已经超出申请期限按新规则仍在12天内但也只能申请审核不能直接批准版本不同会改变解释审核与批准仍然是不同动作",
+      "string_similarity": 0.8989,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "negation_characters_differ"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s01-c3",
+      "start": 211.188,
+      "end": 234.756,
+      "expected": "维护规则规定资料如何导入、草稿如何审校、页面如何关联，以及哪些内容不能进入正式回答。批准状态由可信维护流程写入，模型没有一个自己填已批准就生效的入口。权限、生效时间也来自资料元数据，不接受提案自行改写。",
+      "recognized": "维护规则规定资料如何导入草稿如何审教页面如何关联以及哪些内容不能进入正式回答批准状态有可信维护流程写入模型没有一个自己填以批准就生效的入口权限生效时间也来自资料源数据不接受提案自行改写",
+      "string_similarity": 0.9565,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "元数据"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s02-c5",
+      "start": 388.164,
+      "end": 410.988,
+      "expected": "再做一个手工故障：草稿保留期限、完好和配件齐全，却漏掉未使用。程序的来源检查仍可能通过，所以审校应明确拒绝它。这个故障是人为构造的测试，不算一次自然模型错误，它帮助说明审核不能只检查引用编号。",
+      "recognized": "再做一个手工故障草稿保留期限完好和配件齐全却漏掉为使用程序的来源检查仍可能通过所以审教应明确拒绝它这个故障是人为构造的测试不算一次自然模型错误它帮助说明审核不能只检查引用编号",
+      "string_similarity": 0.977,
+      "reasons": [
+        "negation_characters_differ"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c0",
+      "start": 411.408,
+      "end": 432.72,
+      "expected": "十天的旧版规则在十月三日之前有效，十二天的新规则从十月三日起有效。结束日不包含在旧区间，开始日包含在新区间。请求日期由可信服务决定，不能让顾客说今天仍按旧政策，就覆盖系统用于选版本的时间。",
+      "recognized": "10天的旧版规则在10月3日之前有效12天的新规则从10月3日起有效结束日不包含在旧区间开始日包含在新区间请求日期有可限服务决定不能让顾客说今天人案就政策就覆盖系统用于选版本的时间",
+      "string_similarity": 0.8475,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c2",
+      "start": 454.2,
+      "end": 475.584,
+      "expected": "十月二日的知识仍使用十天，十月三日的当前视图只使用十二天。旧正文没有被改写，新版也不是删除历史后覆盖同名文件。这样才能解释同样的签收十一天，在不同有效时点为什么有不同的申请期限判断。",
+      "recognized": "10月2日的知识仍使用10天10月3日的当前试图只使用12天就证文没有被改写新版也不是删除历史后覆盖同名文件这样才能解释同样的签收11天在不同有效时点为什么有不同的申请期限判断",
+      "string_similarity": 0.8439,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c0",
+      "start": 545.544,
+      "end": 567.552,
+      "expected": "另一条资料也从十月三日起生效，却写同一商品八天。它与十二天属于相同范围、相同属性和重叠时间，构成待解决冲突。不能因为八天更短、十二天更新或哪条措辞更权威，就让模型自行判断哪条真实。",
+      "recognized": "另一条资料也从10月3日起生效确写同一商品8天他与12天属于相同范围相同属性和重叠时间构成待解决冲突不能因为8天更短12天更新或哪条措辞更权威就让模型自行判断哪条真实",
+      "string_similarity": 0.8727,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c1",
+      "start": 567.732,
+      "end": 591.924,
+      "expected": "本机程序按商品与属性检查不同值，未审核的冲突候选也会阻止对应条款作为正式知识使用。原文检索、知识页检索和联合路径都在生成前暂停回答，三条请求没有调用模型。这是程序路由结果，不是模型自己识别冲突的成绩。",
+      "recognized": "本机程序按商品与属性检查不同值为审核的冲突候选也会阻止对应条款作为正式知识使用原文检索知识业检索和联合路径都在生成前暂停回答三条请求没有调用模型这是程序路由结果不是模型自己识别冲突的成绩",
+      "string_similarity": 0.9785,
+      "reasons": [
+        "negation_characters_differ"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c1",
+      "start": 702.876,
+      "end": 726.78,
+      "expected": "首轮二十四份真实回答只有两份满足输出合同，模型常把不能直接退款的解释标成拒答又附引用。后来两次已知题提示回归，格式接受先变成七份，再变成二十三份。原题已经看过，不能称独立新题评测，也不能把格式数字当答案正确率。",
+      "recognized": "首轮24份真实回答只有两份满足输出合同模型常把不能直接退款的解释标证巨大又负引用后来两次已知题提示回归格式接受先变成7份再变成23份原题已经看过不能称独立新题评测也不能把格式数字当答案正确率",
+      "string_similarity": 0.8958,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "拒答"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s06-c0",
+      "start": 819.984,
+      "end": 843.696,
+      "expected": "健康检查会找未审核断言、结构化冲突、孤立页面和错误链接。它能指出哪个页面需要检查，但不会凭链接都齐就证明结论真实。未使用被漏掉、禁止被改成暂时禁止，仍然需要对照原文的语义审校，不能用结构检查替代。",
+      "recognized": "健康检查会找为审核断言结构化冲突孤立页面和错误链接他能指出哪个页面需要检查但不会凭链接都齐就证明结论为使用被漏掉禁止被改成暂时禁止仍然需要对照原文的语意审教不能用结构检查替代",
+      "string_similarity": 0.9318,
+      "reasons": [
+        "negation_characters_differ"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s06-c1",
+      "start": 843.876,
+      "end": 867.636,
+      "expected": "撤除十二天来源后，反向依赖指向商品、政策和问答三个页面。相关断言不再可查，知识版本增加、缓存失效，当前也不能退回已经失效的十天旧规则。最后门禁根据缺少当前政策拒答，避免让残余商品事实承担它不具备的规则信息。",
+      "recognized": "撤除12天来源后返向依赖指向商品政策和问答三个页面相关断言不再可查知识版本增加缓存失效当前也不能退回已经失效的十天旧规则最后门禁根据缺少当前政策巨大避免让参与商品事实承担他不具备的规则信息",
+      "string_similarity": 0.9149,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "拒答"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s06-c2",
+      "start": 867.816,
+      "end": 889.848,
+      "expected": "原文归档和离线实验报告仍然保留，这次验证的是新查询不可使用撤除来源，不是所有文件已经物理擦除。真实系统还要盘点索引、历史页面、备份和必要审计各自的保留责任；不能把一个查询接口看不到称为完整删除合规。",
+      "recognized": "原文归档和离线实验报告仍然保留这次验证的是新查询不可使用撤除来源不是所有文件已经物理擦除真实系统还要盘点缩隐历史页面备份和必要审计各自的保留责任不能把一个查询接口看不到成为完整删除合规",
+      "string_similarity": 0.9674,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "索引"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s06-c5",
+      "start": 935.988,
+      "end": 958.284,
+      "expected": "本次总计七次提案、三轮七十二次问答、门禁十八次生成，共九十七次真实生成。整理、审校、版本重建和页面检查也有成本，不能只统计在线问答时间就说维护近乎免费。规模和更新频率变了，资源与质量都要重新测。",
+      "recognized": "本次总计7次提案三轮72次问答门禁18次生成共97次真实生成整理审教版本重建和页面检查也有成本不能只统计在线问答时间就说维护近乎免费规模和更新频率变了资源与质量都要重新测",
+      "string_similarity": 0.8953,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s07-c0",
+      "start": 958.704,
+      "end": 982.824,
+      "expected": "回看签收十一天：历史十天版本不满足申请时效，当前十二天版本在期限内，仍需符合条件并走审核。同期八天冲突时暂停回答，撤除冲突后恢复；再撤除当前政策时没有足够依据，程序直接拒答。每个状态都能追到来源与时点。",
+      "recognized": "回看迁收11天历史10天版本不满足申请失效当前12天版本在期限内仍需符合条件并走审核同期8天冲突时暂停回答撤出冲突后恢复在撤出当前政策时没有足够依据程序直接拒打每个状态都能追到来源于10点",
+      "string_similarity": 0.8387,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "拒答"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s07-c4",
+      "start": 1048.656,
+      "end": 1070.112,
+      "expected": "本期的核心是保存可信原文，让派生知识有逐条溯源和显式审校，更新沿依赖传播，权限取来源约束，冲突与缺依据时暂停使用。Wiki可以与RAG组合，先组织再检索，但检索对象换成知识页并不会免除证据核验。",
+      "recognized": "本期的核心是保存可信原文让派生知识有逐条溯源和显示审教更新言依赖传播全线取来源约束冲突语缺依据时暂停使用Wiki可以与Rag组合先组织在检索但检索对象换成知识页并不会免除证据核验",
+      "string_similarity": 0.9213,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "权限"
+      ],
+      "review_status": "pending_listening"
+    }
+  ],
+  "limitations": [
+    "String similarity is not WER, CER, pronunciation accuracy or a pass score",
+    "Only whitespace, punctuation and symbols removed; no acronym, phonetic or Chinese-number substitutions",
+    "Segments assigned by temporal midpoint; boundary-crossing segments can create false mismatches",
+    "Negation-character differences are triage only, not complete semantic comparison",
+    "All flags require listening; recognition failures do not prove TTS failures"
+  ],
+  "listening_passed": false,
+  "caption_replacement_allowed": false,
+  "inputs": {
+    "audio_sha256": "358501a0c38f7bd15269acd941ea2f30b800ba11ce507268b9b9502d13c9e2f5",
+    "timeline_sha256": "dc71666280d2f1b1950ac6b28744e38f47c15efca5da7fae6e915d3e3bda25ca",
+    "model_sha256": "19fea4b380c3a618ec4723c3eef2eb785ffba0d0538cf43f8f235e7b3b34220f",
+    "transcript_sha256": "b549556777ec6df570f3e8032b039f96635183adb23ae4f5ba41b9db70d5e0ba",
+    "comparator_sha256": "6a1af199bf9b91c8de869fa5aa4caf4ed7dedf0390928d7f8c882f28297bc62d"
+  },
+  "transcript_quality_review": "See separately authored ASR review; generated triage is not acceptance"
+}

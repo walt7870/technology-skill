@@ -16,6 +16,12 @@
 
 迁移明细见 `technology-series-memory/T7-migration-20260712.md`。
 
+## T7 媒体恢复入口
+
+外接 T7 卷的 `备份/Codex创作备份索引/README.md` 汇总各批次的创作备份。在其中按系列、集号、BV 或原文件名定位。文件索引的 `backup` 相对 T7 卷根，`archiveMember` 指向 TAR 内的成员。历史副本的旧位置也可通过索引查到保留件，恢复后可用记录的 SHA-256 核验。
+
+Electron 配套应用 DeskLab 有独立仓库，示例源码和 Git 历史从该仓库获取。[DeskLab](https://github.com/walt7870/DeskLab)
+
 ## 恢复原则
 
 - 保留 Markdown、文本、JSON、HTML、JavaScript、CSS、Python、Shell、SRT/VTT 等可继续工作的记忆和源码。

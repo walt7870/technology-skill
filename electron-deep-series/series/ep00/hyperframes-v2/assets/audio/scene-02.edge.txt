@@ -1,0 +1,1 @@
+窗口没有出现时，先沿运行层检查。npm run start 进入 main.js，应用到达 ready 后创建 BrowserWindow，再由 loadFile 打开 index.html。启动日志从 main-module-loaded 一直写到 renderer-finish-load，停在哪两个事件之间，就决定下一步查看入口、窗口还是页面加载。 EP01 会把这条启动链和真实日志逐段对应。窗口已经出现但页面没有内容，仍然归在运行层；文件按钮不能读取内容，则进入能力边界。

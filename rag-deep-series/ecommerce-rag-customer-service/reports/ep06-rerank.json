@@ -1,0 +1,1552 @@
+{
+  "created_at": "2026-10-03T11:55:10.906848+00:00",
+  "model": {
+    "repo_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+    "local_dir": ".models/mmarco-mMiniLMv2-L12-H384-v1",
+    "device": "cpu",
+    "max_length": 512,
+    "batch_size": 8,
+    "activation": "identity",
+    "allow_patterns": [
+      "README.md",
+      "*.json",
+      "model.safetensors",
+      "sentencepiece.bpe.model"
+    ]
+  },
+  "dependencies": {
+    "sentence-transformers": "6.1.0",
+    "torch": "2.14.1",
+    "transformers": "5.18.0"
+  },
+  "scope": "Same fixed candidate sets from EP05; 12 synthetic development queries, no generation or held-out accuracy. Raw identity logits are not probabilities. Timings one pass, not a warmed latency benchmark.",
+  "input_sha256": "09693228fb0f3825c0465e1505599bdcbfa87742767d1e41ff6bbf3a50471902",
+  "code_fingerprints": {
+    "experiments/ep06/rerank.py": "8bdc60266d908cd3cada6c5dce791a9d3deacb0f0ab589b28407363b2bdaf40c",
+    "experiments/ep06/model-config.json": "1c41b7fcb3af607e013ca18edd64b4f60d7219866314f97f29d742d556c9220f",
+    "experiments/ep06/metrics.py": "9e20fd3db532e5ab58b982dc4bc23e3c90176f8d5fd6056095a59a03de835aa7"
+  },
+  "cases": [
+    {
+      "id": "lamp-exact",
+      "branch": "dense",
+      "question": "SKU-LAMP-002 保修多久？",
+      "gold_ids": [
+        "lamp-002"
+      ],
+      "before": [
+        "lamp-002",
+        "lamp-003",
+        "catalog-002",
+        "catalog-102",
+        "catalog-200",
+        "catalog-100",
+        "catalog-202",
+        "catalog-006",
+        "catalog-012",
+        "catalog-022"
+      ],
+      "reranked": [
+        {
+          "id": "lamp-002",
+          "logit": 9.655198097229004
+        },
+        {
+          "id": "catalog-002",
+          "logit": 6.710047721862793
+        },
+        {
+          "id": "lamp-003",
+          "logit": 3.8753092288970947
+        },
+        {
+          "id": "catalog-100",
+          "logit": 2.9064793586730957
+        },
+        {
+          "id": "catalog-200",
+          "logit": 2.8434691429138184
+        },
+        {
+          "id": "catalog-006",
+          "logit": 2.7822747230529785
+        },
+        {
+          "id": "catalog-022",
+          "logit": 2.7529714107513428
+        },
+        {
+          "id": "catalog-102",
+          "logit": 2.534691095352173
+        },
+        {
+          "id": "catalog-012",
+          "logit": 2.503720998764038
+        },
+        {
+          "id": "catalog-202",
+          "logit": 2.416748523712158
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.2569853340392001
+    },
+    {
+      "id": "lamp-exact",
+      "branch": "hybrid",
+      "question": "SKU-LAMP-002 保修多久？",
+      "gold_ids": [
+        "lamp-002"
+      ],
+      "before": [
+        "lamp-002",
+        "lamp-003",
+        "thermos-001",
+        "catalog-002",
+        "catalog-000",
+        "catalog-102",
+        "catalog-001",
+        "catalog-200"
+      ],
+      "reranked": [
+        {
+          "id": "lamp-002",
+          "logit": 9.655198097229004
+        },
+        {
+          "id": "catalog-002",
+          "logit": 6.710047721862793
+        },
+        {
+          "id": "lamp-003",
+          "logit": 3.8753092288970947
+        },
+        {
+          "id": "catalog-200",
+          "logit": 2.8434691429138184
+        },
+        {
+          "id": "catalog-000",
+          "logit": 2.6495635509490967
+        },
+        {
+          "id": "catalog-102",
+          "logit": 2.534691095352173
+        },
+        {
+          "id": "thermos-001",
+          "logit": -1.441469430923462
+        },
+        {
+          "id": "catalog-001",
+          "logit": -3.550997495651245
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.02977308299159631
+    },
+    {
+      "id": "lamp-other",
+      "branch": "dense",
+      "question": "SKU-LAMP-003 的非人为损坏保修是多少？",
+      "gold_ids": [
+        "lamp-003"
+      ],
+      "before": [
+        "lamp-003",
+        "lamp-002",
+        "catalog-002",
+        "catalog-006",
+        "catalog-000",
+        "catalog-010",
+        "catalog-100",
+        "catalog-200",
+        "catalog-030",
+        "catalog-008"
+      ],
+      "reranked": [
+        {
+          "id": "lamp-003",
+          "logit": 6.390578746795654
+        },
+        {
+          "id": "catalog-200",
+          "logit": 3.0212857723236084
+        },
+        {
+          "id": "catalog-100",
+          "logit": 2.9653079509735107
+        },
+        {
+          "id": "lamp-002",
+          "logit": 2.735429286956787
+        },
+        {
+          "id": "catalog-030",
+          "logit": 2.6578943729400635
+        },
+        {
+          "id": "catalog-010",
+          "logit": 2.2442092895507812
+        },
+        {
+          "id": "catalog-000",
+          "logit": 2.169708490371704
+        },
+        {
+          "id": "catalog-008",
+          "logit": 2.157999277114868
+        },
+        {
+          "id": "catalog-006",
+          "logit": 1.8479210138320923
+        },
+        {
+          "id": "catalog-002",
+          "logit": 1.3784104585647583
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.043578750046435744
+    },
+    {
+      "id": "lamp-other",
+      "branch": "hybrid",
+      "question": "SKU-LAMP-003 的非人为损坏保修是多少？",
+      "gold_ids": [
+        "lamp-003"
+      ],
+      "before": [
+        "lamp-003",
+        "lamp-002",
+        "catalog-000",
+        "thermos-001",
+        "catalog-002",
+        "catalog-006",
+        "catalog-001"
+      ],
+      "reranked": [
+        {
+          "id": "lamp-003",
+          "logit": 6.3905768394470215
+        },
+        {
+          "id": "lamp-002",
+          "logit": 2.735431671142578
+        },
+        {
+          "id": "catalog-000",
+          "logit": 2.1697115898132324
+        },
+        {
+          "id": "catalog-006",
+          "logit": 1.8479204177856445
+        },
+        {
+          "id": "catalog-002",
+          "logit": 1.3784127235412598
+        },
+        {
+          "id": "thermos-001",
+          "logit": -1.1146087646484375
+        },
+        {
+          "id": "catalog-001",
+          "logit": -2.930924892425537
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.02608129201689735
+    },
+    {
+      "id": "thermos-exact",
+      "branch": "dense",
+      "question": "SKU-THERMOS-001 保修期限",
+      "gold_ids": [
+        "thermos-001"
+      ],
+      "before": [
+        "thermos-001",
+        "catalog-101",
+        "catalog-011",
+        "catalog-005",
+        "catalog-007",
+        "catalog-001",
+        "catalog-201",
+        "catalog-081",
+        "catalog-009",
+        "catalog-105"
+      ],
+      "reranked": [
+        {
+          "id": "thermos-001",
+          "logit": 10.257344245910645
+        },
+        {
+          "id": "catalog-001",
+          "logit": 8.306665420532227
+        },
+        {
+          "id": "catalog-011",
+          "logit": 4.77501916885376
+        },
+        {
+          "id": "catalog-005",
+          "logit": 4.674792766571045
+        },
+        {
+          "id": "catalog-105",
+          "logit": 4.625789642333984
+        },
+        {
+          "id": "catalog-007",
+          "logit": 4.624809741973877
+        },
+        {
+          "id": "catalog-081",
+          "logit": 4.591033935546875
+        },
+        {
+          "id": "catalog-009",
+          "logit": 4.456180572509766
+        },
+        {
+          "id": "catalog-101",
+          "logit": 4.324597358703613
+        },
+        {
+          "id": "catalog-201",
+          "logit": 4.207353115081787
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.04174491699086502
+    },
+    {
+      "id": "thermos-exact",
+      "branch": "hybrid",
+      "question": "SKU-THERMOS-001 保修期限",
+      "gold_ids": [
+        "thermos-001"
+      ],
+      "before": [
+        "thermos-001",
+        "catalog-101",
+        "catalog-011",
+        "catalog-005",
+        "catalog-007"
+      ],
+      "reranked": [
+        {
+          "id": "thermos-001",
+          "logit": 10.257344245910645
+        },
+        {
+          "id": "catalog-011",
+          "logit": 4.77501916885376
+        },
+        {
+          "id": "catalog-005",
+          "logit": 4.674792766571045
+        },
+        {
+          "id": "catalog-007",
+          "logit": 4.624809741973877
+        },
+        {
+          "id": "catalog-101",
+          "logit": 4.324597358703613
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.020371749997138977
+    },
+    {
+      "id": "opened",
+      "branch": "dense",
+      "question": "杯子拆封了还能退吗？",
+      "gold_ids": [
+        "return-current",
+        "opened"
+      ],
+      "before": [
+        "opened",
+        "seal",
+        "return-current",
+        "thermos-001",
+        "catalog-233",
+        "catalog-033",
+        "catalog-035",
+        "catalog-023",
+        "catalog-239",
+        "catalog-225"
+      ],
+      "reranked": [
+        {
+          "id": "opened",
+          "logit": 4.288301467895508
+        },
+        {
+          "id": "seal",
+          "logit": -1.6402558088302612
+        },
+        {
+          "id": "return-current",
+          "logit": -2.5129289627075195
+        },
+        {
+          "id": "thermos-001",
+          "logit": -3.4901793003082275
+        },
+        {
+          "id": "catalog-233",
+          "logit": -3.5837180614471436
+        },
+        {
+          "id": "catalog-225",
+          "logit": -3.5886075496673584
+        },
+        {
+          "id": "catalog-023",
+          "logit": -3.617213487625122
+        },
+        {
+          "id": "catalog-033",
+          "logit": -3.6321773529052734
+        },
+        {
+          "id": "catalog-035",
+          "logit": -3.6574184894561768
+        },
+        {
+          "id": "catalog-239",
+          "logit": -3.7808992862701416
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 0.9197207891481876
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 0.9197207891481876
+      },
+      "predict_seconds_once": 0.048315083025954664
+    },
+    {
+      "id": "opened",
+      "branch": "hybrid",
+      "question": "杯子拆封了还能退吗？",
+      "gold_ids": [
+        "return-current",
+        "opened"
+      ],
+      "before": [
+        "opened",
+        "seal",
+        "return-current",
+        "thermos-001",
+        "catalog-233"
+      ],
+      "reranked": [
+        {
+          "id": "opened",
+          "logit": 4.28830099105835
+        },
+        {
+          "id": "seal",
+          "logit": -1.640256404876709
+        },
+        {
+          "id": "return-current",
+          "logit": -2.5129289627075195
+        },
+        {
+          "id": "thermos-001",
+          "logit": -3.4901793003082275
+        },
+        {
+          "id": "catalog-233",
+          "logit": -3.5837180614471436
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 0.9197207891481876
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 0.9197207891481876
+      },
+      "predict_seconds_once": 0.0201334580196999
+    },
+    {
+      "id": "unused",
+      "branch": "dense",
+      "question": "未使用的保温杯申请退货要什么条件？",
+      "gold_ids": [
+        "return-current"
+      ],
+      "before": [
+        "return-current",
+        "seal",
+        "opened",
+        "thermos-001",
+        "catalog-053",
+        "catalog-153",
+        "catalog-151",
+        "catalog-013",
+        "catalog-007",
+        "catalog-115"
+      ],
+      "reranked": [
+        {
+          "id": "return-current",
+          "logit": 6.46389102935791
+        },
+        {
+          "id": "opened",
+          "logit": 3.1003024578094482
+        },
+        {
+          "id": "seal",
+          "logit": 2.142009735107422
+        },
+        {
+          "id": "thermos-001",
+          "logit": -3.406590461730957
+        },
+        {
+          "id": "catalog-053",
+          "logit": -4.363692760467529
+        },
+        {
+          "id": "catalog-115",
+          "logit": -4.3939666748046875
+        },
+        {
+          "id": "catalog-153",
+          "logit": -4.4090576171875
+        },
+        {
+          "id": "catalog-013",
+          "logit": -4.417573928833008
+        },
+        {
+          "id": "catalog-151",
+          "logit": -4.418704032897949
+        },
+        {
+          "id": "catalog-007",
+          "logit": -4.5568766593933105
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.04063762497389689
+    },
+    {
+      "id": "unused",
+      "branch": "hybrid",
+      "question": "未使用的保温杯申请退货要什么条件？",
+      "gold_ids": [
+        "return-current"
+      ],
+      "before": [
+        "return-current",
+        "opened",
+        "seal",
+        "catalog-001",
+        "thermos-001",
+        "catalog-003",
+        "catalog-053"
+      ],
+      "reranked": [
+        {
+          "id": "return-current",
+          "logit": 6.46389102935791
+        },
+        {
+          "id": "opened",
+          "logit": 3.1003024578094482
+        },
+        {
+          "id": "seal",
+          "logit": 2.142009735107422
+        },
+        {
+          "id": "thermos-001",
+          "logit": -3.406590461730957
+        },
+        {
+          "id": "catalog-053",
+          "logit": -4.363692760467529
+        },
+        {
+          "id": "catalog-003",
+          "logit": -4.580111026763916
+        },
+        {
+          "id": "catalog-001",
+          "logit": -4.631869792938232
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.025913000048603863
+    },
+    {
+      "id": "seal",
+      "branch": "dense",
+      "question": "密封圈丢失能直接通过吗？",
+      "gold_ids": [
+        "seal"
+      ],
+      "before": [
+        "seal",
+        "return-current",
+        "opened",
+        "shipping",
+        "thermos-001",
+        "lamp-002",
+        "catalog-201",
+        "refund",
+        "lamp-003",
+        "catalog-101"
+      ],
+      "reranked": [
+        {
+          "id": "seal",
+          "logit": 0.4147647023200989
+        },
+        {
+          "id": "thermos-001",
+          "logit": -5.2493109703063965
+        },
+        {
+          "id": "catalog-101",
+          "logit": -5.761462688446045
+        },
+        {
+          "id": "catalog-201",
+          "logit": -5.768929958343506
+        },
+        {
+          "id": "refund",
+          "logit": -6.3371453285217285
+        },
+        {
+          "id": "lamp-002",
+          "logit": -6.74437952041626
+        },
+        {
+          "id": "lamp-003",
+          "logit": -6.781103134155273
+        },
+        {
+          "id": "return-current",
+          "logit": -6.9723076820373535
+        },
+        {
+          "id": "opened",
+          "logit": -7.455948829650879
+        },
+        {
+          "id": "shipping",
+          "logit": -7.4774699211120605
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.04523670801427215
+    },
+    {
+      "id": "seal",
+      "branch": "hybrid",
+      "question": "密封圈丢失能直接通过吗？",
+      "gold_ids": [
+        "seal"
+      ],
+      "before": [
+        "seal",
+        "return-current",
+        "refund",
+        "opened",
+        "shipping",
+        "thermos-001"
+      ],
+      "reranked": [
+        {
+          "id": "seal",
+          "logit": 0.4147647023200989
+        },
+        {
+          "id": "thermos-001",
+          "logit": -5.2493109703063965
+        },
+        {
+          "id": "refund",
+          "logit": -6.3371453285217285
+        },
+        {
+          "id": "return-current",
+          "logit": -6.9723076820373535
+        },
+        {
+          "id": "opened",
+          "logit": -7.455949783325195
+        },
+        {
+          "id": "shipping",
+          "logit": -7.477468967437744
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.019934540963731706
+    },
+    {
+      "id": "shipping",
+      "branch": "dense",
+      "question": "多久发货，能保证到货日期吗？",
+      "gold_ids": [
+        "shipping"
+      ],
+      "before": [
+        "shipping",
+        "thermos-001",
+        "refund",
+        "return-current",
+        "catalog-233",
+        "seal",
+        "catalog-023",
+        "lamp-003",
+        "catalog-033",
+        "catalog-003"
+      ],
+      "reranked": [
+        {
+          "id": "shipping",
+          "logit": 2.177450656890869
+        },
+        {
+          "id": "refund",
+          "logit": -3.1877281665802
+        },
+        {
+          "id": "return-current",
+          "logit": -4.083049774169922
+        },
+        {
+          "id": "thermos-001",
+          "logit": -4.865888595581055
+        },
+        {
+          "id": "catalog-023",
+          "logit": -5.412905216217041
+        },
+        {
+          "id": "catalog-033",
+          "logit": -5.533126354217529
+        },
+        {
+          "id": "catalog-233",
+          "logit": -5.585953235626221
+        },
+        {
+          "id": "catalog-003",
+          "logit": -5.74794340133667
+        },
+        {
+          "id": "lamp-003",
+          "logit": -5.9940338134765625
+        },
+        {
+          "id": "seal",
+          "logit": -8.35300064086914
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.041526999964844435
+    },
+    {
+      "id": "shipping",
+      "branch": "hybrid",
+      "question": "多久发货，能保证到货日期吗？",
+      "gold_ids": [
+        "shipping"
+      ],
+      "before": [
+        "shipping",
+        "thermos-001",
+        "refund",
+        "return-current",
+        "catalog-233"
+      ],
+      "reranked": [
+        {
+          "id": "shipping",
+          "logit": 2.1774513721466064
+        },
+        {
+          "id": "refund",
+          "logit": -3.1877281665802
+        },
+        {
+          "id": "return-current",
+          "logit": -4.083049774169922
+        },
+        {
+          "id": "thermos-001",
+          "logit": -4.865888595581055
+        },
+        {
+          "id": "catalog-233",
+          "logit": -5.585953235626221
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.02157704095588997
+    },
+    {
+      "id": "shipping-synonym",
+      "branch": "dense",
+      "question": "一般什么时候寄出，可以保证哪天收到吗？",
+      "gold_ids": [
+        "shipping"
+      ],
+      "before": [
+        "shipping",
+        "refund",
+        "return-current",
+        "thermos-001",
+        "catalog-007",
+        "catalog-233",
+        "catalog-023",
+        "catalog-033",
+        "catalog-009",
+        "catalog-011"
+      ],
+      "reranked": [
+        {
+          "id": "shipping",
+          "logit": 1.331662893295288
+        },
+        {
+          "id": "refund",
+          "logit": -4.3960862159729
+        },
+        {
+          "id": "return-current",
+          "logit": -5.121659278869629
+        },
+        {
+          "id": "thermos-001",
+          "logit": -7.28323221206665
+        },
+        {
+          "id": "catalog-023",
+          "logit": -7.317328929901123
+        },
+        {
+          "id": "catalog-011",
+          "logit": -7.363302230834961
+        },
+        {
+          "id": "catalog-009",
+          "logit": -7.439438343048096
+        },
+        {
+          "id": "catalog-233",
+          "logit": -7.491115093231201
+        },
+        {
+          "id": "catalog-007",
+          "logit": -7.509073257446289
+        },
+        {
+          "id": "catalog-033",
+          "logit": -7.516873836517334
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.0439360830350779
+    },
+    {
+      "id": "shipping-synonym",
+      "branch": "hybrid",
+      "question": "一般什么时候寄出，可以保证哪天收到吗？",
+      "gold_ids": [
+        "shipping"
+      ],
+      "before": [
+        "shipping",
+        "return-current",
+        "refund",
+        "thermos-001",
+        "catalog-007"
+      ],
+      "reranked": [
+        {
+          "id": "shipping",
+          "logit": 1.3316627740859985
+        },
+        {
+          "id": "refund",
+          "logit": -4.396087646484375
+        },
+        {
+          "id": "return-current",
+          "logit": -5.121659278869629
+        },
+        {
+          "id": "thermos-001",
+          "logit": -7.28323221206665
+        },
+        {
+          "id": "catalog-007",
+          "logit": -7.50907564163208
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.021388874971307814
+    },
+    {
+      "id": "refund",
+      "branch": "dense",
+      "question": "退款时间从联系客服开始算吗？",
+      "gold_ids": [
+        "refund"
+      ],
+      "before": [
+        "refund",
+        "shipping",
+        "lamp-002",
+        "thermos-001",
+        "seal",
+        "lamp-003",
+        "return-current",
+        "opened",
+        "catalog-101",
+        "catalog-018"
+      ],
+      "reranked": [
+        {
+          "id": "refund",
+          "logit": 2.632758378982544
+        },
+        {
+          "id": "shipping",
+          "logit": -4.456038951873779
+        },
+        {
+          "id": "return-current",
+          "logit": -5.331913948059082
+        },
+        {
+          "id": "thermos-001",
+          "logit": -7.888250827789307
+        },
+        {
+          "id": "seal",
+          "logit": -8.334368705749512
+        },
+        {
+          "id": "catalog-101",
+          "logit": -8.336810111999512
+        },
+        {
+          "id": "catalog-018",
+          "logit": -8.392138481140137
+        },
+        {
+          "id": "lamp-002",
+          "logit": -8.741381645202637
+        },
+        {
+          "id": "lamp-003",
+          "logit": -8.764484405517578
+        },
+        {
+          "id": "opened",
+          "logit": -8.798093795776367
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.04179029096849263
+    },
+    {
+      "id": "refund",
+      "branch": "hybrid",
+      "question": "退款时间从联系客服开始算吗？",
+      "gold_ids": [
+        "refund"
+      ],
+      "before": [
+        "refund",
+        "shipping",
+        "lamp-002",
+        "thermos-001",
+        "seal"
+      ],
+      "reranked": [
+        {
+          "id": "refund",
+          "logit": 2.632758378982544
+        },
+        {
+          "id": "shipping",
+          "logit": -4.456039905548096
+        },
+        {
+          "id": "thermos-001",
+          "logit": -7.888253211975098
+        },
+        {
+          "id": "seal",
+          "logit": -8.334371566772461
+        },
+        {
+          "id": "lamp-002",
+          "logit": -8.741382598876953
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.01733054203214124
+    },
+    {
+      "id": "refund-synonym",
+      "branch": "dense",
+      "question": "钱什么时候原路打回来，计时起点是什么？",
+      "gold_ids": [
+        "refund"
+      ],
+      "before": [
+        "refund",
+        "shipping",
+        "catalog-018",
+        "catalog-068",
+        "catalog-196",
+        "lamp-003",
+        "catalog-118",
+        "catalog-168",
+        "catalog-032",
+        "catalog-162"
+      ],
+      "reranked": [
+        {
+          "id": "refund",
+          "logit": 0.2830362915992737
+        },
+        {
+          "id": "shipping",
+          "logit": -5.30712890625
+        },
+        {
+          "id": "catalog-032",
+          "logit": -9.792359352111816
+        },
+        {
+          "id": "catalog-118",
+          "logit": -9.808648109436035
+        },
+        {
+          "id": "catalog-068",
+          "logit": -9.82027530670166
+        },
+        {
+          "id": "catalog-018",
+          "logit": -9.869516372680664
+        },
+        {
+          "id": "lamp-003",
+          "logit": -9.890608787536621
+        },
+        {
+          "id": "catalog-162",
+          "logit": -9.92296028137207
+        },
+        {
+          "id": "catalog-196",
+          "logit": -9.971244812011719
+        },
+        {
+          "id": "catalog-168",
+          "logit": -10.019307136535645
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.04230591602390632
+    },
+    {
+      "id": "refund-synonym",
+      "branch": "hybrid",
+      "question": "钱什么时候原路打回来，计时起点是什么？",
+      "gold_ids": [
+        "refund"
+      ],
+      "before": [
+        "refund",
+        "shipping",
+        "catalog-018",
+        "catalog-068",
+        "catalog-196"
+      ],
+      "reranked": [
+        {
+          "id": "refund",
+          "logit": 0.2830365002155304
+        },
+        {
+          "id": "shipping",
+          "logit": -5.30712890625
+        },
+        {
+          "id": "catalog-068",
+          "logit": -9.82027530670166
+        },
+        {
+          "id": "catalog-018",
+          "logit": -9.869516372680664
+        },
+        {
+          "id": "catalog-196",
+          "logit": -9.971244812011719
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.02104158396832645
+    },
+    {
+      "id": "old-policy",
+      "branch": "dense",
+      "question": "现在签收后多少天能申请退货？",
+      "gold_ids": [
+        "return-current"
+      ],
+      "before": [
+        "return-current",
+        "refund",
+        "shipping",
+        "seal",
+        "opened",
+        "thermos-001",
+        "lamp-003",
+        "lamp-002",
+        "catalog-101",
+        "catalog-151"
+      ],
+      "reranked": [
+        {
+          "id": "return-current",
+          "logit": 2.451942205429077
+        },
+        {
+          "id": "refund",
+          "logit": -0.5825484395027161
+        },
+        {
+          "id": "shipping",
+          "logit": -1.3728289604187012
+        },
+        {
+          "id": "thermos-001",
+          "logit": -5.827626705169678
+        },
+        {
+          "id": "catalog-151",
+          "logit": -6.201574325561523
+        },
+        {
+          "id": "catalog-101",
+          "logit": -6.212742328643799
+        },
+        {
+          "id": "lamp-003",
+          "logit": -6.691886901855469
+        },
+        {
+          "id": "lamp-002",
+          "logit": -6.789839267730713
+        },
+        {
+          "id": "seal",
+          "logit": -7.639614105224609
+        },
+        {
+          "id": "opened",
+          "logit": -8.231781959533691
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.03881354199256748
+    },
+    {
+      "id": "old-policy",
+      "branch": "hybrid",
+      "question": "现在签收后多少天能申请退货？",
+      "gold_ids": [
+        "return-current"
+      ],
+      "before": [
+        "return-current",
+        "shipping",
+        "opened",
+        "refund",
+        "seal"
+      ],
+      "reranked": [
+        {
+          "id": "return-current",
+          "logit": 2.451939105987549
+        },
+        {
+          "id": "refund",
+          "logit": -0.5825484395027161
+        },
+        {
+          "id": "shipping",
+          "logit": -1.3728293180465698
+        },
+        {
+          "id": "seal",
+          "logit": -7.639614105224609
+        },
+        {
+          "id": "opened",
+          "logit": -8.231781005859375
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "predict_seconds_once": 0.017485334014054388
+    },
+    {
+      "id": "catalog-exact",
+      "branch": "dense",
+      "question": "SKU-LAMP-100 保修期限",
+      "gold_ids": [
+        "catalog-000"
+      ],
+      "before": [
+        "lamp-002",
+        "lamp-003",
+        "catalog-000",
+        "catalog-100",
+        "catalog-002",
+        "catalog-030",
+        "catalog-102",
+        "catalog-026",
+        "catalog-010",
+        "catalog-008"
+      ],
+      "reranked": [
+        {
+          "id": "catalog-100",
+          "logit": 10.12862491607666
+        },
+        {
+          "id": "catalog-000",
+          "logit": 9.449923515319824
+        },
+        {
+          "id": "catalog-010",
+          "logit": 3.100350856781006
+        },
+        {
+          "id": "catalog-030",
+          "logit": 2.8039486408233643
+        },
+        {
+          "id": "catalog-008",
+          "logit": 2.612927198410034
+        },
+        {
+          "id": "catalog-002",
+          "logit": 2.3027961254119873
+        },
+        {
+          "id": "catalog-026",
+          "logit": 2.250633478164673
+        },
+        {
+          "id": "catalog-102",
+          "logit": 2.0635812282562256
+        },
+        {
+          "id": "lamp-002",
+          "logit": 1.9190731048583984
+        },
+        {
+          "id": "lamp-003",
+          "logit": 1.6402382850646973
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 0.3333333333333333,
+        "ndcg": 0.5
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 0.5,
+        "ndcg": 0.6309297535714575
+      },
+      "predict_seconds_once": 0.037145915965083987
+    },
+    {
+      "id": "catalog-exact",
+      "branch": "hybrid",
+      "question": "SKU-LAMP-100 保修期限",
+      "gold_ids": [
+        "catalog-000"
+      ],
+      "before": [
+        "catalog-000",
+        "lamp-002",
+        "lamp-003",
+        "catalog-100",
+        "catalog-002"
+      ],
+      "reranked": [
+        {
+          "id": "catalog-100",
+          "logit": 10.12862491607666
+        },
+        {
+          "id": "catalog-000",
+          "logit": 9.449922561645508
+        },
+        {
+          "id": "catalog-002",
+          "logit": 2.3027985095977783
+        },
+        {
+          "id": "lamp-002",
+          "logit": 1.9190726280212402
+        },
+        {
+          "id": "lamp-003",
+          "logit": 1.640242576599121
+        }
+      ],
+      "before_metrics_3": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 1.0
+      },
+      "after_metrics_3": {
+        "recall": 1.0,
+        "rr": 0.5,
+        "ndcg": 0.6309297535714575
+      },
+      "predict_seconds_once": 0.019053999974858016
+    }
+  ],
+  "summary": {
+    "dense": {
+      "before": {
+        "recall": 1.0,
+        "rr": 0.9444444444444445,
+        "ndcg": 0.9516433990956822
+      },
+      "after": {
+        "recall": 1.0,
+        "rr": 0.9583333333333334,
+        "ndcg": 0.9625542118933037
+      }
+    },
+    "hybrid": {
+      "before": {
+        "recall": 1.0,
+        "rr": 1.0,
+        "ndcg": 0.9933100657623489
+      },
+      "after": {
+        "recall": 1.0,
+        "rr": 0.9583333333333334,
+        "ndcg": 0.9625542118933037
+      }
+    }
+  }
+}

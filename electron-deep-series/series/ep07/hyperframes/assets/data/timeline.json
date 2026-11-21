@@ -1,0 +1,670 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "duration": 398.28,
+  "scenes": [
+    {
+      "id": "S01",
+      "audio": "assets/audio/scene-01.wav",
+      "text": "这一集讲原生模块的 ABI 匹配：为什么普通 Node.js 依赖在 Electron 里会加载失败，跨平台构建又该怎样建立验证矩阵。\n\nDeskLab 在普通 Node 脚本里能加载 `better-sqlite3`，把同一个项目交给 Electron 43.3.0 后却报 `ERR_DLOPEN_FAILED`。错误里写着模块按 `NODE_MODULE_VERSION 137` 编译，而当前 Electron 要求 148。要读懂这条报错，需要把 JavaScript 调用、`.node` 动态库、运行时 ABI 和 macOS arm64 架构放在同一条证据链里。\n\n`.node` 文件是由 C/C++、Rust 或其他原生代码生成的动态库，JavaScript 只负责发起加载和调用。它内部链接了 V8、Node 或 Node-API 的接口，编译目标决定了能否被当前运行时接受。文件名相同不表示二进制兼容；真实判断要读 ABI、Mach-O 架构和依赖库。\n\n`require.resolve()` 只能告诉你入口 JavaScript 在哪里，真正的动态库路径通常由模块自己的加载逻辑决定。把入口、`.node` 路径和 `file` 输出放进同一份证据，才能排除“加载了另一份旧文件”的可能。打包后还要再做一次，因为 ASAR 和 unpacked 会改变相对路径。",
+      "start": 0,
+      "duration": 84.336,
+      "captions": [
+        {
+          "start": 0,
+          "duration": 3.766,
+          "text": "这一集讲原生模块的 ABI 匹配：为什么普"
+        },
+        {
+          "start": 3.766,
+          "duration": 3.85,
+          "text": "通 Node.js 依赖在 Electron 里会加载失败，"
+        },
+        {
+          "start": 7.616,
+          "duration": 2.947,
+          "text": "跨平台构建又该怎样建立验证矩阵。"
+        },
+        {
+          "start": 10.563,
+          "duration": 3.722,
+          "text": "DeskLab 在普通 Node 脚本里能加载 "
+        },
+        {
+          "start": 14.285,
+          "duration": 3.956,
+          "text": "better-sqlite3，把同一个项目交给 Electron "
+        },
+        {
+          "start": 18.241,
+          "duration": 3.045,
+          "text": "43.3.0 后却报 ERR_DLOPEN_FAILED。"
+        },
+        {
+          "start": 21.286,
+          "duration": 4.988,
+          "text": "错误里写着模块按 NODE_MODULE_VERSION 137 编"
+        },
+        {
+          "start": 26.274,
+          "duration": 3.676,
+          "text": "译，而当前 Electron 要求 148。"
+        },
+        {
+          "start": 29.95,
+          "duration": 3.816,
+          "text": "要读懂这条报错，需要把 JavaScript 调用、.node "
+        },
+        {
+          "start": 33.766,
+          "duration": 3.917,
+          "text": "动态库、运行时 ABI 和 macOS arm64 架"
+        },
+        {
+          "start": 37.684,
+          "duration": 2.095,
+          "text": "构放在同一条证据链里。"
+        },
+        {
+          "start": 39.779,
+          "duration": 3.961,
+          "text": "node 文件是由 C/C++、Rust 或其他原生代"
+        },
+        {
+          "start": 43.74,
+          "duration": 4.605,
+          "text": "码生成的动态库，JavaScript 只负责发起加载和调用。"
+        },
+        {
+          "start": 48.345,
+          "duration": 3.739,
+          "text": "它内部链接了 V8、Node 或 Node-API 的"
+        },
+        {
+          "start": 52.084,
+          "duration": 3.798,
+          "text": "接口，编译目标决定了能否被当前运行时接受。"
+        },
+        {
+          "start": 55.882,
+          "duration": 4.299,
+          "text": "文件名相同不表示二进制兼容；真实判断要读"
+        },
+        {
+          "start": 60.181,
+          "duration": 2.662,
+          "text": " ABI、Mach-O 架构和依赖库。"
+        },
+        {
+          "start": 62.843,
+          "duration": 3.7,
+          "text": "require.resolve() 只能告诉你入口 JavaScript"
+        },
+        {
+          "start": 66.543,
+          "duration": 3.536,
+          "text": " 在哪里，真正的动态库路径通常由模块自己"
+        },
+        {
+          "start": 70.079,
+          "duration": 1.416,
+          "text": "的加载逻辑决定。"
+        },
+        {
+          "start": 71.495,
+          "duration": 3.719,
+          "text": "把入口、.node 路径和 file 输出放进同一份证"
+        },
+        {
+          "start": 75.214,
+          "duration": 3.719,
+          "text": "据，才能排除“加载了另一份旧文件”的可能。"
+        },
+        {
+          "start": 78.933,
+          "duration": 3.157,
+          "text": "打包后还要再做一次，因为 ASAR 和 "
+        },
+        {
+          "start": 82.09,
+          "duration": 2.246,
+          "text": "unpacked 会改变相对路径。"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "audio": "assets/audio/scene-02.wav",
+      "text": "当前机器的 Node 24.7.0 报 `modules: 137`，Electron 43.3.0 内置 Node 24.18.1 报 `modules: 148`。`better-sqlite3` 的预构建文件按普通 Node ABI 137 编译，普通 Node 可以打开；Electron 加载时会在动态库入口拒绝它。JavaScript 源码没有变化，变的是实际承载它的运行时。\n\n还要区分传统 V8/Node ABI 与 Node-API。使用传统 ABI 的模块需要跟随 Electron 版本重建；Node-API 模块通过稳定接口减少重建频率，但仍要核对依赖声明、平台和架构。不能看到包名里有“native”就直接套一种兼容结论，必须看模块实际采用的接口和发布物。\n\nABI 数字本身不是质量评分，它只是当前运行时拒绝或接受动态库时使用的坐标。升级 Electron、切换架构或换掉依赖版本，都可能让坐标发生变化。锁定 Electron 版本并把 ABI 写入构建日志，是为了让失败能够复现，而不是为了追求某个固定数字。",
+      "start": 84.336,
+      "duration": 70.248,
+      "captions": [
+        {
+          "start": 84.336,
+          "duration": 4.4,
+          "text": "当前机器的 Node 24.7.0 报 modules: "
+        },
+        {
+          "start": 88.736,
+          "duration": 4.612,
+          "text": "137，Electron 43.3.0 内置 Node 24.18.1 "
+        },
+        {
+          "start": 93.348,
+          "duration": 2.103,
+          "text": "报 modules: 148。"
+        },
+        {
+          "start": 95.451,
+          "duration": 3.421,
+          "text": "better-sqlite3 的预构建文件按普通 Node "
+        },
+        {
+          "start": 98.872,
+          "duration": 3.492,
+          "text": "ABI 137 编译，普通 Node 可以打开；"
+        },
+        {
+          "start": 102.363,
+          "duration": 3.247,
+          "text": "Electron 加载时会在动态库入口拒绝它。"
+        },
+        {
+          "start": 105.61,
+          "duration": 3.845,
+          "text": "JavaScript 源码没有变化，变的是实际承载它"
+        },
+        {
+          "start": 109.455,
+          "duration": 0.873,
+          "text": "的运行时。"
+        },
+        {
+          "start": 110.328,
+          "duration": 4.032,
+          "text": "还要区分传统 V8/Node ABI 与 Node-API。"
+        },
+        {
+          "start": 114.36,
+          "duration": 3.867,
+          "text": "使用传统 ABI 的模块需要跟随 Electron"
+        },
+        {
+          "start": 118.227,
+          "duration": 3.735,
+          "text": " 版本重建；Node-API 模块通过稳定接口减少"
+        },
+        {
+          "start": 121.962,
+          "duration": 3.869,
+          "text": "重建频率，但仍要核对依赖声明、平台和架构。"
+        },
+        {
+          "start": 125.831,
+          "duration": 3.503,
+          "text": "不能看到包名里有“native”就直接套一种兼"
+        },
+        {
+          "start": 129.334,
+          "duration": 3.58,
+          "text": "容结论，必须看模块实际采用的接口和发布物。"
+        },
+        {
+          "start": 132.914,
+          "duration": 3.892,
+          "text": "ABI 数字本身不是质量评分，它只是当前运"
+        },
+        {
+          "start": 136.806,
+          "duration": 3.289,
+          "text": "行时拒绝或接受动态库时使用的坐标。"
+        },
+        {
+          "start": 140.095,
+          "duration": 4.358,
+          "text": "升级 Electron、切换架构或换掉依赖版本，都可"
+        },
+        {
+          "start": 144.453,
+          "duration": 1.843,
+          "text": "能让坐标发生变化。"
+        },
+        {
+          "start": 146.296,
+          "duration": 3.483,
+          "text": "锁定 Electron 版本并把 ABI 写入构建"
+        },
+        {
+          "start": 149.779,
+          "duration": 3.604,
+          "text": "日志，是为了让失败能够复现，而不是为了追求"
+        },
+        {
+          "start": 153.382,
+          "duration": 1.202,
+          "text": "某个固定数字。"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "audio": "assets/audio/scene-03.wav",
+      "text": "`electron-rebuild` 的目标不是重新安装 JavaScript，而是为指定 Electron 版本下载对应头文件，重新运行原生模块的编译流程，最后替换 `.node` 文件。命令会把目标版本写入构建参数，编译器再根据当前 OS 和 CPU 选择输出。成功后要重新检查 ABI 和 `require` 结果，不能只看命令返回码。\n\nDeskLab 选用的 `better-sqlite3@11.10.0` 在 Node ABI 137 下可用，但对 Electron 43 的旧 V8 接口重建时出现 `SetNativeDataProperty`、`External::Value` 等编译错误。这是依赖源码与目标 Electron 组合不匹配的第二层问题，不应被简化成“重建工具坏了”。换用支持目标组合的版本，或选择 Node-API 依赖，才是工程决策。\n\n因此“重建成功”也有范围：它只证明这份源码在当前 runner、当前 headers 和当前架构下完成编译。安装包还要重新运行加载测试，确认最终目录没有带入旧二进制；CI 需要保存编译命令、headers 版本和输出哈希，方便定位本机缓存造成的假成功。",
+      "start": 154.584,
+      "duration": 74.016,
+      "captions": [
+        {
+          "start": 154.584,
+          "duration": 3.278,
+          "text": "electron-rebuild 的目标不是重新安装 "
+        },
+        {
+          "start": 157.862,
+          "duration": 3.871,
+          "text": "JavaScript，而是为指定 Electron 版本下载对"
+        },
+        {
+          "start": 161.733,
+          "duration": 3.974,
+          "text": "应头文件，重新运行原生模块的编译流程，最后"
+        },
+        {
+          "start": 165.707,
+          "duration": 1.352,
+          "text": "替换 .node 文件。"
+        },
+        {
+          "start": 167.059,
+          "duration": 3.906,
+          "text": "命令会把目标版本写入构建参数，编译器再根"
+        },
+        {
+          "start": 170.965,
+          "duration": 3.3,
+          "text": "据当前 OS 和 CPU 选择输出。"
+        },
+        {
+          "start": 174.265,
+          "duration": 3.992,
+          "text": "成功后要重新检查 ABI 和 require 结果，"
+        },
+        {
+          "start": 178.257,
+          "duration": 1.866,
+          "text": "不能只看命令返回码。"
+        },
+        {
+          "start": 180.123,
+          "duration": 3.87,
+          "text": "DeskLab 选用的 better-sqlite3@11.10.0 在 Node "
+        },
+        {
+          "start": 183.993,
+          "duration": 3.814,
+          "text": "ABI 137 下可用，但对 Electron 43 "
+        },
+        {
+          "start": 187.807,
+          "duration": 4.22,
+          "text": "的旧 V8 接口重建时出现 SetNativeDataProperty、"
+        },
+        {
+          "start": 192.027,
+          "duration": 2.507,
+          "text": "External::Value 等编译错误。"
+        },
+        {
+          "start": 194.534,
+          "duration": 3.347,
+          "text": "这是依赖源码与目标 Electron 组合不匹配"
+        },
+        {
+          "start": 197.881,
+          "duration": 3.639,
+          "text": "的第二层问题，不应被简化成“重建工具坏了”。"
+        },
+        {
+          "start": 201.52,
+          "duration": 3.827,
+          "text": "换用支持目标组合的版本，或选择 Node-API "
+        },
+        {
+          "start": 205.347,
+          "duration": 1.81,
+          "text": "依赖，才是工程决策。"
+        },
+        {
+          "start": 207.157,
+          "duration": 3.746,
+          "text": "因此“重建成功”也有范围：它只证明这份源"
+        },
+        {
+          "start": 210.903,
+          "duration": 3.735,
+          "text": "码在当前 runner、当前 headers 和当前架构"
+        },
+        {
+          "start": 214.638,
+          "duration": 1.036,
+          "text": "下完成编译。"
+        },
+        {
+          "start": 215.674,
+          "duration": 3.869,
+          "text": "安装包还要重新运行加载测试，确认最终目录"
+        },
+        {
+          "start": 219.543,
+          "duration": 3.939,
+          "text": "没有带入旧二进制；CI 需要保存编译命令、"
+        },
+        {
+          "start": 223.483,
+          "duration": 3.801,
+          "text": "headers 版本和输出哈希，方便定位本机缓存"
+        },
+        {
+          "start": 227.284,
+          "duration": 1.316,
+          "text": "造成的假成功。"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "audio": "assets/audio/scene-04.wav",
+      "text": "原生模块的目标不是一个版本号，而是一组坐标：Electron 版本、操作系统、CPU 架构、编译器和模块源码。macOS arm64 产物不能假设能在 macOS x64 或 Windows x64 加载；即使 CPU 相同，平台 ABI 和动态库格式也不同。CI 里的构建矩阵因此不是排版，而是产物数量的直接来源。\n\n每个矩阵单元都应保留 Electron 版本、`process.arch`、模块 ABI、二进制架构、哈希和加载结果。一个 job 绿色，只能证明一个坐标；把它复制到 ZIP 的文件名上，不能证明其他目标已经完成。无法取得某个系统实机时，保留矩阵和官方构建约束，明确写出未验证的平台。\n\n矩阵还要覆盖发布方式。macOS arm64 的 `.app`、Windows x64 的安装器和 Linux x64 的 DEB 不是同一种产物，签名工具、文件后缀和验证命令都不同。把矩阵写进 artifact manifest，下载者才能知道某个 ZIP 到底对应哪个运行时和架构。",
+      "start": 228.6,
+      "duration": 69.672,
+      "captions": [
+        {
+          "start": 228.6,
+          "duration": 3.9,
+          "text": "原生模块的目标不是一个版本号，而是一组坐"
+        },
+        {
+          "start": 232.5,
+          "duration": 3.868,
+          "text": "标：Electron 版本、操作系统、CPU 架构、编译"
+        },
+        {
+          "start": 236.368,
+          "duration": 1.263,
+          "text": "器和模块源码。"
+        },
+        {
+          "start": 237.631,
+          "duration": 4.216,
+          "text": "macOS arm64 产物不能假设能在 macOS x64"
+        },
+        {
+          "start": 241.847,
+          "duration": 3.796,
+          "text": " 或 Windows x64 加载；即使 CPU 相"
+        },
+        {
+          "start": 245.643,
+          "duration": 3.52,
+          "text": "同，平台 ABI 和动态库格式也不同。"
+        },
+        {
+          "start": 249.163,
+          "duration": 3.766,
+          "text": "CI 里的构建矩阵因此不是排版，而是产物"
+        },
+        {
+          "start": 252.929,
+          "duration": 1.43,
+          "text": "数量的直接来源。"
+        },
+        {
+          "start": 254.359,
+          "duration": 3.681,
+          "text": "每个矩阵单元都应保留 Electron 版本、"
+        },
+        {
+          "start": 258.04,
+          "duration": 4.861,
+          "text": "process.arch、模块 ABI、二进制架构、哈希和加载结果。"
+        },
+        {
+          "start": 262.901,
+          "duration": 3.499,
+          "text": "一个 job 绿色，只能证明一个坐标；把它复"
+        },
+        {
+          "start": 266.4,
+          "duration": 3.437,
+          "text": "制到 ZIP 的文件名上，不能证明其他目标"
+        },
+        {
+          "start": 269.836,
+          "duration": 0.773,
+          "text": "已经完成。"
+        },
+        {
+          "start": 270.609,
+          "duration": 3.796,
+          "text": "无法取得某个系统实机时，保留矩阵和官方构"
+        },
+        {
+          "start": 274.405,
+          "duration": 2.687,
+          "text": "建约束，明确写出未验证的平台。"
+        },
+        {
+          "start": 277.092,
+          "duration": 2.255,
+          "text": "矩阵还要覆盖发布方式。"
+        },
+        {
+          "start": 279.347,
+          "duration": 4.012,
+          "text": "macOS arm64 的 .app、Windows x64 的安装器"
+        },
+        {
+          "start": 283.359,
+          "duration": 4.218,
+          "text": "和 Linux x64 的 DEB 不是同一种产物，"
+        },
+        {
+          "start": 287.577,
+          "duration": 3.461,
+          "text": "签名工具、文件后缀和验证命令都不同。"
+        },
+        {
+          "start": 291.038,
+          "duration": 3.598,
+          "text": "把矩阵写进 artifact manifest，下载者才能知"
+        },
+        {
+          "start": 294.636,
+          "duration": 3.636,
+          "text": "道某个 ZIP 到底对应哪个运行时和架构。"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "audio": "assets/audio/scene-05.wav",
+      "text": "如果重建后的模块仍然加载失败，先确认应用实际加载的是哪一个文件：归档内、`app.asar.unpacked`，还是开发目录中的旧副本。再运行 `file` 或平台等价命令检查架构，读取模块需要的 ABI，最后核对签名是否覆盖嵌套动态库。路径、二进制和信任链任何一层不一致，都可能把一个“已重建”误判成“可交付”。\n\n排障日志要把 `require.resolve()`、模块绝对路径、Electron 版本、架构和错误码写在一起。开发态的 `node_modules` 与 Package 之后的目录必须分开采样；如果只在 IDE 里点击成功，仍然不知道安装包里带的是哪份 `.node`。故障树的每个分支都对应一个可执行命令，而不是一句“重新 npm install”。",
+      "start": 298.272,
+      "duration": 50.736,
+      "captions": [
+        {
+          "start": 298.272,
+          "duration": 3.88,
+          "text": "如果重建后的模块仍然加载失败，先确认应用"
+        },
+        {
+          "start": 302.152,
+          "duration": 2.91,
+          "text": "实际加载的是哪一个文件：归档内、"
+        },
+        {
+          "start": 305.062,
+          "duration": 3.504,
+          "text": "app.asar.unpacked，还是开发目录中的旧副本。"
+        },
+        {
+          "start": 308.566,
+          "duration": 3.973,
+          "text": "再运行 file 或平台等价命令检查架构，读"
+        },
+        {
+          "start": 312.539,
+          "duration": 3.973,
+          "text": "取模块需要的 ABI，最后核对签名是否覆盖"
+        },
+        {
+          "start": 316.512,
+          "duration": 1.098,
+          "text": "嵌套动态库。"
+        },
+        {
+          "start": 317.61,
+          "duration": 3.871,
+          "text": "路径、二进制和信任链任何一层不一致，都可能"
+        },
+        {
+          "start": 321.481,
+          "duration": 3.212,
+          "text": "把一个“已重建”误判成“可交付”。"
+        },
+        {
+          "start": 324.693,
+          "duration": 4.045,
+          "text": "排障日志要把 require.resolve()、模块绝对路径、"
+        },
+        {
+          "start": 328.738,
+          "duration": 3.369,
+          "text": "Electron 版本、架构和错误码写在一起。"
+        },
+        {
+          "start": 332.107,
+          "duration": 3.678,
+          "text": "开发态的 node_modules 与 Package 之后的"
+        },
+        {
+          "start": 335.785,
+          "duration": 3.703,
+          "text": "目录必须分开采样；如果只在 IDE 里点击"
+        },
+        {
+          "start": 339.487,
+          "duration": 3.454,
+          "text": "成功，仍然不知道安装包里带的是哪份 .node。"
+        },
+        {
+          "start": 342.941,
+          "duration": 3.389,
+          "text": "故障树的每个分支都对应一个可执行命令，而"
+        },
+        {
+          "start": 346.33,
+          "duration": 2.678,
+          "text": "不是一句“重新 npm install”。"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "audio": "assets/audio/scene-06.wav",
+      "text": "开场的报错不是 SQLite 查询写错，而是运行时拒绝了一块按另一套 ABI 编译的动态库。普通 Node 的 137 和 Electron 的 148 已经给出直接证据；`better-sqlite3` 的 Electron 重建又暴露了依赖源码与旧 V8 接口的兼容边界。JavaScript 可以跨平台复用，原生依赖不能只看 package.json。\n\n判断一个 Electron 原生模块能否交付，至少要有目标 Electron 版本、OS/CPU、ABI、最终 `.node` 路径和加载结果五项证据。缺少其中一项，最多是开发机可用。签名、公证和更新会继续放大这个矩阵，构建系统必须保存每个目标的清单，而不是只保留一个“构建成功”日志。",
+      "start": 349.008,
+      "duration": 49.272,
+      "captions": [
+        {
+          "start": 349.008,
+          "duration": 3.822,
+          "text": "开场的报错不是 SQLite 查询写错，而是运行"
+        },
+        {
+          "start": 352.83,
+          "duration": 3.91,
+          "text": "时拒绝了一块按另一套 ABI 编译的动态库。"
+        },
+        {
+          "start": 356.74,
+          "duration": 3.378,
+          "text": "普通 Node 的 137 和 Electron 的 "
+        },
+        {
+          "start": 360.118,
+          "duration": 3.496,
+          "text": "148 已经给出直接证据；better-sqlite3 的 "
+        },
+        {
+          "start": 363.613,
+          "duration": 3.565,
+          "text": "Electron 重建又暴露了依赖源码与旧 V8"
+        },
+        {
+          "start": 367.178,
+          "duration": 1.376,
+          "text": " 接口的兼容边界。"
+        },
+        {
+          "start": 368.554,
+          "duration": 4.35,
+          "text": "JavaScript 可以跨平台复用，原生依赖不能只"
+        },
+        {
+          "start": 372.904,
+          "duration": 1.569,
+          "text": "看 package.json。"
+        },
+        {
+          "start": 374.473,
+          "duration": 4.375,
+          "text": "判断一个 Electron 原生模块能否交付，至少"
+        },
+        {
+          "start": 378.848,
+          "duration": 4.449,
+          "text": "要有目标 Electron 版本、OS/CPU、ABI、最终 .node"
+        },
+        {
+          "start": 383.297,
+          "duration": 2.561,
+          "text": " 路径和加载结果五项证据。"
+        },
+        {
+          "start": 385.858,
+          "duration": 3.248,
+          "text": "缺少其中一项，最多是开发机可用。"
+        },
+        {
+          "start": 389.106,
+          "duration": 3.716,
+          "text": "签名、公证和更新会继续放大这个矩阵，构建系"
+        },
+        {
+          "start": 392.822,
+          "duration": 3.65,
+          "text": "统必须保存每个目标的清单，而不是只保留一"
+        },
+        {
+          "start": 396.471,
+          "duration": 1.809,
+          "text": "个“构建成功”日志。"
+        }
+      ]
+    }
+  ],
+  "timingSource": "Edge TTS scene WAV duration with Edge SRT phrase boundaries",
+  "voice": {
+    "engine": "Microsoft Edge TTS",
+    "voice": "zh-CN-YunyangNeural",
+    "speed": "+2%",
+    "pitch": "+0Hz",
+    "language": "zh-CN",
+    "sampleRate": 48000
+  },
+  "silenceGapPolicy": {
+    "withinSceneSeconds": "native Edge TTS phrasing; 12 ms fades at scene edges",
+    "betweenScenesSeconds": 0
+  }
+}

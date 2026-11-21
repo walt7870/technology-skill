@@ -1,0 +1,1 @@
+Main 用 ipcMain.handle('desklab:read-demo-file', ...) 接收请求。handler 先检查发送方 URL 是否以 file:// 开头；不符合预期的请求记录 ipc-request-rejected 并抛出错误。通过后记录 ipc-request-accepted，读取应用内固定路径的 hello.md，再记录 ipc-response-sent 和返回字节数。 fixture 路径由应用代码决定，页面没有传入任意文件名。真实产品还需要校验选择结果、路径范围、文件类型和导航状态；核心顺序保持不变：页面请求，Main 验证，Main 执行，页面只收到需要的结果。

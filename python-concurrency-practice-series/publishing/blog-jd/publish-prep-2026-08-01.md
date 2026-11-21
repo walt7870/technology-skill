@@ -36,7 +36,7 @@
 
 - `ssh jd ...` 返回：`Permission denied (publickey,password).`
 - `ssh vspjd ...` 返回：`Could not resolve hostname vspjd`
-- 博客仓库自带发布脚本 `dep.sh` 使用 `root@117.72.10.198`，2026-08-02 复核返回：
+- 2026-08-02 复核博客仓库的 `dep.sh` 时，部署服务器返回：
   `Connection closed by 117.72.10.198 port 22`
 
 因此没有改动 jd 服务器上的 `/opt/blog/dist` 或任何远程文件。
@@ -54,7 +54,7 @@
 ## 2026-08-02 SSH 阻塞根因与发布结果
 
 - 网络端口检查：`nc -vz -w 5 117.72.10.198 22` 成功，说明不是 22 端口不可达。
-- `ssh -vvv root@117.72.10.198 ...` 曾出现：`Exceeded MaxStartups`。
+- SSH 调试输出曾出现 `Exceeded MaxStartups`。
 - 服务端有效配置：
   - `maxstartups 10:30:100`
   - `logingracetime 120`
@@ -88,7 +88,7 @@ cd /Users/niu/project/blog/docs
 2. 发布脚本会执行：
    - 重新构建 `.vitepress/dist`
    - 打包 `.vitepress/dist.zip`
-   - 上传到 `root@117.72.10.198:/opt/tmpfile/`
+   - 通过部署脚本上传到服务器暂存目录。
    - 备份当前 `/opt/blog/dist`
    - 同步新 dist，并保留 7 天内旧 assets，降低缓存 HTML 引用旧资源时的 404 风险。
 3. 如需手动发布，应先在远端记录当前版本，用于回滚，例如：

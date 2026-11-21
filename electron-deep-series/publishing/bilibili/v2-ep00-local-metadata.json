@@ -1,0 +1,18 @@
+{
+  "status": "local-prepared-only",
+  "hold": true,
+  "episode": "EP00 V2",
+  "videoPath": "series/ep00/hyperframes-v2/renders/hyperframes-v2_2026-08-15_11-44-23.mp4",
+  "title": "Electron 学习地图｜看什么证据，解决什么问题",
+  "tid": 231,
+  "tags": [
+    "Electron",
+    "桌面应用",
+    "JavaScript",
+    "IPC",
+    "打包",
+    "性能分析"
+  ],
+  "desc": "这一集建立 Electron 系列的学习入口：围绕同一份 DeskLab 应用，把运行、能力、产物、信任、观测五类问题对应到命令、点击、日志、进程和产物目录。\n\n示例代码与复现操作：\nhttps://github.com/walt7870/DeskLab\n\n系列博客导读、每集命令、代码片段和故障分支：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/front/electron-series/\n\n本地状态：仅准备元数据，未上传、未排期、未发布。",
+  "dynamic": "Electron 新手先从同一个可运行应用开始：命令、日志、能力边界和产物目录都能对得上。代码和博客索引见视频文字介绍。"
+}

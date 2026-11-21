@@ -1,0 +1,261 @@
+{
+  "collectionName": "Python 基础客户教程：从会运行到能交付（27集）",
+  "timezone": "Asia/Shanghai",
+  "publishSlots": "10:30,20:30",
+  "uploadSpacingSeconds": 90,
+  "tid": 130,
+  "tags": [
+    "Python",
+    "Python基础",
+    "编程入门",
+    "自动化办公",
+    "数据处理",
+    "程序员",
+    "计算机技术"
+  ],
+  "episodes": [
+    {
+      "order": 1,
+      "ep": "ep00",
+      "title": "EP00｜这套 Python 基础课会带你从哪里走到哪里",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep00/output/ep00-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕课程地图、能力边界、第一条上手路线展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP00｜这套 Python 基础课会带你从哪里走到哪里"
+    },
+    {
+      "order": 2,
+      "ep": "ep01",
+      "title": "EP01｜客户名单为什么要先变成 Python 数据",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep01/output/ep01-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕从一行客户到一条可执行规则展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP01｜客户名单为什么要先变成 Python 数据"
+    },
+    {
+      "order": 3,
+      "ep": "ep02",
+      "title": "EP02｜脚本明明在电脑里，Python 为什么说找不到",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep02/output/ep02-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕解释器入口、当前目录与脚本目录展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP02｜脚本明明在电脑里，Python 为什么说找不到"
+    },
+    {
+      "order": 4,
+      "ep": "ep03",
+      "title": "EP03｜同一个 123，为什么有时能算、有时不能算",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep03/output/ep03-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕字段用途决定类型与转换边界展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP03｜同一个 123，为什么有时能算、有时不能算"
+    },
+    {
+      "order": 5,
+      "ep": "ep04",
+      "title": "EP04｜一张客户表怎样在内存里站稳脚跟",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep04/output/ep04-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕字典表示一行，列表组织多行展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP04｜一张客户表怎样在内存里站稳脚跟"
+    },
+    {
+      "order": 6,
+      "ep": "ep05",
+      "title": "EP05｜高价值、需回访、资料待补同时命中怎么办",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep05/output/ep05-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕条件顺序、组合规则与排他分支展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP05｜高价值、需回访、资料待补同时命中怎么办"
+    },
+    {
+      "order": 7,
+      "ep": "ep06",
+      "title": "EP06｜一条正确规则遇到两千行数据会发生什么",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep06/output/ep06-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕循环变量、累计状态与批量结果展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP06｜一条正确规则遇到两千行数据会发生什么"
+    },
+    {
+      "order": 8,
+      "ep": "ep07",
+      "title": "EP07｜官网、空格官网和 Web 为什么统计成三路",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep07/output/ep07-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕字符串清洗顺序与别名映射展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP07｜官网、空格官网和 Web 为什么统计成三路"
+    },
+    {
+      "order": 9,
+      "ep": "ep08",
+      "title": "EP08｜昨天导出的日期和金额为什么一算就报错",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep08/output/ep08-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕数字转换、日期解析与缺失边界展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP08｜昨天导出的日期和金额为什么一算就报错"
+    },
+    {
+      "order": 10,
+      "ep": "ep09",
+      "title": "EP09｜复制三次的检查规则，为什么会给出三个答案",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep09/output/ep09-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕函数把规则收回到一个可复查的地方展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP09｜复制三次的检查规则，为什么会给出三个答案"
+    },
+    {
+      "order": 11,
+      "ep": "ep10",
+      "title": "EP10｜300 行脚本里，改一条规则为什么会让人害怕",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep10/output/ep10-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕模块按职责拆开，入口负责把它们串起来展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP10｜300 行脚本里，改一条规则为什么会让人害怕"
+    },
+    {
+      "order": 12,
+      "ep": "ep11",
+      "title": "EP11｜表格看着正常，脚本为什么读出空列",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep11/output/ep11-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕CSV 的编码、表头与写回结果展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP11｜表格看着正常，脚本为什么读出空列"
+    },
+    {
+      "order": 13,
+      "ep": "ep12",
+      "title": "EP12｜一大段 JSON 里，客户列表究竟藏在哪",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep12/output/ep12-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕沿着嵌套结构找到可用字段展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP12｜一大段 JSON 里，客户列表究竟藏在哪"
+    },
+    {
+      "order": 14,
+      "ep": "ep13",
+      "title": "EP13｜新客户表拿到手，为什么不能立刻跑规则",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep13/output/ep13-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕先做五项可解释的数据体检展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP13｜新客户表拿到手，为什么不能立刻跑规则"
+    },
+    {
+      "order": 15,
+      "ep": "ep14",
+      "title": "EP14｜三行客户明细，怎样回答“哪个来源最多”",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep14/output/ep14-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕按字段累计、排序，再保持统计口径展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP14｜三行客户明细，怎样回答“哪个来源最多”"
+    },
+    {
+      "order": 16,
+      "ep": "ep15",
+      "title": "EP15｜订单显示已付款，金额却是 0，该相信哪个字段",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep15/output/ep15-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕多条规则并列保留异常原因展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP15｜订单显示已付款，金额却是 0，该相信哪个字段"
+    },
+    {
+      "order": 17,
+      "ep": "ep16",
+      "title": "EP16｜日报不是把四个数字粘在一起，怎样让人看懂今天发生了什么",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep16/output/ep16-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕组织结果、命名文件并保留来源展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP16｜日报不是把四个数字粘在一起，怎样让人看懂今天发生了什么"
+    },
+    {
+      "order": 18,
+      "ep": "ep17",
+      "title": "EP17｜同一脚本在同事电脑找不到库，问题到底出在哪",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep17/output/ep17-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕解释器、venv 与 requirements 必须绑在一起展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP17｜同一脚本在同事电脑找不到库，问题到底出在哪"
+    },
+    {
+      "order": 19,
+      "ep": "ep18",
+      "title": "EP18｜一屏红字出现时，第一眼到底该看哪里",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep18/output/ep18-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕从 traceback 最后一行反向定位展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP18｜一屏红字出现时，第一眼到底该看哪里"
+    },
+    {
+      "order": 20,
+      "ep": "ep19",
+      "title": "EP19｜一行脏日期，为什么不该让两千行任务半途停掉",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep19/output/ep19-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕异常分流：记录、跳过与停止展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP19｜一行脏日期，为什么不该让两千行任务半途停掉"
+    },
+    {
+      "order": 21,
+      "ep": "ep20",
+      "title": "EP20｜脚本昨晚跑过，今天为什么没人知道它做了什么",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep20/output/ep20-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕日志保留无人值守运行轨迹展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP20｜脚本昨晚跑过，今天为什么没人知道它做了什么"
+    },
+    {
+      "order": 22,
+      "ep": "ep21",
+      "title": "EP21｜接口返回 200，为什么客户数据仍然不能直接用",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep21/output/ep21-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕请求、超时、状态、JSON 与字段检查展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP21｜接口返回 200，为什么客户数据仍然不能直接用"
+    },
+    {
+      "order": 23,
+      "ep": "ep22",
+      "title": "EP22｜文件夹里几十份日报，怎样不重名也不漏掉",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep22/output/ep22-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕扫描、筛选、独立输出与幂等命名展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP22｜文件夹里几十份日报，怎样不重名也不漏掉"
+    },
+    {
+      "order": 24,
+      "ep": "ep23",
+      "title": "EP23｜每换一个文件就改代码，风险究竟藏在哪里",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep23/output/ep23-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕命令行参数把变化写成使用契约展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP23｜每换一个文件就改代码，风险究竟藏在哪里"
+    },
+    {
+      "order": 25,
+      "ep": "ep24",
+      "title": "EP24｜作者不在场时，同事怎样判断这个工具能不能用",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep24/output/ep24-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕交付包开箱、运行与验收闭环展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP24｜作者不在场时，同事怎样判断这个工具能不能用"
+    },
+    {
+      "order": 26,
+      "ep": "ep25",
+      "title": "EP25｜什么时候该用类，把数据和动作放进同一个对象",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep25/output/ep25-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕类、对象、属性、方法、实例状态展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP25｜什么时候该用类，把数据和动作放进同一个对象"
+    },
+    {
+      "order": 27,
+      "ep": "ep26",
+      "title": "EP26｜学完 Python 基础后，怎样从空目录做出第一个可用工具",
+      "videoPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/series-v2/ep26/output/ep26-v2.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/python-basics-customer-course/publishing/bilibili/covers/python-basics-series.jpg",
+      "desc": "本集是《Python 基础客户教程：从会运行到能交付》的一部分，围绕全课程复盘、能力连接、上手项目路线展开。\n\n配套博客：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/\n\n课程目标：从运行脚本、表达数据和编写规则开始，逐步完成文件处理、异常排查、自动化与工具交付。",
+      "dynamic": "EP26｜学完 Python 基础后，怎样从空目录做出第一个可用工具"
+    }
+  ]
+}

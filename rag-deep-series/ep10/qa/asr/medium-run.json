@@ -1,0 +1,15 @@
+{
+  "inputs": {
+    "audio_sha256": "1a4719365a7c5a30f8a1a7f0c9ebb819338ee1c74338be955de1c30369a55798",
+    "timeline_sha256": "52a11fb1b2b3c7fb2eba6626db1ffb415d8f33d776d297dcbbb43d2f0d576656",
+    "model_sha256": "19fea4b380c3a618ec4723c3eef2eb785ffba0d0538cf43f8f235e7b3b34220f"
+  },
+  "process_exit": 0,
+  "elapsed_seconds": 115.296,
+  "language": "zh",
+  "translate": false,
+  "model_revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+  "decode": "CLI defaults: beam5/best-of5, no reference prompt",
+  "threads": 4,
+  "complete_listening": false
+}

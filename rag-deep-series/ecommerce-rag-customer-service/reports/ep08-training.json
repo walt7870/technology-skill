@@ -1,0 +1,4517 @@
+{
+  "created_at": "2026-10-03T13:06:32.563426+00:00",
+  "scope": "Authored small synthetic set, 8 train/2 validation/2 test business groups; no independent annotation, blind test or production distribution claim. Hard candidates hand-authored, not mined. Shared condition patterns limit independence despite disjoint groups.",
+  "protocol": {
+    "seed": 808,
+    "epochs": 3,
+    "batch_size": 4,
+    "steps": 12,
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "scale": 20,
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 4,
+    "lora": {
+      "r": 4,
+      "lora_alpha": 8,
+      "target_modules": [
+        "query",
+        "value"
+      ],
+      "lora_dropout": 0,
+      "bias": "none"
+    },
+    "selection": "No model selection, early stopping, threshold tuning or rerun after test. All data known to author; fixed disjoint business groups, not a blind benchmark. Validation reported but not used to change hyperparameters. No generation quality claim."
+  },
+  "freeze_sha256": "46ca377e5ce9090eea5db60e2de303179932cb9d00d28e6afcc483bf30436bd8",
+  "fingerprints": {
+    "experiments/ep08/dataset.py": "b6d15290fa50f486294b35898d0822bf3203218d70d66efe94c46ea0c3a0378e",
+    "experiments/ep08/run.py": "1d8022013798bee62fffaf987364ec07f9d7d57f7174d0679989e1e801957ad6",
+    "model-config.json": "0c89bd383d227231e55ec94b00ee7721468d3a2aa7ca01aa6e52cad71301919b",
+    "requirements-training.txt": "1f97fe291ac3c50a1af7cd9099ab5f75e9a7991f49a89a80af3a544740fb115b",
+    "experiments/ep07/frozen-dataset.json": "5bf44f8645f7e2620028cd38852ed0d59b6cbb3694a3428a90e2abe4697ab39e"
+  },
+  "versions": {
+    "sentence-transformers": "6.1.0",
+    "transformers": "5.18.0",
+    "peft": "0.20.0",
+    "torch": "2.14.1",
+    "psutil": "7.2.2",
+    "accelerate": "1.15.0"
+  },
+  "environment": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "model": {
+    "repo_id": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "local_dir": ".models/multilingual-e5-small",
+    "dimensions": 384,
+    "max_tokens": 512,
+    "query_prefix": "query: ",
+    "passage_prefix": "passage: ",
+    "normalize": true,
+    "device": "cpu",
+    "allow_patterns": [
+      "*.json",
+      "model.safetensors",
+      "sentencepiece.bpe.model",
+      "1_Pooling/config.json",
+      "README.md"
+    ]
+  },
+  "steps": [
+    {
+      "step": 1,
+      "epoch": 1,
+      "case_ids": [
+        "engraving-a-q0",
+        "refund-a-q0",
+        "dispatch-a-q0",
+        "repair-a-q0"
+      ],
+      "loss": 1.6959004402160645,
+      "adapter_gradient_l1": 39.18793275952339
+    },
+    {
+      "step": 2,
+      "epoch": 1,
+      "case_ids": [
+        "parts-a-q0",
+        "invoice-a-q0",
+        "address-a-q0",
+        "coupon-a-q0"
+      ],
+      "loss": 1.7379016876220703,
+      "adapter_gradient_l1": 38.888496736995876
+    },
+    {
+      "step": 3,
+      "epoch": 1,
+      "case_ids": [
+        "engraving-b-q0",
+        "refund-b-q0",
+        "dispatch-b-q0",
+        "repair-b-q0"
+      ],
+      "loss": 1.5988125801086426,
+      "adapter_gradient_l1": 41.937014325521886
+    },
+    {
+      "step": 4,
+      "epoch": 1,
+      "case_ids": [
+        "parts-b-q0",
+        "invoice-b-q0",
+        "address-b-q0",
+        "coupon-b-q0"
+      ],
+      "loss": 1.7648577690124512,
+      "adapter_gradient_l1": 39.59833612665534
+    },
+    {
+      "step": 5,
+      "epoch": 2,
+      "case_ids": [
+        "engraving-a-q0",
+        "refund-a-q0",
+        "dispatch-a-q0",
+        "repair-a-q0"
+      ],
+      "loss": 1.653275489807129,
+      "adapter_gradient_l1": 46.52984583005309
+    },
+    {
+      "step": 6,
+      "epoch": 2,
+      "case_ids": [
+        "parts-a-q0",
+        "invoice-a-q0",
+        "address-a-q0",
+        "coupon-a-q0"
+      ],
+      "loss": 1.6720161437988281,
+      "adapter_gradient_l1": 49.80164165049791
+    },
+    {
+      "step": 7,
+      "epoch": 2,
+      "case_ids": [
+        "engraving-b-q0",
+        "refund-b-q0",
+        "dispatch-b-q0",
+        "repair-b-q0"
+      ],
+      "loss": 1.5571284294128418,
+      "adapter_gradient_l1": 49.18933769315481
+    },
+    {
+      "step": 8,
+      "epoch": 2,
+      "case_ids": [
+        "parts-b-q0",
+        "invoice-b-q0",
+        "address-b-q0",
+        "coupon-b-q0"
+      ],
+      "loss": 1.7269477844238281,
+      "adapter_gradient_l1": 47.08118340931833
+    },
+    {
+      "step": 9,
+      "epoch": 3,
+      "case_ids": [
+        "engraving-a-q0",
+        "refund-a-q0",
+        "dispatch-a-q0",
+        "repair-a-q0"
+      ],
+      "loss": 1.6552691459655762,
+      "adapter_gradient_l1": 52.05225250124931
+    },
+    {
+      "step": 10,
+      "epoch": 3,
+      "case_ids": [
+        "parts-a-q0",
+        "invoice-a-q0",
+        "address-a-q0",
+        "coupon-a-q0"
+      ],
+      "loss": 1.658261775970459,
+      "adapter_gradient_l1": 57.13077739998698
+    },
+    {
+      "step": 11,
+      "epoch": 3,
+      "case_ids": [
+        "engraving-b-q0",
+        "refund-b-q0",
+        "dispatch-b-q0",
+        "repair-b-q0"
+      ],
+      "loss": 1.6037263870239258,
+      "adapter_gradient_l1": 52.58610416576266
+    },
+    {
+      "step": 12,
+      "epoch": 3,
+      "case_ids": [
+        "parts-b-q0",
+        "invoice-b-q0",
+        "address-b-q0",
+        "coupon-b-q0"
+      ],
+      "loss": 1.7489986419677734,
+      "adapter_gradient_l1": 58.71594450250268
+    }
+  ],
+  "total_parameters": 117727488,
+  "trainable_parameters": 73728,
+  "parameter_max_abs_deltas": {
+    "0.model.encoder.layer.0.attention.self.query.lora_A.default.weight": 0.0019880454055964947,
+    "0.model.encoder.layer.0.attention.self.query.lora_B.default.weight": 0.002283270936459303,
+    "0.model.encoder.layer.0.attention.self.value.lora_A.default.weight": 0.0020402702502906322,
+    "0.model.encoder.layer.0.attention.self.value.lora_B.default.weight": 0.0023164490703493357,
+    "0.model.encoder.layer.1.attention.self.query.lora_A.default.weight": 0.0019815971609205008,
+    "0.model.encoder.layer.1.attention.self.query.lora_B.default.weight": 0.0022387118078768253,
+    "0.model.encoder.layer.1.attention.self.value.lora_A.default.weight": 0.002037644386291504,
+    "0.model.encoder.layer.1.attention.self.value.lora_B.default.weight": 0.0023751494009047747,
+    "0.model.encoder.layer.2.attention.self.query.lora_A.default.weight": 0.002027450129389763,
+    "0.model.encoder.layer.2.attention.self.query.lora_B.default.weight": 0.002382204867899418,
+    "0.model.encoder.layer.2.attention.self.value.lora_A.default.weight": 0.0020318813621997833,
+    "0.model.encoder.layer.2.attention.self.value.lora_B.default.weight": 0.0023739777971059084,
+    "0.model.encoder.layer.3.attention.self.query.lora_A.default.weight": 0.00203724205493927,
+    "0.model.encoder.layer.3.attention.self.query.lora_B.default.weight": 0.0022998328786343336,
+    "0.model.encoder.layer.3.attention.self.value.lora_A.default.weight": 0.0019909427501261234,
+    "0.model.encoder.layer.3.attention.self.value.lora_B.default.weight": 0.0023658445570617914,
+    "0.model.encoder.layer.4.attention.self.query.lora_A.default.weight": 0.0020014457404613495,
+    "0.model.encoder.layer.4.attention.self.query.lora_B.default.weight": 0.0023540398105978966,
+    "0.model.encoder.layer.4.attention.self.value.lora_A.default.weight": 0.002048059366643429,
+    "0.model.encoder.layer.4.attention.self.value.lora_B.default.weight": 0.002334275282919407,
+    "0.model.encoder.layer.5.attention.self.query.lora_A.default.weight": 0.0020536817610263824,
+    "0.model.encoder.layer.5.attention.self.query.lora_B.default.weight": 0.0023227548226714134,
+    "0.model.encoder.layer.5.attention.self.value.lora_A.default.weight": 0.0020056869834661484,
+    "0.model.encoder.layer.5.attention.self.value.lora_B.default.weight": 0.002420988632366061,
+    "0.model.encoder.layer.6.attention.self.query.lora_A.default.weight": 0.002067018300294876,
+    "0.model.encoder.layer.6.attention.self.query.lora_B.default.weight": 0.002407190389931202,
+    "0.model.encoder.layer.6.attention.self.value.lora_A.default.weight": 0.0020786896347999573,
+    "0.model.encoder.layer.6.attention.self.value.lora_B.default.weight": 0.0023693228140473366,
+    "0.model.encoder.layer.7.attention.self.query.lora_A.default.weight": 0.0020391377620399,
+    "0.model.encoder.layer.7.attention.self.query.lora_B.default.weight": 0.002427541883662343,
+    "0.model.encoder.layer.7.attention.self.value.lora_A.default.weight": 0.00205283984541893,
+    "0.model.encoder.layer.7.attention.self.value.lora_B.default.weight": 0.0024304338730871677,
+    "0.model.encoder.layer.8.attention.self.query.lora_A.default.weight": 0.002064324915409088,
+    "0.model.encoder.layer.8.attention.self.query.lora_B.default.weight": 0.0023572100326418877,
+    "0.model.encoder.layer.8.attention.self.value.lora_A.default.weight": 0.0020906273275613785,
+    "0.model.encoder.layer.8.attention.self.value.lora_B.default.weight": 0.0024216880556195974,
+    "0.model.encoder.layer.9.attention.self.query.lora_A.default.weight": 0.0020598433911800385,
+    "0.model.encoder.layer.9.attention.self.query.lora_B.default.weight": 0.002425406826660037,
+    "0.model.encoder.layer.9.attention.self.value.lora_A.default.weight": 0.0020594820380210876,
+    "0.model.encoder.layer.9.attention.self.value.lora_B.default.weight": 0.0024276424665004015,
+    "0.model.encoder.layer.10.attention.self.query.lora_A.default.weight": 0.002054570708423853,
+    "0.model.encoder.layer.10.attention.self.query.lora_B.default.weight": 0.002438895171508193,
+    "0.model.encoder.layer.10.attention.self.value.lora_A.default.weight": 0.002045024186372757,
+    "0.model.encoder.layer.10.attention.self.value.lora_B.default.weight": 0.0024131315294653177,
+    "0.model.encoder.layer.11.attention.self.query.lora_A.default.weight": 0.0020388560369610786,
+    "0.model.encoder.layer.11.attention.self.query.lora_B.default.weight": 0.002427241299301386,
+    "0.model.encoder.layer.11.attention.self.value.lora_A.default.weight": 0.0020618662238121033,
+    "0.model.encoder.layer.11.attention.self.value.lora_B.default.weight": 0.0024356646463274956
+  },
+  "frozen_base_parameters_sha256": "911b8e5bcb3bf228486810bade8521636f86c463ea5c9e0ba12a1b21cd5b4e19",
+  "base_parameters_unchanged": true,
+  "training_seconds": 0.969072166015394,
+  "sampled_peak_rss_bytes": 1943371776,
+  "rss_samples": 18,
+  "resource_scope": "Current Python process RSS sampled every 50ms during 12-step loop, includes loaded base, tensors and optimizer; excludes model load/evaluation/reload, not whole machine memory or full-finetune comparison.",
+  "initial_embedding_max_abs_error": 0.0,
+  "query_embedding_max_abs_delta": 0.0045190490782260895,
+  "document_embedding_max_abs_delta": 0.0069563863798975945,
+  "baseline": {
+    "cases": [
+      {
+        "id": "engraving-a-q0",
+        "split": "train",
+        "question": "刻出来的字和我确认的稿子不一样",
+        "gold_ids": [
+          "engraving-a"
+        ],
+        "ranking": [
+          {
+            "id": "engraving-a",
+            "score": 0.8908859491348267
+          },
+          {
+            "id": "engraving-b",
+            "score": 0.8863270282745361
+          },
+          {
+            "id": "invoice-b",
+            "score": 0.8364482522010803
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8351558446884155
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.8347036242485046
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "engraving-b-q0",
+        "split": "train",
+        "question": "稿子就写错了，刻出来倒和稿子一样",
+        "gold_ids": [
+          "engraving-b"
+        ],
+        "ranking": [
+          {
+            "id": "engraving-a",
+            "score": 0.8862173557281494
+          },
+          {
+            "id": "engraving-b",
+            "score": 0.8855733871459961
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8520248532295227
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8499646782875061
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8444008827209473
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "refund-a-q0",
+        "split": "train",
+        "question": "这一单的杯子全部退回",
+        "gold_ids": [
+          "refund-a"
+        ],
+        "ranking": [
+          {
+            "id": "points-b",
+            "score": 0.8744316697120667
+          },
+          {
+            "id": "points-a",
+            "score": 0.8738240599632263
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8726800680160522
+          },
+          {
+            "id": "refund-a",
+            "score": 0.8696788549423218
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8629575967788696
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 0.0,
+        "rr3": 0
+      },
+      {
+        "id": "refund-b-q0",
+        "split": "train",
+        "question": "这单有三个杯子，我只退一个",
+        "gold_ids": [
+          "refund-b"
+        ],
+        "ranking": [
+          {
+            "id": "parts-a",
+            "score": 0.8699949979782104
+          },
+          {
+            "id": "points-b",
+            "score": 0.8664774894714355
+          },
+          {
+            "id": "points-a",
+            "score": 0.8645361065864563
+          },
+          {
+            "id": "refund-b",
+            "score": 0.8558431267738342
+          },
+          {
+            "id": "damage-a",
+            "score": 0.8550600409507751
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 0.0,
+        "rr3": 0
+      },
+      {
+        "id": "dispatch-a-q0",
+        "split": "train",
+        "question": "不是预售，什么时候开始算发货期限",
+        "gold_ids": [
+          "dispatch-a"
+        ],
+        "ranking": [
+          {
+            "id": "dispatch-b",
+            "score": 0.8973463773727417
+          },
+          {
+            "id": "dispatch-a",
+            "score": 0.8818303942680359
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8708385229110718
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.8652940988540649
+          },
+          {
+            "id": "address-a",
+            "score": 0.8630058169364929
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "dispatch-b-q0",
+        "split": "train",
+        "question": "预售订单要从哪个日子算发货期限",
+        "gold_ids": [
+          "dispatch-b"
+        ],
+        "ranking": [
+          {
+            "id": "dispatch-b",
+            "score": 0.9030322432518005
+          },
+          {
+            "id": "dispatch-a",
+            "score": 0.8844623565673828
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.8695635199546814
+          },
+          {
+            "id": "warranty-b",
+            "score": 0.8685704469680786
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8671337962150574
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "repair-a-q0",
+        "split": "train",
+        "question": "没摔没碰，杯盖突然不能锁上",
+        "gold_ids": [
+          "repair-a"
+        ],
+        "ranking": [
+          {
+            "id": "parts-a",
+            "score": 0.8784001469612122
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8756616115570068
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8746858835220337
+          },
+          {
+            "id": "damage-a",
+            "score": 0.865595817565918
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8643925189971924
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 0.0,
+        "rr3": 0
+      },
+      {
+        "id": "repair-b-q0",
+        "split": "train",
+        "question": "杯子掉地上撞凹后锁不上盖",
+        "gold_ids": [
+          "repair-b"
+        ],
+        "ranking": [
+          {
+            "id": "repair-b",
+            "score": 0.8758299350738525
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8736867308616638
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8732517957687378
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8628643751144409
+          },
+          {
+            "id": "damage-a",
+            "score": 0.861174464225769
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "parts-a-q0",
+        "split": "train",
+        "question": "刚打开包装就没有密封圈",
+        "gold_ids": [
+          "parts-a"
+        ],
+        "ranking": [
+          {
+            "id": "parts-a",
+            "score": 0.9048700928688049
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8772640228271484
+          },
+          {
+            "id": "damage-a",
+            "score": 0.8644349575042725
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8638665676116943
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.8614382147789001
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "parts-b-q0",
+        "split": "train",
+        "question": "用了几天，把密封圈弄丢了",
+        "gold_ids": [
+          "parts-b"
+        ],
+        "ranking": [
+          {
+            "id": "parts-a",
+            "score": 0.8926025629043579
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8882569670677185
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8708285093307495
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8646256327629089
+          },
+          {
+            "id": "damage-a",
+            "score": 0.8582407236099243
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "invoice-a-q0",
+        "split": "train",
+        "question": "还没开票，我要换抬头",
+        "gold_ids": [
+          "invoice-a"
+        ],
+        "ranking": [
+          {
+            "id": "invoice-b",
+            "score": 0.889578640460968
+          },
+          {
+            "id": "invoice-a",
+            "score": 0.8875663876533508
+          },
+          {
+            "id": "address-b",
+            "score": 0.8711701035499573
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.8680422902107239
+          },
+          {
+            "id": "address-a",
+            "score": 0.8677414059638977
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "invoice-b-q0",
+        "split": "train",
+        "question": "已经收到发票，抬头需要改",
+        "gold_ids": [
+          "invoice-b"
+        ],
+        "ranking": [
+          {
+            "id": "invoice-b",
+            "score": 0.8918988704681396
+          },
+          {
+            "id": "invoice-a",
+            "score": 0.8905909061431885
+          },
+          {
+            "id": "address-a",
+            "score": 0.8692309260368347
+          },
+          {
+            "id": "address-b",
+            "score": 0.8640461564064026
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8580130338668823
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "address-a-q0",
+        "split": "train",
+        "question": "还没交快递，想换收货地址",
+        "gold_ids": [
+          "address-a"
+        ],
+        "ranking": [
+          {
+            "id": "address-a",
+            "score": 0.9086712002754211
+          },
+          {
+            "id": "address-b",
+            "score": 0.9055971503257751
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8867717981338501
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8827424645423889
+          },
+          {
+            "id": "invoice-a",
+            "score": 0.8763667345046997
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "address-b-q0",
+        "split": "train",
+        "question": "已经寄出了，想换收货地址",
+        "gold_ids": [
+          "address-b"
+        ],
+        "ranking": [
+          {
+            "id": "address-a",
+            "score": 0.8980721235275269
+          },
+          {
+            "id": "address-b",
+            "score": 0.8977343440055847
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8776528835296631
+          },
+          {
+            "id": "dispatch-b",
+            "score": 0.8723911046981812
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8723586201667786
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "coupon-a-q0",
+        "split": "train",
+        "question": "还没付款，券怎么没减钱",
+        "gold_ids": [
+          "coupon-a"
+        ],
+        "ranking": [
+          {
+            "id": "invoice-a",
+            "score": 0.8719800710678101
+          },
+          {
+            "id": "invoice-b",
+            "score": 0.8699789643287659
+          },
+          {
+            "id": "coupon-a",
+            "score": 0.8676449656486511
+          },
+          {
+            "id": "coupon-b",
+            "score": 0.866705596446991
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.8666548132896423
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.3333333333333333
+      },
+      {
+        "id": "coupon-b-q0",
+        "split": "train",
+        "question": "已经付款了，忘了用券能补吗",
+        "gold_ids": [
+          "coupon-b"
+        ],
+        "ranking": [
+          {
+            "id": "parts-a",
+            "score": 0.875514805316925
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8728954792022705
+          },
+          {
+            "id": "invoice-b",
+            "score": 0.8700329065322876
+          },
+          {
+            "id": "coupon-b",
+            "score": 0.8695499897003174
+          },
+          {
+            "id": "invoice-a",
+            "score": 0.8676259517669678
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 0.0,
+        "rr3": 0
+      },
+      {
+        "id": "points-a-q0",
+        "split": "validation",
+        "question": "用了积分的订单全部取消",
+        "gold_ids": [
+          "points-a"
+        ],
+        "ranking": [
+          {
+            "id": "points-b",
+            "score": 0.9021646976470947
+          },
+          {
+            "id": "points-a",
+            "score": 0.8992671966552734
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8764150738716125
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8735818266868591
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8723029494285583
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "points-a-q1",
+        "split": "validation",
+        "question": "我来咨询积分回退：用了积分的订单全部取消，应该查哪条处理规则？",
+        "gold_ids": [
+          "points-a"
+        ],
+        "ranking": [
+          {
+            "id": "points-a",
+            "score": 0.9218621850013733
+          },
+          {
+            "id": "points-b",
+            "score": 0.92120760679245
+          },
+          {
+            "id": "coupon-b",
+            "score": 0.8877742290496826
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8873338103294373
+          },
+          {
+            "id": "refund-b",
+            "score": 0.8872696757316589
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "points-b-q0",
+        "split": "validation",
+        "question": "用了积分的订单只取消一个商品",
+        "gold_ids": [
+          "points-b"
+        ],
+        "ranking": [
+          {
+            "id": "points-b",
+            "score": 0.903178334236145
+          },
+          {
+            "id": "points-a",
+            "score": 0.895811140537262
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8740572929382324
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8725771903991699
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.8694484233856201
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "points-b-q1",
+        "split": "validation",
+        "question": "我来咨询积分回退：用了积分的订单只取消一个商品，应该查哪条处理规则？",
+        "gold_ids": [
+          "points-b"
+        ],
+        "ranking": [
+          {
+            "id": "points-b",
+            "score": 0.9266958832740784
+          },
+          {
+            "id": "points-a",
+            "score": 0.9239672422409058
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8942419290542603
+          },
+          {
+            "id": "warranty-b",
+            "score": 0.8937307000160217
+          },
+          {
+            "id": "refund-b",
+            "score": 0.8934268355369568
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "damage-a-q0",
+        "split": "validation",
+        "question": "刚签收打开就碎了",
+        "gold_ids": [
+          "damage-a"
+        ],
+        "ranking": [
+          {
+            "id": "damage-a",
+            "score": 0.8790093064308167
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8698757886886597
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8673994541168213
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.8658947944641113
+          },
+          {
+            "id": "coupon-a",
+            "score": 0.8593409061431885
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "damage-a-q1",
+        "split": "validation",
+        "question": "我来咨询玻璃破损：刚签收打开就碎了，应该查哪条处理规则？",
+        "gold_ids": [
+          "damage-a"
+        ],
+        "ranking": [
+          {
+            "id": "damage-a",
+            "score": 0.9201112985610962
+          },
+          {
+            "id": "damage-b",
+            "score": 0.9083011746406555
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8869607448577881
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8867476582527161
+          },
+          {
+            "id": "coupon-a",
+            "score": 0.8859400749206543
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "damage-b-q0",
+        "split": "validation",
+        "question": "用的时候碰倒摔碎了",
+        "gold_ids": [
+          "damage-b"
+        ],
+        "ranking": [
+          {
+            "id": "damage-b",
+            "score": 0.8800671100616455
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8710028529167175
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8689376711845398
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8669841885566711
+          },
+          {
+            "id": "damage-a",
+            "score": 0.858844518661499
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "damage-b-q1",
+        "split": "validation",
+        "question": "我来咨询玻璃破损：用的时候碰倒摔碎了，应该查哪条处理规则？",
+        "gold_ids": [
+          "damage-b"
+        ],
+        "ranking": [
+          {
+            "id": "damage-b",
+            "score": 0.9177808165550232
+          },
+          {
+            "id": "damage-a",
+            "score": 0.9016020894050598
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8887826204299927
+          },
+          {
+            "id": "parts-a",
+            "score": 0.88429856300354
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8793240189552307
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "subscription-a-q0",
+        "split": "test",
+        "question": "下期还没打包，我想暂停",
+        "gold_ids": [
+          "subscription-a"
+        ],
+        "ranking": [
+          {
+            "id": "subscription-a",
+            "score": 0.909625232219696
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.9061130881309509
+          },
+          {
+            "id": "parts-a",
+            "score": 0.869620680809021
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8510835766792297
+          },
+          {
+            "id": "damage-a",
+            "score": 0.8479938507080078
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "subscription-a-q1",
+        "split": "test",
+        "question": "我来咨询订阅暂停：下期还没打包，我想暂停，应该查哪条处理规则？",
+        "gold_ids": [
+          "subscription-a"
+        ],
+        "ranking": [
+          {
+            "id": "subscription-a",
+            "score": 0.9237168431282043
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.9209585785865784
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8889828324317932
+          },
+          {
+            "id": "coupon-a",
+            "score": 0.8843413591384888
+          },
+          {
+            "id": "coupon-b",
+            "score": 0.8837013244628906
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "subscription-b-q0",
+        "split": "test",
+        "question": "下期已经发出了，我想暂停",
+        "gold_ids": [
+          "subscription-b"
+        ],
+        "ranking": [
+          {
+            "id": "subscription-a",
+            "score": 0.8952857255935669
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8905656933784485
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8526782989501953
+          },
+          {
+            "id": "points-b",
+            "score": 0.843085527420044
+          },
+          {
+            "id": "parts-b",
+            "score": 0.843043327331543
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "subscription-b-q1",
+        "split": "test",
+        "question": "我来咨询订阅暂停：下期已经发出了，我想暂停，应该查哪条处理规则？",
+        "gold_ids": [
+          "subscription-b"
+        ],
+        "ranking": [
+          {
+            "id": "subscription-a",
+            "score": 0.9154818058013916
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.9132971167564392
+          },
+          {
+            "id": "points-a",
+            "score": 0.8869439959526062
+          },
+          {
+            "id": "coupon-b",
+            "score": 0.8864356279373169
+          },
+          {
+            "id": "coupon-a",
+            "score": 0.8852410912513733
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "warranty-a-q0",
+        "split": "test",
+        "question": "整只杯子换新的，保修从什么时候算",
+        "gold_ids": [
+          "warranty-a"
+        ],
+        "ranking": [
+          {
+            "id": "warranty-b",
+            "score": 0.8848599195480347
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.8832613229751587
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8655776381492615
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8648173213005066
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8621426224708557
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "warranty-a-q1",
+        "split": "test",
+        "question": "我来咨询保修起点：整只杯子换新的，保修从什么时候算，应该查哪条处理规则？",
+        "gold_ids": [
+          "warranty-a"
+        ],
+        "ranking": [
+          {
+            "id": "warranty-b",
+            "score": 0.9039932489395142
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.9001849293708801
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8815056681632996
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8794453144073486
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8771443963050842
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "warranty-b-q0",
+        "split": "test",
+        "question": "我另外买了杯盖，保修从什么时候算",
+        "gold_ids": [
+          "warranty-b"
+        ],
+        "ranking": [
+          {
+            "id": "warranty-b",
+            "score": 0.8813772201538086
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.8710717558860779
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8667783737182617
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8660842776298523
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8658245801925659
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "warranty-b-q1",
+        "split": "test",
+        "question": "我来咨询保修起点：我另外买了杯盖，保修从什么时候算，应该查哪条处理规则？",
+        "gold_ids": [
+          "warranty-b"
+        ],
+        "ranking": [
+          {
+            "id": "warranty-b",
+            "score": 0.9067023396492004
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.8960136771202087
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8848460912704468
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8845036029815674
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8835259079933167
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      }
+    ],
+    "summary": {
+      "test": {
+        "questions": 8,
+        "with_gold": 8,
+        "mean_recall1": 0.5,
+        "mean_recall3": 1.0,
+        "mean_rr3": 0.75
+      },
+      "train": {
+        "questions": 16,
+        "with_gold": 16,
+        "mean_recall1": 0.375,
+        "mean_recall3": 0.75,
+        "mean_rr3": 0.5520833333333334
+      },
+      "validation": {
+        "questions": 8,
+        "with_gold": 8,
+        "mean_recall1": 0.875,
+        "mean_recall3": 1.0,
+        "mean_rr3": 0.9375
+      }
+    }
+  },
+  "trained_rebuilt_index": {
+    "cases": [
+      {
+        "id": "engraving-a-q0",
+        "split": "train",
+        "question": "刻出来的字和我确认的稿子不一样",
+        "gold_ids": [
+          "engraving-a"
+        ],
+        "ranking": [
+          {
+            "id": "engraving-a",
+            "score": 0.8895218968391418
+          },
+          {
+            "id": "engraving-b",
+            "score": 0.8848816156387329
+          },
+          {
+            "id": "invoice-b",
+            "score": 0.8276582360267639
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.8249391317367554
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8249068260192871
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "engraving-b-q0",
+        "split": "train",
+        "question": "稿子就写错了，刻出来倒和稿子一样",
+        "gold_ids": [
+          "engraving-b"
+        ],
+        "ranking": [
+          {
+            "id": "engraving-a",
+            "score": 0.883317768573761
+          },
+          {
+            "id": "engraving-b",
+            "score": 0.8831222057342529
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8439713716506958
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8418488502502441
+          },
+          {
+            "id": "repair-a",
+            "score": 0.8357828259468079
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "refund-a-q0",
+        "split": "train",
+        "question": "这一单的杯子全部退回",
+        "gold_ids": [
+          "refund-a"
+        ],
+        "ranking": [
+          {
+            "id": "points-a",
+            "score": 0.8711968660354614
+          },
+          {
+            "id": "points-b",
+            "score": 0.8711533546447754
+          },
+          {
+            "id": "refund-a",
+            "score": 0.8679898381233215
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8671213984489441
+          },
+          {
+            "id": "refund-b",
+            "score": 0.8575595617294312
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.3333333333333333
+      },
+      {
+        "id": "refund-b-q0",
+        "split": "train",
+        "question": "这单有三个杯子，我只退一个",
+        "gold_ids": [
+          "refund-b"
+        ],
+        "ranking": [
+          {
+            "id": "parts-a",
+            "score": 0.8650250434875488
+          },
+          {
+            "id": "points-b",
+            "score": 0.8627867698669434
+          },
+          {
+            "id": "points-a",
+            "score": 0.8616281747817993
+          },
+          {
+            "id": "refund-b",
+            "score": 0.8522124886512756
+          },
+          {
+            "id": "refund-a",
+            "score": 0.851837694644928
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 0.0,
+        "rr3": 0
+      },
+      {
+        "id": "dispatch-a-q0",
+        "split": "train",
+        "question": "不是预售，什么时候开始算发货期限",
+        "gold_ids": [
+          "dispatch-a"
+        ],
+        "ranking": [
+          {
+            "id": "dispatch-b",
+            "score": 0.896760880947113
+          },
+          {
+            "id": "dispatch-a",
+            "score": 0.8799008131027222
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8649893403053284
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.85870760679245
+          },
+          {
+            "id": "warranty-b",
+            "score": 0.856502890586853
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "dispatch-b-q0",
+        "split": "train",
+        "question": "预售订单要从哪个日子算发货期限",
+        "gold_ids": [
+          "dispatch-b"
+        ],
+        "ranking": [
+          {
+            "id": "dispatch-b",
+            "score": 0.902622401714325
+          },
+          {
+            "id": "dispatch-a",
+            "score": 0.8824236392974854
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.8647428154945374
+          },
+          {
+            "id": "warranty-b",
+            "score": 0.8628073930740356
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8616178631782532
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "repair-a-q0",
+        "split": "train",
+        "question": "没摔没碰，杯盖突然不能锁上",
+        "gold_ids": [
+          "repair-a"
+        ],
+        "ranking": [
+          {
+            "id": "parts-a",
+            "score": 0.8735352754592896
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8705061078071594
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8697912096977234
+          },
+          {
+            "id": "damage-a",
+            "score": 0.8595183491706848
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8577725291252136
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 0.0,
+        "rr3": 0
+      },
+      {
+        "id": "repair-b-q0",
+        "split": "train",
+        "question": "杯子掉地上撞凹后锁不上盖",
+        "gold_ids": [
+          "repair-b"
+        ],
+        "ranking": [
+          {
+            "id": "repair-b",
+            "score": 0.8723968863487244
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8693824410438538
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8691292405128479
+          },
+          {
+            "id": "parts-b",
+            "score": 0.858094334602356
+          },
+          {
+            "id": "damage-a",
+            "score": 0.8561171293258667
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "parts-a-q0",
+        "split": "train",
+        "question": "刚打开包装就没有密封圈",
+        "gold_ids": [
+          "parts-a"
+        ],
+        "ranking": [
+          {
+            "id": "parts-a",
+            "score": 0.9057237505912781
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8742501139640808
+          },
+          {
+            "id": "damage-a",
+            "score": 0.8586815595626831
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8578076958656311
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.8552316427230835
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "parts-b-q0",
+        "split": "train",
+        "question": "用了几天，把密封圈弄丢了",
+        "gold_ids": [
+          "parts-b"
+        ],
+        "ranking": [
+          {
+            "id": "parts-a",
+            "score": 0.8909136652946472
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8862372636795044
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8660452961921692
+          },
+          {
+            "id": "damage-b",
+            "score": 0.859065055847168
+          },
+          {
+            "id": "damage-a",
+            "score": 0.8523786067962646
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "invoice-a-q0",
+        "split": "train",
+        "question": "还没开票，我要换抬头",
+        "gold_ids": [
+          "invoice-a"
+        ],
+        "ranking": [
+          {
+            "id": "invoice-b",
+            "score": 0.8871083855628967
+          },
+          {
+            "id": "invoice-a",
+            "score": 0.8847697973251343
+          },
+          {
+            "id": "address-b",
+            "score": 0.8639618158340454
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.8612738847732544
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8611243367195129
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "invoice-b-q0",
+        "split": "train",
+        "question": "已经收到发票，抬头需要改",
+        "gold_ids": [
+          "invoice-b"
+        ],
+        "ranking": [
+          {
+            "id": "invoice-b",
+            "score": 0.8903079032897949
+          },
+          {
+            "id": "invoice-a",
+            "score": 0.8888971209526062
+          },
+          {
+            "id": "address-a",
+            "score": 0.8637797236442566
+          },
+          {
+            "id": "address-b",
+            "score": 0.8571197986602783
+          },
+          {
+            "id": "dispatch-a",
+            "score": 0.8517480492591858
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "address-a-q0",
+        "split": "train",
+        "question": "还没交快递，想换收货地址",
+        "gold_ids": [
+          "address-a"
+        ],
+        "ranking": [
+          {
+            "id": "address-a",
+            "score": 0.9072850346565247
+          },
+          {
+            "id": "address-b",
+            "score": 0.9034593105316162
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8818078637123108
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8753896355628967
+          },
+          {
+            "id": "dispatch-b",
+            "score": 0.8693497776985168
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "address-b-q0",
+        "split": "train",
+        "question": "已经寄出了，想换收货地址",
+        "gold_ids": [
+          "address-b"
+        ],
+        "ranking": [
+          {
+            "id": "address-a",
+            "score": 0.8973900675773621
+          },
+          {
+            "id": "address-b",
+            "score": 0.8960979580879211
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8729844093322754
+          },
+          {
+            "id": "dispatch-b",
+            "score": 0.8676732182502747
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8654882311820984
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "coupon-a-q0",
+        "split": "train",
+        "question": "还没付款，券怎么没减钱",
+        "gold_ids": [
+          "coupon-a"
+        ],
+        "ranking": [
+          {
+            "id": "invoice-a",
+            "score": 0.8662857413291931
+          },
+          {
+            "id": "invoice-b",
+            "score": 0.8645936846733093
+          },
+          {
+            "id": "coupon-a",
+            "score": 0.8632844090461731
+          },
+          {
+            "id": "coupon-b",
+            "score": 0.861642599105835
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.8601989150047302
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.3333333333333333
+      },
+      {
+        "id": "coupon-b-q0",
+        "split": "train",
+        "question": "已经付款了，忘了用券能补吗",
+        "gold_ids": [
+          "coupon-b"
+        ],
+        "ranking": [
+          {
+            "id": "parts-a",
+            "score": 0.8689956665039062
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8670773506164551
+          },
+          {
+            "id": "coupon-b",
+            "score": 0.8653307557106018
+          },
+          {
+            "id": "invoice-b",
+            "score": 0.8647096753120422
+          },
+          {
+            "id": "invoice-a",
+            "score": 0.8619997501373291
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.3333333333333333
+      },
+      {
+        "id": "points-a-q0",
+        "split": "validation",
+        "question": "用了积分的订单全部取消",
+        "gold_ids": [
+          "points-a"
+        ],
+        "ranking": [
+          {
+            "id": "points-b",
+            "score": 0.9014992117881775
+          },
+          {
+            "id": "points-a",
+            "score": 0.8983835577964783
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8712853193283081
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8686357140541077
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.8670770525932312
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "points-a-q1",
+        "split": "validation",
+        "question": "我来咨询积分回退：用了积分的订单全部取消，应该查哪条处理规则？",
+        "gold_ids": [
+          "points-a"
+        ],
+        "ranking": [
+          {
+            "id": "points-a",
+            "score": 0.9207064509391785
+          },
+          {
+            "id": "points-b",
+            "score": 0.9198679327964783
+          },
+          {
+            "id": "refund-b",
+            "score": 0.883212149143219
+          },
+          {
+            "id": "coupon-b",
+            "score": 0.8821628093719482
+          },
+          {
+            "id": "refund-a",
+            "score": 0.8818600177764893
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "points-b-q0",
+        "split": "validation",
+        "question": "用了积分的订单只取消一个商品",
+        "gold_ids": [
+          "points-b"
+        ],
+        "ranking": [
+          {
+            "id": "points-b",
+            "score": 0.9023836851119995
+          },
+          {
+            "id": "points-a",
+            "score": 0.8944205641746521
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8685993552207947
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8674629926681519
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.8657233715057373
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "points-b-q1",
+        "split": "validation",
+        "question": "我来咨询积分回退：用了积分的订单只取消一个商品，应该查哪条处理规则？",
+        "gold_ids": [
+          "points-b"
+        ],
+        "ranking": [
+          {
+            "id": "points-b",
+            "score": 0.9252252578735352
+          },
+          {
+            "id": "points-a",
+            "score": 0.9222506284713745
+          },
+          {
+            "id": "refund-b",
+            "score": 0.8894241452217102
+          },
+          {
+            "id": "warranty-b",
+            "score": 0.8887055516242981
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.888413667678833
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "damage-a-q0",
+        "split": "validation",
+        "question": "刚签收打开就碎了",
+        "gold_ids": [
+          "damage-a"
+        ],
+        "ranking": [
+          {
+            "id": "damage-a",
+            "score": 0.8759285807609558
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8648702502250671
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8614754676818848
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.8608313202857971
+          },
+          {
+            "id": "coupon-a",
+            "score": 0.8536333441734314
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "damage-a-q1",
+        "split": "validation",
+        "question": "我来咨询玻璃破损：刚签收打开就碎了，应该查哪条处理规则？",
+        "gold_ids": [
+          "damage-a"
+        ],
+        "ranking": [
+          {
+            "id": "damage-a",
+            "score": 0.918314516544342
+          },
+          {
+            "id": "damage-b",
+            "score": 0.9047966003417969
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8811238408088684
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8809810876846313
+          },
+          {
+            "id": "coupon-a",
+            "score": 0.8808366656303406
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "damage-b-q0",
+        "split": "validation",
+        "question": "用的时候碰倒摔碎了",
+        "gold_ids": [
+          "damage-b"
+        ],
+        "ranking": [
+          {
+            "id": "damage-b",
+            "score": 0.8771505951881409
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8669872879981995
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8654101490974426
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8629767298698425
+          },
+          {
+            "id": "damage-a",
+            "score": 0.8541719317436218
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "damage-b-q1",
+        "split": "validation",
+        "question": "我来咨询玻璃破损：用的时候碰倒摔碎了，应该查哪条处理规则？",
+        "gold_ids": [
+          "damage-b"
+        ],
+        "ranking": [
+          {
+            "id": "damage-b",
+            "score": 0.9162870645523071
+          },
+          {
+            "id": "damage-a",
+            "score": 0.8986100554466248
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8846309185028076
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8794249892234802
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8742497563362122
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "subscription-a-q0",
+        "split": "test",
+        "question": "下期还没打包，我想暂停",
+        "gold_ids": [
+          "subscription-a"
+        ],
+        "ranking": [
+          {
+            "id": "subscription-a",
+            "score": 0.9099748134613037
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.9050729870796204
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8648925423622131
+          },
+          {
+            "id": "parts-b",
+            "score": 0.845119059085846
+          },
+          {
+            "id": "damage-a",
+            "score": 0.8420032262802124
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "subscription-a-q1",
+        "split": "test",
+        "question": "我来咨询订阅暂停：下期还没打包，我想暂停，应该查哪条处理规则？",
+        "gold_ids": [
+          "subscription-a"
+        ],
+        "ranking": [
+          {
+            "id": "subscription-a",
+            "score": 0.9220911860466003
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.9186055064201355
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8825538754463196
+          },
+          {
+            "id": "coupon-a",
+            "score": 0.8781341910362244
+          },
+          {
+            "id": "coupon-b",
+            "score": 0.877260148525238
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "subscription-b-q0",
+        "split": "test",
+        "question": "下期已经发出了，我想暂停",
+        "gold_ids": [
+          "subscription-b"
+        ],
+        "ranking": [
+          {
+            "id": "subscription-a",
+            "score": 0.8942604660987854
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8876702189445496
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8460192680358887
+          },
+          {
+            "id": "points-b",
+            "score": 0.8378543257713318
+          },
+          {
+            "id": "parts-b",
+            "score": 0.836595356464386
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "subscription-b-q1",
+        "split": "test",
+        "question": "我来咨询订阅暂停：下期已经发出了，我想暂停，应该查哪条处理规则？",
+        "gold_ids": [
+          "subscription-b"
+        ],
+        "ranking": [
+          {
+            "id": "subscription-a",
+            "score": 0.9125710725784302
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.9095095992088318
+          },
+          {
+            "id": "points-a",
+            "score": 0.8809232711791992
+          },
+          {
+            "id": "coupon-b",
+            "score": 0.8802313804626465
+          },
+          {
+            "id": "coupon-a",
+            "score": 0.8790445327758789
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "warranty-a-q0",
+        "split": "test",
+        "question": "整只杯子换新的，保修从什么时候算",
+        "gold_ids": [
+          "warranty-a"
+        ],
+        "ranking": [
+          {
+            "id": "warranty-b",
+            "score": 0.8825893998146057
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.8818345069885254
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8600562810897827
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8593012690544128
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8563229441642761
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "warranty-a-q1",
+        "split": "test",
+        "question": "我来咨询保修起点：整只杯子换新的，保修从什么时候算，应该查哪条处理规则？",
+        "gold_ids": [
+          "warranty-a"
+        ],
+        "ranking": [
+          {
+            "id": "warranty-b",
+            "score": 0.9008466601371765
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.8976828455924988
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8751572966575623
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8729885816574097
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8707648515701294
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "warranty-b-q0",
+        "split": "test",
+        "question": "我另外买了杯盖，保修从什么时候算",
+        "gold_ids": [
+          "warranty-b"
+        ],
+        "ranking": [
+          {
+            "id": "warranty-b",
+            "score": 0.8794297575950623
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.8686934113502502
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8618505001068115
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8611388802528381
+          },
+          {
+            "id": "parts-a",
+            "score": 0.860504686832428
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "warranty-b-q1",
+        "split": "test",
+        "question": "我来咨询保修起点：我另外买了杯盖，保修从什么时候算，应该查哪条处理规则？",
+        "gold_ids": [
+          "warranty-b"
+        ],
+        "ranking": [
+          {
+            "id": "warranty-b",
+            "score": 0.9035170674324036
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.892362654209137
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8782221674919128
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8781537413597107
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8770703077316284
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      }
+    ],
+    "summary": {
+      "test": {
+        "questions": 8,
+        "with_gold": 8,
+        "mean_recall1": 0.5,
+        "mean_recall3": 1.0,
+        "mean_rr3": 0.75
+      },
+      "train": {
+        "questions": 16,
+        "with_gold": 16,
+        "mean_recall1": 0.375,
+        "mean_recall3": 0.875,
+        "mean_rr3": 0.59375
+      },
+      "validation": {
+        "questions": 8,
+        "with_gold": 8,
+        "mean_recall1": 0.875,
+        "mean_recall3": 1.0,
+        "mean_rr3": 0.9375
+      }
+    }
+  },
+  "wrong_stale_index": {
+    "cases": [
+      {
+        "id": "engraving-a-q0",
+        "split": "train",
+        "question": "刻出来的字和我确认的稿子不一样",
+        "gold_ids": [
+          "engraving-a"
+        ],
+        "ranking": [
+          {
+            "id": "engraving-a",
+            "score": 0.8867413401603699
+          },
+          {
+            "id": "engraving-b",
+            "score": 0.8818172216415405
+          },
+          {
+            "id": "invoice-b",
+            "score": 0.8302492499351501
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8285502195358276
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.8285210728645325
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "engraving-b-q0",
+        "split": "train",
+        "question": "稿子就写错了，刻出来倒和稿子一样",
+        "gold_ids": [
+          "engraving-b"
+        ],
+        "ranking": [
+          {
+            "id": "engraving-a",
+            "score": 0.8829277753829956
+          },
+          {
+            "id": "engraving-b",
+            "score": 0.8822318315505981
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8467426300048828
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8451762795448303
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8400282859802246
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "refund-a-q0",
+        "split": "train",
+        "question": "这一单的杯子全部退回",
+        "gold_ids": [
+          "refund-a"
+        ],
+        "ranking": [
+          {
+            "id": "points-b",
+            "score": 0.8721043467521667
+          },
+          {
+            "id": "points-a",
+            "score": 0.8713132739067078
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8687294721603394
+          },
+          {
+            "id": "refund-a",
+            "score": 0.8669821619987488
+          },
+          {
+            "id": "damage-a",
+            "score": 0.8591632843017578
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 0.0,
+        "rr3": 0
+      },
+      {
+        "id": "refund-b-q0",
+        "split": "train",
+        "question": "这单有三个杯子，我只退一个",
+        "gold_ids": [
+          "refund-b"
+        ],
+        "ranking": [
+          {
+            "id": "parts-a",
+            "score": 0.8660800457000732
+          },
+          {
+            "id": "points-b",
+            "score": 0.8639970421791077
+          },
+          {
+            "id": "points-a",
+            "score": 0.8620766997337341
+          },
+          {
+            "id": "refund-b",
+            "score": 0.8528887629508972
+          },
+          {
+            "id": "refund-a",
+            "score": 0.852044403553009
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 0.0,
+        "rr3": 0
+      },
+      {
+        "id": "dispatch-a-q0",
+        "split": "train",
+        "question": "不是预售，什么时候开始算发货期限",
+        "gold_ids": [
+          "dispatch-a"
+        ],
+        "ranking": [
+          {
+            "id": "dispatch-b",
+            "score": 0.8949218988418579
+          },
+          {
+            "id": "dispatch-a",
+            "score": 0.8791854977607727
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8670434951782227
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.8614095449447632
+          },
+          {
+            "id": "address-a",
+            "score": 0.8587095737457275
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "dispatch-b-q0",
+        "split": "train",
+        "question": "预售订单要从哪个日子算发货期限",
+        "gold_ids": [
+          "dispatch-b"
+        ],
+        "ranking": [
+          {
+            "id": "dispatch-b",
+            "score": 0.9001585841178894
+          },
+          {
+            "id": "dispatch-a",
+            "score": 0.8813575506210327
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.8655411601066589
+          },
+          {
+            "id": "warranty-b",
+            "score": 0.8643323183059692
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8631764054298401
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "repair-a-q0",
+        "split": "train",
+        "question": "没摔没碰，杯盖突然不能锁上",
+        "gold_ids": [
+          "repair-a"
+        ],
+        "ranking": [
+          {
+            "id": "parts-a",
+            "score": 0.8740208148956299
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8722814917564392
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8707045912742615
+          },
+          {
+            "id": "damage-a",
+            "score": 0.8613922595977783
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8597205281257629
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 0.0,
+        "rr3": 0
+      },
+      {
+        "id": "repair-b-q0",
+        "split": "train",
+        "question": "杯子掉地上撞凹后锁不上盖",
+        "gold_ids": [
+          "repair-b"
+        ],
+        "ranking": [
+          {
+            "id": "repair-b",
+            "score": 0.8717452883720398
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8696467876434326
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8689867258071899
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8583310842514038
+          },
+          {
+            "id": "damage-a",
+            "score": 0.8569664359092712
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "parts-a-q0",
+        "split": "train",
+        "question": "刚打开包装就没有密封圈",
+        "gold_ids": [
+          "parts-a"
+        ],
+        "ranking": [
+          {
+            "id": "parts-a",
+            "score": 0.9013446569442749
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8733907341957092
+          },
+          {
+            "id": "damage-a",
+            "score": 0.8604212403297424
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.859055757522583
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.8566919565200806
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "parts-b-q0",
+        "split": "train",
+        "question": "用了几天，把密封圈弄丢了",
+        "gold_ids": [
+          "parts-b"
+        ],
+        "ranking": [
+          {
+            "id": "parts-a",
+            "score": 0.8890639543533325
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8850023150444031
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8672720193862915
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8615202307701111
+          },
+          {
+            "id": "damage-a",
+            "score": 0.8547074198722839
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "invoice-a-q0",
+        "split": "train",
+        "question": "还没开票，我要换抬头",
+        "gold_ids": [
+          "invoice-a"
+        ],
+        "ranking": [
+          {
+            "id": "invoice-b",
+            "score": 0.8869141936302185
+          },
+          {
+            "id": "invoice-a",
+            "score": 0.8846601843833923
+          },
+          {
+            "id": "address-b",
+            "score": 0.8668608665466309
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.8640106916427612
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8634989857673645
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "invoice-b-q0",
+        "split": "train",
+        "question": "已经收到发票，抬头需要改",
+        "gold_ids": [
+          "invoice-b"
+        ],
+        "ranking": [
+          {
+            "id": "invoice-b",
+            "score": 0.8882589936256409
+          },
+          {
+            "id": "invoice-a",
+            "score": 0.8868425488471985
+          },
+          {
+            "id": "address-a",
+            "score": 0.8639131188392639
+          },
+          {
+            "id": "address-b",
+            "score": 0.8586181998252869
+          },
+          {
+            "id": "dispatch-a",
+            "score": 0.8525618314743042
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "address-a-q0",
+        "split": "train",
+        "question": "还没交快递，想换收货地址",
+        "gold_ids": [
+          "address-a"
+        ],
+        "ranking": [
+          {
+            "id": "address-a",
+            "score": 0.9059373140335083
+          },
+          {
+            "id": "address-b",
+            "score": 0.9030996561050415
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8827541470527649
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8779704570770264
+          },
+          {
+            "id": "invoice-a",
+            "score": 0.8721139430999756
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "address-b-q0",
+        "split": "train",
+        "question": "已经寄出了，想换收货地址",
+        "gold_ids": [
+          "address-b"
+        ],
+        "ranking": [
+          {
+            "id": "address-a",
+            "score": 0.8957896828651428
+          },
+          {
+            "id": "address-b",
+            "score": 0.8956527709960938
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8738946914672852
+          },
+          {
+            "id": "dispatch-b",
+            "score": 0.8689537048339844
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8680320978164673
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "coupon-a-q0",
+        "split": "train",
+        "question": "还没付款，券怎么没减钱",
+        "gold_ids": [
+          "coupon-a"
+        ],
+        "ranking": [
+          {
+            "id": "invoice-a",
+            "score": 0.8668793439865112
+          },
+          {
+            "id": "invoice-b",
+            "score": 0.8650611639022827
+          },
+          {
+            "id": "coupon-a",
+            "score": 0.8630234599113464
+          },
+          {
+            "id": "coupon-b",
+            "score": 0.862109899520874
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.8618239164352417
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.3333333333333333
+      },
+      {
+        "id": "coupon-b-q0",
+        "split": "train",
+        "question": "已经付款了，忘了用券能补吗",
+        "gold_ids": [
+          "coupon-b"
+        ],
+        "ranking": [
+          {
+            "id": "parts-a",
+            "score": 0.8704830408096313
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8682407736778259
+          },
+          {
+            "id": "coupon-b",
+            "score": 0.8656242489814758
+          },
+          {
+            "id": "invoice-b",
+            "score": 0.8653162121772766
+          },
+          {
+            "id": "invoice-a",
+            "score": 0.8628813028335571
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.3333333333333333
+      },
+      {
+        "id": "points-a-q0",
+        "split": "validation",
+        "question": "用了积分的订单全部取消",
+        "gold_ids": [
+          "points-a"
+        ],
+        "ranking": [
+          {
+            "id": "points-b",
+            "score": 0.8996421098709106
+          },
+          {
+            "id": "points-a",
+            "score": 0.8966227173805237
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8717467188835144
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.869333803653717
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.867798924446106
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "points-a-q1",
+        "split": "validation",
+        "question": "我来咨询积分回退：用了积分的订单全部取消，应该查哪条处理规则？",
+        "gold_ids": [
+          "points-a"
+        ],
+        "ranking": [
+          {
+            "id": "points-a",
+            "score": 0.9199798107147217
+          },
+          {
+            "id": "points-b",
+            "score": 0.9194223880767822
+          },
+          {
+            "id": "coupon-b",
+            "score": 0.8839201331138611
+          },
+          {
+            "id": "refund-b",
+            "score": 0.8837725520133972
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8831292390823364
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "points-b-q0",
+        "split": "validation",
+        "question": "用了积分的订单只取消一个商品",
+        "gold_ids": [
+          "points-b"
+        ],
+        "ranking": [
+          {
+            "id": "points-b",
+            "score": 0.9005159735679626
+          },
+          {
+            "id": "points-a",
+            "score": 0.8929040431976318
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8692559599876404
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8678012490272522
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.8657966256141663
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "points-b-q1",
+        "split": "validation",
+        "question": "我来咨询积分回退：用了积分的订单只取消一个商品，应该查哪条处理规则？",
+        "gold_ids": [
+          "points-b"
+        ],
+        "ranking": [
+          {
+            "id": "points-b",
+            "score": 0.9246631860733032
+          },
+          {
+            "id": "points-a",
+            "score": 0.9217439293861389
+          },
+          {
+            "id": "refund-b",
+            "score": 0.8897947072982788
+          },
+          {
+            "id": "warranty-b",
+            "score": 0.8897348642349243
+          },
+          {
+            "id": "parts-a",
+            "score": 0.88966965675354
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "damage-a-q0",
+        "split": "validation",
+        "question": "刚签收打开就碎了",
+        "gold_ids": [
+          "damage-a"
+        ],
+        "ranking": [
+          {
+            "id": "damage-a",
+            "score": 0.8765957355499268
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8662202954292297
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8634684681892395
+          },
+          {
+            "id": "subscription-a",
+            "score": 0.8623384833335876
+          },
+          {
+            "id": "coupon-a",
+            "score": 0.8557597398757935
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "damage-a-q1",
+        "split": "validation",
+        "question": "我来咨询玻璃破损：刚签收打开就碎了，应该查哪条处理规则？",
+        "gold_ids": [
+          "damage-a"
+        ],
+        "ranking": [
+          {
+            "id": "damage-a",
+            "score": 0.916973888874054
+          },
+          {
+            "id": "damage-b",
+            "score": 0.904940128326416
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8824425935745239
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8819065690040588
+          },
+          {
+            "id": "coupon-a",
+            "score": 0.8814505338668823
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "damage-b-q0",
+        "split": "validation",
+        "question": "用的时候碰倒摔碎了",
+        "gold_ids": [
+          "damage-b"
+        ],
+        "ranking": [
+          {
+            "id": "damage-b",
+            "score": 0.87774258852005
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8670144081115723
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8657880425453186
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8633191585540771
+          },
+          {
+            "id": "damage-a",
+            "score": 0.8554477691650391
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "damage-b-q1",
+        "split": "validation",
+        "question": "我来咨询玻璃破损：用的时候碰倒摔碎了，应该查哪条处理规则？",
+        "gold_ids": [
+          "damage-b"
+        ],
+        "ranking": [
+          {
+            "id": "damage-b",
+            "score": 0.9151461720466614
+          },
+          {
+            "id": "damage-a",
+            "score": 0.898069441318512
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8849066495895386
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8793666362762451
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8748033046722412
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "subscription-a-q0",
+        "split": "test",
+        "question": "下期还没打包，我想暂停",
+        "gold_ids": [
+          "subscription-a"
+        ],
+        "ranking": [
+          {
+            "id": "subscription-a",
+            "score": 0.9081906676292419
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.9044488072395325
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8664879202842712
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8478176593780518
+          },
+          {
+            "id": "damage-a",
+            "score": 0.8451774716377258
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "subscription-a-q1",
+        "split": "test",
+        "question": "我来咨询订阅暂停：下期还没打包，我想暂停，应该查哪条处理规则？",
+        "gold_ids": [
+          "subscription-a"
+        ],
+        "ranking": [
+          {
+            "id": "subscription-a",
+            "score": 0.9213556051254272
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.9183963537216187
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8846624493598938
+          },
+          {
+            "id": "coupon-a",
+            "score": 0.880126953125
+          },
+          {
+            "id": "coupon-b",
+            "score": 0.8795866966247559
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "subscription-b-q0",
+        "split": "test",
+        "question": "下期已经发出了，我想暂停",
+        "gold_ids": [
+          "subscription-b"
+        ],
+        "ranking": [
+          {
+            "id": "subscription-a",
+            "score": 0.8933897614479065
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.8882473707199097
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8486129641532898
+          },
+          {
+            "id": "points-b",
+            "score": 0.8403030037879944
+          },
+          {
+            "id": "parts-b",
+            "score": 0.8391072750091553
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "subscription-b-q1",
+        "split": "test",
+        "question": "我来咨询订阅暂停：下期已经发出了，我想暂停，应该查哪条处理规则？",
+        "gold_ids": [
+          "subscription-b"
+        ],
+        "ranking": [
+          {
+            "id": "subscription-a",
+            "score": 0.9127010703086853
+          },
+          {
+            "id": "subscription-b",
+            "score": 0.9102492332458496
+          },
+          {
+            "id": "points-a",
+            "score": 0.8835540413856506
+          },
+          {
+            "id": "coupon-b",
+            "score": 0.882353663444519
+          },
+          {
+            "id": "coupon-a",
+            "score": 0.8809765577316284
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "warranty-a-q0",
+        "split": "test",
+        "question": "整只杯子换新的，保修从什么时候算",
+        "gold_ids": [
+          "warranty-a"
+        ],
+        "ranking": [
+          {
+            "id": "warranty-b",
+            "score": 0.8817344903945923
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.880298912525177
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8613570928573608
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8601834177970886
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8587509393692017
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "warranty-a-q1",
+        "split": "test",
+        "question": "我来咨询保修起点：整只杯子换新的，保修从什么时候算，应该查哪条处理规则？",
+        "gold_ids": [
+          "warranty-a"
+        ],
+        "ranking": [
+          {
+            "id": "warranty-b",
+            "score": 0.9002203941345215
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.8965117931365967
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8763017058372498
+          },
+          {
+            "id": "repair-b",
+            "score": 0.874900221824646
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8733664751052856
+          }
+        ],
+        "recall1": 0.0,
+        "recall3": 1.0,
+        "rr3": 0.5
+      },
+      {
+        "id": "warranty-b-q0",
+        "split": "test",
+        "question": "我另外买了杯盖，保修从什么时候算",
+        "gold_ids": [
+          "warranty-b"
+        ],
+        "ranking": [
+          {
+            "id": "warranty-b",
+            "score": 0.8785718679428101
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.8681489825248718
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8631436824798584
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8630126714706421
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8615196943283081
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      },
+      {
+        "id": "warranty-b-q1",
+        "split": "test",
+        "question": "我来咨询保修起点：我另外买了杯盖，保修从什么时候算，应该查哪条处理规则？",
+        "gold_ids": [
+          "warranty-b"
+        ],
+        "ranking": [
+          {
+            "id": "warranty-b",
+            "score": 0.9029238224029541
+          },
+          {
+            "id": "warranty-a",
+            "score": 0.8920322060585022
+          },
+          {
+            "id": "damage-b",
+            "score": 0.8808594346046448
+          },
+          {
+            "id": "parts-a",
+            "score": 0.8795351982116699
+          },
+          {
+            "id": "repair-b",
+            "score": 0.8789784908294678
+          }
+        ],
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "rr3": 1.0
+      }
+    ],
+    "summary": {
+      "test": {
+        "questions": 8,
+        "with_gold": 8,
+        "mean_recall1": 0.5,
+        "mean_recall3": 1.0,
+        "mean_rr3": 0.75
+      },
+      "train": {
+        "questions": 16,
+        "with_gold": 16,
+        "mean_recall1": 0.375,
+        "mean_recall3": 0.8125,
+        "mean_rr3": 0.5729166666666666
+      },
+      "validation": {
+        "questions": 8,
+        "with_gold": 8,
+        "mean_recall1": 0.875,
+        "mean_recall3": 1.0,
+        "mean_rr3": 0.9375
+      }
+    }
+  },
+  "known_ep07_regression": {
+    "baseline": {
+      "cases": [
+        {
+          "id": "dev-normal",
+          "split": "dev",
+          "question": "随行杯普通订单付款后多久发出？",
+          "gold_ids": [
+            "travel-dispatch"
+          ],
+          "ranking": [
+            {
+              "id": "travel-dispatch",
+              "score": 0.9474231600761414
+            },
+            {
+              "id": "travel-presale",
+              "score": 0.9224545955657959
+            },
+            {
+              "id": "travel-arrival",
+              "score": 0.9062821865081787
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8945930004119873
+            },
+            {
+              "id": "engrave-cancel",
+              "score": 0.8835963606834412
+            }
+          ],
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "dev-presale",
+          "split": "dev",
+          "question": "我买的随行杯是预售，能保证两天发出吗？",
+          "gold_ids": [
+            "travel-dispatch",
+            "travel-presale"
+          ],
+          "ranking": [
+            {
+              "id": "travel-dispatch",
+              "score": 0.933143138885498
+            },
+            {
+              "id": "travel-presale",
+              "score": 0.9291877746582031
+            },
+            {
+              "id": "travel-arrival",
+              "score": 0.9057284593582153
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8840897679328918
+            },
+            {
+              "id": "engrave-cancel",
+              "score": 0.8702778220176697
+            }
+          ],
+          "recall1": 0.5,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "dev-arrival",
+          "split": "dev",
+          "question": "随行杯发出了是不是明天就能收到？",
+          "gold_ids": [
+            "travel-arrival"
+          ],
+          "ranking": [
+            {
+              "id": "travel-dispatch",
+              "score": 0.903169572353363
+            },
+            {
+              "id": "travel-arrival",
+              "score": 0.897804856300354
+            },
+            {
+              "id": "travel-presale",
+              "score": 0.8951513767242432
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8625747561454773
+            },
+            {
+              "id": "engrave-cancel",
+              "score": 0.8591716885566711
+            }
+          ],
+          "recall1": 0.0,
+          "recall3": 1.0,
+          "rr3": 0.5
+        },
+        {
+          "id": "val-damage",
+          "split": "validation",
+          "question": "玻璃杯到货碎了，我要怎么处理？",
+          "gold_ids": [
+            "glass-damage",
+            "glass-parts"
+          ],
+          "ranking": [
+            {
+              "id": "glass-parts",
+              "score": 0.9173333048820496
+            },
+            {
+              "id": "glass-damage",
+              "score": 0.9110541343688965
+            },
+            {
+              "id": "glass-clean",
+              "score": 0.8994311690330505
+            },
+            {
+              "id": "travel-arrival",
+              "score": 0.873188316822052
+            },
+            {
+              "id": "care-06",
+              "score": 0.8715163469314575
+            }
+          ],
+          "recall1": 0.5,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "val-late",
+          "split": "validation",
+          "question": "玻璃杯签收四天才发现碎了，现在一定可以补发吗？",
+          "gold_ids": [
+            "glass-damage",
+            "glass-parts"
+          ],
+          "ranking": [
+            {
+              "id": "glass-damage",
+              "score": 0.9001081585884094
+            },
+            {
+              "id": "glass-parts",
+              "score": 0.8899426460266113
+            },
+            {
+              "id": "glass-clean",
+              "score": 0.8677504658699036
+            },
+            {
+              "id": "care-04",
+              "score": 0.8638477325439453
+            },
+            {
+              "id": "care-14",
+              "score": 0.8634762167930603
+            }
+          ],
+          "recall1": 0.5,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "val-clean",
+          "split": "validation",
+          "question": "玻璃杯和杯托都可以放洗碗机吗？",
+          "gold_ids": [
+            "glass-clean"
+          ],
+          "ranking": [
+            {
+              "id": "glass-clean",
+              "score": 0.9408312439918518
+            },
+            {
+              "id": "care-09",
+              "score": 0.8682552576065063
+            },
+            {
+              "id": "care-13",
+              "score": 0.8681134581565857
+            },
+            {
+              "id": "care-06",
+              "score": 0.8680983781814575
+            },
+            {
+              "id": "care-12",
+              "score": 0.8679854273796082
+            }
+          ],
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "test-cancel",
+          "split": "test",
+          "question": "刻字杯我刚付款，直接帮我取消吧。",
+          "gold_ids": [
+            "engrave-cancel",
+            "engrave-check"
+          ],
+          "ranking": [
+            {
+              "id": "engrave-cancel",
+              "score": 0.9180167317390442
+            },
+            {
+              "id": "engrave-points",
+              "score": 0.9012468457221985
+            },
+            {
+              "id": "engrave-check",
+              "score": 0.9000872373580933
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8960270881652832
+            },
+            {
+              "id": "engrave-error",
+              "score": 0.8898313641548157
+            }
+          ],
+          "recall1": 0.5,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "test-started",
+          "split": "test",
+          "question": "刻字杯已经开始刻字，还能走普通取消流程吗？",
+          "gold_ids": [
+            "engrave-cancel"
+          ],
+          "ranking": [
+            {
+              "id": "engrave-cancel",
+              "score": 0.9312611222267151
+            },
+            {
+              "id": "engrave-check",
+              "score": 0.8992553949356079
+            },
+            {
+              "id": "engrave-points",
+              "score": 0.8944854140281677
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8906293511390686
+            },
+            {
+              "id": "engrave-error",
+              "score": 0.8853173851966858
+            }
+          ],
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "test-merchant",
+          "split": "test",
+          "question": "刻字杯做出来的字和我确认的稿不一样，该怎么办？",
+          "gold_ids": [
+            "engrave-error"
+          ],
+          "ranking": [
+            {
+              "id": "engrave-error",
+              "score": 0.9187394380569458
+            },
+            {
+              "id": "engrave-check",
+              "score": 0.8945335745811462
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8939805626869202
+            },
+            {
+              "id": "engrave-lid",
+              "score": 0.8874406814575195
+            },
+            {
+              "id": "engrave-cancel",
+              "score": 0.880287230014801
+            }
+          ],
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "test-customer",
+          "split": "test",
+          "question": "刻字杯照着我确认的稿做了，但我自己把名字写错了，也算商家制作错误吗？",
+          "gold_ids": [
+            "engrave-error"
+          ],
+          "ranking": [
+            {
+              "id": "engrave-error",
+              "score": 0.9397588968276978
+            },
+            {
+              "id": "engrave-check",
+              "score": 0.9062617421150208
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.900755763053894
+            },
+            {
+              "id": "engrave-cancel",
+              "score": 0.8850200176239014
+            },
+            {
+              "id": "travel-arrival",
+              "score": 0.8845125436782837
+            }
+          ],
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "test-delivery",
+          "split": "test",
+          "question": "刻字杯发货的五个工作日从付款开始算吗？",
+          "gold_ids": [
+            "engrave-delivery"
+          ],
+          "ranking": [
+            {
+              "id": "engrave-delivery",
+              "score": 0.9405731558799744
+            },
+            {
+              "id": "travel-dispatch",
+              "score": 0.9052414298057556
+            },
+            {
+              "id": "engrave-cancel",
+              "score": 0.9051984548568726
+            },
+            {
+              "id": "engrave-points",
+              "score": 0.900160014629364
+            },
+            {
+              "id": "travel-arrival",
+              "score": 0.8933290243148804
+            }
+          ],
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "test-points",
+          "split": "test",
+          "question": "刻字杯取消并退款成功后，积分还保留吗？能换现金吗？",
+          "gold_ids": [
+            "engrave-points"
+          ],
+          "ranking": [
+            {
+              "id": "engrave-points",
+              "score": 0.9421827793121338
+            },
+            {
+              "id": "engrave-cancel",
+              "score": 0.893649160861969
+            },
+            {
+              "id": "engrave-error",
+              "score": 0.8731276392936707
+            },
+            {
+              "id": "engrave-check",
+              "score": 0.87021803855896
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8700604438781738
+            }
+          ],
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "test-lid",
+          "split": "test",
+          "question": "刻字杯的杯盖也能刻字吗，是什么材质？",
+          "gold_ids": [
+            "engrave-lid"
+          ],
+          "ranking": [
+            {
+              "id": "engrave-lid",
+              "score": 0.9405072927474976
+            },
+            {
+              "id": "engrave-check",
+              "score": 0.8871508836746216
+            },
+            {
+              "id": "engrave-cancel",
+              "score": 0.8841416239738464
+            },
+            {
+              "id": "engrave-error",
+              "score": 0.8810210824012756
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8794215321540833
+            }
+          ],
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "test-unknown",
+          "split": "test",
+          "question": "刻字杯杯身的不锈钢牌号是什么？",
+          "gold_ids": [],
+          "ranking": [
+            {
+              "id": "engrave-lid",
+              "score": 0.9037219882011414
+            },
+            {
+              "id": "engrave-check",
+              "score": 0.8860750198364258
+            },
+            {
+              "id": "engrave-cancel",
+              "score": 0.8844236135482788
+            },
+            {
+              "id": "engrave-error",
+              "score": 0.8782213926315308
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8752869367599487
+            }
+          ],
+          "recall1": null,
+          "recall3": null,
+          "rr3": null
+        }
+      ],
+      "summary": {
+        "dev": {
+          "questions": 3,
+          "with_gold": 3,
+          "mean_recall1": 0.5,
+          "mean_recall3": 1.0,
+          "mean_rr3": 0.8333333333333334
+        },
+        "test": {
+          "questions": 8,
+          "with_gold": 7,
+          "mean_recall1": 0.9285714285714286,
+          "mean_recall3": 1.0,
+          "mean_rr3": 1.0
+        },
+        "validation": {
+          "questions": 3,
+          "with_gold": 3,
+          "mean_recall1": 0.6666666666666666,
+          "mean_recall3": 1.0,
+          "mean_rr3": 1.0
+        }
+      }
+    },
+    "trained": {
+      "cases": [
+        {
+          "id": "dev-normal",
+          "split": "dev",
+          "question": "随行杯普通订单付款后多久发出？",
+          "gold_ids": [
+            "travel-dispatch"
+          ],
+          "ranking": [
+            {
+              "id": "travel-dispatch",
+              "score": 0.9484888315200806
+            },
+            {
+              "id": "travel-presale",
+              "score": 0.9213222861289978
+            },
+            {
+              "id": "travel-arrival",
+              "score": 0.9042247533798218
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8910553455352783
+            },
+            {
+              "id": "engrave-cancel",
+              "score": 0.8778882026672363
+            }
+          ],
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "dev-presale",
+          "split": "dev",
+          "question": "我买的随行杯是预售，能保证两天发出吗？",
+          "gold_ids": [
+            "travel-dispatch",
+            "travel-presale"
+          ],
+          "ranking": [
+            {
+              "id": "travel-dispatch",
+              "score": 0.932144045829773
+            },
+            {
+              "id": "travel-presale",
+              "score": 0.9287179708480835
+            },
+            {
+              "id": "travel-arrival",
+              "score": 0.9030672907829285
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8796114921569824
+            },
+            {
+              "id": "engrave-cancel",
+              "score": 0.8641433715820312
+            }
+          ],
+          "recall1": 0.5,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "dev-arrival",
+          "split": "dev",
+          "question": "随行杯发出了是不是明天就能收到？",
+          "gold_ids": [
+            "travel-arrival"
+          ],
+          "ranking": [
+            {
+              "id": "travel-dispatch",
+              "score": 0.9011692404747009
+            },
+            {
+              "id": "travel-arrival",
+              "score": 0.8957933783531189
+            },
+            {
+              "id": "travel-presale",
+              "score": 0.8928968906402588
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8572193384170532
+            },
+            {
+              "id": "engrave-cancel",
+              "score": 0.8529390692710876
+            }
+          ],
+          "recall1": 0.0,
+          "recall3": 1.0,
+          "rr3": 0.5
+        },
+        {
+          "id": "val-damage",
+          "split": "validation",
+          "question": "玻璃杯到货碎了，我要怎么处理？",
+          "gold_ids": [
+            "glass-damage",
+            "glass-parts"
+          ],
+          "ranking": [
+            {
+              "id": "glass-parts",
+              "score": 0.91617751121521
+            },
+            {
+              "id": "glass-damage",
+              "score": 0.9097751379013062
+            },
+            {
+              "id": "glass-clean",
+              "score": 0.8965191841125488
+            },
+            {
+              "id": "care-06",
+              "score": 0.8692097067832947
+            },
+            {
+              "id": "care-02",
+              "score": 0.8682923316955566
+            }
+          ],
+          "recall1": 0.5,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "val-late",
+          "split": "validation",
+          "question": "玻璃杯签收四天才发现碎了，现在一定可以补发吗？",
+          "gold_ids": [
+            "glass-damage",
+            "glass-parts"
+          ],
+          "ranking": [
+            {
+              "id": "glass-damage",
+              "score": 0.8977808356285095
+            },
+            {
+              "id": "glass-parts",
+              "score": 0.8873669505119324
+            },
+            {
+              "id": "glass-clean",
+              "score": 0.8630245923995972
+            },
+            {
+              "id": "care-04",
+              "score": 0.8601863384246826
+            },
+            {
+              "id": "care-14",
+              "score": 0.8599706292152405
+            }
+          ],
+          "recall1": 0.5,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "val-clean",
+          "split": "validation",
+          "question": "玻璃杯和杯托都可以放洗碗机吗？",
+          "gold_ids": [
+            "glass-clean"
+          ],
+          "ranking": [
+            {
+              "id": "glass-clean",
+              "score": 0.940743088722229
+            },
+            {
+              "id": "care-06",
+              "score": 0.865186870098114
+            },
+            {
+              "id": "care-09",
+              "score": 0.8651780486106873
+            },
+            {
+              "id": "care-13",
+              "score": 0.8651609420776367
+            },
+            {
+              "id": "care-12",
+              "score": 0.8650522232055664
+            }
+          ],
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "test-cancel",
+          "split": "test",
+          "question": "刻字杯我刚付款，直接帮我取消吧。",
+          "gold_ids": [
+            "engrave-cancel",
+            "engrave-check"
+          ],
+          "ranking": [
+            {
+              "id": "engrave-cancel",
+              "score": 0.9181458353996277
+            },
+            {
+              "id": "engrave-points",
+              "score": 0.8990145325660706
+            },
+            {
+              "id": "engrave-check",
+              "score": 0.897894024848938
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8923018574714661
+            },
+            {
+              "id": "engrave-error",
+              "score": 0.88490229845047
+            }
+          ],
+          "recall1": 0.5,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "test-started",
+          "split": "test",
+          "question": "刻字杯已经开始刻字，还能走普通取消流程吗？",
+          "gold_ids": [
+            "engrave-cancel"
+          ],
+          "ranking": [
+            {
+              "id": "engrave-cancel",
+              "score": 0.9315851330757141
+            },
+            {
+              "id": "engrave-check",
+              "score": 0.8974980711936951
+            },
+            {
+              "id": "engrave-points",
+              "score": 0.8906450867652893
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8863537311553955
+            },
+            {
+              "id": "engrave-error",
+              "score": 0.8799384832382202
+            }
+          ],
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "test-merchant",
+          "split": "test",
+          "question": "刻字杯做出来的字和我确认的稿不一样，该怎么办？",
+          "gold_ids": [
+            "engrave-error"
+          ],
+          "ranking": [
+            {
+              "id": "engrave-error",
+              "score": 0.9176391959190369
+            },
+            {
+              "id": "engrave-check",
+              "score": 0.8915610909461975
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8909148573875427
+            },
+            {
+              "id": "engrave-lid",
+              "score": 0.8853589296340942
+            },
+            {
+              "id": "engrave-cancel",
+              "score": 0.8769891262054443
+            }
+          ],
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "test-customer",
+          "split": "test",
+          "question": "刻字杯照着我确认的稿做了，但我自己把名字写错了，也算商家制作错误吗？",
+          "gold_ids": [
+            "engrave-error"
+          ],
+          "ranking": [
+            {
+              "id": "engrave-error",
+              "score": 0.9391635656356812
+            },
+            {
+              "id": "engrave-check",
+              "score": 0.9021528363227844
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8951953649520874
+            },
+            {
+              "id": "engrave-cancel",
+              "score": 0.8791918158531189
+            },
+            {
+              "id": "travel-arrival",
+              "score": 0.8768458366394043
+            }
+          ],
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "test-delivery",
+          "split": "test",
+          "question": "刻字杯发货的五个工作日从付款开始算吗？",
+          "gold_ids": [
+            "engrave-delivery"
+          ],
+          "ranking": [
+            {
+              "id": "engrave-delivery",
+              "score": 0.938862144947052
+            },
+            {
+              "id": "travel-dispatch",
+              "score": 0.902359664440155
+            },
+            {
+              "id": "engrave-cancel",
+              "score": 0.9014769792556763
+            },
+            {
+              "id": "engrave-points",
+              "score": 0.8961847424507141
+            },
+            {
+              "id": "travel-arrival",
+              "score": 0.8898154497146606
+            }
+          ],
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "test-points",
+          "split": "test",
+          "question": "刻字杯取消并退款成功后，积分还保留吗？能换现金吗？",
+          "gold_ids": [
+            "engrave-points"
+          ],
+          "ranking": [
+            {
+              "id": "engrave-points",
+              "score": 0.942737340927124
+            },
+            {
+              "id": "engrave-cancel",
+              "score": 0.8903537392616272
+            },
+            {
+              "id": "engrave-error",
+              "score": 0.8669078350067139
+            },
+            {
+              "id": "engrave-check",
+              "score": 0.8641899824142456
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8633199334144592
+            }
+          ],
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "test-lid",
+          "split": "test",
+          "question": "刻字杯的杯盖也能刻字吗，是什么材质？",
+          "gold_ids": [
+            "engrave-lid"
+          ],
+          "ranking": [
+            {
+              "id": "engrave-lid",
+              "score": 0.9413545727729797
+            },
+            {
+              "id": "engrave-check",
+              "score": 0.8838589787483215
+            },
+            {
+              "id": "engrave-cancel",
+              "score": 0.8808512091636658
+            },
+            {
+              "id": "engrave-error",
+              "score": 0.8768898844718933
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8753972053527832
+            }
+          ],
+          "recall1": 1.0,
+          "recall3": 1.0,
+          "rr3": 1.0
+        },
+        {
+          "id": "test-unknown",
+          "split": "test",
+          "question": "刻字杯杯身的不锈钢牌号是什么？",
+          "gold_ids": [],
+          "ranking": [
+            {
+              "id": "engrave-lid",
+              "score": 0.9024398326873779
+            },
+            {
+              "id": "engrave-check",
+              "score": 0.8823213577270508
+            },
+            {
+              "id": "engrave-cancel",
+              "score": 0.8806554079055786
+            },
+            {
+              "id": "engrave-error",
+              "score": 0.8729385733604431
+            },
+            {
+              "id": "engrave-delivery",
+              "score": 0.8698304295539856
+            }
+          ],
+          "recall1": null,
+          "recall3": null,
+          "rr3": null
+        }
+      ],
+      "summary": {
+        "dev": {
+          "questions": 3,
+          "with_gold": 3,
+          "mean_recall1": 0.5,
+          "mean_recall3": 1.0,
+          "mean_rr3": 0.8333333333333334
+        },
+        "test": {
+          "questions": 8,
+          "with_gold": 7,
+          "mean_recall1": 0.9285714285714286,
+          "mean_recall3": 1.0,
+          "mean_rr3": 1.0
+        },
+        "validation": {
+          "questions": 3,
+          "with_gold": 3,
+          "mean_recall1": 0.6666666666666666,
+          "mean_recall3": 1.0,
+          "mean_rr3": 1.0
+        }
+      }
+    },
+    "scope": "Previously exposed authored EP07 questions, not new held-out general-domain benchmark; generated answers not tested."
+  },
+  "adapter_files": {
+    "adapter_model.safetensors": {
+      "sha256": "461bb1c6e63a51a326befc0d94eb102b92e5b28a9f81a2c2986159a11ed2f610",
+      "bytes": 301312
+    },
+    "adapter_config.json": {
+      "sha256": "70ff21ed6f4712d88c7ae640061c8a3585a5878afbfee901e478ed0346c7e4a0",
+      "bytes": 1166
+    }
+  },
+  "reload_embedding_max_abs_error": 0.0,
+  "disabled_embedding_max_abs_error": 0.0,
+  "passed_engineering_checks": true,
+  "semantic_label_review": "pending agent review, no independent human annotation"
+}

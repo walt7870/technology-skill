@@ -1,0 +1,347 @@
+{
+  "duration": 198.744,
+  "scenes": [
+    {
+      "id": "S01",
+      "audio": "assets/audio/scene-01.wav",
+      "text": "这一集跟踪 DeskLab 加载 better-sqlite3 的完整边界。技术点是原生模块为什么不能只看 JavaScript 包名，以及排障时为什么先检查 .node 文件与加载路径，再检查 ABI、架构和签名。\n\n这次实测中，普通 Node 24.7.0 和 Electron 43.3.0 都在寻找 better_sqlite3.node 时失败。Node 的 modules 是 137，Electron 的 modules 是 148；但动态库根本不存在，所以当前证据还不能称为 ABI mismatch。",
+      "start": 0,
+      "duration": 37.152,
+      "captions": [
+        {
+          "start": 0,
+          "duration": 3.725,
+          "text": "这一集跟踪 DeskLab 加载 better-sqlite3 的"
+        },
+        {
+          "start": 3.725,
+          "duration": 0.8,
+          "text": "完整边界。"
+        },
+        {
+          "start": 4.525,
+          "duration": 4.383,
+          "text": "技术点是原生模块为什么不能只看 JavaScript"
+        },
+        {
+          "start": 8.908,
+          "duration": 4.139,
+          "text": " 包名，以及排障时为什么先检查 .node 文件与"
+        },
+        {
+          "start": 13.047,
+          "duration": 3.553,
+          "text": "加载路径，再检查 ABI、架构和签名。"
+        },
+        {
+          "start": 16.6,
+          "duration": 4.847,
+          "text": "这次实测中，普通 Node 24.7.0 和 Electron"
+        },
+        {
+          "start": 21.447,
+          "duration": 4.59,
+          "text": " 43.3.0 都在寻找 better_sqlite3.node 时失败。"
+        },
+        {
+          "start": 26.037,
+          "duration": 3.707,
+          "text": "Node 的 modules 是 137，Electron 的 "
+        },
+        {
+          "start": 29.744,
+          "duration": 3.976,
+          "text": "modules 是 148；但动态库根本不存在，所以"
+        },
+        {
+          "start": 33.721,
+          "duration": 3.431,
+          "text": "当前证据还不能称为 ABI mismatch。"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "audio": "assets/audio/scene-02.wav",
+      "text": "require better-sqlite3 先执行 JavaScript 入口，再由模块的加载逻辑定位 .node 动态库。require.resolve 只能证明入口文件位置；真正要记录的是候选二进制路径、是否存在、file 的架构输出，以及最后由哪个运行时加载。\n\nDeskLab 的 file node_modules/better-sqlite3/build/Release/better_sqlite3.node 直接报告路径不存在。这个结论比猜测 ABI 更靠前：没有动态库，运行时无从比较 ABI。",
+      "start": 37.152,
+      "duration": 34.704,
+      "captions": [
+        {
+          "start": 37.152,
+          "duration": 4.076,
+          "text": "require better-sqlite3 先执行 JavaScript 入"
+        },
+        {
+          "start": 41.228,
+          "duration": 3.674,
+          "text": "口，再由模块的加载逻辑定位 .node 动态库。"
+        },
+        {
+          "start": 44.902,
+          "duration": 3.951,
+          "text": "require.resolve 只能证明入口文件位置；真正"
+        },
+        {
+          "start": 48.853,
+          "duration": 3.878,
+          "text": "要记录的是候选二进制路径、是否存在、file "
+        },
+        {
+          "start": 52.731,
+          "duration": 3.671,
+          "text": "的架构输出，以及最后由哪个运行时加载。"
+        },
+        {
+          "start": 56.402,
+          "duration": 7.271,
+          "text": "DeskLab 的 file node_modules/better-sqlite3/build/Release/better_sqlite3.node 直接报告"
+        },
+        {
+          "start": 63.673,
+          "duration": 1.979,
+          "text": "路径不存在。"
+        },
+        {
+          "start": 65.652,
+          "duration": 4.023,
+          "text": "这个结论比猜测 ABI 更靠前：没有动态库，"
+        },
+        {
+          "start": 69.675,
+          "duration": 2.181,
+          "text": "运行时无从比较 ABI。"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "audio": "assets/audio/scene-03.wav",
+      "text": "当 .node 存在并被加载时，Node 24 的 ABI 137 与 Electron 43 的 ABI 148 才会进入判断。传统 Node 或 V8 ABI 模块若为另一套 ABI 编译，Electron 会在动态库入口拒绝它；Node-API 模块则有不同的稳定性边界，仍需验证具体发布物。\n\nABI 数字不是质量评分，而是二进制与运行时是否能对接的坐标。升级 Electron、切换 CPU 架构或替换依赖版本，都可能改变这组坐标。",
+      "start": 71.856,
+      "duration": 34.776,
+      "captions": [
+        {
+          "start": 71.856,
+          "duration": 3.593,
+          "text": "当 .node 存在并被加载时，Node 24 的 "
+        },
+        {
+          "start": 75.449,
+          "duration": 3.811,
+          "text": "ABI 137 与 Electron 43 的 ABI"
+        },
+        {
+          "start": 79.26,
+          "duration": 1.871,
+          "text": " 148 才会进入判断。"
+        },
+        {
+          "start": 81.131,
+          "duration": 3.809,
+          "text": "传统 Node 或 V8 ABI 模块若为另一"
+        },
+        {
+          "start": 84.94,
+          "duration": 3.692,
+          "text": "套 ABI 编译，Electron 会在动态库入口拒"
+        },
+        {
+          "start": 88.632,
+          "duration": 3.759,
+          "text": "绝它；Node-API 模块则有不同的稳定性边界，仍"
+        },
+        {
+          "start": 92.391,
+          "duration": 1.59,
+          "text": "需验证具体发布物。"
+        },
+        {
+          "start": 93.981,
+          "duration": 4.02,
+          "text": "ABI 数字不是质量评分，而是二进制与运行"
+        },
+        {
+          "start": 98.001,
+          "duration": 1.942,
+          "text": "时是否能对接的坐标。"
+        },
+        {
+          "start": 99.943,
+          "duration": 4.14,
+          "text": "升级 Electron、切换 CPU 架构或替换依赖"
+        },
+        {
+          "start": 104.083,
+          "duration": 2.549,
+          "text": "版本，都可能改变这组坐标。"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "audio": "assets/audio/scene-04.wav",
+      "text": "electron-rebuild 为指定 Electron 版本和目标架构重编译原生模块。它解决的是有源码、需要目标二进制的阶段；成功后还要检查生成的 .node 路径、架构、ABI 和 Electron 实际加载结果。\n\n如果源码无法针对当前 Electron headers 编译，失败也属于可观察的兼容边界。不能只看重建命令返回码，更不能把缺失二进制、编译失败和 ABI 拒绝写成同一种问题。",
+      "start": 106.632,
+      "duration": 31.32,
+      "captions": [
+        {
+          "start": 106.632,
+          "duration": 3.815,
+          "text": "electron-rebuild 为指定 Electron 版本和目"
+        },
+        {
+          "start": 110.447,
+          "duration": 2.047,
+          "text": "标架构重编译原生模块。"
+        },
+        {
+          "start": 112.494,
+          "duration": 4.116,
+          "text": "它解决的是有源码、需要目标二进制的阶段；成"
+        },
+        {
+          "start": 116.61,
+          "duration": 3.771,
+          "text": "功后还要检查生成的 .node 路径、架构、ABI "
+        },
+        {
+          "start": 120.381,
+          "duration": 2.588,
+          "text": "和 Electron 实际加载结果。"
+        },
+        {
+          "start": 122.969,
+          "duration": 3.808,
+          "text": "如果源码无法针对当前 Electron headers 编"
+        },
+        {
+          "start": 126.777,
+          "duration": 2.842,
+          "text": "译，失败也属于可观察的兼容边界。"
+        },
+        {
+          "start": 129.619,
+          "duration": 4.094,
+          "text": "不能只看重建命令返回码，更不能把缺失二进"
+        },
+        {
+          "start": 133.713,
+          "duration": 4.239,
+          "text": "制、编译失败和 ABI 拒绝写成同一种问题。"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "audio": "assets/audio/scene-05.wav",
+      "text": "原生模块产物对应 Electron 版本、操作系统、CPU 架构、模块源码和编译工具链。DeskLab 当前只实测了 macOS arm64；Windows x64、Linux x64 或 macOS x64 都需要各自构建与加载证据。\n\nCI 的矩阵不是装饰表格。每一个格都要保存 Electron 版本、process.arch、ABI、二进制架构、哈希和加载结果，才知道交付包里实际带的是哪份动态库。",
+      "start": 137.952,
+      "duration": 33.168,
+      "captions": [
+        {
+          "start": 137.952,
+          "duration": 4.262,
+          "text": "原生模块产物对应 Electron 版本、操作系统、"
+        },
+        {
+          "start": 142.214,
+          "duration": 3.35,
+          "text": "CPU 架构、模块源码和编译工具链。"
+        },
+        {
+          "start": 145.564,
+          "duration": 4.434,
+          "text": "DeskLab 当前只实测了 macOS arm64；Windows "
+        },
+        {
+          "start": 149.998,
+          "duration": 4.595,
+          "text": "x64、Linux x64 或 macOS x64 都需要"
+        },
+        {
+          "start": 154.593,
+          "duration": 2.221,
+          "text": "各自构建与加载证据。"
+        },
+        {
+          "start": 156.814,
+          "duration": 2.738,
+          "text": "CI 的矩阵不是装饰表格。"
+        },
+        {
+          "start": 159.552,
+          "duration": 4.434,
+          "text": "每一个格都要保存 Electron 版本、process.arch、"
+        },
+        {
+          "start": 163.986,
+          "duration": 4.161,
+          "text": "ABI、二进制架构、哈希和加载结果，才知道交"
+        },
+        {
+          "start": 168.148,
+          "duration": 2.972,
+          "text": "付包里实际带的是哪份动态库。"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "audio": "assets/audio/scene-06.wav",
+      "text": "排查顺序是确认 .node 是否存在，确认应用实际加载的路径，检查 OS 和 CPU 架构，再比较 ABI，最后检查包内位置和签名。DeskLab 当前停在第一步，因此结论是缺少原生二进制，不是 ABI 不兼容。\n\n把每一步变成命令和日志，原生模块问题就能从模糊的重新安装，变成一个可复现的交付检查清单。",
+      "start": 171.12,
+      "duration": 27.624,
+      "captions": [
+        {
+          "start": 171.12,
+          "duration": 4.176,
+          "text": "排查顺序是确认 .node 是否存在，确认应用实际"
+        },
+        {
+          "start": 175.296,
+          "duration": 4.126,
+          "text": "加载的路径，检查 OS 和 CPU 架构，再"
+        },
+        {
+          "start": 179.422,
+          "duration": 3.498,
+          "text": "比较 ABI，最后检查包内位置和签名。"
+        },
+        {
+          "start": 182.92,
+          "duration": 4.133,
+          "text": "DeskLab 当前停在第一步，因此结论是缺少原"
+        },
+        {
+          "start": 187.053,
+          "duration": 2.979,
+          "text": "生二进制，不是 ABI 不兼容。"
+        },
+        {
+          "start": 190.032,
+          "duration": 3.98,
+          "text": "把每一步变成命令和日志，原生模块问题就能"
+        },
+        {
+          "start": 194.012,
+          "duration": 4.732,
+          "text": "从模糊的重新安装，变成一个可复现的交付检查清单。"
+        }
+      ]
+    }
+  ],
+  "timingSource": "Edge TTS scene WAV duration with Edge SRT phrase boundaries",
+  "voice": {
+    "engine": "Microsoft Edge TTS",
+    "voice": "zh-CN-YunyangNeural",
+    "speed": "+0%",
+    "pitch": "+0Hz",
+    "language": "zh-CN",
+    "sampleRate": 48000
+  },
+  "silenceGapPolicy": {
+    "withinSceneSeconds": "native Edge TTS phrasing; 12 ms fades at scene edges",
+    "betweenScenesSeconds": 0
+  }
+}

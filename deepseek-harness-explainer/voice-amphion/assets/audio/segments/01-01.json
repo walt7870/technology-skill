@@ -1,0 +1,8 @@
+{
+  "text": "你让 AI 修复一个项目，并运行测试。",
+  "voice": "preset_ts-050-cn-neutral-17000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "9e37612124ba234be5859cee27e90379",
+  "durationMs": "3360",
+  "contentType": "audio/wav"
+}

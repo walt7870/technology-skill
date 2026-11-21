@@ -1,0 +1,38 @@
+{
+  "mode": "apply",
+  "updatedAt": "2026-08-19T15:13:20.479Z",
+  "updatedAtAsiaShanghai": "2026/8/19 23:13:20",
+  "mid": "181407346",
+  "source": {
+    "cookiePath": "/Users/niu/project/AI/技术科普/git-science/publish_bilibili/cookies.json",
+    "archivesEndpoint": "https://member.bilibili.com/x/web/archives",
+    "seasonsEndpoint": "https://member.bilibili.com/x2/creative/web/seasons"
+  },
+  "results": [
+    {
+      "key": "python-basics-customer-course",
+      "title": "Python 基础客户教程：从会运行到能交付（27集）",
+      "desiredCount": 27,
+      "matchedCount": 26,
+      "missing": [
+        {
+          "order": 21,
+          "title": "EP21｜接口返回 200，为什么客户数据仍然不能直接用",
+          "bvid": "BV1fd8H6uEhb"
+        }
+      ],
+      "titleMismatches": [],
+      "season": {
+        "id": 8879714,
+        "title": "Python 基础客户教程：从会运行到能交付（27集）",
+        "state": 0,
+        "reviewStatus": 0,
+        "episodeCount": 26
+      },
+      "addedCount": 26,
+      "verifiedCount": 26,
+      "status": "verified",
+      "missingAfterApply": []
+    }
+  ]
+}

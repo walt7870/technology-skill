@@ -1,0 +1,1 @@
+原生模块产物对应 Electron 版本、操作系统、CPU 架构、模块源码和编译工具链。DeskLab 当前只实测了 macOS arm64；Windows x64、Linux x64 或 macOS x64 都需要各自构建与加载证据。 CI 的矩阵不是装饰表格。每一个格都要保存 Electron 版本、process.arch、ABI、二进制架构、哈希和加载结果，才知道交付包里实际带的是哪份动态库。

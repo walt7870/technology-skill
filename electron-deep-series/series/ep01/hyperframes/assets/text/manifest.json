@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S01",
+    "title": "源码为什么变成 276 MB 的应用",
+    "textFile": "scene-01.txt",
+    "characters": 554
+  },
+  {
+    "id": "S02",
+    "title": "`.app` 不是一个文件",
+    "textFile": "scene-02.txt",
+    "characters": 528
+  },
+  {
+    "id": "S03",
+    "title": "操作系统启动的是 Main",
+    "textFile": "scene-03.txt",
+    "characters": 550
+  },
+  {
+    "id": "S04",
+    "title": "BrowserWindow 创建窗口，Renderer 加载页面",
+    "textFile": "scene-04.txt",
+    "characters": 646
+  },
+  {
+    "id": "S05",
+    "title": "Electron 到底提供了什么",
+    "textFile": "scene-05.txt",
+    "characters": 557
+  },
+  {
+    "id": "S06",
+    "title": "回到双击图标",
+    "textFile": "scene-06.txt",
+    "characters": 389
+  }
+]

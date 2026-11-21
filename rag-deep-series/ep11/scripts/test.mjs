@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {verifyLesson} from "../../tools/build-lesson.mjs";
+verifyLesson({scenes:8,cues:48,required:["returns-new","private-b","23/24","18次","97","原文归档"]});
+const e=JSON.parse(fs.readFileSync("assets/data/evidence-snapshot.json"));
+assert.equal(e.proposals.records.length,7);
+assert.equal(e.gated.summary.real_calls,18);
+assert.equal(e.gated.summary.program_refusals,9);
+assert.equal(e.v3.summary.schema_valid,23);
+const text=JSON.parse(fs.readFileSync("assets/data/cues.json")).map(x=>x.narration).join("\n");
+assert.ok(text.startsWith("今天我们把商品和政策资料"));
+assert.ok(text.includes("模型仍说七天申请、十四天退款"));
+assert.ok(text.includes("三条请求没有调用模型"));
+assert.ok(!/karpathy|arxiv|参考某|引用某/.test(text));
+console.log("PASS: real lifecycle evidence, preserved semantic failures and scoped gate limits");

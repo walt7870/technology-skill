@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-10-04T00:44:11.461518+00:00",
+  "passed": true,
+  "report_sha256": "5c5532193ac594593109346b702a319de473d06347ff7a49196c9d11fbb2cda6",
+  "cases": 24,
+  "schema_valid": 7,
+  "failed_original_query_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "scope": "Protocol-only known-case replay inputs audited; semantic correctness not automatically graded."
+}

@@ -1,0 +1,488 @@
+{
+  "duration": 242.22,
+  "scenes": [
+    {
+      "id": "wall",
+      "sceneIndex": 0,
+      "start": 0,
+      "end": 41.554,
+      "duration": 41.554,
+      "audioDuration": 41.304
+    },
+    {
+      "id": "lastline",
+      "sceneIndex": 1,
+      "start": 41.554,
+      "end": 69.62,
+      "duration": 28.066,
+      "audioDuration": 27.816
+    },
+    {
+      "id": "stack",
+      "sceneIndex": 2,
+      "start": 69.62,
+      "end": 100.638,
+      "duration": 31.018,
+      "audioDuration": 30.768
+    },
+    {
+      "id": "cards",
+      "sceneIndex": 3,
+      "start": 100.638,
+      "end": 125.128,
+      "duration": 24.49,
+      "audioDuration": 24.24
+    },
+    {
+      "id": "context",
+      "sceneIndex": 4,
+      "start": 125.128,
+      "end": 154.034,
+      "duration": 28.906,
+      "audioDuration": 28.656
+    },
+    {
+      "id": "habit",
+      "sceneIndex": 5,
+      "start": 154.034,
+      "end": 181.548,
+      "duration": 27.514,
+      "audioDuration": 27.264
+    },
+    {
+      "id": "ending",
+      "sceneIndex": 6,
+      "start": 181.548,
+      "end": 242.22,
+      "duration": 60.672,
+      "audioDuration": 60.672
+    }
+  ],
+  "captions": [
+    {
+      "id": "s01_c01_1",
+      "sceneIndex": 0,
+      "start": 0.05,
+      "end": 5.749,
+      "text": "这一期我们讲五个技术点：traceback 怎样表示调用路径"
+    },
+    {
+      "id": "s01_c01_2",
+      "sceneIndex": 0,
+      "start": 5.749,
+      "end": 11.447,
+      "text": "，最后一行为什么是排错入口，异常类型和触发值怎样配合，以及如"
+    },
+    {
+      "id": "s01_c01_3",
+      "sceneIndex": 0,
+      "start": 11.447,
+      "end": 13.537,
+      "text": "何从报错定位到源码行。"
+    },
+    {
+      "id": "s01_c02_1",
+      "sceneIndex": 0,
+      "start": 13.537,
+      "end": 18.414,
+      "text": "看到 traceback 时，很多人从第一行开始读，越读越慌"
+    },
+    {
+      "id": "s01_c02_2",
+      "sceneIndex": 0,
+      "start": 18.414,
+      "end": 18.577,
+      "text": "。"
+    },
+    {
+      "id": "s01_c03_1",
+      "sceneIndex": 0,
+      "start": 18.577,
+      "end": 24.636,
+      "text": "更有效的入口通常是最后一行：异常类型和具体信息已经告诉我们失"
+    },
+    {
+      "id": "s01_c03_2",
+      "sceneIndex": 0,
+      "start": 24.636,
+      "end": 26.05,
+      "text": "败属于哪一类。"
+    },
+    {
+      "id": "s01_c04_1",
+      "sceneIndex": 0,
+      "start": 26.05,
+      "end": 29.048,
+      "text": "FileNotFoundError、KeyError、Val"
+    },
+    {
+      "id": "s01_c04_2",
+      "sceneIndex": 0,
+      "start": 29.048,
+      "end": 32.047,
+      "text": "ueError 和 TypeError 指向的检查位置不同。"
+    },
+    {
+      "id": "s01_c05_1",
+      "sceneIndex": 0,
+      "start": 32.047,
+      "end": 35.811,
+      "text": "先分类，再回看自己的文件名和行号。"
+    },
+    {
+      "id": "s01_c06_1",
+      "sceneIndex": 0,
+      "start": 35.811,
+      "end": 41.25,
+      "text": "红字不是恐吓文本，它是程序把失败路径完整保留下来。"
+    },
+    {
+      "id": "s02_c01_1",
+      "sceneIndex": 1,
+      "start": 41.604,
+      "end": 46.642,
+      "text": "这一条最后一行说的是 ValueError：值存在，但不能按"
+    },
+    {
+      "id": "s02_c01_2",
+      "sceneIndex": 1,
+      "start": 46.642,
+      "end": 47.817,
+      "text": "目标格式解析。"
+    },
+    {
+      "id": "s02_c02_1",
+      "sceneIndex": 1,
+      "start": 47.817,
+      "end": 52.644,
+      "text": "冒号后的日期文本和期待格式一起给出了问题证据。"
+    },
+    {
+      "id": "s02_c03_1",
+      "sceneIndex": 1,
+      "start": 52.644,
+      "end": 55.277,
+      "text": "不要把它概括为日期坏了。"
+    },
+    {
+      "id": "s02_c04_1",
+      "sceneIndex": 1,
+      "start": 55.277,
+      "end": 61.602,
+      "text": "原始值是 2026/07/xx，代码期待的是年-月-日，这两"
+    },
+    {
+      "id": "s02_c04_2",
+      "sceneIndex": 1,
+      "start": 61.602,
+      "end": 65.397,
+      "text": "个事实才能指导下一步修数据或改规则。"
+    },
+    {
+      "id": "s02_c05_1",
+      "sceneIndex": 1,
+      "start": 65.397,
+      "end": 69.306,
+      "text": "错误信息越具体，修复动作越应该具体。"
+    },
+    {
+      "id": "s03_c01_1",
+      "sceneIndex": 2,
+      "start": 69.67,
+      "end": 74.589,
+      "text": "确认异常类型后，沿 traceback 向上找最近的项目文件"
+    },
+    {
+      "id": "s03_c01_2",
+      "sceneIndex": 2,
+      "start": 74.589,
+      "end": 75.245,
+      "text": "和行号。"
+    },
+    {
+      "id": "s03_c02_1",
+      "sceneIndex": 2,
+      "start": 75.245,
+      "end": 81.184,
+      "text": "第三方库内部的行通常只是路径的一部分，自己的调用点才是首先要"
+    },
+    {
+      "id": "s03_c02_2",
+      "sceneIndex": 2,
+      "start": 81.184,
+      "end": 82.372,
+      "text": "理解的位置。"
+    },
+    {
+      "id": "s03_c03_1",
+      "sceneIndex": 2,
+      "start": 82.372,
+      "end": 88.708,
+      "text": "在那一行附近检查变量是怎么来的、前面做过什么转换，再打印关键"
+    },
+    {
+      "id": "s03_c03_2",
+      "sceneIndex": 2,
+      "start": 88.708,
+      "end": 89.553,
+      "text": "输入值。"
+    },
+    {
+      "id": "s03_c04_1",
+      "sceneIndex": 2,
+      "start": 89.553,
+      "end": 94.008,
+      "text": "这样定位的是因果链，而不是只盯住报错表面。"
+    },
+    {
+      "id": "s03_c05_1",
+      "sceneIndex": 2,
+      "start": 94.008,
+      "end": 100.134,
+      "text": "调用栈从外层任务走到出错动作，倒着读能更快回到你能修改的代码"
+    },
+    {
+      "id": "s03_c05_2",
+      "sceneIndex": 2,
+      "start": 100.134,
+      "end": 100.338,
+      "text": "。"
+    },
+    {
+      "id": "s04_c01_1",
+      "sceneIndex": 3,
+      "start": 100.688,
+      "end": 104.617,
+      "text": "FileNotFoundError 先查路径，KeyErro"
+    },
+    {
+      "id": "s04_c01_2",
+      "sceneIndex": 3,
+      "start": 104.617,
+      "end": 108.547,
+      "text": "r 先看数据里有没有那个字段，ValueError 先看文本"
+    },
+    {
+      "id": "s04_c01_3",
+      "sceneIndex": 3,
+      "start": 108.547,
+      "end": 111.821,
+      "text": "能否按格式转换，TypeError 先看值的类型。"
+    },
+    {
+      "id": "s04_c02_1",
+      "sceneIndex": 3,
+      "start": 111.821,
+      "end": 118.088,
+      "text": "这些不是死记的标签，而是让排查从漫无目的变成第一个可执行动作"
+    },
+    {
+      "id": "s04_c02_2",
+      "sceneIndex": 3,
+      "start": 118.088,
+      "end": 118.297,
+      "text": "。"
+    },
+    {
+      "id": "s04_c03_1",
+      "sceneIndex": 3,
+      "start": 118.297,
+      "end": 124.813,
+      "text": "同一条错误可能有多种根因，但异常类型会缩小最值得先看的范围。"
+    },
+    {
+      "id": "s05_c01_1",
+      "sceneIndex": 4,
+      "start": 125.178,
+      "end": 131.617,
+      "text": "错误发生时，最有价值的上下文是当前客户、当前字段和原始值。"
+    },
+    {
+      "id": "s05_c02_1",
+      "sceneIndex": 4,
+      "start": 131.617,
+      "end": 137.282,
+      "text": "把这些信息和异常一起输出，下一次复现就不必猜是哪一行。"
+    },
+    {
+      "id": "s05_c03_1",
+      "sceneIndex": 4,
+      "start": 137.282,
+      "end": 143.039,
+      "text": "但不要把完整客户名单、令牌或敏感字段全部打印出来。"
+    },
+    {
+      "id": "s05_c04_1",
+      "sceneIndex": 4,
+      "start": 143.039,
+      "end": 147.76,
+      "text": "上下文应足以定位问题，同时遵守数据最小化。"
+    },
+    {
+      "id": "s05_c05_1",
+      "sceneIndex": 4,
+      "start": 147.76,
+      "end": 152.474,
+      "text": "raise 让异常继续保留原始 traceback，避免被一"
+    },
+    {
+      "id": "s05_c05_2",
+      "sceneIndex": 4,
+      "start": 152.474,
+      "end": 153.731,
+      "text": "条模糊提示吞掉。"
+    },
+    {
+      "id": "s06_c01_1",
+      "sceneIndex": 5,
+      "start": 154.084,
+      "end": 160.128,
+      "text": "建立固定顺序后，报错就不会打断思考：先读最后一行，再找自己的"
+    },
+    {
+      "id": "s06_c01_2",
+      "sceneIndex": 5,
+      "start": 160.128,
+      "end": 165.164,
+      "text": "文件与行号，然后确认触发值，最后只改最小必要部分。"
+    },
+    {
+      "id": "s06_c02_1",
+      "sceneIndex": 5,
+      "start": 165.164,
+      "end": 171.406,
+      "text": "修复后要用同一条输入重跑，确认原错误消失，同时观察是否暴露新"
+    },
+    {
+      "id": "s06_c02_2",
+      "sceneIndex": 5,
+      "start": 171.406,
+      "end": 172.238,
+      "text": "的边界。"
+    },
+    {
+      "id": "s06_c03_1",
+      "sceneIndex": 5,
+      "start": 172.238,
+      "end": 178.669,
+      "text": "这种顺序同样适用于文件、CSV、JSON 和 API；技术栈"
+    },
+    {
+      "id": "s06_c03_2",
+      "sceneIndex": 5,
+      "start": 178.669,
+      "end": 181.241,
+      "text": "不同，证据链的读法相同。"
+    },
+    {
+      "id": "s07_c01_1",
+      "sceneIndex": 6,
+      "start": 181.598,
+      "end": 186.831,
+      "text": "一次 traceback 至少给出三样东西：发生了什么异常、"
+    },
+    {
+      "id": "s07_c01_2",
+      "sceneIndex": 6,
+      "start": 186.831,
+      "end": 190.843,
+      "text": "沿哪条调用路径到达、哪一个值或字段不符合预期。"
+    },
+    {
+      "id": "s07_c02_1",
+      "sceneIndex": 6,
+      "start": 190.843,
+      "end": 196.634,
+      "text": "读懂它以后，报错不再只是停止信号，而是下一步排查的结构化证据"
+    },
+    {
+      "id": "s07_c02_2",
+      "sceneIndex": 6,
+      "start": 196.634,
+      "end": 196.827,
+      "text": "。"
+    },
+    {
+      "id": "s07_c03_1",
+      "sceneIndex": 6,
+      "start": 196.827,
+      "end": 203.089,
+      "text": "批处理遇到单行错误时，不一定要让整批停止；下一集会区分哪些错"
+    },
+    {
+      "id": "s07_c03_2",
+      "sceneIndex": 6,
+      "start": 203.089,
+      "end": 206.428,
+      "text": "误该记录跳过，哪些必须立刻中断。"
+    },
+    {
+      "id": "s07_c04_1",
+      "sceneIndex": 6,
+      "start": 206.428,
+      "end": 212.306,
+      "text": "总结一下：读 traceback 先看最后一行的异常类型和信"
+    },
+    {
+      "id": "s07_c04_2",
+      "sceneIndex": 6,
+      "start": 212.306,
+      "end": 216.029,
+      "text": "息，再沿调用栈回到文件、行号和触发值。"
+    },
+    {
+      "id": "s07_c05_1",
+      "sceneIndex": 6,
+      "start": 216.029,
+      "end": 222.3,
+      "text": "报错不是一句恐吓，而是一条失败路径；修复前要用最小样例验证原"
+    },
+    {
+      "id": "s07_c05_2",
+      "sceneIndex": 6,
+      "start": 222.3,
+      "end": 222.718,
+      "text": "因。"
+    },
+    {
+      "id": "s07_c06_1",
+      "sceneIndex": 6,
+      "start": 222.718,
+      "end": 228.582,
+      "text": "修复后还要保留原来的失败样例：它会成为回归测试，证明同一个输"
+    },
+    {
+      "id": "s07_c06_2",
+      "sceneIndex": 6,
+      "start": 228.582,
+      "end": 232.492,
+      "text": "入不会在下次改动时重新走回这条失败路径。"
+    },
+    {
+      "id": "s07_c07_1",
+      "sceneIndex": 6,
+      "start": 232.492,
+      "end": 238.601,
+      "text": "定位到代码行以后，先确认输入是否符合预期，再决定修改规则还是"
+    },
+    {
+      "id": "s07_c07_2",
+      "sceneIndex": 6,
+      "start": 238.601,
+      "end": 239.619,
+      "text": "修正数据。"
+    },
+    {
+      "id": "s07_c08_1",
+      "sceneIndex": 6,
+      "start": 239.619,
+      "end": 242.159,
+      "text": "让证据决定修复方向。"
+    }
+  ],
+  "voice": {
+    "name": "zh-CN-YunyangNeural",
+    "rate": "-6%",
+    "pitch": "-2Hz"
+  }
+}

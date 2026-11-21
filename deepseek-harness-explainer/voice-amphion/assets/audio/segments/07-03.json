@@ -1,0 +1,8 @@
+{
+  "text": "配置层按顺序叠加；这让同一套基本能力可以组成不同应用，而不是每次从零搭建。",
+  "voice": "preset_ts-050-cn-neutral-17000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "c3e34f59ed8855c310fa33649508087a",
+  "durationMs": "8400",
+  "contentType": "audio/wav"
+}

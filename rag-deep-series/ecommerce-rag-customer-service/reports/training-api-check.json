@@ -1,0 +1,18 @@
+{
+  "scope": "Synthetic tensor loss API and gradient check only; no model fine-tuning or held-out quality test",
+  "package_version": "6.1.0",
+  "source": "sentence_transformers/sentence_transformer/losses/multiple_negatives_ranking.py",
+  "source_sha256": "589a44dd31826ef5a945d7138bbe4b085263dc070dbbc684f2131303f470e29b",
+  "columns": [
+    "queries",
+    "positives",
+    "explicit_negatives"
+  ],
+  "batch_size": 2,
+  "candidate_count_with_negatives": 4,
+  "pair_loss": 0.31326162815093994,
+  "easy_negative_loss": 0.6265233755111694,
+  "hard_negative_loss": 1.0077543258666992,
+  "explicit_negative_gradient_l1": 0.1346248984336853,
+  "passed": true
+}

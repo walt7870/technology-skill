@@ -1,0 +1,8 @@
+{
+  "text": "假设模型决定读取订单代码。",
+  "voice": "preset_ts-004-cn-neutral-000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "0e13532fa6e12d4ceb2a0adadd89bedf",
+  "durationMs": "2880",
+  "contentType": "audio/wav"
+}

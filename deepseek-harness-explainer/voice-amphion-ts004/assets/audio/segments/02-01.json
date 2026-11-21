@@ -1,0 +1,8 @@
+{
+  "text": "把任务放进一条链路：输入进入 Agent 循环，循环向模型请求下一步；模型提出工具调用后，运行系统检查并执行，再把结果交回模型。",
+  "voice": "preset_ts-004-cn-neutral-000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "1dabb4915bedd9dedd7f695af211a7a8",
+  "durationMs": "14160",
+  "contentType": "audio/wav"
+}

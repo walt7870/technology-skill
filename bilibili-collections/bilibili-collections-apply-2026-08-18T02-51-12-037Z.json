@@ -1,0 +1,32 @@
+{
+  "mode": "apply",
+  "updatedAt": "2026-08-18T02:51:12.037Z",
+  "updatedAtAsiaShanghai": "2026/8/18 10:51:12",
+  "mid": "181407346",
+  "source": {
+    "cookiePath": "/Users/niu/project/AI/技术科普/git-science/publish_bilibili/cookies.json",
+    "archivesEndpoint": "https://member.bilibili.com/x/web/archives",
+    "seasonsEndpoint": "https://member.bilibili.com/x2/creative/web/seasons"
+  },
+  "results": [
+    {
+      "key": "electron-v2",
+      "title": "Electron 实战：从网页交互到可交付桌面应用",
+      "desiredCount": 13,
+      "matchedCount": 13,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8865185,
+        "title": "Electron 实战：从网页交互到可交付桌面应用",
+        "state": 0,
+        "reviewStatus": 0,
+        "episodeCount": 13
+      },
+      "addedCount": 13,
+      "verifiedCount": 13,
+      "status": "verified",
+      "missingAfterApply": []
+    }
+  ]
+}

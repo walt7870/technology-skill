@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S01",
+    "title": "关掉窗口，进程为什么还在",
+    "textFile": "scene-01.txt",
+    "characters": 444
+  },
+  {
+    "id": "S02",
+    "title": "macOS 的 activate 和 Windows 的 window-all-closed",
+    "textFile": "scene-02.txt",
+    "characters": 368
+  },
+  {
+    "id": "S03",
+    "title": "菜单和托盘活在哪里",
+    "textFile": "scene-03.txt",
+    "characters": 328
+  },
+  {
+    "id": "S04",
+    "title": "第二次启动为什么会唤醒旧进程",
+    "textFile": "scene-04.txt",
+    "characters": 326
+  },
+  {
+    "id": "S05",
+    "title": "自定义协议有冷启动和热唤醒两条线",
+    "textFile": "scene-05.txt",
+    "characters": 332
+  },
+  {
+    "id": "S06",
+    "title": "三种退出意图要分开",
+    "textFile": "scene-06.txt",
+    "characters": 397
+  }
+]

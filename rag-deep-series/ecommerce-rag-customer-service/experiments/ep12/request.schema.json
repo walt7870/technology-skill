@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Governed synthetic customer service request",
+  "description": "Documentation contract; HTTP implementation performs its own validation. Authentication is a server-issued local teaching session, not a body field.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operation", "order_id"],
+      "properties": {
+        "operation": {"const": "order_status"},
+        "order_id": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[A-Za-z0-9_-]+$", "not": {"pattern": "[^A-Za-z0-9_-]"}}
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operation", "question"],
+      "properties": {
+        "operation": {"const": "policy_question"},
+        "question": {"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"}
+      }
+    }
+  ]
+}

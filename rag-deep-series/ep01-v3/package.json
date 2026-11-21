@@ -1,0 +1,15 @@
+{
+  "name": "rag-ep01-v3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "node scripts/prepare.mjs",
+    "build:audio": "node scripts/build-audio.mjs",
+    "build": "node scripts/build-composition.mjs",
+    "test": "node scripts/test.mjs",
+    "check": "npx --yes hyperframes@0.7.77 check --json",
+    "inspect": "npx --yes hyperframes@0.7.77 inspect --json --samples 22",
+    "render": "npx --yes hyperframes@0.7.77 render --output output/rag-ep01-v3.mp4 --quality high --fps 30",
+    "qa": "node scripts/qa.mjs"
+  }
+}

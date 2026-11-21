@@ -1,0 +1,382 @@
+{
+  "duration": 224.064,
+  "scenes": [
+    {
+      "id": "S01",
+      "audio": "assets/audio/scene-01.wav",
+      "text": "这一集建立 Electron 系列的学习地图：整套内容包含运行、能力、产物、信任和观测五层。学习对象始终是同一份 DeskLab 应用。每个判断都要回到可观察的结果：一条命令、一次点击、一段日志、一个进程，或者一个产物目录。\n\n先导篇已经跑出四个结果：npm run start 显示窗口，按钮读到 Markdown，Main 留下 IPC 日志，npm run package 生成 DeskLab.app。后续每一集都从这些结果继续追问原因、边界和故障入口。",
+      "start": 0,
+      "duration": 36.888,
+      "captions": [
+        {
+          "start": 0,
+          "duration": 4.122,
+          "text": "这一集建立 Electron 系列的学习地图：整套"
+        },
+        {
+          "start": 4.122,
+          "duration": 3.865,
+          "text": "内容包含运行、能力、产物、信任和观测五层。"
+        },
+        {
+          "start": 7.987,
+          "duration": 3.6,
+          "text": "学习对象始终是同一份 DeskLab 应用。"
+        },
+        {
+          "start": 11.587,
+          "duration": 4.114,
+          "text": "每个判断都要回到可观察的结果：一条命令、一"
+        },
+        {
+          "start": 15.701,
+          "duration": 4.261,
+          "text": "次点击、一段日志、一个进程，或者一个产物目录。"
+        },
+        {
+          "start": 19.962,
+          "duration": 3.676,
+          "text": "先导篇已经跑出四个结果：npm run start"
+        },
+        {
+          "start": 23.638,
+          "duration": 3.37,
+          "text": " 显示窗口，按钮读到 Markdown，Main 留下 "
+        },
+        {
+          "start": 27.008,
+          "duration": 4.092,
+          "text": "IPC 日志，npm run package 生成 DeskLab.app。"
+        },
+        {
+          "start": 31.1,
+          "duration": 4.485,
+          "text": "后续每一集都从这些结果继续追问原因、边界"
+        },
+        {
+          "start": 35.585,
+          "duration": 1.303,
+          "text": "和故障入口。"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "audio": "assets/audio/scene-02.wav",
+      "text": "窗口没有出现时，先沿运行层检查。npm run start 进入 main.js，应用到达 ready 后创建 BrowserWindow，再由 loadFile 打开 index.html。启动日志从 main-module-loaded 一直写到 renderer-finish-load，停在哪两个事件之间，就决定下一步查看入口、窗口还是页面加载。\n\nEP01 会把这条启动链和真实日志逐段对应。窗口已经出现但页面没有内容，仍然归在运行层；文件按钮不能读取内容，则进入能力边界。",
+      "start": 36.888,
+      "duration": 35.256,
+      "captions": [
+        {
+          "start": 36.888,
+          "duration": 3.537,
+          "text": "窗口没有出现时，先沿运行层检查。"
+        },
+        {
+          "start": 40.425,
+          "duration": 3.771,
+          "text": "npm run start 进入 main.js，应用到达"
+        },
+        {
+          "start": 44.196,
+          "duration": 3.636,
+          "text": " ready 后创建 BrowserWindow，再由 loadFile"
+        },
+        {
+          "start": 47.832,
+          "duration": 1.418,
+          "text": " 打开 index.html。"
+        },
+        {
+          "start": 49.25,
+          "duration": 3.398,
+          "text": "启动日志从 main-module-loaded 一直写到 "
+        },
+        {
+          "start": 52.648,
+          "duration": 3.938,
+          "text": "renderer-finish-load，停在哪两个事件之间，就决定下"
+        },
+        {
+          "start": 56.586,
+          "duration": 2.939,
+          "text": "一步查看入口、窗口还是页面加载。"
+        },
+        {
+          "start": 59.525,
+          "duration": 4.475,
+          "text": "EP01 会把这条启动链和真实日志逐段对应。"
+        },
+        {
+          "start": 64,
+          "duration": 4.069,
+          "text": "窗口已经出现但页面没有内容，仍然归在运行"
+        },
+        {
+          "start": 68.069,
+          "duration": 4.075,
+          "text": "层；文件按钮不能读取内容，则进入能力边界。"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "audio": "assets/audio/scene-03.wav",
+      "text": "DeskLab 的页面按钮可以读取示例文档，但页面没有整个文件系统的权限。Renderer 只调用 window.deskLab.openDemoFile()，Preload 暴露这一个动作，Main 接收 desklab:read-demo-file 后检查发送方和固定读取目标，再返回内容。\n\nEP03 会把一次点击拆成页面、Preload 和 Main 三段。排查时同样逐段确认：页面是否发出调用，桥暴露了什么，Main 为什么接受或拒绝。固定入口让本地能力有明确执行者和审计位置。",
+      "start": 72.144,
+      "duration": 34.944,
+      "captions": [
+        {
+          "start": 72.144,
+          "duration": 3.71,
+          "text": "DeskLab 的页面按钮可以读取示例文档，但页"
+        },
+        {
+          "start": 75.854,
+          "duration": 2.377,
+          "text": "面没有整个文件系统的权限。"
+        },
+        {
+          "start": 78.231,
+          "duration": 3.974,
+          "text": "Renderer 只调用 window.deskLab.openDemoFile()，Preload 暴"
+        },
+        {
+          "start": 82.205,
+          "duration": 3.091,
+          "text": "露这一个动作，Main 接收 desklab:"
+        },
+        {
+          "start": 85.296,
+          "duration": 3.958,
+          "text": "read-demo-file 后检查发送方和固定读取目标，"
+        },
+        {
+          "start": 89.254,
+          "duration": 1.077,
+          "text": "再返回内容。"
+        },
+        {
+          "start": 90.331,
+          "duration": 3.826,
+          "text": "EP03 会把一次点击拆成页面、Preload 和 "
+        },
+        {
+          "start": 94.157,
+          "duration": 1.137,
+          "text": "Main 三段。"
+        },
+        {
+          "start": 95.294,
+          "duration": 3.888,
+          "text": "排查时同样逐段确认：页面是否发出调用，桥暴"
+        },
+        {
+          "start": 99.182,
+          "duration": 3.099,
+          "text": "露了什么，Main 为什么接受或拒绝。"
+        },
+        {
+          "start": 102.281,
+          "duration": 4.807,
+          "text": "固定入口让本地能力有明确执行者和审计位置。"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "audio": "assets/audio/scene-04.wav",
+      "text": "开发态能启动，只证明当前项目在当前机器上能运行。npm run package 生成 out/DeskLab-darwin-arm64/DeskLab.app，证明应用代码和 Electron 运行时已经装配成一个本地应用目录。\n\n从 EP05 开始，系列继续展开交付链：产物目录怎样生成，ASAR 怎样组织文件，原生模块为什么要匹配 Electron ABI，签名怎样建立身份，更新元数据怎样选择版本。开发运行、本地应用目录、平台信任和客户端更新，各自有不同输入、输出和失败日志。",
+      "start": 107.088,
+      "duration": 38.712,
+      "captions": [
+        {
+          "start": 107.088,
+          "duration": 4.887,
+          "text": "开发态能启动，只证明当前项目在当前机器上能运行。"
+        },
+        {
+          "start": 111.975,
+          "duration": 4.337,
+          "text": "npm run package 生成 out/DeskLab-darwin-arm64/DeskLab.app，"
+        },
+        {
+          "start": 116.312,
+          "duration": 4.343,
+          "text": "证明应用代码和 Electron 运行时已经装配"
+        },
+        {
+          "start": 120.655,
+          "duration": 2.133,
+          "text": "成一个本地应用目录。"
+        },
+        {
+          "start": 122.788,
+          "duration": 4.03,
+          "text": "从 EP05 开始，系列继续展开交付链：产物目"
+        },
+        {
+          "start": 126.818,
+          "duration": 4.03,
+          "text": "录怎样生成，ASAR 怎样组织文件，原生模块为"
+        },
+        {
+          "start": 130.848,
+          "duration": 3.967,
+          "text": "什么要匹配 Electron ABI，签名怎样建立身"
+        },
+        {
+          "start": 134.815,
+          "duration": 2.598,
+          "text": "份，更新元数据怎样选择版本。"
+        },
+        {
+          "start": 137.413,
+          "duration": 4.594,
+          "text": "开发运行、本地应用目录、平台信任和客户端更"
+        },
+        {
+          "start": 142.007,
+          "duration": 3.793,
+          "text": "新，各自有不同输入、输出和失败日志。"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "audio": "assets/audio/scene-05.wav",
+      "text": "窗口背后可能同时存在 Main、Renderer、GPU 和 Utility 等进程。EP02 用进程 PID、类型、窗口数和版本建立观察表。指标先回答谁在消耗资源，再讨论某次操作带来的变化；一次快照不等于所有应用的固定结论。\n\nEP09 检查更新时也保留状态条件：当前版本、平台、架构、通道和元数据共同决定客户端是否存在候选更新。这样，卡顿、内存增长和没有更新都能落到可测量的条件，而不是停在感觉上。",
+      "start": 145.8,
+      "duration": 37.536,
+      "captions": [
+        {
+          "start": 145.8,
+          "duration": 3.866,
+          "text": "窗口背后可能同时存在 Main、Renderer、GPU "
+        },
+        {
+          "start": 149.666,
+          "duration": 1.834,
+          "text": "和 Utility 等进程。"
+        },
+        {
+          "start": 151.5,
+          "duration": 5.75,
+          "text": "EP02 用进程 PID、类型、窗口数和版本建立观察表。"
+        },
+        {
+          "start": 157.25,
+          "duration": 4.125,
+          "text": "指标先回答谁在消耗资源，再讨论某次操作带"
+        },
+        {
+          "start": 161.375,
+          "duration": 4.412,
+          "text": "来的变化；一次快照不等于所有应用的固定结论。"
+        },
+        {
+          "start": 165.787,
+          "duration": 4.452,
+          "text": "EP09 检查更新时也保留状态条件：当前版本、"
+        },
+        {
+          "start": 170.239,
+          "duration": 4.452,
+          "text": "平台、架构、通道和元数据共同决定客户端是否"
+        },
+        {
+          "start": 174.69,
+          "duration": 1.435,
+          "text": "存在候选更新。"
+        },
+        {
+          "start": 176.125,
+          "duration": 4.355,
+          "text": "这样，卡顿、内存增长和没有更新都能落到可测"
+        },
+        {
+          "start": 180.48,
+          "duration": 2.856,
+          "text": "量的条件，而不是停在感觉上。"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "audio": "assets/audio/scene-06.wav",
+      "text": "学习顺序可以直接落到操作：先运行 DeskLab，确认窗口和文档读取；看 EP01 对齐启动日志；看 EP02 对齐窗口、webContents 和 PID；看 EP03 收紧页面到 Main 的能力桥；再进入产物、二进制、信任、更新和性能。\n\n每看完一集，回到文章核对命令输入、输出位置和失败分支，再用 DeskLab 复现其中一个结果。整套 Electron 工程问题可以归为五类证据：运行日志、权限调用、文件产物、信任校验和性能时间线。代码与文章索引见视频文字介绍。",
+      "start": 183.336,
+      "duration": 40.728,
+      "captions": [
+        {
+          "start": 183.336,
+          "duration": 4.214,
+          "text": "学习顺序可以直接落到操作：先运行 DeskLab，"
+        },
+        {
+          "start": 187.55,
+          "duration": 4.162,
+          "text": "确认窗口和文档读取；看 EP01 对齐启动日"
+        },
+        {
+          "start": 191.711,
+          "duration": 4.351,
+          "text": "志；看 EP02 对齐窗口、webContents 和 PID；"
+        },
+        {
+          "start": 196.062,
+          "duration": 4.162,
+          "text": "看 EP03 收紧页面到 Main 的能力桥；再"
+        },
+        {
+          "start": 200.224,
+          "duration": 3.312,
+          "text": "进入产物、二进制、信任、更新和性能。"
+        },
+        {
+          "start": 203.536,
+          "duration": 4.1,
+          "text": "每看完一集，回到文章核对命令输入、输出位置"
+        },
+        {
+          "start": 207.636,
+          "duration": 4.237,
+          "text": "和失败分支，再用 DeskLab 复现其中一个结果。"
+        },
+        {
+          "start": 211.873,
+          "duration": 4.056,
+          "text": "整套 Electron 工程问题可以归为五类证据："
+        },
+        {
+          "start": 215.929,
+          "duration": 3.985,
+          "text": "运行日志、权限调用、文件产物、信任校验和性"
+        },
+        {
+          "start": 219.913,
+          "duration": 0.91,
+          "text": "能时间线。"
+        },
+        {
+          "start": 220.823,
+          "duration": 3.241,
+          "text": "代码与文章索引见视频文字介绍。"
+        }
+      ]
+    }
+  ],
+  "timingSource": "Edge TTS scene WAV duration with Edge SRT phrase boundaries",
+  "voice": {
+    "engine": "Microsoft Edge TTS",
+    "voice": "zh-CN-YunyangNeural",
+    "speed": "+0%",
+    "pitch": "+0Hz",
+    "language": "zh-CN",
+    "sampleRate": 48000
+  },
+  "silenceGapPolicy": {
+    "withinSceneSeconds": "native Edge TTS phrasing; 12 ms fades at scene edges",
+    "betweenScenesSeconds": 0
+  }
+}

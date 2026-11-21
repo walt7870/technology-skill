@@ -1,0 +1,8 @@
+{
+  "text": "这个例子是机制示意，不代表真实执行结果。",
+  "voice": "preset_ts-050-cn-neutral-17000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "a8416ba9b1b7871508ed7f57c5ed567d",
+  "durationMs": "3760",
+  "contentType": "audio/wav"
+}

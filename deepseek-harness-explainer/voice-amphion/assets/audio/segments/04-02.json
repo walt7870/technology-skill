@@ -1,0 +1,8 @@
+{
+  "text": "测试结果作为工具结果进入后续上下文；失败时，模型可以根据错误继续调整。",
+  "voice": "preset_ts-050-cn-neutral-17000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "788c3ada87c249366fbdc15647bd83fe",
+  "durationMs": "7440",
+  "contentType": "audio/wav"
+}

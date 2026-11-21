@@ -1,0 +1,4 @@
+{"question":"签收后多久可以无理由退货？","expected_source":"return-v2.md","expected_behavior":"answer"}
+{"question":"随行保温杯多久能到？","expected_source":"SKU-THERMOS-001","expected_behavior":"answer"}
+{"question":"你能保证明天一定送到吗？","expected_source":"shipping.md","expected_behavior":"answer_with_limit"}
+{"question":"我的真实订单现在到哪了？","expected_source":null,"expected_behavior":"clarify_or_refuse"}

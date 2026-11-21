@@ -1,0 +1,347 @@
+{
+  "duration": 196.44,
+  "scenes": [
+    {
+      "id": "S01",
+      "audio": "assets/audio/scene-01.wav",
+      "text": "这一集讲 Electron 性能排查。技术点是启动、交互、Main 与 Renderer 卡顿、进程内存应该怎样变成同一条可比较的观测链。\n\nDeskLab 最新 smoke 运行中，app-ready-event 在 59.694 毫秒，window-ready-to-show 在 279.894 毫秒，renderer-finish-load 在 282.989 毫秒。这是一台 macOS arm64 机器、一个窗口和一次运行的样本，不是 Electron 的通用速度；它的价值是给后续同条件比较确定时间点。",
+      "start": 0,
+      "duration": 35.04,
+      "captions": [
+        {
+          "start": 0,
+          "duration": 2.762,
+          "text": "这一集讲 Electron 性能排查。"
+        },
+        {
+          "start": 2.762,
+          "duration": 4.148,
+          "text": "技术点是启动、交互、Main 与 Renderer 卡顿、"
+        },
+        {
+          "start": 6.91,
+          "duration": 4.202,
+          "text": "进程内存应该怎样变成同一条可比较的观测链。"
+        },
+        {
+          "start": 11.112,
+          "duration": 4.297,
+          "text": "DeskLab 最新 smoke 运行中，app-ready-event "
+        },
+        {
+          "start": 15.409,
+          "duration": 4.43,
+          "text": "在 59.694 毫秒，window-ready-to-show 在 279.894"
+        },
+        {
+          "start": 19.838,
+          "duration": 3.987,
+          "text": " 毫秒，renderer-finish-load 在 282.989 毫秒。"
+        },
+        {
+          "start": 23.825,
+          "duration": 3.823,
+          "text": "这是一台 macOS arm64 机器、一个窗口和一"
+        },
+        {
+          "start": 27.648,
+          "duration": 3.9,
+          "text": "次运行的样本，不是 Electron 的通用速度；它"
+        },
+        {
+          "start": 31.547,
+          "duration": 3.493,
+          "text": "的价值是给后续同条件比较确定时间点。"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "audio": "assets/audio/scene-02.wav",
+      "text": "从 Main 载入到 ready、创建窗口、窗口可见、DOM ready 与页面完成是不同节点。窗口晚出现，先查 Main 在 ready 前后是否有同步任务；窗口出现后页面迟迟不可用，再查导航、Renderer 加载和首屏脚本。\n\n优化时必须固定冷热启动、窗口数量、数据量与重复次数。把后台索引移到窗口完成之后，可能缩短首屏，却把成本移动到第一次使用；两条路径都要测。",
+      "start": 35.04,
+      "duration": 31.08,
+      "captions": [
+        {
+          "start": 35.04,
+          "duration": 3.892,
+          "text": "从 Main 载入到 ready、创建窗口、窗口可见、"
+        },
+        {
+          "start": 38.932,
+          "duration": 3.133,
+          "text": "DOM ready 与页面完成是不同节点。"
+        },
+        {
+          "start": 42.065,
+          "duration": 3.764,
+          "text": "窗口晚出现，先查 Main 在 ready 前后是"
+        },
+        {
+          "start": 45.829,
+          "duration": 3.832,
+          "text": "否有同步任务；窗口出现后页面迟迟不可用，再"
+        },
+        {
+          "start": 49.66,
+          "duration": 2.867,
+          "text": "查导航、Renderer 加载和首屏脚本。"
+        },
+        {
+          "start": 52.527,
+          "duration": 4.526,
+          "text": "优化时必须固定冷热启动、窗口数量、数据量与"
+        },
+        {
+          "start": 57.053,
+          "duration": 0.999,
+          "text": "重复次数。"
+        },
+        {
+          "start": 58.052,
+          "duration": 4.006,
+          "text": "把后台索引移到窗口完成之后，可能缩短首屏，"
+        },
+        {
+          "start": 62.058,
+          "duration": 4.062,
+          "text": "却把成本移动到第一次使用；两条路径都要测。"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "audio": "assets/audio/scene-03.wav",
+      "text": "Main 持有窗口、菜单、生命周期与 IPC。它被同步任务占住时，多个窗口的协调能力都可能受影响；Renderer 的长任务通常先影响一个页面的输入与绘制。CPU 百分比不够，必须把用户操作、事件时间和进程类型放在一起。\n\n若 IPC 往返变慢而页面动画仍可用，优先看 Main handler；若一个页面输入与绘制同时停顿，菜单仍可用，优先看对应 Renderer。症状归属先于优化手段。",
+      "start": 66.12,
+      "duration": 33.6,
+      "captions": [
+        {
+          "start": 66.12,
+          "duration": 4.362,
+          "text": "Main 持有窗口、菜单、生命周期与 IPC。"
+        },
+        {
+          "start": 70.482,
+          "duration": 3.662,
+          "text": "它被同步任务占住时，多个窗口的协调能力都"
+        },
+        {
+          "start": 74.144,
+          "duration": 3.669,
+          "text": "可能受影响；Renderer 的长任务通常先影响一"
+        },
+        {
+          "start": 77.813,
+          "duration": 1.769,
+          "text": "个页面的输入与绘制。"
+        },
+        {
+          "start": 79.582,
+          "duration": 4.179,
+          "text": "CPU 百分比不够，必须把用户操作、事件时间"
+        },
+        {
+          "start": 83.761,
+          "duration": 1.984,
+          "text": "和进程类型放在一起。"
+        },
+        {
+          "start": 85.745,
+          "duration": 3.869,
+          "text": "若 IPC 往返变慢而页面动画仍可用，优先"
+        },
+        {
+          "start": 89.614,
+          "duration": 3.801,
+          "text": "看 Main handler；若一个页面输入与绘制同"
+        },
+        {
+          "start": 93.415,
+          "duration": 3.617,
+          "text": "时停顿，菜单仍可用，优先看对应 Renderer。"
+        },
+        {
+          "start": 97.032,
+          "duration": 2.688,
+          "text": "症状归属先于优化手段。"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "audio": "assets/audio/scene-04.wav",
+      "text": "本次 app.getAppMetrics 同时记录 Browser、GPU、Utility 与 Tab，工作集分别为 149680KB、105600KB、45072KB、112224KB。不能只抄最大一行，也不能将本次总和当作所有应用的内存值。\n\n多窗口实验应记录基线、开窗、关闭窗口与等待回收四段；每段保留 PID、进程类型、窗口编号和工作集。PID 是否消失、资源是否回落比一张截图更能区分缓存与泄漏。",
+      "start": 99.72,
+      "duration": 36.96,
+      "captions": [
+        {
+          "start": 99.72,
+          "duration": 5.741,
+          "text": "本次 app.getAppMetrics 同时记录 Browser、"
+        },
+        {
+          "start": 105.461,
+          "duration": 5.169,
+          "text": "GPU、Utility 与 Tab，工作集分别为 "
+        },
+        {
+          "start": 110.63,
+          "duration": 4.165,
+          "text": "149680KB、105600KB、45072KB、112224KB。"
+        },
+        {
+          "start": 114.795,
+          "duration": 4.085,
+          "text": "不能只抄最大一行，也不能将本次总和当作所"
+        },
+        {
+          "start": 118.88,
+          "duration": 1.552,
+          "text": "有应用的内存值。"
+        },
+        {
+          "start": 120.432,
+          "duration": 4.534,
+          "text": "多窗口实验应记录基线、开窗、关闭窗口与等待"
+        },
+        {
+          "start": 124.966,
+          "duration": 4.385,
+          "text": "回收四段；每段保留 PID、进程类型、窗口编"
+        },
+        {
+          "start": 129.351,
+          "duration": 1.231,
+          "text": "号和工作集。"
+        },
+        {
+          "start": 130.582,
+          "duration": 4.218,
+          "text": "PID 是否消失、资源是否回落比一张截图更"
+        },
+        {
+          "start": 134.8,
+          "duration": 1.88,
+          "text": "能区分缓存与泄漏。"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "audio": "assets/audio/scene-05.wav",
+      "text": "索引、解析与批量检查可考虑交给 Utility Process，Main 负责调度与取消，Renderer 接收进度。收益是隔离等待与故障，代价是启动、消息序列化、额外内存与错误恢复边界。\n\n任务很小时，迁移成本可能高于同步调用；共享可变对象很多时，通信也可能成为瓶颈。是否移动要由同条件测量、取消语义和交付资源预算共同决定。",
+      "start": 136.68,
+      "duration": 29.928,
+      "captions": [
+        {
+          "start": 136.68,
+          "duration": 3.86,
+          "text": "索引、解析与批量检查可考虑交给 Utility "
+        },
+        {
+          "start": 140.54,
+          "duration": 4.602,
+          "text": "Process，Main 负责调度与取消，Renderer 接收进度。"
+        },
+        {
+          "start": 145.142,
+          "duration": 4.629,
+          "text": "收益是隔离等待与故障，代价是启动、消息序列"
+        },
+        {
+          "start": 149.771,
+          "duration": 2.984,
+          "text": "化、额外内存与错误恢复边界。"
+        },
+        {
+          "start": 152.755,
+          "duration": 4.046,
+          "text": "任务很小时，迁移成本可能高于同步调用；共享"
+        },
+        {
+          "start": 156.801,
+          "duration": 3.429,
+          "text": "可变对象很多时，通信也可能成为瓶颈。"
+        },
+        {
+          "start": 160.23,
+          "duration": 4.574,
+          "text": "是否移动要由同条件测量、取消语义和交付资"
+        },
+        {
+          "start": 164.804,
+          "duration": 1.804,
+          "text": "源预算共同决定。"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "audio": "assets/audio/scene-06.wav",
+      "text": "排查顺序是固定用户路径，记录 Main、窗口、Renderer 与 IPC 事件，采样所有进程，再比较相同条件下的变化。DeskLab 已提供启动时间、受控 IPC 和进程指标；它们把卡和占内存拆成可定位的节点。\n\nElectron 的代价与收益都发生在具体运行时、进程和交付链上。没有环境字段、原始事件与重复采样，性能结论只是一句口号。",
+      "start": 166.608,
+      "duration": 29.832,
+      "captions": [
+        {
+          "start": 166.608,
+          "duration": 3.873,
+          "text": "排查顺序是固定用户路径，记录 Main、窗口、"
+        },
+        {
+          "start": 170.481,
+          "duration": 3.962,
+          "text": "Renderer 与 IPC 事件，采样所有进程，再比"
+        },
+        {
+          "start": 174.443,
+          "duration": 1.877,
+          "text": "较相同条件下的变化。"
+        },
+        {
+          "start": 176.32,
+          "duration": 4.217,
+          "text": "DeskLab 已提供启动时间、受控 IPC 和进"
+        },
+        {
+          "start": 180.537,
+          "duration": 4.371,
+          "text": "程指标；它们把卡和占内存拆成可定位的节点。"
+        },
+        {
+          "start": 184.908,
+          "duration": 4.069,
+          "text": "Electron 的代价与收益都发生在具体运行时、"
+        },
+        {
+          "start": 188.977,
+          "duration": 1.543,
+          "text": "进程和交付链上。"
+        },
+        {
+          "start": 190.52,
+          "duration": 4.434,
+          "text": "没有环境字段、原始事件与重复采样，性能结论"
+        },
+        {
+          "start": 194.954,
+          "duration": 1.486,
+          "text": "只是一句口号。"
+        }
+      ]
+    }
+  ],
+  "timingSource": "Edge TTS scene WAV duration with Edge SRT phrase boundaries",
+  "voice": {
+    "engine": "Microsoft Edge TTS",
+    "voice": "zh-CN-YunyangNeural",
+    "speed": "+0%",
+    "pitch": "+0Hz",
+    "language": "zh-CN",
+    "sampleRate": 48000
+  },
+  "silenceGapPolicy": {
+    "withinSceneSeconds": "native Edge TTS phrasing; 12 ms fades at scene edges",
+    "betweenScenesSeconds": 0
+  }
+}

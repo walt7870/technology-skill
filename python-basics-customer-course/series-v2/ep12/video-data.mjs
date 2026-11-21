@@ -1,0 +1,136 @@
+export default {
+  id: "ep12",
+  no: "EP12",
+  title: "一大段 JSON 里，客户列表究竟藏在哪",
+  subtitle: "沿着嵌套结构找到可用字段",
+  scenes: [
+    {
+      id: "wall",
+      chapter: "接口不是表格",
+      title: "花括号和方括号混在一起，先别急着逐字阅读",
+      visual: "code",
+      code: [
+        "{",
+        '  "status": "ok",',
+        '  "data": { "customers": [ ... ] }',
+        "}",
+      ],
+      narration: [
+        "这一期我们讲五个技术点：JSON 文本怎样解析成 Python 对象，dict 和 list 怎样决定访问方式，嵌套路径怎样逐层验证，get 默认值解决什么问题，以及为什么接口成功、结构正确和业务字段可用必须分开检查。",
+        "接口返回的 JSON 往往像一大段花括号和方括号。面对它，最容易犯的错是直接猜 customers 在最外层，然后得到 KeyError 或空结果。",
+        "JSON 的结构和 Python 的 dict、list 很接近：花括号对应带 key 的对象，方括号对应有顺序的列表。先画层级，比先写长链式索引可靠。",
+        "这份 CRM 响应里，客户不在顶层，而在 data 下面的 customers 列表里。",
+      ],
+    },
+    {
+      id: "tree",
+      chapter: "沿 key 往下走",
+      title: "status 和 data 在第一层，customers 在第二层",
+      visual: "tree",
+      tree: [
+        { depth: 0, name: "payload", state: "cwd" },
+        { depth: 1, name: "status: ok", state: "data" },
+        { depth: 1, name: "data", state: "folder" },
+        { depth: 2, name: "customers", state: "folder" },
+        { depth: 3, name: "[0] 李雷", state: "data" },
+        { depth: 3, name: "[1] 韩梅梅", state: "data" },
+      ],
+      narration: [
+        "解析后的 payload 是一个字典，先取得 data，再从 data 取得 customers。customers 才是一批可以循环处理的客户记录。",
+        "每一层都先问两个问题：当前对象是字典还是列表？我要用 key 取字段，还是用索引或循环取元素？",
+        "把路径拆开后，嵌套 JSON 不再是长长一行代码，而是一段能逐层验证的路线。",
+      ],
+    },
+    {
+      id: "parse",
+      chapter: "从文本变成对象",
+      title: "json.loads 负责解析，get 负责受控地走路径",
+      visual: "code",
+      code: [
+        "payload = json.loads(response_text)",
+        'customers = payload.get("data", {}).get("customers", [])',
+        "",
+        "for customer in customers:",
+        '    print(customer["name"])',
+      ],
+      narration: [
+        "json.loads 把收到的 JSON 文本解析成 Python 对象。只有解析成功，后面才能像使用字典和列表那样访问数据。",
+        "get 给路径提供默认值：data 缺失时先得到空字典，customers 缺失时得到空列表。这样可以把结构异常转换成可检查的结果，而不是在半路崩溃。",
+        "默认空列表不等于接口一定正常；它只是让程序有机会进一步报告没有客户数据。",
+      ],
+    },
+    {
+      id: "records",
+      chapter: "一位客户仍是一张卡",
+      title: "列表里的每一项，继续按字段读取",
+      visual: "table",
+      headers: ["name", "phone", "读取方式", "显示"],
+      rows: [
+        ["李雷", "13800000001", 'customer["phone"]', "手机号完整"],
+        ["韩梅梅", "", 'customer.get("phone")', "手机号待补"],
+      ],
+      narration: [
+        "取到 customers 以后，后续逻辑和 CSV 场景一致：循环中的 customer 是一位客户字典，name、phone 等字段都在这张卡里。",
+        "必填并且已经校验过的字段可以直接索引；可选字段用 get，并准备人能理解的默认显示，例如手机号待补。",
+        "接口格式改变的风险主要在外层路径，业务字段的处理仍然应该遵守自己的数据约定。",
+      ],
+    },
+    {
+      id: "boundary",
+      chapter: "状态码不是终点",
+      title: "接口成功与业务数据可用，是两次不同的检查",
+      visual: "columns",
+      columns: [
+        { title: "传输层", value: "status = ok", note: "服务端回应成功" },
+        {
+          title: "结构层",
+          value: "data.customers 是 list",
+          note: "路径类型正确",
+        },
+        {
+          title: "业务层",
+          value: "name / phone 可用",
+          note: "字段满足任务需要",
+        },
+      ],
+      narration: [
+        "接口返回成功状态，只说明请求得到回应，不说明 data 里一定有 customers，也不说明每位客户都有需要的字段。",
+        "把传输、结构和业务检查分开，错误信息会更准确：是请求失败、响应变形，还是客户资料本身待补。",
+        "这三层判断也避免了把空客户列表误当成系统故障，或把字段缺失误当成网络问题。",
+      ],
+    },
+    {
+      id: "sample",
+      chapter: "先打印可控样本",
+      title: "数量和一条样例足以验证路径是否走对",
+      visual: "terminal-success",
+      terminal: [
+        { kind: "success", text: "接口状态：ok" },
+        { kind: "output", text: "客户数量：2" },
+        { kind: "output", text: "- 李雷｜13800000001" },
+        { kind: "output", text: "- 韩梅梅｜手机号待补" },
+      ],
+      narration: [
+        "调试接口数据时，先打印状态、客户数量和少量样例，比把整段 JSON 倾倒到终端更容易定位问题。",
+        "这里数量是二，且每条样例都能按预期读出姓名和手机号状态，说明 data 到 customers 的路径和字段读取都已连通。",
+        "样本输出也能成为与接口同事沟通的证据：到底收到什么结构，一眼就能复现。",
+      ],
+    },
+    {
+      id: "ending",
+      chapter: "路径比花括号重要",
+      title: "先识别 dict 和 list，再沿 key 逐层验证",
+      visual: "flow",
+      flow: [
+        { title: "JSON 文本", note: "json.loads" },
+        { title: "payload.data", note: "dict key" },
+        { title: "customers", note: "list 循环" },
+      ],
+      narration: [
+        "JSON 并不神秘，它只是把字典和列表嵌套在一起。先确认当前层的类型，再走下一层 key，路径就能被逐步验证。",
+        "get 提供受控默认值，样本输出证明真实响应确实符合预期；随后每位客户又回到熟悉的字典字段处理。",
+        "总结一下：json.loads 把文本变成对象；当前层是 dict 就按 key 取，当前层是 list 就用索引或循环。get 的默认值让异常结构可报告，但不能把异常伪装成正常结果。传输、结构和业务字段逐层验证，才能知道接口到底在哪一层不满足任务。",
+      ],
+    },
+  ],
+};

@@ -1,0 +1,1 @@
+DeskLab 的页面按钮可以读取示例文档，但页面没有整个文件系统的权限。Renderer 只调用 window.deskLab.openDemoFile()，Preload 暴露这一个动作，Main 接收 desklab:read-demo-file 后检查发送方和固定读取目标，再返回内容。 EP03 会把一次点击拆成页面、Preload 和 Main 三段。排查时同样逐段确认：页面是否发出调用，桥暴露了什么，Main 为什么接受或拒绝。固定入口让本地能力有明确执行者和审计位置。

@@ -1,0 +1,20 @@
+1
+00:00:00,050 --> 00:00:06,850
+Main 模块加载后，日志依次出现 app-ready-event、when-ready-resolved 和 create-window-start。
+
+2
+00:00:06,850 --> 00:00:15,637
+它们说明 Electron 已准备好使用原生应用资源，app.whenReady() 的 Promise 已完成，代码开始构造 BrowserWindow。
+
+3
+00:00:15,637 --> 00:00:25,537
+Main 先向操作系统申请原生窗口和它的 webContents，再为窗口设置 Preload、Sandbox、Context Isolation 等选项。
+
+4
+00:00:25,537 --> 00:00:33,650
+停在 ready 之前优先看应用入口和环境；窗口创建之后没有页面，优先看导航和 Renderer。
+
+5
+00:00:33,650 --> 00:00:37,700
+这样，白屏和无窗口不会落到同一个故障分类。
+

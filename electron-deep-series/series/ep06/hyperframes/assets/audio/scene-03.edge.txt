@@ -1,0 +1,1 @@
+ASAR 归档按设计是只读的。DeskLab 对 app.asar/write-test.txt 执行写入，返回 ENOTDIR；调用 process.chdir(app.asar) 也被拒绝。错误并不是文件内容损坏，而是归档路径不能被当作普通目录修改。应用需要写日志、缓存或用户文档时，应当使用 app.getPath('userData') 等可写位置。 有些 API 还要求真实路径，例如把文件交给原生模块、执行外部程序或依赖目录句柄的库。此时应用可能需要临时解包、把文件配置到 app.asar.unpacked，或者改用读取字节后由调用方处理的接口。解决方案取决于调用契约，不能把所有失败都归因于 ASAR 本身。

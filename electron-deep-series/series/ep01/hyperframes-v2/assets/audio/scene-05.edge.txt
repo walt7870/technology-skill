@@ -1,0 +1,1 @@
+执行 npm run package 后，Forge 输出 Packaging for arm64 on darwin，并生成 DeskLab.app。源码只有页面、脚本和依赖描述；应用目录还需要 Electron 可执行文件、Chromium 资源、Helper 进程和应用资源。网页代码只是这个目录的一部分。 Electron 打包是把应用代码和桌面运行时装配成目标平台应用。开发态能运行而打包态启动失败时，要比较入口文件、资源路径、ASAR、原生二进制和目标架构，它们都在应用目录中有实际位置。

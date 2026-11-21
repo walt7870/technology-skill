@@ -1,0 +1,8 @@
+{
+  "text": "这有助于恢复和追踪，但日志不等于自动验证，更不等于所有外部副作用都能撤销。",
+  "voice": "preset_ts-050-cn-neutral-17000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "f966cbc7530acf0056cb733020e108df",
+  "durationMs": "7440",
+  "contentType": "audio/wav"
+}

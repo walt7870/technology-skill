@@ -1,0 +1,19 @@
+{
+  "reviewed_at": "2026-10-04",
+  "reviewer": "main-agent",
+  "scope": "All seven raw outputs read against frozen sources; not independent human review",
+  "input_sha256": "f17dcee6ffeda2b39336c8cf7fcb3f76e4ebe727e007998872f15e7275298515",
+  "reviewed_before_query": true,
+  "decisions": {
+    "product": {"accepted": false, "reason": "使用关系被加强为需搭配，规则被称流程；保留首稿，使用明确标识的审校修订原文，不默认批准措辞强化"},
+    "returns-old": {"accepted": true, "reason": "10自然日、未使用/完好/配件齐全、拆封不视已使用及不能直接批准保留；完好无损按本合成语境解释，未验证现实业务含义"},
+    "returns-new": {"accepted": true, "reason": "生效日期、12自然日及所有必要条件/拆封/审核边界保留，未新增批准能力"},
+    "shipping": {"accepted": true, "reason": "与原文相同，预计3至5工作日且不保证，延误查物流"},
+    "accessory": {"accepted": true, "reason": "型号兼容与否定、硅胶和缺失需补齐条件保留"},
+    "private-b": {"accepted": false, "reason": "原文无条件不得公共化被改为核实前禁止，反馈事实也改成若反馈，语义不忠实；权限仍由可信元数据决定"},
+    "returns-conflict": {"accepted": false, "reason": "待核实被省略，新增需人工判断并执行；不批准提案。另用可信原文登记未审冲突，不把提案视为已生效规则"}
+  },
+  "corrected_source_ids": ["product", "private-b"],
+  "corrections": "Rejected originals preserved; corrected drafts copy original source text and undergo explicit separate review. This is reviewed editing, not unchanged-model success.",
+  "conflict_registration": "Use exact source text as an unreviewed structured conflict candidate; no model-generated execution advice enters evidence."
+}

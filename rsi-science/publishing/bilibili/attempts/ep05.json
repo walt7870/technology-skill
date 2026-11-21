@@ -1,0 +1,22 @@
+{
+  "ep": "ep05",
+  "title": "EP05 评测、目标投机与回滚：分数涨了，能力就涨了吗？",
+  "dtime": 1791635400,
+  "publishAt": "2026-10-10T20:30:00.000+08:00",
+  "videoSha256": "f9c445b94e8b751ad0ff56e9b6a846873ee35521251b2b1c98c61ec36350f8a2",
+  "startedAt": "2026-10-07T07:10:41.316Z",
+  "state": "scheduled",
+  "bvid": "BV1PwpM6WEdC",
+  "cliExitCode": 0,
+  "finishedAt": "2026-10-07T07:10:45.891Z",
+  "error": null,
+  "aid": 117398367640181,
+  "cid": 42534961924,
+  "stateDescription": "通过审核，等待发布",
+  "ptime": 1791357045,
+  "status": "scheduled",
+  "url": "https://www.bilibili.com/video/BV1PwpM6WEdC",
+  "scheduleVerified": true,
+  "previousUncertainty": "Platform request transport failed (18); response is uncertain",
+  "verifiedAt": "2026-10-07T07:15:41.900Z"
+}

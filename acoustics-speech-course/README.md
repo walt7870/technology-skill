@@ -1,6 +1,6 @@
 # 声学与智能语音全链路
 
-这套课程从声音、录音和麦克风等基础概念出发，逐步进入整机声学结构、回声消除、降噪、麦克风阵列、语音前端、语音识别、唤醒与系统优化。全系列共 14 集，总时长约 67 分钟。
+这套课程从声音、录音和麦克风等基础概念出发，逐步进入整机声学结构、回声消除、降噪、麦克风阵列、语音前端、语音识别、唤醒与系统优化。EP01–EP14 是原课程主线，EP15 是 VAD 专题；全系列共 15 集，总时长约 72 分钟，均为 `local-only`。
 
 ## 完整课程
 
@@ -20,6 +20,7 @@
 | EP12 | 流式识别架构：Conformer、RNN-T 与低延迟解码 | 4:42 | 10 / 37 |
 | EP13 | 语音唤醒：低功耗设备怎样随时听见关键词 | 4:37 | 10 / 34 |
 | EP14 | 语音系统优化：数据、指标、部署与线上闭环 | 4:53 | 10 / 35 |
+| EP15 | VAD 从零开始：语音系统怎样判断你在说话 | 6:07 | 11 / 52 |
 
 统一配音为 `zh-CN-YunjianNeural`，语速 `-14%`，音高 `-12Hz`。字幕直接使用配音引擎输出的语义时间轴，不使用按字数估算的逐字滚动。
 
@@ -39,28 +40,36 @@
 - [EP12 成片](./series/ep12/output/acoustics-speech-ep12-streaming-asr.mp4) / [文本稿](./series/ep12/script.md) / [场景联系表](./series/ep12/qa/contact-sheet.jpg)
 - [EP13 成片](./series/ep13/output/acoustics-speech-ep13-wake-word.mp4) / [文本稿](./series/ep13/script.md) / [场景联系表](./series/ep13/qa/contact-sheet.jpg)
 - [EP14 成片](./series/ep14/output/acoustics-speech-ep14-optimization.mp4) / [文本稿](./series/ep14/script.md) / [场景联系表](./series/ep14/qa/contact-sheet.jpg)
+- [EP15 成片](./series/ep15/output/acoustics-speech-ep15-vad.mp4) / [文本稿](./series/ep15/script.md) / [场景联系表](./series/ep15/qa/contact-sheet.jpg)
 
 ## 质量记录
 
 - [EP01 质量报告](./sample-qa-report.md)
 - [EP02-EP04 质量报告](./qa-report-ep02-ep04.md)
 - [EP05-EP14 质量报告](./qa-report-ep05-ep14.md)
+- [EP15 VAD 专题质量报告](./series/ep15/qa-report.md)
 - [课程结构与每集目标](./course-plan.md)
+
+## 专题文章
+
+- [VAD 黑白手绘短版](./series/ep15/whiteboard/README.md)：约 3 分 28 秒，门卫比喻与原创火柴人机制图；独立风格试片，不改变原课程集数。
+- [VAD 从零开始：原理、实时架构与主流选择](./vad-from-zero.md)
+- [VAD 最小实验](./examples/README.md) / [资料与版本记录](./series/ep15/sources.md)
 
 ## 重新生成
 
 ```bash
-# 生成全部 14 集工程文件、配音和时间轴
+# 生成全部 15 集工程文件、配音和时间轴
 npm run build:all
 
 # 只重新生成指定一集
-node build-series.mjs ep09
+node build-series.mjs ep15
 
 # 校验并渲染指定一集
-cd series/ep09
+cd series/ep15
 npx --yes hyperframes@0.7.54 check --json
 npx --yes hyperframes@0.7.54 inspect --json --samples 22
 npx --yes hyperframes@0.7.54 render . \
-  --output output/acoustics-speech-ep09-microphone-array.mp4 \
+  --output output/acoustics-speech-ep15-vad.mp4 \
   --quality high --strict
 ```

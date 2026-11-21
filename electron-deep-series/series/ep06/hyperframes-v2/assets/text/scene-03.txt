@@ -1,0 +1,3 @@
+实验向 app.asar/write-test.txt 写入时返回 ENOTDIR，调用 process.chdir(app.asar) 也返回 ENOTDIR。这两个失败直接说明归档不是可修改、可进入的物理目录；错误不是应用源码损坏。
+
+日志、缓存、用户文档和数据库应写入 app.getPath('userData') 等可写位置。把工作目录、缓存路径或下载目录拼到 app.asar 下面，会在交付态暴露这种边界。

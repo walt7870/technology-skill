@@ -1,0 +1,8 @@
+{
+  "text": "运行时找到对应工具，经过适用的策略检查，再把读取结果返回。",
+  "voice": "preset_ts-004-cn-neutral-000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "c980b9c6050f230205a1744d55bb4cdf",
+  "durationMs": "5200",
+  "contentType": "audio/wav"
+}

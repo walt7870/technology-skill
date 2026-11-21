@@ -1,0 +1,8 @@
+{
+  "text": "判断任务是否完成，还需要检查实际文件、测试和环境状态。",
+  "voice": "preset_ts-004-cn-neutral-000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "7af29f413897b5c4cf7c934efcf06490",
+  "durationMs": "5360",
+  "contentType": "audio/wav"
+}

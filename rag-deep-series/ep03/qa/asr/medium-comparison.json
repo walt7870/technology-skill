@@ -1,0 +1,192 @@
+{
+  "scope": "Independent ASR listening triage; source narration WAV, not final MP4 audio; no automatic caption edits",
+  "model_type": "medium",
+  "segments": 292,
+  "segment_integrity_passed": true,
+  "out_of_bounds_segments": [],
+  "expected_characters": 3452,
+  "recognized_characters": 3443,
+  "global_string_similarity": 0.9526,
+  "candidate_threshold": 0.9,
+  "candidates": [
+    {
+      "cue": "s01-c2",
+      "start": 146.76,
+      "end": 164.688,
+      "expected": "列表里的三行共同表达退货前提。当前实现把整个列表保存为一个块，而不是每个项目各存一块。这是针对条件列表作出的选择，不意味着所有列表都必须永远保持整张不拆。",
+      "recognized": "列表里的三行共同表达退货前提当前实现把整个列表保存为一个块而不是每个项目各存一块这是针对条件列表做出的选择不意味着所有列表都必须永远保持整张布拆",
+      "string_similarity": 0.9722,
+      "reasons": [
+        "negation_characters_differ"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s01-c4",
+      "start": 183.432,
+      "end": 201.024,
+      "expected": "解析器给出结构块的起止行。程序先累计原文各行的字符长度，再把行区间转成字符区间。比如条件列表对应原文从七十八到一百二十六的位置，结束位置不包含在切片里。",
+      "recognized": "解析器给出结构快的起止行程序先累计原文各行的字符长度再把行区间转成字符区间比如条件列表对应原文从78到126的位置结束位置不包含在切片里",
+      "string_similarity": 0.8921,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s02-c1",
+      "start": 237.948,
+      "end": 256.068,
+      "expected": "在这份原文中，一百字符的边界恰好落在未使用这个词里面。前一个窗口以未使结束，后一个窗口从用开始。两个片段各自的正文都来自原文，但单独阅读时语义已经不完整。",
+      "recognized": "在这份原文中100字符的边界恰好落在位使用这个词里面前一个窗口以位使结束后一个窗口从用开始两个片段各字的正文都来自原文但单独阅读时语意已经不完整",
+      "string_similarity": 0.9091,
+      "reasons": [
+        "negation_characters_differ"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s02-c3",
+      "start": 276.012,
+      "end": 295.116,
+      "expected": "实际搜索按相关分数排序，不按原文位置排序。本次拆封题的三个候选依次来自一百到二百、三百到四百、零到一百。模型阅读的顺序已经不同于文件顺序，还夹进了保修附近的内容。",
+      "recognized": "实际搜索按相关分数排序不按原文位置排序本次拆封题的三个候选依次来自100到200300到4000到100模型阅读的顺序已经不同于文件顺序还加进了保修附近的内容",
+      "string_similarity": 0.8105,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c1",
+      "start": 350.964,
+      "end": 367.14,
+      "expected": "程序必须检查重叠小于窗口大小。否则步长为零或负数，切块就没有正常前进。这个参数约束看起来简单，却是可运行实现和概念示意之间的重要区别。",
+      "recognized": "程序必须检查重叠小于窗口大小否则不常为零或复数切块就没有正常前进这个参数约数看起来简单却是可运行实现和概念示意之间的重要区别",
+      "string_similarity": 0.9355,
+      "reasons": [
+        "negation_characters_differ"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c2",
+      "start": 367.32,
+      "end": 385.728,
+      "expected": "对拆封问题，真实候选里出现了七十到一百七十的窗口。它同时包含完整的条件列表和拆封说明，不再需要靠两个远离的候选拼回未使用。完整性改善来自这份原文的具体边界。",
+      "recognized": "对拆封问题真实候选里出现了70到170的窗口它同时包含完整的条件列表和拆封说明不再需要靠两个远离的候选拼回为实用完整性改善来自这份原文的具体边界",
+      "string_similarity": 0.8966,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "negation_characters_differ"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c4",
+      "start": 404.064,
+      "end": 421.368,
+      "expected": "这次六道开发问题的平均跨度覆盖从约百分之九十一点七变为百分之一百。但它只是这份小资料的观察，不表示重叠已经把客服答对率提高到百分之一百，更不能当成通用配置推荐。",
+      "recognized": "这次6道开发问题的平均跨度覆盖从约91.7%变为100%但它只是这份小资料的观察不表示重叠已经把客服答对率提高到100%更不能当成通用配置推荐",
+      "string_similarity": 0.7972,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c1",
+      "start": 457.452,
+      "end": 476.364,
+      "expected": "这是更清楚的阅读单元，但检索还有另一道选择。拆封问题最相关的段落是拆封说明，条件列表可能排在前三之外。列表在索引中保存完整，却根本没有进入模型输入，结果仍然缺条件。",
+      "recognized": "这是更清楚的阅读单元但检索还有另一道选择拆封问题最相关的段落是拆封说明条件列表可能排在前三之外列表在缩隐中保存完整却根本没有进入模型输入结果仍然缺条件",
+      "string_similarity": 0.9733,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "索引"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c3",
+      "start": 605.124,
+      "end": 623.052,
+      "expected": "这次拆封题最终只需要一个父节，上下文正文计数是一百五十八个词元。之前未处理包含关系时是二百一十二个。减少的是重复正文，不是已经证明模型生成速度提高了多少。",
+      "recognized": "这次拆封题最终只需要一个副节上下文正文技术是158个词元之前为处理包含关系时是212个减少的是重复正文不是已经证明模型生成速度提高了多少",
+      "string_similarity": 0.8286,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "negation_characters_differ"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c4",
+      "start": 623.232,
+      "end": 640.176,
+      "expected": "父块也会带回无关内容。护眼灯保修问题的父块上下文达到三百零八个词元，比标题小块的二百零七更长。扩大阅读范围有助于完整性，但可能增加噪声和预算压力。",
+      "recognized": "副块也会带回无关内容护眼灯保修问题的副块上下文达到308个词元比标题小块的207更长扩大阅读范围有助于完整性但可能增加噪声和预算压力",
+      "string_similarity": 0.8657,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s06-c4",
+      "start": 734.04,
+      "end": 753.048,
+      "expected": "父块方案提供了完整条件，模型也追问了签收、使用、完好和配件，但答复仍写出了已使用不能退货。证据只支持不满足这里的未使用申请条件，不能扩大为所有退货途径都不允许。",
+      "recognized": "付款方案提供了完整条件模型也追问了签收使用完好和配件但答复仍写出了已使用不能退货证据只支持不满足这里的为使用申请条件不能扩大为所有退货途径都不允许",
+      "string_similarity": 0.9589,
+      "reasons": [
+        "negation_characters_differ"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s07-c2",
+      "start": 812.184,
+      "end": 830.784,
+      "expected": "如果原文抽取就错了，先修解析；如果条件分散，调整语义边界或关联回填；如果块完整却排在后面，继续查检索表示和排序；如果上下文完整但答复过宽，修生成约束和输出验收。",
+      "recognized": "如果原文抽取就错了先修解析如果条件分散调整语意边界或关联回田如果快完整却排在后面继续查检所表示和排序如果上下文完整但答复过宽修生成约数和输出验收",
+      "string_similarity": 0.9306,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "检索"
+      ],
+      "review_status": "pending_listening"
+    }
+  ],
+  "limitations": [
+    "String similarity is not WER, CER, pronunciation accuracy or a pass score",
+    "Only whitespace, punctuation and symbols removed; no acronym, phonetic or Chinese-number substitutions",
+    "Segments assigned by temporal midpoint; boundary-crossing segments can create false mismatches",
+    "Negation-character differences are triage only, not complete semantic comparison",
+    "All flags require listening; recognition failures do not prove TTS failures"
+  ],
+  "listening_passed": false,
+  "caption_replacement_allowed": false,
+  "inputs": {
+    "audio_sha256": "dcf9847a600c72119346bac2dd4b794e41b6f1372445ff7e71ed5b8759a23761",
+    "timeline_sha256": "e4c2e68d6011e7a0f6aa1cf27ec0fa4f4ba068d75ed6257cc8c45b94a5db1e00",
+    "model_sha256": "19fea4b380c3a618ec4723c3eef2eb785ffba0d0538cf43f8f235e7b3b34220f",
+    "transcript_sha256": "1823a57b064bfeaccf98ca376cbd71fa9d284694a7306e3a684d3143b4c7dc91",
+    "comparator_sha256": "6a1af199bf9b91c8de869fa5aa4caf4ed7dedf0390928d7f8c882f28297bc62d"
+  },
+  "transcript_quality_review": "See separately authored ASR review; generated triage is not acceptance"
+}

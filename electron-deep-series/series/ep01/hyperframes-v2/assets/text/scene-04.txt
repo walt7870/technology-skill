@@ -1,0 +1,3 @@
+页面显示 Electron 43.3.0、Chromium 150.0.7871.212 和 Node.js 24.18.1，不是写死的文案。Preload 从 process.versions 读取运行时信息，经 contextBridge 放到 window.deskLab.runtime，Renderer 再把数据渲染到面板。
+
+Renderer 默认不是 Node.js 后端。页面需要的信息由 Preload 以普通数据或一个明确方法提供，不需要暴露整个 Electron 对象。版本不符合预期时，先核对日志中的 Main 运行时和页面面板，再检查是否启动了另一份应用目录或缓存产物。

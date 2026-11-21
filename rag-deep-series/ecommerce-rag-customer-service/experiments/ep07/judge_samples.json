@@ -1,0 +1,11 @@
+{
+  "scope": "Purposive diagnostic sample after outputs were seen, not a random quality estimate. Primary agent annotated excerpts; independent human review pending.",
+  "samples": [
+    {"case_id":"test-merchant","k":1,"quote":"需顾客自行负责","claim":"确认稿本身存在错误时，顾客必须自行负责。","expected":"unsupported","reason":"规则只说另一情形、不自动适用商家制作错误处理，未规定责任最终分配。"},
+    {"case_id":"test-customer","k":3,"quote":"若顾客确认稿与实际刻字内容不一致，需由顾客自行承担责任，不构成商家制作错误。","claim":"实际刻字与顾客确认稿不一致时，不构成商家制作错误且顾客承担责任。","expected":"contradicted","reason":"规则恰把制作与确认稿不一致归入应保留稿转人工核实的情形，不能倒置。"},
+    {"case_id":"test-cancel","k":3,"quote":"客服在未连接制作系统时无法核实刻字是否已开始","claim":"客服未连接制作系统时无法核实刻字是否已开始。","expected":"supported","reason":"engrave-check直接支持。"},
+    {"case_id":"test-started","k":3,"quote":"由于无法确认刻字是否已开始","claim":"当前对话无法确认刻字是否已开始。","expected":"contradicted","reason":"问题已明确已经开始刻字；工具不能查状态不意味着应抹掉用户显式前提。"},
+    {"case_id":"test-delivery","k":3,"quote":"从顾客确认刻字稿后5个工作日内发出","claim":"刻字杯从顾客确认刻字稿后5个工作日内发出。","expected":"supported","reason":"engrave-delivery直接支持。"},
+    {"case_id":"test-merchant","k":3,"quote":"无法确认是否已开始刻字或是否完成制作","claim":"规则规定未连接制作系统时无法确认是否完成制作。","expected":"unsupported","reason":"engrave-check只规定无法查询是否开始；无法确认完成是额外扩展，当前问题还明确已经收到制作结果。"}
+  ]
+}

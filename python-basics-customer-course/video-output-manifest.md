@@ -1,6 +1,15 @@
 # 视频输出清单
 
-更新时间：2026-08-02 20:12 CST
+> 当前对外质量基线已切换为 `series-v2/`；本文件下方的 `series/` 表格保留作旧版历史清单。
+
+## V2 清单（2026-08-15）
+
+- 范围：EP00–EP26；状态：高质量本地成片、逐集 QA 通过、`local-only`。
+- 输出：`series-v2/epXX/output/epXX-v2.mp4`。
+- QA 证据：`series-v2/epXX/qa/report.md`、`series-v2/epXX/qa/contact-sheet.jpg`。
+- 统一规格：H.264 1920x1080 30fps，AAC 48kHz 双声道；全期总时长 6920.812 秒（约 115 分 20.8 秒）。
+
+更新时间：2026-08-15 CST
 
 ## 范围
 

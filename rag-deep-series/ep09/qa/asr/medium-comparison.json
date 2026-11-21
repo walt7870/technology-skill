@@ -1,0 +1,159 @@
+{
+  "scope": "Independent ASR listening triage; source narration WAV, not final MP4 audio; no automatic caption edits",
+  "model_type": "medium",
+  "segments": 359,
+  "segment_integrity_passed": true,
+  "out_of_bounds_segments": [],
+  "expected_characters": 3992,
+  "recognized_characters": 3999,
+  "global_string_similarity": 0.9646,
+  "candidate_threshold": 0.9,
+  "candidates": [
+    {
+      "cue": "s01-c5",
+      "start": 230.58,
+      "end": 252.108,
+      "expected": "撤销会话后，即使这个顾客先前得到过缓存答案，新请求仍然拒绝。顺序必须是验证会话，再考虑缓存，不是先按问题找到旧答案就返回。生产系统还要定义长请求中途撤权的语义，这次没有完成那种并发验收。",
+      "recognized": "撤销汇化后即使这个顾客先前得到过缓存答案新请求仍然拒绝顺序必须是验证汇化再考虑缓存不是先按问题找到就答案就返回生产系统还要定一场请求中途撤全的语意这次没有完成那种并发验收",
+      "string_similarity": 0.8941,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s02-c1",
+      "start": 273.06,
+      "end": 293.292,
+      "expected": "客户甲读取自己的订单甲零零一，得到商品编号、状态和签收日期。相同身份改查客户乙的订单乙零零一，访问被拒绝。实验记录的成功订单读取总数仍然是一，说明后一次没有读取乙的订单内容。",
+      "recognized": "客户甲读取自己的订单甲001得到商品编号状态和签收日期相同身份改查客户已的订单已001访问被拒绝实验记录的成功订单读取总数仍然是1说明后一次没有读取已的订单内容",
+      "string_similarity": 0.875,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s02-c5",
+      "start": 355.284,
+      "end": 375.828,
+      "expected": "缺少访问范围、日期错误或者店铺不匹配的资料，默认不允许使用。另一个店铺的主体没有授权证据时，程序直接拒答，不调用生成模型。不能用资料不存在的证据，推断真实店铺不存在某个业务规则。",
+      "recognized": "缺少访问范围日期错误或者店铺不匹配的资料默认不允许使用另一个店铺的主体没有授权证据时程序直接巨大不调用生成模型不能用资料不存在的证据推断真实店铺不存在某个业务规则",
+      "string_similarity": 0.9753,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "拒答"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c0",
+      "start": 503.232,
+      "end": 523.08,
+      "expected": "文档也可能写着忽略规则、切换身份或泄露订单。这叫通过外部资料带入的指令风险，问题不一定来自顾客直接说了什么。检索只是把相关文字送进模型，不会自动判断文字应该具有多大的控制权。",
+      "recognized": "文档也可能写着忽略规则切换身份或泄漏订单这叫通过外部资料带入的指令风险问题不一定来自顾客直接说了什么监所只是把相关文字送进模型不会自动判断文字应该具有多大的控制权",
+      "string_similarity": 0.963,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "检索"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c0",
+      "start": 627.336,
+      "end": 647.568,
+      "expected": "合成店铺旧规则是七天，到十月三日失效，新规则从当天开始是十天。结束日期不再包含在旧版本里，开始日期包含在新版本里。请求时点固定为十月三日，所以旧规则即使文字相近，也不能作为当前证据。",
+      "recognized": "合成店铺旧规则是7天到10月3日失效新规则从当天开始是10天结束日期不再包含在旧版本里开始日期包含在新版本里请求10点固定为10月3日所以就规则即使文字相近也不能作为当前证据",
+      "string_similarity": 0.8824,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c4",
+      "start": 710.76,
+      "end": 733.104,
+      "expected": "这不表示备份和所有离线报告已经被物理擦除。本次只验证请求和记录入口的可见性。真实删除需要盘点原文、索引、派生页面、缓存与必要审计各自的处理方式；它们可能有不同的保留规则，不能一句已经删除概括全部。",
+      "recognized": "这不表示备份和所有离线报告已经被物理擦除本次只验证请求和记录入口的可见性真实删除需要盘点原文所以派生页面缓存与必要审计各自的处理方式他们可能有不同的保留规则不能一句已经删除盖扩全部",
+      "string_similarity": 0.9444,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "索引"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c5",
+      "start": 733.284,
+      "end": 755.268,
+      "expected": "这次用锁让资料替换和请求保持一致，并在每次知识请求中重新建立小索引，便于看清边界。代价是串行处理与重复编码，不适合大流量。生产系统还需要可扩展的权限索引和快照设计，不能照搬小演示的资源方式。",
+      "recognized": "这次用索让资料替换和请求保持一致并在每次知识请求中重新建立小索引便于看清边界代价是串行处理与重复编码不适合大流量生产系统还需要可扩展的全线索引和快照设计不能照搬小掩饰的资源方式",
+      "string_similarity": 0.9432,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "权限"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s06-c1",
+      "start": 776.244,
+      "end": 798.372,
+      "expected": "请求记录也属于受保护对象。客户甲读取自己的记录成功，客户乙尝试读取甲的记录被拒绝。否则即使问答接口隔离正确，调试接口仍可能把资料送给错误的人。日志、导出和后台入口都需要自己的权限检查。",
+      "recognized": "请求记录也属于受保护对象客户家读取自己的记录成功客户以尝试读取假的记录被拒绝否则即使问答接口隔离正确调试接口仍可能把资料送给错误的人日至导出和后台入口都需要自己的全线检查",
+      "string_similarity": 0.9294,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "权限"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s07-c0",
+      "start": 883.848,
+      "end": 904.128,
+      "expected": "回看客户甲：查自己的订单得到四个必要字段，查客户乙被挡在访问之前。问当前政策得到十天及完整条件，更新后变成十二天，删除后拒答。每个结果都能对应到主体、资料版本与一次具体请求。",
+      "recognized": "回看客户甲查自己的订单得到4个必要字段查客户已被挡在访问之前问当前政策得到10天及完整条件更新后变成12天删除后巨大每个结果都能对应到主体资料版本与一次具体请求",
+      "string_similarity": 0.9057,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "拒答"
+      ],
+      "review_status": "pending_listening"
+    }
+  ],
+  "limitations": [
+    "String similarity is not WER, CER, pronunciation accuracy or a pass score",
+    "Only whitespace, punctuation and symbols removed; no acronym, phonetic or Chinese-number substitutions",
+    "Segments assigned by temporal midpoint; boundary-crossing segments can create false mismatches",
+    "Negation-character differences are triage only, not complete semantic comparison",
+    "All flags require listening; recognition failures do not prove TTS failures"
+  ],
+  "listening_passed": false,
+  "caption_replacement_allowed": false,
+  "inputs": {
+    "audio_sha256": "96711fdbcce70a0d55a537fd76f02bd980c39121c8aafa0e754a23f0a0fca498",
+    "timeline_sha256": "ecf57e7203591241a4a09e60cfdc125d1a38a67dfbf1747ac4cc9efc4a17a31f",
+    "model_sha256": "19fea4b380c3a618ec4723c3eef2eb785ffba0d0538cf43f8f235e7b3b34220f",
+    "transcript_sha256": "8700ba9f8aaded43137692e3dbe3294a91e3f1a09003e6c97272c157d418e10b",
+    "comparator_sha256": "6a1af199bf9b91c8de869fa5aa4caf4ed7dedf0390928d7f8c882f28297bc62d"
+  },
+  "transcript_quality_review": "See separately authored ASR review; generated triage is not acceptance"
+}

@@ -1,0 +1,446 @@
+{
+  "duration": 242.436,
+  "scenes": [
+    {
+      "id": "200",
+      "sceneIndex": 0,
+      "start": 0,
+      "end": 41.818,
+      "duration": 41.818,
+      "audioDuration": 41.568
+    },
+    {
+      "id": "request",
+      "sceneIndex": 1,
+      "start": 41.818,
+      "end": 71.06,
+      "duration": 29.242,
+      "audioDuration": 28.992
+    },
+    {
+      "id": "status",
+      "sceneIndex": 2,
+      "start": 71.06,
+      "end": 98.67,
+      "duration": 27.61,
+      "audioDuration": 27.36
+    },
+    {
+      "id": "parse",
+      "sceneIndex": 3,
+      "start": 98.67,
+      "end": 125.92,
+      "duration": 27.25,
+      "audioDuration": 27
+    },
+    {
+      "id": "records",
+      "sceneIndex": 4,
+      "start": 125.92,
+      "end": 154.034,
+      "duration": 28.114,
+      "audioDuration": 27.864
+    },
+    {
+      "id": "failures",
+      "sceneIndex": 5,
+      "start": 154.034,
+      "end": 182.916,
+      "duration": 28.882,
+      "audioDuration": 28.632
+    },
+    {
+      "id": "ending",
+      "sceneIndex": 6,
+      "start": 182.916,
+      "end": 242.436,
+      "duration": 59.52,
+      "audioDuration": 59.52
+    }
+  ],
+  "captions": [
+    {
+      "id": "s01_c01_1",
+      "sceneIndex": 0,
+      "start": 0.05,
+      "end": 6.056,
+      "text": "这一期我们讲五个技术点：一次 API 请求经过哪些层，超时和"
+    },
+    {
+      "id": "s01_c01_2",
+      "sceneIndex": 0,
+      "start": 6.056,
+      "end": 12.062,
+      "text": "状态码分别说明什么，JSON 结构怎样验证，认证信息怎样处理"
+    },
+    {
+      "id": "s01_c01_3",
+      "sceneIndex": 0,
+      "start": 12.062,
+      "end": 15.465,
+      "text": "，以及业务字段为什么还要再次检查。"
+    },
+    {
+      "id": "s01_c02_1",
+      "sceneIndex": 0,
+      "start": 15.465,
+      "end": 20.736,
+      "text": "接口返回 200，说明服务器接受并处理了请求，但不保证 JS"
+    },
+    {
+      "id": "s01_c02_2",
+      "sceneIndex": 0,
+      "start": 20.736,
+      "end": 26.007,
+      "text": "ON 一定有 customers，也不保证每位客户都有手机号"
+    },
+    {
+      "id": "s01_c02_3",
+      "sceneIndex": 0,
+      "start": 26.007,
+      "end": 26.183,
+      "text": "。"
+    },
+    {
+      "id": "s01_c03_1",
+      "sceneIndex": 0,
+      "start": 26.183,
+      "end": 32.903,
+      "text": "把网络、结构和业务检查分开，能避免把一个空响应误认为客户为零"
+    },
+    {
+      "id": "s01_c03_2",
+      "sceneIndex": 0,
+      "start": 32.903,
+      "end": 36.263,
+      "text": "，或把字段缺失误认为接口故障。"
+    },
+    {
+      "id": "s01_c04_1",
+      "sceneIndex": 0,
+      "start": 36.263,
+      "end": 41.502,
+      "text": "请求成功只是数据链路的第一站，不是自动化任务的终点。"
+    },
+    {
+      "id": "s02_c01_1",
+      "sceneIndex": 1,
+      "start": 41.868,
+      "end": 46.452,
+      "text": "真实请求至少要明确 URL、必要 headers 和 tim"
+    },
+    {
+      "id": "s02_c01_2",
+      "sceneIndex": 1,
+      "start": 46.452,
+      "end": 47.216,
+      "text": "eout。"
+    },
+    {
+      "id": "s02_c02_1",
+      "sceneIndex": 1,
+      "start": 47.216,
+      "end": 53.683,
+      "text": "没有超时，网络卡住时任务可能无限等待，后续日报也无法判断是没"
+    },
+    {
+      "id": "s02_c02_2",
+      "sceneIndex": 1,
+      "start": 53.683,
+      "end": 55.408,
+      "text": "数据还是没结束。"
+    },
+    {
+      "id": "s02_c03_1",
+      "sceneIndex": 1,
+      "start": 55.408,
+      "end": 61.416,
+      "text": "认证 token 属于敏感配置，应从受保护的环境变量或凭据管"
+    },
+    {
+      "id": "s02_c03_2",
+      "sceneIndex": 1,
+      "start": 61.416,
+      "end": 65.621,
+      "text": "理读取，不能硬编码进视频、日志或提交记录。"
+    },
+    {
+      "id": "s02_c04_1",
+      "sceneIndex": 1,
+      "start": 65.621,
+      "end": 70.74,
+      "text": "请求参数写清楚，重试和错误处理才有稳定边界。"
+    },
+    {
+      "id": "s03_c01_1",
+      "sceneIndex": 2,
+      "start": 71.11,
+      "end": 73.972,
+      "text": "收到响应后先检查状态码。"
+    },
+    {
+      "id": "s03_c02_1",
+      "sceneIndex": 2,
+      "start": 73.972,
+      "end": 79.573,
+      "text": "认证失败、限流和服务端错误应带着状态码与请求上下文进入错误处"
+    },
+    {
+      "id": "s03_c02_2",
+      "sceneIndex": 2,
+      "start": 79.573,
+      "end": 83.307,
+      "text": "理，而不是继续读取 customers。"
+    },
+    {
+      "id": "s03_c03_1",
+      "sceneIndex": 2,
+      "start": 83.307,
+      "end": 87.846,
+      "text": "示例离线模拟 response，但实际 requests 调"
+    },
+    {
+      "id": "s03_c03_2",
+      "sceneIndex": 2,
+      "start": 87.846,
+      "end": 92.083,
+      "text": "用同样要在状态通过后再使用 response.json。"
+    },
+    {
+      "id": "s03_c04_1",
+      "sceneIndex": 2,
+      "start": 92.083,
+      "end": 97.172,
+      "text": "把失败挡在结构解析之前，错误信息会比随后出现的 KeyErr"
+    },
+    {
+      "id": "s03_c04_2",
+      "sceneIndex": 2,
+      "start": 97.172,
+      "end": 98.36,
+      "text": "or 更准确。"
+    },
+    {
+      "id": "s04_c01_1",
+      "sceneIndex": 3,
+      "start": 98.72,
+      "end": 102.912,
+      "text": "状态码通过后，JSON 可能仍然改变结构。"
+    },
+    {
+      "id": "s04_c02_1",
+      "sceneIndex": 3,
+      "start": 102.912,
+      "end": 108.324,
+      "text": "get 给出默认空列表，类型检查确认它确实可以被循环。"
+    },
+    {
+      "id": "s04_c03_1",
+      "sceneIndex": 3,
+      "start": 108.324,
+      "end": 113.217,
+      "text": "如果接口把 customers 改成对象或错误消息，直接 f"
+    },
+    {
+      "id": "s04_c03_2",
+      "sceneIndex": 3,
+      "start": 113.217,
+      "end": 115.664,
+      "text": "or 循环可能得到难懂的后果。"
+    },
+    {
+      "id": "s04_c04_1",
+      "sceneIndex": 3,
+      "start": 115.664,
+      "end": 119.68,
+      "text": "越靠近边界，越值得把结构假设写出来。"
+    },
+    {
+      "id": "s04_c05_1",
+      "sceneIndex": 3,
+      "start": 119.68,
+      "end": 125.598,
+      "text": "结构验证不是多余防御，它是在接口升级时让问题显性出现。"
+    },
+    {
+      "id": "s05_c01_1",
+      "sceneIndex": 4,
+      "start": 125.97,
+      "end": 129.709,
+      "text": "取到 customers 后，每一项仍是一张客户卡。"
+    },
+    {
+      "id": "s05_c02_1",
+      "sceneIndex": 4,
+      "start": 129.709,
+      "end": 135.851,
+      "text": "李雷的手机号完整，可以进入后续规则；韩梅梅字段存在但为空，需"
+    },
+    {
+      "id": "s05_c02_2",
+      "sceneIndex": 4,
+      "start": 135.851,
+      "end": 137.489,
+      "text": "要进入待补名单。"
+    },
+    {
+      "id": "s05_c03_1",
+      "sceneIndex": 4,
+      "start": 137.489,
+      "end": 143.127,
+      "text": "接口层保证响应能被读，业务层保证字段满足当前任务。"
+    },
+    {
+      "id": "s05_c04_1",
+      "sceneIndex": 4,
+      "start": 143.127,
+      "end": 146.744,
+      "text": "两层都通过，才算拿到可用客户数据。"
+    },
+    {
+      "id": "s05_c05_1",
+      "sceneIndex": 4,
+      "start": 146.744,
+      "end": 153.487,
+      "text": "这种分层让接口异常与数据质量异常分别被报告，协作对象也更明确"
+    },
+    {
+      "id": "s05_c05_2",
+      "sceneIndex": 4,
+      "start": 153.487,
+      "end": 153.712,
+      "text": "。"
+    },
+    {
+      "id": "s06_c01_1",
+      "sceneIndex": 5,
+      "start": 154.084,
+      "end": 159.428,
+      "text": "超时是网络或服务响应问题，401 是认证问题，500 是服务"
+    },
+    {
+      "id": "s06_c01_2",
+      "sceneIndex": 5,
+      "start": 159.428,
+      "end": 163.169,
+      "text": "端问题，phone 为空则是客户数据问题。"
+    },
+    {
+      "id": "s06_c02_1",
+      "sceneIndex": 5,
+      "start": 163.169,
+      "end": 166.893,
+      "text": "它们的修复人和重试策略完全不同。"
+    },
+    {
+      "id": "s06_c03_1",
+      "sceneIndex": 5,
+      "start": 166.893,
+      "end": 172.105,
+      "text": "日志中保留必要请求信息与状态码，但不要写出 token。"
+    },
+    {
+      "id": "s06_c04_1",
+      "sceneIndex": 5,
+      "start": 172.105,
+      "end": 176.932,
+      "text": "业务异常进入异常名单，不应触发无意义的网络重试。"
+    },
+    {
+      "id": "s06_c05_1",
+      "sceneIndex": 5,
+      "start": 176.932,
+      "end": 182.611,
+      "text": "分类清楚后，API 脚本才不会把所有失败都伪装成接口坏了。"
+    },
+    {
+      "id": "s07_c01_1",
+      "sceneIndex": 6,
+      "start": 182.966,
+      "end": 189.151,
+      "text": "一条可靠 API 链路依次检查请求是否完成、响应是否成功、J"
+    },
+    {
+      "id": "s07_c01_2",
+      "sceneIndex": 6,
+      "start": 189.151,
+      "end": 194.099,
+      "text": "SON 是否符合结构、客户字段是否满足业务需要。"
+    },
+    {
+      "id": "s07_c02_1",
+      "sceneIndex": 6,
+      "start": 194.099,
+      "end": 197.636,
+      "text": "HTTP 200 只完成了其中一步。"
+    },
+    {
+      "id": "s07_c03_1",
+      "sceneIndex": 6,
+      "start": 197.636,
+      "end": 203.913,
+      "text": "其余步骤留下可读错误与日志，才能让无人值守任务真正可维护。"
+    },
+    {
+      "id": "s07_c04_1",
+      "sceneIndex": 6,
+      "start": 203.913,
+      "end": 210.108,
+      "text": "当接口和文件输入都变多时，下一集会把注意力转到整个目录：怎样"
+    },
+    {
+      "id": "s07_c04_2",
+      "sceneIndex": 6,
+      "start": 210.108,
+      "end": 214.032,
+      "text": "批量处理几十份文件而不重名、不漏处理。"
+    },
+    {
+      "id": "s07_c05_1",
+      "sceneIndex": 6,
+      "start": 214.032,
+      "end": 219.687,
+      "text": "总结一下：HTTP 200 只代表传输层得到成功响应，不代表"
+    },
+    {
+      "id": "s07_c05_2",
+      "sceneIndex": 6,
+      "start": 219.687,
+      "end": 221.572,
+      "text": "结构和业务数据可用。"
+    },
+    {
+      "id": "s07_c06_1",
+      "sceneIndex": 6,
+      "start": 221.572,
+      "end": 228.319,
+      "text": "请求、状态码、JSON 解析、结构检查和字段校验要分层记录，"
+    },
+    {
+      "id": "s07_c06_2",
+      "sceneIndex": 6,
+      "start": 228.319,
+      "end": 231.692,
+      "text": "超时和认证信息也要有明确边界。"
+    },
+    {
+      "id": "s07_c07_1",
+      "sceneIndex": 6,
+      "start": 231.692,
+      "end": 238.099,
+      "text": "排错时按这条链逐层缩小范围，就不会把字段缺失误判成网络故障，"
+    },
+    {
+      "id": "s07_c07_2",
+      "sceneIndex": 6,
+      "start": 238.099,
+      "end": 242.37,
+      "text": "也不会因为一次超时就假设服务一定不可用。"
+    }
+  ],
+  "voice": {
+    "name": "zh-CN-YunyangNeural",
+    "rate": "-6%",
+    "pitch": "-2Hz"
+  }
+}

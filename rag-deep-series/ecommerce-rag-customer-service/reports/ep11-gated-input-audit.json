@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-10-04T02:00:05.133908+00:00",
+  "passed": true,
+  "report_sha256": "445d0c9a3244f17a8ad2fcff6112c1a7128afe0e7c38805bc64b9504fff9d370",
+  "real_calls": 18,
+  "program_refusals": 9,
+  "schema_valid": 18,
+  "limits": "Gate supports four trusted fixture intents; provenance/current-source presence not answer semantic proof. No fresh E5 retrieval in replay, no HTTP integration."
+}

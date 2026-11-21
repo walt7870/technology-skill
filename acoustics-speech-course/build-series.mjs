@@ -163,6 +163,18 @@ function renderWaveform(visual) {
   return `<div class="waveform"><svg viewBox="0 0 960 340" aria-label="声学信号示意图"><g class="grid">${[60,120,175,230,290].map((y) => `<line x1="30" y1="${y}" x2="930" y2="${y}"/>`).join("")}</g>${body}</svg><div class="wave-labels">${visual.labels.map((label, index) => `<span><b>${String(index + 1).padStart(2, "0")}</b>${escapeHtml(label)}</span>`).join("")}</div>${visual.note ? `<div class="visual-note">${escapeHtml(visual.note)}</div>` : ""}</div>`;
 }
 
+function renderVadTimeline(visual) {
+  const values = [0.08, 0.12, 0.16, 0.72, 0.84, 0.78, 0.42, 0.56, 0.74, 0.68, 0.31, 0.22, 0.18, 0.09, 0.07, 0.06];
+  const bars = values.map((value, index) => {
+    const x = 76 + index * 52;
+    const y = 258 - value * 170;
+    const color = value >= 0.6 ? "#55c7b3" : value >= 0.4 ? "#f2c14e" : "#4b6b72";
+    return `<rect x="${x}" y="${y.toFixed(1)}" width="30" height="${(value * 170).toFixed(1)}" rx="4" fill="${color}"/><circle cx="${x + 15}" cy="${y.toFixed(1)}" r="5" fill="#f3f7f6"/>`;
+  }).join("");
+  const frameLabels = values.map((_, index) => `<span>${(index * 20).toString().padStart(3, "0")} ms</span>`).join("");
+  return `<div class="waveform"><svg viewBox="0 0 960 340" aria-label="VAD 语音分数、双阈值和最终片段示意图"><line x1="58" y1="258" x2="920" y2="258" stroke="#557279" stroke-width="2"/><line x1="58" y1="156" x2="920" y2="156" stroke="#f2c14e" stroke-width="2" stroke-dasharray="10 8"/><line x1="58" y1="190" x2="920" y2="190" stroke="#ee6c5d" stroke-width="2" stroke-dasharray="5 8"/><text x="72" y="148" fill="#f2c14e" font-size="18">启动阈值 0.6</text><text x="72" y="184" fill="#ee6c5d" font-size="18">结束阈值 0.4</text><text x="72" y="42" fill="#9db3b7" font-size="18">每帧语音分数 s</text>${bars}<rect x="232" y="284" width="372" height="22" rx="4" fill="#55c7b3" opacity=".85"/><text x="248" y="301" fill="#101820" font-size="17" font-weight="700">状态：SPEECH，停顿仍保留</text></svg><div class="wave-labels">${frameLabels}</div>${visual.note ? `<div class="visual-note">${escapeHtml(visual.note)}</div>` : ""}</div>`;
+}
+
 function renderSpectrum(visual) {
   const bars = [34, 82, 126, 210, 172, 116, 88, 142, 72, 54, 96, 42, 28, 18].map((height, index) => `<rect x="${54 + index * 61}" y="${294 - height}" width="34" height="${height}" rx="3"/>`).join("");
   const harmonics = [198, 126, 82, 52, 34, 22].map((height, index) => `<rect x="${118 + index * 128}" y="${294 - height}" width="26" height="${height}" rx="3"/>`).join("");
@@ -202,6 +214,7 @@ function renderVisual(visual) {
   if (visual.type === "cards") return renderCards(visual);
   if (visual.type === "formula") return renderFormula(visual);
   if (visual.type === "waveform") return renderWaveform(visual);
+  if (visual.type === "vadTimeline") return renderVadTimeline(visual);
   if (visual.type === "spectrum") return renderSpectrum(visual);
   if (visual.type === "array") return renderArray(visual);
   throw new Error(`Unknown visual type: ${visual.type}`);

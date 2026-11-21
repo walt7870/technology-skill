@@ -1,0 +1,5 @@
+# EP12 isolated reconstruction; preserves prior locks and training compatibility.
+-r requirements-experiments.lock.txt
+peft==0.20.0
+accelerate==1.15.0
+psutil==7.2.2

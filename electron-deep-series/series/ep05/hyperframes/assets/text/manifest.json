@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S01",
+    "title": "一条命令为什么只生成了可运行目录",
+    "textFile": "scene-01.txt",
+    "characters": 496
+  },
+  {
+    "id": "S02",
+    "title": "bundler 处理的文件和运行时不是一回事",
+    "textFile": "scene-02.txt",
+    "characters": 379
+  },
+  {
+    "id": "S03",
+    "title": "Package 具体装配了什么",
+    "textFile": "scene-03.txt",
+    "characters": 492
+  },
+  {
+    "id": "S04",
+    "title": "Make 为什么不是重复 Package",
+    "textFile": "scene-04.txt",
+    "characters": 499
+  },
+  {
+    "id": "S05",
+    "title": "Publish 上传后谁能看见",
+    "textFile": "scene-05.txt",
+    "characters": 400
+  },
+  {
+    "id": "S06",
+    "title": "用四个产物回答开场问题",
+    "textFile": "scene-06.txt",
+    "characters": 322
+  }
+]

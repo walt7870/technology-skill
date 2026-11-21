@@ -1,0 +1,3 @@
+启动日志中的 main-module-loaded 带着 Main PID，renderer-dom-ready 带着 rendererPid。两者不同：Main 负责应用入口、窗口和 IPC handler；Renderer 负责 index.html、renderer.js、按钮和 Markdown 面板。
+
+BrowserWindow 是 Main 里的窗口对象，webContents 是窗口里的 Web 内容控制对象，OS PID 是系统观察到的进程编号。它们相关但不能互相替代。页面白屏时，Main 还在而 Tab 异常，范围优先落在 Renderer；所有窗口都无法推进时，才更接近 Main。

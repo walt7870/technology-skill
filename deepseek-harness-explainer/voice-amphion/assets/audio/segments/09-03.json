@@ -1,0 +1,8 @@
+{
+  "text": "一个强模型放进不同的运行组合，可能表现出不同的能力和风险。",
+  "voice": "preset_ts-050-cn-neutral-17000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "5abc661de6656042e3ebbc8310069f23",
+  "durationMs": "5200",
+  "contentType": "audio/wav"
+}

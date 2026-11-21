@@ -1,5 +1,5 @@
 "ep","title","duration","video_path","cover_path","upload_after_local_time","publish_at_local_time","dtime","tid","tags","desc","dynamic"
-"ep00","EP00 Python 并发工程全景图：先看资源边界，再谈工具选择","5:03","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep00.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep00.jpg","2026-08-07 10:35","2026-08-08 10:36","1786156560","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 00 集：Python 并发工程全景图
+"ep00","EP00 Python 并发工程全景图：先看资源边界，再谈工具选择","5:03","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep00.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep00.jpg","2026-08-09 07:45","2026-08-09 13:06","1786251960","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 00 集：Python 并发工程全景图
 
 先看资源边界，再谈工具选择
 
@@ -8,7 +8,7 @@
 本集会把问题、诊断指标、解决方式和常用工具放在一起讲，避免只停留在抽象概念。
 
 合集：Python 并发实战：从基础模型到语音工程","EP00 Python 并发工程全景图。先看问题和资源边界，再看并发工具怎么落到工程里。"
-"ep01","EP01 先判断瓶颈：I/O、CPU、API、GPU、内存","6:33","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep01.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep01.jpg","2026-08-07 10:36","2026-08-08 20:18","1786191480","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 01 集：先判断瓶颈
+"ep01","EP01 先判断瓶颈：I/O、CPU、API、GPU、内存","6:33","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep01.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep01.jpg","2026-08-09 07:46","2026-08-09 20:18","1786277880","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 01 集：先判断瓶颈
 
 I/O、CPU、API、GPU、内存
 
@@ -17,7 +17,7 @@ I/O、CPU、API、GPU、内存
 本集会把问题、诊断指标、解决方式和常用工具放在一起讲，避免只停留在抽象概念。
 
 合集：Python 并发实战：从基础模型到语音工程","EP01 先判断瓶颈。先看问题和资源边界，再看并发工具怎么落到工程里。"
-"ep02","EP02 并发、并行、异步、流水线：四个词不要混着用","5:35","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep02.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep02.jpg","2026-08-07 10:38","2026-08-09 11:08","1786244880","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 02 集：并发、并行、异步、流水线
+"ep02","EP02 并发、并行、异步、流水线：四个词不要混着用","5:35","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep02.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep02.jpg","2026-08-09 07:48","2026-08-10 11:08","1786331280","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 02 集：并发、并行、异步、流水线
 
 四个词不要混着用
 
@@ -26,7 +26,7 @@ I/O、CPU、API、GPU、内存
 本集会把问题、诊断指标、解决方式和常用工具放在一起讲，避免只停留在抽象概念。
 
 合集：Python 并发实战：从基础模型到语音工程","EP02 并发、并行、异步、流水线。先看问题和资源边界，再看并发工具怎么落到工程里。"
-"ep03","EP03 Python 并发工具地图：先诊断瓶颈，再选择工具","5:14","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep03.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep03.jpg","2026-08-07 10:39","2026-08-09 19:42","1786275720","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 03 集：Python 并发工具地图
+"ep03","EP03 Python 并发工具地图：先诊断瓶颈，再选择工具","5:14","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep03.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep03.jpg","2026-08-09 07:49","2026-08-10 19:42","1786362120","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 03 集：Python 并发工具地图
 
 先诊断瓶颈，再选择工具
 
@@ -35,7 +35,7 @@ I/O、CPU、API、GPU、内存
 本集会把问题、诊断指标、解决方式和常用工具放在一起讲，避免只停留在抽象概念。
 
 合集：Python 并发实战：从基础模型到语音工程","EP03 Python 并发工具地图。先看问题和资源边界，再看并发工具怎么落到工程里。"
-"ep04","EP04 线程与线程池实战：线程池能叠等待，不能制造算力","5:04","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep04.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep04.jpg","2026-08-07 10:41","2026-08-10 09:54","1786326840","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 04 集：线程与线程池实战
+"ep04","EP04 线程与线程池实战：线程池能叠等待，不能制造算力","5:04","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep04.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep04.jpg","2026-08-09 07:51","2026-08-11 09:54","1786413240","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 04 集：线程与线程池实战
 
 线程池能叠等待，不能制造算力
 
@@ -44,7 +44,7 @@ I/O、CPU、API、GPU、内存
 本集会把问题、诊断指标、解决方式和常用工具放在一起讲，避免只停留在抽象概念。
 
 合集：Python 并发实战：从基础模型到语音工程","EP04 线程与线程池实战。先看问题和资源边界，再看并发工具怎么落到工程里。"
-"ep05","EP05 线程安全与共享状态：别让任务完成但结果写错","4:18","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep05.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep05.jpg","2026-08-07 10:42","2026-08-10 16:27","1786350420","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 05 集：线程安全与共享状态
+"ep05","EP05 线程安全与共享状态：别让任务完成但结果写错","4:18","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep05.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep05.jpg","2026-08-09 07:52","2026-08-11 16:27","1786436820","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 05 集：线程安全与共享状态
 
 别让任务完成但结果写错
 
@@ -53,7 +53,7 @@ I/O、CPU、API、GPU、内存
 本集会把问题、诊断指标、解决方式和常用工具放在一起讲，避免只停留在抽象概念。
 
 合集：Python 并发实战：从基础模型到语音工程","EP05 线程安全与共享状态。先看问题和资源边界，再看并发工具怎么落到工程里。"
-"ep06","EP06 asyncio 的事件循环模型：速度来自等待时让出控制权","4:05","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep06.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep06.jpg","2026-08-07 10:44","2026-08-11 10:21","1786414860","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 06 集：asyncio 的事件循环模型
+"ep06","EP06 asyncio 的事件循环模型：速度来自等待时让出控制权","4:05","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep06.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep06.jpg","2026-08-09 07:54","2026-08-12 10:21","1786501260","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 06 集：asyncio 的事件循环模型
 
 速度来自等待时让出控制权
 
@@ -62,7 +62,7 @@ I/O、CPU、API、GPU、内存
 本集会把问题、诊断指标、解决方式和常用工具放在一起讲，避免只停留在抽象概念。
 
 合集：Python 并发实战：从基础模型到语音工程","EP06 asyncio 的事件循环模型。先看问题和资源边界，再看并发工具怎么落到工程里。"
-"ep07","EP07 异步任务编排：成功、失败、超时和取消怎么收束","3:54","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep07.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep07.jpg","2026-08-07 10:45","2026-08-11 20:56","1786452960","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 07 集：异步任务编排
+"ep07","EP07 异步任务编排：成功、失败、超时和取消怎么收束","3:54","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep07.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep07.jpg","2026-08-09 07:55","2026-08-12 20:56","1786539360","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 07 集：异步任务编排
 
 成功、失败、超时和取消怎么收束
 
@@ -71,7 +71,7 @@ I/O、CPU、API、GPU、内存
 本集会把问题、诊断指标、解决方式和常用工具放在一起讲，避免只停留在抽象概念。
 
 合集：Python 并发实战：从基础模型到语音工程","EP07 异步任务编排。先看问题和资源边界，再看并发工具怎么落到工程里。"
-"ep08","EP08 同步库与异步系统的边界：写了 async，不代表系统真的异步","3:48","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep08.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep08.jpg","2026-08-07 10:47","2026-08-12 11:34","1786505640","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 08 集：同步库与异步系统的边界
+"ep08","EP08 同步库与异步系统的边界：写了 async，不代表系统真的异步","3:48","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep08.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep08.jpg","2026-08-09 07:57","2026-08-13 11:34","1786592040","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 08 集：同步库与异步系统的边界
 
 写了 async，不代表系统真的异步
 
@@ -80,7 +80,7 @@ I/O、CPU、API、GPU、内存
 本集会把问题、诊断指标、解决方式和常用工具放在一起讲，避免只停留在抽象概念。
 
 合集：Python 并发实战：从基础模型到语音工程","EP08 同步库与异步系统的边界。先看问题和资源边界，再看并发工具怎么落到工程里。"
-"ep09","EP09 进程池与 CPU 密集任务：多核机会，也有工程成本","3:44","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep09.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep09.jpg","2026-08-07 10:48","2026-08-12 18:49","1786531740","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 09 集：进程池与 CPU 密集任务
+"ep09","EP09 进程池与 CPU 密集任务：多核机会，也有工程成本","3:44","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep09.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep09.jpg","2026-08-09 07:58","2026-08-13 18:49","1786618140","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 09 集：进程池与 CPU 密集任务
 
 多核机会，也有工程成本
 
@@ -89,7 +89,7 @@ I/O、CPU、API、GPU、内存
 本集会把问题、诊断指标、解决方式和常用工具放在一起讲，避免只停留在抽象概念。
 
 合集：Python 并发实战：从基础模型到语音工程","EP09 进程池与 CPU 密集任务。先看问题和资源边界，再看并发工具怎么落到工程里。"
-"ep10","EP10 生产者-消费者与任务队列：从一个并发池，走向可观察流水线","5:35","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep10.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep10.jpg","2026-08-07 10:50","2026-08-13 09:47","1786585620","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 10 集：生产者-消费者与任务队列
+"ep10","EP10 生产者-消费者与任务队列：从一个并发池，走向可观察流水线","5:35","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep10.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep10.jpg","2026-08-09 08:00","2026-08-14 09:47","1786672020","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 10 集：生产者-消费者与任务队列
 
 从一个并发池，走向可观察流水线
 
@@ -98,7 +98,7 @@ I/O、CPU、API、GPU、内存
 本集会把问题、诊断指标、解决方式和常用工具放在一起讲，避免只停留在抽象概念。
 
 合集：Python 并发实战：从基础模型到语音工程","EP10 生产者-消费者与任务队列。先看问题和资源边界，再看并发工具怎么落到工程里。"
-"ep11","EP11 并发控制：限流、背压、重试：让系统稳定推进，而不是瞬间冲垮下游","3:04","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep11.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep11.jpg","2026-08-07 10:51","2026-08-13 21:12","1786626720","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 11 集：并发控制：限流、背压、重试
+"ep11","EP11 并发控制：限流、背压、重试：让系统稳定推进，而不是瞬间冲垮下游","3:04","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep11.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep11.jpg","2026-08-09 08:01","2026-08-14 21:12","1786713120","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 11 集：并发控制：限流、背压、重试
 
 让系统稳定推进，而不是瞬间冲垮下游
 
@@ -107,7 +107,7 @@ I/O、CPU、API、GPU、内存
 本集会把问题、诊断指标、解决方式和常用工具放在一起讲，避免只停留在抽象概念。
 
 合集：Python 并发实战：从基础模型到语音工程","EP11 并发控制：限流、背压、重试。先看问题和资源边界，再看并发工具怎么落到工程里。"
-"ep12","EP12 批量文件处理实战：跑几个小时，也要能恢复、能跳过、能定位坏文件","2:49","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep12.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep12.jpg","2026-08-07 10:53","2026-08-14 10:58","1786676280","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 12 集：批量文件处理实战
+"ep12","EP12 批量文件处理实战：跑几个小时，也要能恢复、能跳过、能定位坏文件","2:49","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep12.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep12.jpg","2026-08-09 08:03","2026-08-15 10:58","1786762680","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 12 集：批量文件处理实战
 
 跑几个小时，也要能恢复、能跳过、能定位坏文件
 
@@ -116,7 +116,7 @@ I/O、CPU、API、GPU、内存
 本集会把问题、诊断指标、解决方式和常用工具放在一起讲，避免只停留在抽象概念。
 
 合集：Python 并发实战：从基础模型到语音工程","EP12 批量文件处理实战。先看问题和资源边界，再看并发工具怎么落到工程里。"
-"ep13","EP13 批量语音转码与预处理：用 ffmpeg 有界命令池，把输入先标准化","2:52","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep13.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep13.jpg","2026-08-07 10:54","2026-08-14 17:36","1786700160","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 13 集：批量语音转码与预处理
+"ep13","EP13 批量语音转码与预处理：用 ffmpeg 有界命令池，把输入先标准化","2:52","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep13.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep13.jpg","2026-08-09 08:04","2026-08-15 17:36","1786786560","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 13 集：批量语音转码与预处理
 
 用 ffmpeg 有界命令池，把输入先标准化
 
@@ -125,7 +125,7 @@ I/O、CPU、API、GPU、内存
 本集会把问题、诊断指标、解决方式和常用工具放在一起讲，避免只停留在抽象概念。
 
 合集：Python 并发实战：从基础模型到语音工程","EP13 批量语音转码与预处理。先看问题和资源边界，再看并发工具怎么落到工程里。"
-"ep14","EP14 ASR/TTS API 并发实战：把服务端配额当成系统的一部分","2:40","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep14.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep14.jpg","2026-08-07 10:56","2026-08-15 11:19","1786763940","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 14 集：ASR/TTS API 并发实战
+"ep14","EP14 ASR/TTS API 并发实战：把服务端配额当成系统的一部分","2:40","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep14.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep14.jpg","2026-08-09 08:06","2026-08-16 11:19","1786850340","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 14 集：ASR/TTS API 并发实战
 
 把服务端配额当成系统的一部分
 
@@ -134,7 +134,7 @@ I/O、CPU、API、GPU、内存
 本集会把问题、诊断指标、解决方式和常用工具放在一起讲，避免只停留在抽象概念。
 
 合集：Python 并发实战：从基础模型到语音工程","EP14 ASR/TTS API 并发实战。先看问题和资源边界，再看并发工具怎么落到工程里。"
-"ep15","EP15 本地模型/GPU 推理并发：管理 batch、显存和等待队列，而不是盲目多开 worker","2:36","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep15.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep15.jpg","2026-08-07 10:57","2026-08-15 20:23","1786796580","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 15 集：本地模型/GPU 推理并发
+"ep15","EP15 本地模型/GPU 推理并发：管理 batch、显存和等待队列，而不是盲目多开 worker","2:36","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep15.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep15.jpg","2026-08-09 08:07","2026-08-16 20:23","1786882980","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 15 集：本地模型/GPU 推理并发
 
 管理 batch、显存和等待队列，而不是盲目多开 worker
 
@@ -143,7 +143,7 @@ I/O、CPU、API、GPU、内存
 本集会把问题、诊断指标、解决方式和常用工具放在一起讲，避免只停留在抽象概念。
 
 合集：Python 并发实战：从基础模型到语音工程","EP15 本地模型/GPU 推理并发。先看问题和资源边界，再看并发工具怎么落到工程里。"
-"ep16","EP16 实时语音流水线：把录音、VAD、上传、识别放进延迟预算","2:41","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep16.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep16.jpg","2026-08-07 10:59","2026-08-16 10:14","1786846440","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 16 集：实时语音流水线
+"ep16","EP16 实时语音流水线：把录音、VAD、上传、识别放进延迟预算","2:41","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep16.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep16.jpg","2026-08-09 08:09","2026-08-17 10:14","1786932840","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 16 集：实时语音流水线
 
 把录音、VAD、上传、识别放进延迟预算
 
@@ -152,7 +152,7 @@ I/O、CPU、API、GPU、内存
 本集会把问题、诊断指标、解决方式和常用工具放在一起讲，避免只停留在抽象概念。
 
 合集：Python 并发实战：从基础模型到语音工程","EP16 实时语音流水线。先看问题和资源边界，再看并发工具怎么落到工程里。"
-"ep17","EP17 性能观测与压测：别只看平均耗时，用证据证明并发真的变好","2:37","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep17.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep17.jpg","2026-08-07 11:00","2026-08-16 19:08","1786878480","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 17 集：性能观测与压测
+"ep17","EP17 性能观测与压测：别只看平均耗时，用证据证明并发真的变好","2:37","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep17.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep17.jpg","2026-08-09 08:10","2026-08-17 19:08","1786964880","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 17 集：性能观测与压测
 
 别只看平均耗时，用证据证明并发真的变好
 
@@ -161,7 +161,7 @@ I/O、CPU、API、GPU、内存
 本集会把问题、诊断指标、解决方式和常用工具放在一起讲，避免只停留在抽象概念。
 
 合集：Python 并发实战：从基础模型到语音工程","EP17 性能观测与压测。先看问题和资源边界，再看并发工具怎么落到工程里。"
-"ep18","EP18 GIL、free-threading 与未来选型：运行时会变，工程判断顺序不会变","2:51","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep18.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep18.jpg","2026-08-07 11:02","2026-08-17 11:06","1786935960","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 18 集：GIL、free-threading 与未来选型
+"ep18","EP18 GIL、free-threading 与未来选型：运行时会变，工程判断顺序不会变","2:51","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/output/ep18.mp4","/Users/niu/project/AI/技术科普/python-concurrency-practice-series/publishing/bilibili/covers/ep18.jpg","2026-08-09 08:12","2026-08-18 11:06","1787022360","231","Python,并发编程,asyncio,线程池,进程池,性能优化,音频处理,工程实践,编程教学,后端开发","Python 并发实战系列第 18 集：GIL、free-threading 与未来选型
 
 运行时会变，工程判断顺序不会变
 

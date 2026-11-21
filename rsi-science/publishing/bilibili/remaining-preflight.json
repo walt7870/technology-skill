@@ -1,0 +1,150 @@
+{
+  "verifiedAt": "2026-10-07T07:15:37.292Z",
+  "account": {
+    "mid": 181407346,
+    "name": "薛定牛"
+  },
+  "pages": [
+    {
+      "status": "is_pubing",
+      "page": 1,
+      "count": 8,
+      "total": 8
+    },
+    {
+      "status": "pubed",
+      "page": 1,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 2,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 3,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 4,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 5,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 6,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 7,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 8,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 9,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 10,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 11,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 12,
+      "count": 22,
+      "total": 352
+    },
+    {
+      "status": "not_pubed",
+      "page": 1,
+      "count": 0,
+      "total": 0
+    }
+  ],
+  "complete": true,
+  "episodes": [
+    {
+      "ep": "ep03",
+      "title": "EP03 递归反馈如何进入真实软件循环？",
+      "matches": [
+        {
+          "aid": 117398350858850,
+          "bvid": "BV1mepM6hEBa",
+          "title": "EP03 递归反馈如何进入真实软件循环？"
+        }
+      ]
+    },
+    {
+      "ep": "ep04",
+      "title": "EP04 Self-Refine、AlphaEvolve、DGM 的证据边界",
+      "matches": [
+        {
+          "aid": 117398367636244,
+          "bvid": "BV1AwpM6WEUN",
+          "title": "EP04 Self-Refine、AlphaEvolve、DGM 的证据边界"
+        }
+      ]
+    },
+    {
+      "ep": "ep05",
+      "title": "EP05 评测、目标投机与回滚：分数涨了，能力就涨了吗？",
+      "matches": [
+        {
+          "aid": 117398367640181,
+          "bvid": "BV1PwpM6WEdC",
+          "title": "EP05 评测、目标投机与回滚：分数涨了，能力就涨了吗？"
+        }
+      ]
+    },
+    {
+      "ep": "ep06",
+      "title": "EP06 RSI、AGI 与智能爆炸：反馈为何不等于无限加速？",
+      "matches": [
+        {
+          "aid": 117398384412458,
+          "bvid": "BV1PFpM6RESf",
+          "title": "EP06 RSI、AGI 与智能爆炸：反馈为何不等于无限加速？"
+        }
+      ]
+    },
+    {
+      "ep": "ep07",
+      "title": "EP07 RSI 会怎样影响软件、科研、企业和普通用户？",
+      "matches": []
+    },
+    {
+      "ep": "ep08",
+      "title": "EP08 如何判断一条“AI 自我升级”消息？",
+      "matches": []
+    }
+  ]
+}

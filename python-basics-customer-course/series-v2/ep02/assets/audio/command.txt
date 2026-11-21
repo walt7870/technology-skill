@@ -1,0 +1,3 @@
+python3 hello_customer.py 可以拆成两部分。
+前面的 python3 是要启动的程序名。终端会按系统的路径配置找到一个 Python 解释器。macOS 和 Linux 常见的是 python3；Windows 还常见 py 或 python。
+后面的 hello_customer.py 是交给解释器打开的脚本路径。解释器能启动，只证明前半段找到了；脚本能不能打开，还要看后半段指向哪里。

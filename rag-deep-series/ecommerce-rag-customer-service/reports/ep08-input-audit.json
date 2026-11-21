@@ -1,0 +1,14 @@
+{
+  "created_at": "2026-10-03T13:08:08.005678+00:00",
+  "input_sha256": {
+    "report": "3b3f62b346386b5930e47409aee6307610869887ace15e5cf122e0c6694ba373",
+    "frozen": "46ca377e5ce9090eea5db60e2de303179932cb9d00d28e6afcc483bf30436bd8",
+    "audit_code": "3239cda74aa085357532eddda93edc0fe4bb3fe2203e573bfeeb5f97608ca940"
+  },
+  "scope": "Fingerprints, stored ranking-derived recall, 12 updates, adapter reload/disable and real E5 negative-column autograd. Author-reviewed all 24 synthetic documents/32 gold questions; not independent human annotation or exhaustive metric audit.",
+  "negative_gradient_l1": 64.79351806640625,
+  "negative_rows": 4,
+  "candidate_columns": 8,
+  "semantic_review": "Single-rule gold and opposite-condition candidates reviewed; shared conditional patterns across business groups limit novelty. No real policy, production or general-domain claims.",
+  "passed": true
+}

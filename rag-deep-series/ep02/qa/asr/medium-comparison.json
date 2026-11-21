@@ -1,0 +1,287 @@
+{
+  "scope": "Independent ASR listening triage; source narration WAV, not final MP4 audio; no automatic caption edits",
+  "model_type": "medium",
+  "segments": 510,
+  "segment_integrity_passed": true,
+  "out_of_bounds_segments": [],
+  "expected_characters": 5726,
+  "recognized_characters": 5703,
+  "global_string_similarity": 0.9672,
+  "candidate_threshold": 0.9,
+  "candidates": [
+    {
+      "cue": "s01-c4",
+      "start": 259.176,
+      "end": 281.952,
+      "expected": "这次搜索使用多语言 E5 small，输出三百八十四维向量。生成使用 Qwen3 四十亿参数的指令模型和四位量化权重。量化降低存储和运行资源需求，不意味着回答必然更好。这是当前电脑上验证过的组合，不是模型排行榜。",
+      "recognized": "这次搜索使用多语言 E5 Small输出384位项量生成使用 Queen3 40E 参数的指令模型和四位量化权重量化降低存储和运行资源需求不意味着回答必然更好这是当前电脑上验证过的组合不是模型排行榜",
+      "string_similarity": 0.8889,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量",
+        "Qwen"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s01-c6",
+      "start": 303,
+      "end": 324.792,
+      "expected": "用真实模式启动服务后，健康接口会返回实际搜索和生成后端、模型版本、向量维度，以及已索引片段数。我们可以据此确认不是误开了模拟模式。但健康状态只说明服务能响应，真正的问答链路还没有因此被验证。",
+      "recognized": "用真实模式启动服务后健康接口会返回实际搜索和生成后端模型版本、相量维度以及以索引片段数我们可以据此确认不是误开了模拟模式但健康状态只说明服务能响应真正的问答链路还没有因此被验证",
+      "string_similarity": 0.977,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s02-c0",
+      "start": 348.312,
+      "end": 371.76,
+      "expected": "打开数据目录，商品是一行一个 JSON 对象，政策是 Markdown 文件。JSON 用字段表示商品编号、名称、材质和容量。Markdown 便于写标题和正文。这两种格式没有谁天然更适合所有知识，关键是程序能把结构和含义保留下来。",
+      "recognized": "打开数据目录商品是一行一个GSON对象政策是Mark等文件GSON用字段表示商品编号名称材质和容量Mark等便于写标题和正文这两种格式没有谁天然更适合所有知识关键是程序能把结构和含义保留下来",
+      "string_similarity": 0.9286,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "JSON",
+        "Markdown"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s02-c2",
+      "start": 393.408,
+      "end": 417,
+      "expected": "再看当前退货政策。它写明签收七天内可以申请，商品要未使用、保持完好、配件齐全。拆封和使用不能混为一谈。退款时间又是另一项规则，起点是仓库验收通过，而不是顾客第一次提出申请。不同条件必须分别解释。",
+      "recognized": "再看当前退货政策它写明签收7天内可以申请商品要为使用保持完好配件齐全拆封和使用不能混为一谈退款时间又是另一项规则起点是仓库验收通过而不是顾客第一次提出申请不同条件必须分别解释",
+      "string_similarity": 0.977,
+      "reasons": [
+        "negation_characters_differ"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s02-c3",
+      "start": 417.18,
+      "end": 439.62,
+      "expected": "文件开头还保留主题、版本和生效日期。这些是元数据，用来描述正文，而不是正文里的购物条款。程序会把它们从可搜索文字中分离出来，后面按这些字段过滤。把版本号混进正文，并不能代替真正的版本判断。",
+      "recognized": "文件开头还保留主题版本和生效日期这些是原数据用来描述正文而不是正文里的购物条款程序会把它们从可搜索文字中分离出来后面按这些字段过滤把版本号混进正文并不能代替真正的版本判断",
+      "string_similarity": 0.9882,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "元数据"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c1",
+      "start": 552.156,
+      "end": 572.772,
+      "expected": "当前基线先按段落整理，过长段落再按字符长度切开。默认上限是二百四十个字符。这是一种方便观察的起点，不是最优长度；中文字符和模型 token 也不是一回事，不能把二百四十个字符称作二百四十个 token。",
+      "recognized": "当前基线先按段落整理过长段落再按字符长度切开默认上限是240个字符这是一种方便观察的起点不是自由长度中文字符和模型Token也不是一回事不能把240个字符称作240个Token",
+      "string_similarity": 0.8603,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c7",
+      "start": 679.02,
+      "end": 699.9,
+      "expected": "现阶段我们先确认解析没有把元数据混成条款，也没有丢掉原文位置。片段怎样更好地保留标题、列表和表格，下一期会做对照。现在这些片段已经有正文、有身份、有有效时间，可以进入向量表示和索引。",
+      "recognized": "现阶段我们先确认解析没有把原数据混成条款也没有丢掉原文位置片段怎样更好地保留标题、列表和表格下一期会做对照现在这些片段已经有正文有身份、有有效时间可以进入向量表示和索引",
+      "string_similarity": 0.9878,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "元数据"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c0",
+      "start": 700.32,
+      "end": 722.832,
+      "expected": "顾客说还能退吗，资料写的是退货申请，词语不同但意思相关。Embedding 模型把文字转换为一组数字，让系统可以计算表示之间的相关程度。数字不是答案，也不是一个词对应一个坐标；模型训练目标决定表示能保留哪些关系。",
+      "recognized": "顾客说还能退吗资料写的是退货申请词与不同但意思相关Invalid模型把文字转换为一组数字让系统可以计算表示之间的相关程度数字不是答案也不是一个词对应一个坐标模型训练目标决定表示能保留哪些关系",
+      "string_similarity": 0.9271,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "Embedding"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c2",
+      "start": 743.256,
+      "end": 765.552,
+      "expected": "真实调用返回三百八十四个数。我们检查长度，也检查向量经过归一化后平方和约为一。这里展示少量数值只是确认调用输出，不靠人眼观察几项数字判断文字相近。完整的比较仍然需要数学计算和实际题目。",
+      "recognized": "真实调用返回384个数我们检查长度也检查向量经过规移化后平方合约为一这里展示少量数值只是确认调用输出不靠人眼观察几项数字判断文字相近完整的比较仍然需要数学计算和实际题目",
+      "string_similarity": 0.9176,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "归一化"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c3",
+      "start": 765.732,
+      "end": 786.252,
+      "expected": "归一化把每条向量的长度处理成同一尺度。对单位向量，内积可以表示余弦相似度，所以当前索引按内积从大到小排序。如果只归一化查询、不处理资料，两端的比较就不是同一回事；配置必须一致。",
+      "recognized": "规移化把每条向量的长度处理成同一尺度对单位向量内机可以表示余弦相似度所以当前所以按内机从大到小排序如果只规移化查询不处理资料两端的比较就不是同一回事配置必须一致",
+      "string_similarity": 0.9,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "索引",
+        "归一化",
+        "内积"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c4",
+      "start": 786.432,
+      "end": 808.104,
+      "expected": "当前索引保存在程序内存，查询时逐条计算分数，这叫精确搜索。它没有为了提速跳过某些候选，因此以后比较近似搜索时可以作为参照。但程序退出后需要重新建立索引，而且片段很多时，逐条比较的代价会上升。",
+      "recognized": "当前所以保存在程序内存查询时逐条计算分数这叫精确搜索它没有为了提速跳过某些候选因此以后比较近似搜索时可以作为参照但程序退出后需要重新建立所以而且片段很多时逐条比较的代价会上升",
+      "string_similarity": 0.954,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "索引"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c6",
+      "start": 831.456,
+      "end": 853.656,
+      "expected": "如果更换模型、维度、前缀或者归一化方式，旧索引不能直接继续混用。它们改变了数字的含义，通常需要重新编码资料。即使两个模型恰好输出相同维度，也不代表坐标可以相互比较。维度相同只是形状兼容。",
+      "recognized": "如果更换模型维度前缀或者规移化方式就所以不能直接继续混用它们改变了数字的含义通常需要重新编码资料即使两个模型恰好输出相同维度也不代表坐标可以相互比较维度相同只是形状兼容",
+      "string_similarity": 0.9405,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "索引",
+        "归一化"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c1",
+      "start": 898.932,
+      "end": 921.828,
+      "expected": "问题被编码之后，索引先判断片段是否符合当前时点，再计算和选择候选。为什么过滤要在选择前？因为旧政策如果先占掉前三个名额，再被删除，系统可能连足够的有效候选都没留下。过滤不是回答之后才补一句免责声明。",
+      "recognized": "问题被编码之后所以先判断片段是否符合当前十点再计算和选择候选为什么过滤要在选择前因为就政策如果先占掉前三个名额再被删除系统可能连足够的有效候选都没留下过滤不是回答之后才补一句免责声明",
+      "string_similarity": 0.956,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "索引"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s06-c4",
+      "start": 1150.2,
+      "end": 1173.096,
+      "expected": "引用列表里有当前退货片段的编号。程序会检查这些编号是不是来自本次交给模型的证据，防止模型凭空编一个来源。正常回答必须有引用，资料不足的拒答不附引用。校验失败时会保留错误，而不是自动换成模板掩盖失败。",
+      "recognized": "引用列表里有当前退货片段的编号程序会检查这些编号是不是来自本次交给模型的证据防止模型凭空编一个来源正常回答必须有引用资料不足的巨大 不负引用教验师败时会保留错误而不是自动换成模板掩盖失败",
+      "string_similarity": 0.9457,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "拒答"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s06-c6",
+      "start": 1196.808,
+      "end": 1220.064,
+      "expected": "对晚到赔偿问题，这次模型说明当前资料没有相关规定，没有猜一个金额。再用同样的证据约束输入，但不给任何证据，模型也返回资料不足。这组对照检查的是当前合同下的拒答行为，不足以证明所有大模型在任何场景都不会编造。",
+      "recognized": "对晚到赔偿问题这次模型说明当前资料没有相关规定没有猜一个金额再用同样的证据约束输入但不给任何证据模型也返回资料不足这组对照检查的是当前合同下的巨大行为不足以证明所有大模型在任何场景都不会编造",
+      "string_similarity": 0.9789,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "拒答"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s07-c0",
+      "start": 1243.896,
+      "end": 1265.832,
+      "expected": "请求返回一个 Trace 编号，也就是这次调用的追踪入口。用它读取完整记录，可以看到问题、候选、元数据、模型输入、输出、引用和耗时。这样当答案不对时，我们可以沿着同一条请求回看，而不是另开一次对话凭感觉复现。",
+      "recognized": "请求返回一个trace编号也就是这次调用的追踪入口用它读取完整记录可以看到问题 候选 原数据模型输入 输出 引用和耗时这样当答案不对时我们可以沿着同一条请求回看而不是另开一次对话 凭感觉付现",
+      "string_similarity": 0.9778,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "元数据"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s07-c4",
+      "start": 1335.936,
+      "end": 1359.288,
+      "expected": "最新这一轮十道开发题自动通过，我们也对照证据逐条检查了重要断言。真实接口验证包括退货澄清、资料外拒答、订单边界和错误参数。不过这十道题参与过提示词调整，所以它们是开发检查，不是独立留出评测，更不是生产正确率。",
+      "recognized": "最新这一轮十道开发题自动通过我们也对照证据逐条检查了重要段延真实接口验证包括退货澄清资料外巨大定单边界和错误参数不过这十道题参与过提示词调整所以他们是开发检查不是独立流出评测更不是生产证据率",
+      "string_similarity": 0.9053,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "拒答"
+      ],
+      "review_status": "pending_listening"
+    }
+  ],
+  "limitations": [
+    "String similarity is not WER, CER, pronunciation accuracy or a pass score",
+    "Only whitespace, punctuation and symbols removed; no acronym, phonetic or Chinese-number substitutions",
+    "Segments assigned by temporal midpoint; boundary-crossing segments can create false mismatches",
+    "Negation-character differences are triage only, not complete semantic comparison",
+    "All flags require listening; recognition failures do not prove TTS failures"
+  ],
+  "listening_passed": false,
+  "caption_replacement_allowed": false,
+  "inputs": {
+    "audio_sha256": "4dc63a1dc90336ce03b47b326c8b6e32f69c7b3bba07ed1aba76736b0e52294c",
+    "timeline_sha256": "7fab3aa43c3815a2b2c51c49942a0d4a3e3734be715428a2d778f788bcfbcc3a",
+    "model_sha256": "19fea4b380c3a618ec4723c3eef2eb785ffba0d0538cf43f8f235e7b3b34220f",
+    "transcript_sha256": "9552ba95f2ae3817e65752b39bd654b7979bc5779bb8c369fc747f78ae8a45c8",
+    "comparator_sha256": "6a1af199bf9b91c8de869fa5aa4caf4ed7dedf0390928d7f8c882f28297bc62d"
+  },
+  "transcript_quality_review": "See separately authored ASR review; generated triage is not acceptance"
+}

@@ -1,0 +1,10 @@
+{
+  "created_at": "2026-10-04T00:19:25.028938+00:00",
+  "first_sha256": "97a993f580c543c36c8769416313f8ff29156268bc739ca348383755c13bb226",
+  "files": {
+    "experiments/ep11/gate.py": "f957b889893eba8ecebf2875291674cec95d92867d6a60408f0de4818af6d622",
+    "experiments/ep11/replay_gated.py": "0bb5db5cdf62c31e957673657e344b3fca28943d364931f6e14ef9835da2ab6e",
+    "experiments/ep11/replay_v3.py": "2fb1427a229b3b56b139dc2c234ddc05805e97c10d4201fafbc7c74f6683e8b3"
+  },
+  "scope": "Trusted fixture question IDs route required-source checks; same prior selected evidence. Not free-text intent classifier, fresh retrieval, integrated HTTP or held-out test."
+}

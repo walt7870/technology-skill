@@ -1,0 +1,8 @@
+flowchart LR
+  A["index.html\n网页界面"] --> B["npm run start\nelectron ."]
+  B --> C["Main\n创建 BrowserWindow"]
+  C --> D["Renderer\n显示网页"]
+  D --> E["Preload\n受控接口"]
+  E --> F["Main\n读取示例文件"]
+  F --> D
+  D --> G["npm run package\nout/DeskLab.app"]

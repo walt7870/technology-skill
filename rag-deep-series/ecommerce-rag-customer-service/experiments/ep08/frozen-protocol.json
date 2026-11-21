@@ -1,0 +1,440 @@
+{
+  "created_at": "2026-10-03T13:05:39.238417+00:00",
+  "data": {
+    "scope": "Authored small synthetic set, 8 train/2 validation/2 test business groups; no independent annotation, blind test or production distribution claim. Hard candidates hand-authored, not mined. Shared condition patterns limit independence despite disjoint groups.",
+    "documents": [
+      {
+        "id": "engraving-a",
+        "group": "engraving",
+        "split": "train",
+        "text": "合成店铺刻字差错：实际刻字与确认稿不同，走制作差错核验。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "engraving-b",
+        "group": "engraving",
+        "split": "train",
+        "text": "合成店铺刻字差错：实际刻字与确认稿一致但确认稿写错，走确认记录核验。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "refund-a",
+        "group": "refund",
+        "split": "train",
+        "text": "合成店铺退款范围：整单所有商品退回，走整单退款核算。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "refund-b",
+        "group": "refund",
+        "split": "train",
+        "text": "合成店铺退款范围：只退订单部分商品，走部分退款核算。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "dispatch-a",
+        "group": "dispatch",
+        "split": "train",
+        "text": "合成店铺发货起点：常规商品按支付时间起算发货窗口。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "dispatch-b",
+        "group": "dispatch",
+        "split": "train",
+        "text": "合成店铺发货起点：预售商品按页面约定日期起算发货窗口。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "repair-a",
+        "group": "repair",
+        "split": "train",
+        "text": "合成店铺维修检测：使用中突然故障但无碰撞痕迹，走故障检测。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "repair-b",
+        "group": "repair",
+        "split": "train",
+        "text": "合成店铺维修检测：跌落造成明显凹陷后故障，走外力损伤检测。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "parts-a",
+        "group": "parts",
+        "split": "train",
+        "text": "合成店铺配件补发：开箱发现原包装缺少密封圈，走包装缺件核验。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "parts-b",
+        "group": "parts",
+        "split": "train",
+        "text": "合成店铺配件补发：使用后自行遗失密封圈，走配件购买查询。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "invoice-a",
+        "group": "invoice",
+        "split": "train",
+        "text": "合成店铺发票变更：尚未开具发票，走开票信息修改。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "invoice-b",
+        "group": "invoice",
+        "split": "train",
+        "text": "合成店铺发票变更：已经开具发票，走已开票更正申请。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "address-a",
+        "group": "address",
+        "split": "train",
+        "text": "合成店铺地址变更：尚未交承运商，走发货前地址变更申请。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "address-b",
+        "group": "address",
+        "split": "train",
+        "text": "合成店铺地址变更：已交承运商，走运输中改址协商。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "coupon-a",
+        "group": "coupon",
+        "split": "train",
+        "text": "合成店铺优惠核验：支付前优惠未生效，走结算优惠条件核验。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "coupon-b",
+        "group": "coupon",
+        "split": "train",
+        "text": "合成店铺优惠核验：支付后要求补用优惠，走已支付优惠申请核验。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "points-a",
+        "group": "points",
+        "split": "validation",
+        "text": "合成店铺积分回退：整单取消且积分抵扣，按整单积分回退规则核算。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "points-b",
+        "group": "points",
+        "split": "validation",
+        "text": "合成店铺积分回退：部分商品取消且积分抵扣，按部分积分分摊规则核算。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "damage-a",
+        "group": "damage",
+        "split": "validation",
+        "text": "合成店铺玻璃破损：签收开箱即发现玻璃破损，走到货破损核验。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "damage-b",
+        "group": "damage",
+        "split": "validation",
+        "text": "合成店铺玻璃破损：使用后自行碰碎玻璃，走使用损伤核验。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "subscription-a",
+        "group": "subscription",
+        "split": "test",
+        "text": "合成店铺订阅暂停：下一期尚未进入打包，走本期暂停申请。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "subscription-b",
+        "group": "subscription",
+        "split": "test",
+        "text": "合成店铺订阅暂停：下一期已完成打包并交运，走已发货售后查询。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "warranty-a",
+        "group": "warranty",
+        "split": "test",
+        "text": "合成店铺保修起点：商品换新且规则延续原订单，保修按原订单起算。仅供客服教学，不表示已执行操作。"
+      },
+      {
+        "id": "warranty-b",
+        "group": "warranty",
+        "split": "test",
+        "text": "合成店铺保修起点：配件单独购买且规则单独计算，保修按配件订单起算。仅供客服教学，不表示已执行操作。"
+      }
+    ],
+    "cases": [
+      {
+        "id": "engraving-a-q0",
+        "group": "engraving",
+        "split": "train",
+        "question": "刻出来的字和我确认的稿子不一样",
+        "gold_id": "engraving-a",
+        "negative_id": "engraving-b"
+      },
+      {
+        "id": "engraving-b-q0",
+        "group": "engraving",
+        "split": "train",
+        "question": "稿子就写错了，刻出来倒和稿子一样",
+        "gold_id": "engraving-b",
+        "negative_id": "engraving-a"
+      },
+      {
+        "id": "refund-a-q0",
+        "group": "refund",
+        "split": "train",
+        "question": "这一单的杯子全部退回",
+        "gold_id": "refund-a",
+        "negative_id": "refund-b"
+      },
+      {
+        "id": "refund-b-q0",
+        "group": "refund",
+        "split": "train",
+        "question": "这单有三个杯子，我只退一个",
+        "gold_id": "refund-b",
+        "negative_id": "refund-a"
+      },
+      {
+        "id": "dispatch-a-q0",
+        "group": "dispatch",
+        "split": "train",
+        "question": "不是预售，什么时候开始算发货期限",
+        "gold_id": "dispatch-a",
+        "negative_id": "dispatch-b"
+      },
+      {
+        "id": "dispatch-b-q0",
+        "group": "dispatch",
+        "split": "train",
+        "question": "预售订单要从哪个日子算发货期限",
+        "gold_id": "dispatch-b",
+        "negative_id": "dispatch-a"
+      },
+      {
+        "id": "repair-a-q0",
+        "group": "repair",
+        "split": "train",
+        "question": "没摔没碰，杯盖突然不能锁上",
+        "gold_id": "repair-a",
+        "negative_id": "repair-b"
+      },
+      {
+        "id": "repair-b-q0",
+        "group": "repair",
+        "split": "train",
+        "question": "杯子掉地上撞凹后锁不上盖",
+        "gold_id": "repair-b",
+        "negative_id": "repair-a"
+      },
+      {
+        "id": "parts-a-q0",
+        "group": "parts",
+        "split": "train",
+        "question": "刚打开包装就没有密封圈",
+        "gold_id": "parts-a",
+        "negative_id": "parts-b"
+      },
+      {
+        "id": "parts-b-q0",
+        "group": "parts",
+        "split": "train",
+        "question": "用了几天，把密封圈弄丢了",
+        "gold_id": "parts-b",
+        "negative_id": "parts-a"
+      },
+      {
+        "id": "invoice-a-q0",
+        "group": "invoice",
+        "split": "train",
+        "question": "还没开票，我要换抬头",
+        "gold_id": "invoice-a",
+        "negative_id": "invoice-b"
+      },
+      {
+        "id": "invoice-b-q0",
+        "group": "invoice",
+        "split": "train",
+        "question": "已经收到发票，抬头需要改",
+        "gold_id": "invoice-b",
+        "negative_id": "invoice-a"
+      },
+      {
+        "id": "address-a-q0",
+        "group": "address",
+        "split": "train",
+        "question": "还没交快递，想换收货地址",
+        "gold_id": "address-a",
+        "negative_id": "address-b"
+      },
+      {
+        "id": "address-b-q0",
+        "group": "address",
+        "split": "train",
+        "question": "已经寄出了，想换收货地址",
+        "gold_id": "address-b",
+        "negative_id": "address-a"
+      },
+      {
+        "id": "coupon-a-q0",
+        "group": "coupon",
+        "split": "train",
+        "question": "还没付款，券怎么没减钱",
+        "gold_id": "coupon-a",
+        "negative_id": "coupon-b"
+      },
+      {
+        "id": "coupon-b-q0",
+        "group": "coupon",
+        "split": "train",
+        "question": "已经付款了，忘了用券能补吗",
+        "gold_id": "coupon-b",
+        "negative_id": "coupon-a"
+      },
+      {
+        "id": "points-a-q0",
+        "group": "points",
+        "split": "validation",
+        "question": "用了积分的订单全部取消",
+        "gold_id": "points-a",
+        "negative_id": "points-b"
+      },
+      {
+        "id": "points-a-q1",
+        "group": "points",
+        "split": "validation",
+        "question": "我来咨询积分回退：用了积分的订单全部取消，应该查哪条处理规则？",
+        "gold_id": "points-a",
+        "negative_id": "points-b"
+      },
+      {
+        "id": "points-b-q0",
+        "group": "points",
+        "split": "validation",
+        "question": "用了积分的订单只取消一个商品",
+        "gold_id": "points-b",
+        "negative_id": "points-a"
+      },
+      {
+        "id": "points-b-q1",
+        "group": "points",
+        "split": "validation",
+        "question": "我来咨询积分回退：用了积分的订单只取消一个商品，应该查哪条处理规则？",
+        "gold_id": "points-b",
+        "negative_id": "points-a"
+      },
+      {
+        "id": "damage-a-q0",
+        "group": "damage",
+        "split": "validation",
+        "question": "刚签收打开就碎了",
+        "gold_id": "damage-a",
+        "negative_id": "damage-b"
+      },
+      {
+        "id": "damage-a-q1",
+        "group": "damage",
+        "split": "validation",
+        "question": "我来咨询玻璃破损：刚签收打开就碎了，应该查哪条处理规则？",
+        "gold_id": "damage-a",
+        "negative_id": "damage-b"
+      },
+      {
+        "id": "damage-b-q0",
+        "group": "damage",
+        "split": "validation",
+        "question": "用的时候碰倒摔碎了",
+        "gold_id": "damage-b",
+        "negative_id": "damage-a"
+      },
+      {
+        "id": "damage-b-q1",
+        "group": "damage",
+        "split": "validation",
+        "question": "我来咨询玻璃破损：用的时候碰倒摔碎了，应该查哪条处理规则？",
+        "gold_id": "damage-b",
+        "negative_id": "damage-a"
+      },
+      {
+        "id": "subscription-a-q0",
+        "group": "subscription",
+        "split": "test",
+        "question": "下期还没打包，我想暂停",
+        "gold_id": "subscription-a",
+        "negative_id": "subscription-b"
+      },
+      {
+        "id": "subscription-a-q1",
+        "group": "subscription",
+        "split": "test",
+        "question": "我来咨询订阅暂停：下期还没打包，我想暂停，应该查哪条处理规则？",
+        "gold_id": "subscription-a",
+        "negative_id": "subscription-b"
+      },
+      {
+        "id": "subscription-b-q0",
+        "group": "subscription",
+        "split": "test",
+        "question": "下期已经发出了，我想暂停",
+        "gold_id": "subscription-b",
+        "negative_id": "subscription-a"
+      },
+      {
+        "id": "subscription-b-q1",
+        "group": "subscription",
+        "split": "test",
+        "question": "我来咨询订阅暂停：下期已经发出了，我想暂停，应该查哪条处理规则？",
+        "gold_id": "subscription-b",
+        "negative_id": "subscription-a"
+      },
+      {
+        "id": "warranty-a-q0",
+        "group": "warranty",
+        "split": "test",
+        "question": "整只杯子换新的，保修从什么时候算",
+        "gold_id": "warranty-a",
+        "negative_id": "warranty-b"
+      },
+      {
+        "id": "warranty-a-q1",
+        "group": "warranty",
+        "split": "test",
+        "question": "我来咨询保修起点：整只杯子换新的，保修从什么时候算，应该查哪条处理规则？",
+        "gold_id": "warranty-a",
+        "negative_id": "warranty-b"
+      },
+      {
+        "id": "warranty-b-q0",
+        "group": "warranty",
+        "split": "test",
+        "question": "我另外买了杯盖，保修从什么时候算",
+        "gold_id": "warranty-b",
+        "negative_id": "warranty-a"
+      },
+      {
+        "id": "warranty-b-q1",
+        "group": "warranty",
+        "split": "test",
+        "question": "我来咨询保修起点：我另外买了杯盖，保修从什么时候算，应该查哪条处理规则？",
+        "gold_id": "warranty-b",
+        "negative_id": "warranty-a"
+      }
+    ]
+  },
+  "protocol": {
+    "seed": 808,
+    "epochs": 3,
+    "batch_size": 4,
+    "steps": 12,
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "scale": 20,
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 4,
+    "lora": {
+      "r": 4,
+      "lora_alpha": 8,
+      "target_modules": [
+        "query",
+        "value"
+      ],
+      "lora_dropout": 0,
+      "bias": "none"
+    },
+    "selection": "No model selection, early stopping, threshold tuning or rerun after test. All data known to author; fixed disjoint business groups, not a blind benchmark. Validation reported but not used to change hyperparameters. No generation quality claim."
+  },
+  "fingerprints": {
+    "experiments/ep08/dataset.py": "b6d15290fa50f486294b35898d0822bf3203218d70d66efe94c46ea0c3a0378e",
+    "experiments/ep08/run.py": "1d8022013798bee62fffaf987364ec07f9d7d57f7174d0679989e1e801957ad6",
+    "model-config.json": "0c89bd383d227231e55ec94b00ee7721468d3a2aa7ca01aa6e52cad71301919b",
+    "requirements-training.txt": "1f97fe291ac3c50a1af7cd9099ab5f75e9a7991f49a89a80af3a544740fb115b",
+    "experiments/ep07/frozen-dataset.json": "5bf44f8645f7e2620028cd38852ed0d59b6cbb3694a3428a90e2abe4697ab39e"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "ep": "ep04",
+  "title": "EP04 Self-Refine、AlphaEvolve、DGM 的证据边界",
+  "dtime": 1791549000,
+  "publishAt": "2026-10-09T20:30:00.000+08:00",
+  "videoSha256": "74039384ae81d7a9c66348c9f7c41eb00a514d319b3ba5a4a6d1441699c8a3a7",
+  "startedAt": "2026-10-07T07:09:03.981Z",
+  "state": "scheduled",
+  "bvid": "BV1AwpM6WEUN",
+  "aid": 117398367636244,
+  "cliExitCode": 0,
+  "finishedAt": "2026-10-07T07:09:08.301Z",
+  "cid": 42534898091,
+  "stateDescription": "通过审核，等待发布",
+  "ptime": 1791356948,
+  "status": "scheduled",
+  "url": "https://www.bilibili.com/video/BV1AwpM6WEUN",
+  "scheduleVerified": true,
+  "verifiedAt": "2026-10-07T07:15:40.364Z",
+  "error": null,
+  "previousUncertainty": null
+}

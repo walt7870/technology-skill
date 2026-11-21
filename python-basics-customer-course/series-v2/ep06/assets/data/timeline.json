@@ -1,0 +1,495 @@
+{
+  "duration": 256.188,
+  "scenes": [
+    {
+      "id": "scale",
+      "sceneIndex": 0,
+      "start": 0,
+      "end": 50.938,
+      "duration": 50.938,
+      "audioDuration": 50.688
+    },
+    {
+      "id": "anatomy",
+      "sceneIndex": 1,
+      "start": 50.938,
+      "end": 82.028,
+      "duration": 31.09,
+      "audioDuration": 30.84
+    },
+    {
+      "id": "accumulate",
+      "sceneIndex": 2,
+      "start": 82.028,
+      "end": 115.398,
+      "duration": 33.37,
+      "audioDuration": 33.12
+    },
+    {
+      "id": "state",
+      "sceneIndex": 3,
+      "start": 115.398,
+      "end": 145.648,
+      "duration": 30.25,
+      "audioDuration": 30
+    },
+    {
+      "id": "control",
+      "sceneIndex": 4,
+      "start": 145.648,
+      "end": 175.322,
+      "duration": 29.674,
+      "audioDuration": 29.424
+    },
+    {
+      "id": "mutation",
+      "sceneIndex": 5,
+      "start": 175.322,
+      "end": 204.228,
+      "duration": 28.906,
+      "audioDuration": 28.656
+    },
+    {
+      "id": "result",
+      "sceneIndex": 6,
+      "start": 204.228,
+      "end": 256.188,
+      "duration": 51.96,
+      "audioDuration": 51.96
+    }
+  ],
+  "captions": [
+    {
+      "id": "s01_c01_1",
+      "sceneIndex": 0,
+      "start": 0.05,
+      "end": 5.505,
+      "text": "这一期我们讲五个技术点：for 循环怎样逐条处理列表，循环变"
+    },
+    {
+      "id": "s01_c01_2",
+      "sceneIndex": 0,
+      "start": 5.505,
+      "end": 10.96,
+      "text": "量和原始数据的关系，计数器与结果列表怎样跨轮次累计，cont"
+    },
+    {
+      "id": "s01_c01_3",
+      "sceneIndex": 0,
+      "start": 10.96,
+      "end": 16.415,
+      "text": "inue 和 break 分别怎样改变流程，以及为什么遍历时"
+    },
+    {
+      "id": "s01_c01_4",
+      "sceneIndex": 0,
+      "start": 16.415,
+      "end": 18.597,
+      "text": "不应修改正在读取的列表。"
+    },
+    {
+      "id": "s01_c02_1",
+      "sceneIndex": 0,
+      "start": 18.597,
+      "end": 23.863,
+      "text": "四位客户可以人工逐条查看，两千行数据却很容易漏。"
+    },
+    {
+      "id": "s01_c03_1",
+      "sceneIndex": 0,
+      "start": 23.863,
+      "end": 29.509,
+      "text": "把同一段 if 复制两千次，不但不可维护，也无法保证每一行都"
+    },
+    {
+      "id": "s01_c03_2",
+      "sceneIndex": 0,
+      "start": 29.509,
+      "end": 31.203,
+      "text": "用完全相同的规则。"
+    },
+    {
+      "id": "s01_c04_1",
+      "sceneIndex": 0,
+      "start": 31.203,
+      "end": 37.205,
+      "text": "循环做的事情很朴素：每次取出一位客户，把同一条检查规则运行一"
+    },
+    {
+      "id": "s01_c04_2",
+      "sceneIndex": 0,
+      "start": 37.205,
+      "end": 40.006,
+      "text": "遍，再把结果累积到固定位置。"
+    },
+    {
+      "id": "s01_c05_1",
+      "sceneIndex": 0,
+      "start": 40.006,
+      "end": 43.424,
+      "text": "数据量增长，规则本身不需要复制。"
+    },
+    {
+      "id": "s01_c06_1",
+      "sceneIndex": 0,
+      "start": 43.424,
+      "end": 49.579,
+      "text": "批量处理的关键不是让代码跑得快，而是让每一行都经过相同、可复"
+    },
+    {
+      "id": "s01_c06_2",
+      "sceneIndex": 0,
+      "start": 49.579,
+      "end": 50.605,
+      "text": "查的步骤。"
+    },
+    {
+      "id": "s02_c01_1",
+      "sceneIndex": 1,
+      "start": 50.988,
+      "end": 54.246,
+      "text": "for customer in customers 可以读成"
+    },
+    {
+      "id": "s02_c01_2",
+      "sceneIndex": 1,
+      "start": 54.246,
+      "end": 57.505,
+      "text": "：从 customers 里依次取出一项，当前这一项叫 cu"
+    },
+    {
+      "id": "s02_c01_3",
+      "sceneIndex": 1,
+      "start": 57.505,
+      "end": 58.265,
+      "text": "stomer。"
+    },
+    {
+      "id": "s02_c02_1",
+      "sceneIndex": 1,
+      "start": 58.265,
+      "end": 63.238,
+      "text": "循环变量不是另一份数据，只是当前记录的临时名字。"
+    },
+    {
+      "id": "s02_c03_1",
+      "sceneIndex": 1,
+      "start": 63.238,
+      "end": 68.483,
+      "text": "第一轮 customer 指向李雷，第二轮指向韩梅梅，直到列"
+    },
+    {
+      "id": "s02_c03_2",
+      "sceneIndex": 1,
+      "start": 68.483,
+      "end": 69.182,
+      "text": "表结束。"
+    },
+    {
+      "id": "s02_c04_1",
+      "sceneIndex": 1,
+      "start": 69.182,
+      "end": 73.527,
+      "text": "循环体里读取 customer 的 phone 和 city"
+    },
+    {
+      "id": "s02_c04_2",
+      "sceneIndex": 1,
+      "start": 73.527,
+      "end": 75.844,
+      "text": "，规则就会自然作用在当前这一行。"
+    },
+    {
+      "id": "s02_c05_1",
+      "sceneIndex": 1,
+      "start": 75.844,
+      "end": 81.722,
+      "text": "理解当前这一位以后，缩进里的每个动作为什么重复，也就清楚了。"
+    },
+    {
+      "id": "s03_c01_1",
+      "sceneIndex": 2,
+      "start": 82.078,
+      "end": 86.008,
+      "text": "complete_count 和 incomplete 必须"
+    },
+    {
+      "id": "s03_c01_2",
+      "sceneIndex": 2,
+      "start": 86.008,
+      "end": 87.187,
+      "text": "在循环开始前创建。"
+    },
+    {
+      "id": "s03_c02_1",
+      "sceneIndex": 2,
+      "start": 87.187,
+      "end": 92.586,
+      "text": "这样每一轮都在已有结果上继续增加，而不是重新从零开始。"
+    },
+    {
+      "id": "s03_c03_1",
+      "sceneIndex": 2,
+      "start": 92.586,
+      "end": 99.168,
+      "text": "资料完整时，计数器加一；资料不完整时，把当前客户追加到待补名"
+    },
+    {
+      "id": "s03_c03_2",
+      "sceneIndex": 2,
+      "start": 99.168,
+      "end": 99.607,
+      "text": "单。"
+    },
+    {
+      "id": "s03_c04_1",
+      "sceneIndex": 2,
+      "start": 99.607,
+      "end": 106.002,
+      "text": "循环结束后，一个结果回答完整客户有多少，另一个结果保留具体要"
+    },
+    {
+      "id": "s03_c04_2",
+      "sceneIndex": 2,
+      "start": 106.002,
+      "end": 106.642,
+      "text": "补谁。"
+    },
+    {
+      "id": "s03_c05_1",
+      "sceneIndex": 2,
+      "start": 106.642,
+      "end": 112.811,
+      "text": "如果把初始化写进循环体，前一轮的结果会被下一轮清空，最后只剩"
+    },
+    {
+      "id": "s03_c05_2",
+      "sceneIndex": 2,
+      "start": 112.811,
+      "end": 115.073,
+      "text": "下最后一位客户的状态。"
+    },
+    {
+      "id": "s04_c01_1",
+      "sceneIndex": 3,
+      "start": 115.448,
+      "end": 120.876,
+      "text": "李雷的手机号和城市都有内容，完整计数从零变成一。"
+    },
+    {
+      "id": "s04_c02_1",
+      "sceneIndex": 3,
+      "start": 120.876,
+      "end": 127.14,
+      "text": "韩梅梅缺手机号，进入待补名单；王芳缺城市，也进入同一名单。"
+    },
+    {
+      "id": "s04_c03_1",
+      "sceneIndex": 3,
+      "start": 127.14,
+      "end": 133.659,
+      "text": "赵强两项都缺，但仍然只是一位待补客户，所以名单增加一项，而不"
+    },
+    {
+      "id": "s04_c03_2",
+      "sceneIndex": 3,
+      "start": 133.659,
+      "end": 136.049,
+      "text": "是按缺失字段增加两项。"
+    },
+    {
+      "id": "s04_c04_1",
+      "sceneIndex": 3,
+      "start": 136.049,
+      "end": 139.334,
+      "text": "结果口径要在循环前就确定。"
+    },
+    {
+      "id": "s04_c05_1",
+      "sceneIndex": 3,
+      "start": 139.334,
+      "end": 145.331,
+      "text": "循环结束后的数字来自每一轮累积，不是对最终列表长度的猜测。"
+    },
+    {
+      "id": "s05_c01_1",
+      "sceneIndex": 4,
+      "start": 145.698,
+      "end": 150.512,
+      "text": "continue 会跳过当前这一轮后面的动作，然后进入下一位"
+    },
+    {
+      "id": "s05_c01_2",
+      "sceneIndex": 4,
+      "start": 150.512,
+      "end": 150.993,
+      "text": "客户。"
+    },
+    {
+      "id": "s05_c02_1",
+      "sceneIndex": 4,
+      "start": 150.993,
+      "end": 156.924,
+      "text": "遇到已经记录的坏行时，它可以避免后续计算继续使用不完整字段。"
+    },
+    {
+      "id": "s05_c03_1",
+      "sceneIndex": 4,
+      "start": 156.924,
+      "end": 159.398,
+      "text": "break 会结束整个循环。"
+    },
+    {
+      "id": "s05_c04_1",
+      "sceneIndex": 4,
+      "start": 159.398,
+      "end": 165.44,
+      "text": "找到第一个匹配项时可能有用，但批量体检通常不能因为一行错误就"
+    },
+    {
+      "id": "s05_c04_2",
+      "sceneIndex": 4,
+      "start": 165.44,
+      "end": 169.065,
+      "text": "停止，否则后面的客户根本没有被检查。"
+    },
+    {
+      "id": "s05_c05_1",
+      "sceneIndex": 4,
+      "start": 169.065,
+      "end": 175.009,
+      "text": "使用这两个词之前，先问业务需要跳过一行，还是终止整批任务。"
+    },
+    {
+      "id": "s06_c01_1",
+      "sceneIndex": 5,
+      "start": 175.372,
+      "end": 180.651,
+      "text": "循环正在依次读取 customers 时，如果同时从这个列表"
+    },
+    {
+      "id": "s06_c01_2",
+      "sceneIndex": 5,
+      "start": 180.651,
+      "end": 185.93,
+      "text": "删除元素，后续位置会向前移动，程序可能跳过一条还没检查的记录"
+    },
+    {
+      "id": "s06_c01_3",
+      "sceneIndex": 5,
+      "start": 185.93,
+      "end": 186.106,
+      "text": "。"
+    },
+    {
+      "id": "s06_c02_1",
+      "sceneIndex": 5,
+      "start": 186.106,
+      "end": 192.642,
+      "text": "更稳妥的做法是保留原始输入，把通过、待补或异常记录分别写入新"
+    },
+    {
+      "id": "s06_c02_2",
+      "sceneIndex": 5,
+      "start": 192.642,
+      "end": 193.513,
+      "text": "的列表。"
+    },
+    {
+      "id": "s06_c03_1",
+      "sceneIndex": 5,
+      "start": 193.513,
+      "end": 197.462,
+      "text": "原始数据可复查，结果口径也更清楚。"
+    },
+    {
+      "id": "s06_c04_1",
+      "sceneIndex": 5,
+      "start": 197.462,
+      "end": 203.925,
+      "text": "批处理不是边看边随手改原表，而是让输入和输出拥有明确边界。"
+    },
+    {
+      "id": "s07_c01_1",
+      "sceneIndex": 6,
+      "start": 204.278,
+      "end": 208.137,
+      "text": "批量检查至少要同时给出数量和明细。"
+    },
+    {
+      "id": "s07_c02_1",
+      "sceneIndex": 6,
+      "start": 208.137,
+      "end": 214.761,
+      "text": "数量帮助快速了解规模，明细让人知道具体该处理哪几行，总记录数"
+    },
+    {
+      "id": "s07_c02_2",
+      "sceneIndex": 6,
+      "start": 214.761,
+      "end": 217.632,
+      "text": "则用于核对有没有漏掉输入。"
+    },
+    {
+      "id": "s07_c03_1",
+      "sceneIndex": 6,
+      "start": 217.632,
+      "end": 223.237,
+      "text": "循环变量负责当前记录，循环外的计数器和列表负责累计状态，co"
+    },
+    {
+      "id": "s07_c03_2",
+      "sceneIndex": 6,
+      "start": 223.237,
+      "end": 228.656,
+      "text": "ntinue 和 break 只在业务范围明确时改变流程。"
+    },
+    {
+      "id": "s07_c04_1",
+      "sceneIndex": 6,
+      "start": 228.656,
+      "end": 233.975,
+      "text": "总结一下：for 负责依次交出当前记录，循环外的变量保存跨轮"
+    },
+    {
+      "id": "s07_c04_2",
+      "sceneIndex": 6,
+      "start": 233.975,
+      "end": 239.294,
+      "text": "次的结果；continue 只跳过当前记录，break 停止"
+    },
+    {
+      "id": "s07_c04_3",
+      "sceneIndex": 6,
+      "start": 239.294,
+      "end": 241.954,
+      "text": "整批处理，必须由业务边界决定。"
+    },
+    {
+      "id": "s07_c05_1",
+      "sceneIndex": 6,
+      "start": 241.954,
+      "end": 248.642,
+      "text": "处理时把结果写进新列表，原始输入才不会被遍历中的改动破坏。"
+    },
+    {
+      "id": "s07_c06_1",
+      "sceneIndex": 6,
+      "start": 248.642,
+      "end": 255.437,
+      "text": "数量、明细和总数一起输出，才能证明这批数据完整地跑过了同一条"
+    },
+    {
+      "id": "s07_c06_2",
+      "sceneIndex": 6,
+      "start": 255.437,
+      "end": 256.116,
+      "text": "规则。"
+    }
+  ],
+  "voice": {
+    "name": "zh-CN-YunyangNeural",
+    "rate": "-6%",
+    "pitch": "-2Hz"
+  }
+}

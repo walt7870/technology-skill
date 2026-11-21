@@ -19,11 +19,15 @@ const state = fs.existsSync(STATE_PATH)
   ? JSON.parse(fs.readFileSync(STATE_PATH, "utf8"))
   : { archives: {}, seasons: {}, runs: [] };
 const auth = loadCookie(COOKIE_PATH);
-const groups = buildGroups();
+const selectedGroupKeys = args.group
+  ? new Set(String(args.group).split(",").map((key) => key.trim()).filter(Boolean))
+  : null;
+const groups = buildGroups().filter((group) => !selectedGroupKeys || selectedGroupKeys.has(group.key));
 
 console.log(`# Bilibili collection ${apply ? "apply" : "dry-run"}`);
 console.log(`mid=${auth.mid}`);
 console.log(`groups=${groups.length}`);
+if (selectedGroupKeys) console.log(`selected=${[...selectedGroupKeys].join(",")}`);
 
 const archives = await fetchArchives();
 const archiveIndex = indexArchives(archives);
@@ -120,6 +124,18 @@ console.log(`markdown=${mdPath}`);
 function buildGroups() {
   return [
     {
+      key: "python-basics-customer-course",
+      title: "Python 基础客户教程：从会运行到能交付（27集）",
+      desc: "27 集 Python 基础教程，从运行脚本、表达数据和编写规则开始，逐步覆盖文件处理、异常排查、自动化、模块组织、类与对象，以及第一个可交付工具的完整上手路径。",
+      items: pythonBasicsCustomerItems(),
+    },
+    {
+      key: "python-concurrency-practice",
+      title: "Python 并发实战：从基础模型到语音工程",
+      desc: "19 集面向已有 Python 基础的并发实战系列。从资源边界、线程池、asyncio、进程池、限流背压到批量文件、语音转码、ASR/TTS、GPU 推理和性能诊断，形成可落地的工程判断与排查链路。",
+      items: pythonConcurrencyItems(),
+    },
+    {
       key: "git",
       title: "Git 从原理到协作",
       desc: "18 集系统讲解 Git 基础模型、分支协作、历史整理、远程同步、仓库维护、安全与团队发布流程。",
@@ -142,6 +158,12 @@ function buildGroups() {
       title: "AI 编程深度系列",
       desc: "从 Coding Agent、上下文工程、MCP、任务契约、云端并行、安全治理到团队提效，系统讲清 AI 编程的真实工程方法。",
       items: bvidsFromMarkdown(path.join(ROOT, "ai-coding-tutorial/publish/bilibili/platform-verification-2026-07-20.md")),
+    },
+    {
+      key: "electron-v2",
+      title: "Electron 实战：从网页交互到可交付桌面应用",
+      desc: "13 集从 Electron 基础使用开始，沿 DeskLab 的启动日志、Preload/IPC、Package/ASAR、原生模块、签名、更新和性能证据，建立从网页交互到可交付桌面应用的工程排障路径。",
+      items: bvidsFromMarkdown(path.join(ROOT, "electron-deep-series/publishing/bilibili/v2-release/platform-verification-2026-08-18.md")),
     },
     {
       key: "maven-deep",
@@ -294,6 +316,50 @@ function bvidsFromMarkdown(file) {
     });
   }
   return rows.sort((a, b) => a.order - b.order);
+}
+
+function pythonConcurrencyItems() {
+  const metadataPath = path.join(
+    ROOT,
+    "python-concurrency-practice-series/publishing/bilibili/bilibili-metadata.json",
+  );
+  const metadata = JSON.parse(fs.readFileSync(metadataPath, "utf8"));
+  return (metadata.episodes || []).map((episode, index) => ({
+    order: index,
+    title: episode.title,
+  }));
+}
+
+function pythonBasicsCustomerItems() {
+  return [
+    ["BV1Xs8J6QERn", "EP00｜这套 Python 基础课会带你从哪里走到哪里"],
+    ["BV1R78J64EYv", "EP01｜客户名单为什么要先变成 Python 数据"],
+    ["BV1o78J64EG9", "EP02｜脚本明明在电脑里，Python 为什么说找不到"],
+    ["BV1ZL8J6ZE3s", "EP03｜同一个 123，为什么有时能算、有时不能算"],
+    ["BV1jL8J6fEsd", "EP04｜一张客户表怎样在内存里站稳脚跟"],
+    ["BV1iL8J6fEzy", "EP05｜高价值、需回访、资料待补同时命中怎么办"],
+    ["BV1dn8J6sEN6", "EP06｜一条正确规则遇到两千行数据会发生什么"],
+    ["BV19n8J6sESf", "EP07｜官网、空格官网和 Web 为什么统计成三路"],
+    ["BV1dE8J6dEGW", "EP08｜昨天导出的日期和金额为什么一算就报错"],
+    ["BV1dE8J6dE2i", "EP09｜复制三次的检查规则，为什么会给出三个答案"],
+    ["BV1iA8p6eErj", "EP10｜300 行脚本里，改一条规则为什么会让人害怕"],
+    ["BV1qw8p6NEYw", "EP11｜表格看着正常，脚本为什么读出空列"],
+    ["BV1Zw8p6NETQ", "EP12｜一大段 JSON 里，客户列表究竟藏在哪"],
+    ["BV1eK8p6aELU", "EP13｜新客户表拿到手，为什么不能立刻跑规则"],
+    ["BV1eK8p6aEVu", "EP14｜三行客户明细，怎样回答“哪个来源最多”"],
+    ["BV1eK8p6aEA1", "EP15｜订单显示已付款，金额却是 0，该相信哪个字段"],
+    ["BV1eN8p6AE8w", "EP16｜日报不是把四个数字粘在一起，怎样让人看懂今天发生了什么"],
+    ["BV19N8p6AEBh", "EP17｜同一脚本在同事电脑找不到库，问题到底出在哪"],
+    ["BV1qo8H6BEZx", "EP18｜一屏红字出现时，第一眼到底该看哪里"],
+    ["BV1zo8H6BE6P", "EP19｜一行脏日期，为什么不该让两千行任务半途停掉"],
+    ["BV1fd8H6uE2c", "EP20｜脚本昨晚跑过，今天为什么没人知道它做了什么"],
+    ["BV1fd8H6uEuc", "EP21｜接口返回 200，为什么客户数据仍然不能直接用"],
+    ["BV16d8H6uEhb", "EP22｜文件夹里几十份日报，怎样不重名也不漏掉"],
+    ["BV1fF8p6iEPc", "EP23｜每换一个文件就改代码，风险究竟藏在哪里"],
+    ["BV1iF8p6iEXF", "EP24｜作者不在场时，同事怎样判断这个工具能不能用"],
+    ["BV1Bf8H6TEfD", "EP25｜什么时候该用类，把数据和动作放进同一个对象"],
+    ["BV1ff8H6TEPd", "EP26｜学完 Python 基础后，怎样从空目录做出第一个可用工具"],
+  ].map(([bvid, title], index) => ({ order: index, title, bvid }));
 }
 
 function cognitionItems() {
@@ -533,7 +599,9 @@ async function ensureSeason(group, items) {
     const batch = episodesToAdd.slice(index, index + 10);
     const url = `https://member.bilibili.com/x2/creative/web/season/section/episodes/add?csrf=${encodeURIComponent(auth.csrf)}`;
     const data = await postJson(url, { sectionId: section.id, episodes: batch });
-    if (data.code !== 0) throw new Error(`season add failed for ${group.title}: ${JSON.stringify(data)}`);
+    if (data.code !== 0 && data.code !== 20080) {
+      throw new Error(`season add failed for ${group.title}: ${JSON.stringify(data)}`);
+    }
     console.log(`added ${batch.length} to ${entry.season.id}`);
     await sleep(Number(args.addPauseMs || 1500));
   }

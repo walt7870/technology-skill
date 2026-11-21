@@ -1,5 +1,9 @@
 # 交付报告
 
+## V2 当前交付（2026-08-09）
+
+EP01–EP24 V2 已全部完成高质量本地成片与逐集 QA。成片位于 `series-v2/epXX/output/epXX-v2.mp4`，逐集证据位于 `series-v2/epXX/qa/report.md` 和 `series-v2/epXX/qa/contact-sheet.jpg`。全期总时长约 87 分 30 秒；视频状态为 `local-only`。
+
 ## 已交付
 
 Python 基础客户教程一整期 24 集本地制作包与 draft 视频已完成。每集包含：
@@ -30,4 +34,15 @@ Python 基础客户教程一整期 24 集本地制作包与 draft 视频已完�
 
 ## 当前边界
 
-当前交付为 local-only draft 视频，不包含人工逐集完整审片、终版压制、封面制作或任何发布动作。
+旧版 `series/epXX/` 交付仍保留作技术记录；当前对外质量基线为已完成 QA 的 `series-v2/`。当前不包含平台压制参数、封面制作或视频平台发布动作。
+
+新版视频已完成逐集独立口播、全屏画面设计、音频、时间线、成片和抽帧复核。
+
+## 博客发布
+
+课程配套博客已发布到 JD 服务器，包含课程导读和 EP01-EP24 共 25 个页面。公开入口与核验证据见 `publishing/blog-jd/publish-report-2026-08-09.md`。
+
+- 课程导读：<https://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/index.html>
+- 代表性章节：<https://www.niuwancheng.cn/blog/docs/devlanguage/python/basics-series/05-customer-rules-if.html>
+
+该发布只覆盖博客；视频仍保持 `local-only`。

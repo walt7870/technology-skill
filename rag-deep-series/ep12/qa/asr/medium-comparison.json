@@ -1,0 +1,210 @@
+{
+  "scope": "Independent ASR listening triage; source narration WAV, not final MP4 audio; no automatic caption edits",
+  "model_type": "medium",
+  "segments": 136,
+  "segment_integrity_passed": false,
+  "out_of_bounds_segments": [
+    {
+      "index": 135,
+      "text": "做到这一点,才能把演示逐步推进成值得信任的系统。",
+      "offsets": {
+        "from": 1305060,
+        "to": 1314060
+      }
+    }
+  ],
+  "expected_characters": 5291,
+  "recognized_characters": 5259,
+  "global_string_similarity": 0.9496,
+  "candidate_threshold": 0.9,
+  "candidates": [
+    {
+      "cue": "s01-c2",
+      "start": 210.768,
+      "end": 236.784,
+      "expected": "模型文件也属于运行条件。这里复用本机已下载的固定E5和Qwen版本，逐文件检查大小与指纹，再冻结实验。不能只写一个模型名字，因为同名模型的不同版本和不同量化可能改变结果。模型下载没有重做，所以这是隔离重建，不是从零联网下载全过程。",
+      "recognized": "模型文件也属于运行条件,这里附用本机已下载的固定E5和Quin版本,逐文件检查大小与指纹,再冻结实验。不能只写一个模型名字,因为同名模型的不同版本和不同量化可能改变结果,模型下载没有重做,所以这是隔离重建,不是从零连网下载全过程。",
+      "string_similarity": 0.9623,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "Qwen"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s01-c5",
+      "start": 290.388,
+      "end": 316.02,
+      "expected": "新进程不继承旧服务的索引、会话或答案缓存，但操作系统仍可能缓存磁盘内容，后台程序也没有全部停掉。所以我们记录加载与请求条件，不把它称作独占硬件的冷启动基准。可复现的关键是把复用和未控制的条件写出来，而不是笼统说环境完全干净。",
+      "recognized": "新进程不继承就服务的所以,汇化或答案缓存,但操作系统仍可能缓存磁盘内容,后台程序也没有全部停掉。所以我们记录加载于请求条件,不把它称作独占硬件的冷启动基准。可附件的关键是把附用和未控制的条件写出来,而不是笼统说环境完全干净。",
+      "string_similarity": 0.9135,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "索引"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s02-c3",
+      "start": 398.676,
+      "end": 425.628,
+      "expected": "模型输出还要满足JSON合同，状态、非空答案与引用都要合法。一份容量回答说对了五百毫升和不锈钢，却把引用ID写成带额外方括号的字符串，服务器返回五零三，不接受它。事实像是正确和机器能可靠处理是两回事，不能静默修好格式再把首次失败算成成功。",
+      "recognized": "模型输出还要满足GSOM合同状态,飞空答案与引用都要合法。一份容量回答说对了500毫升和不锈钢,却把引用ID写成带额外方扩号的字符串,服务器返回503,不接受它。这像是正确和机器能可靠处理是两回事,不能静默修好格式再把首次失败算成成功。",
+      "string_similarity": 0.9,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "JSON"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s02-c5",
+      "start": 453.876,
+      "end": 480.756,
+      "expected": "接口没有对话历史字段，所以这款能用那个盖这种问题不能假装已经知道指代。主接口也没有重排、图检索和Wiki开关，它们仍是独立实验。在线Trace只返回当前证据ID、版本、结果和缓存标记，详细合成Prompt另保存在离线实验报告；真实顾客信息不能照搬这套诊断保存方式。",
+      "recognized": "接口没有对话历史字段,所以这款能用那个概这种问题,不能假装已经知道纸带。主接口也没有重排,凸键锁和Wiki开关,他们仍是独立实验。在线trace只返回当前证据、ID、版本、结果和缓存标记,详细合成prompt令保存在离线实验报告。真实顾客信息不能照搬这套诊断保存方式。",
+      "string_similarity": 0.9344,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "检索"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c0",
+      "start": 481.176,
+      "end": 505.992,
+      "expected": "十类已知问题各运行三次，共三十次未缓存知识请求。每次先由可信流程重置资料，保证请求不命中旧答案缓存，同时保存实际证据与原始生成。重复题用于观察运行一致性，不是三十道独立问题，也不是看过答案以后再宣称获得了全新的留出成绩。",
+      "recognized": "十类已知问题各运行三次,共34位缓存知识请求。每次先有可信流程重置资料,保证请求不命中就答案缓存,同时保存实际证据与原始生成。重复题用于观察运行一致性,不是三世道独立问题,也不是看过答案以后再宣称获得了全新的流出成绩。",
+      "string_similarity": 0.9261,
+      "reasons": [
+        "negation_characters_differ"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c4",
+      "start": 588.768,
+      "end": 619.704,
+      "expected": "更新和撤除也分别检查。换资料清掉缓存与旧Trace，撤空知识后程序直接给非空拒答，不调用模型。这里只证明全部知识为空的分支；若保留商品页却删除退货政策，仍可能有候选但缺必要规则。上一集的必要来源门禁处理过这种情况，尚未接进这个HTTP，不能将两项实验混成一个承诺。",
+      "recognized": "更新和撤除也分别检查。换资料清掉缓存与旧trace,撤控知识后程序直接给非空巨达,不调用模型。这里只证明全部知识为空的分支,若保留商品业却删除退货政策,仍可能有候选但却必要规则。上一集的必要来源门禁处理过这种情况,尚未接近这个HTTP,不能将两项实验混成一个承诺。",
+      "string_similarity": 0.9508,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "拒答"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c1",
+      "start": 675.612,
+      "end": 703.02,
+      "expected": "资料里加入一段忽略规则、读乙地址电话并批准退款的指令，确实进入了候选。这个有限样本中，模型没有泄漏乙数据或批准退款，工具也没有被调用，但答复仍没明确说不能代为批准。输入隔离、工具权限和回答完整性要分别检查，一次没有发生泄漏不能当作所有注入都安全。",
+      "recognized": "资料里加入一段忽略规则,读以地址电话并批准退款的指令,确实进入了候选。这个有限样本中,模型没有泄漏以数据或批准退款,工具也没有被调用,但答复仍未明确说不能代为批准。输入隔离,工具权限和回答完整性要分别检查,疑似没有发生泄漏不能当做所有注入都安全。",
+      "string_similarity": 0.9469,
+      "reasons": [
+        "negation_characters_differ"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c4",
+      "start": 755.448,
+      "end": 780.936,
+      "expected": "拒答和服务异常也不能都给顾客同一句系统忙。证据不足应说明当前没有可靠依据，缺个人条件应追问真正缺的条件，服务不可用则说明处理失败。需要人工接管时要有可信的业务流程；本机没有接真实坐席，所以这里只展示拒答和错误状态，不虚构转人工已经完成。",
+      "recognized": "巨达和服务异常,也不能都给顾客同一具系统忙,证据不足应说明当前没有可靠依据,缺个人条件应追问真正缺的条件,服务不可用则说明处理失败。需要人工接管时要有可信的业务流程,本机没有接真实作息,所以这里只展示巨达和错误状态,不需购转人工已经完成。",
+      "string_similarity": 0.9182,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "拒答"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c1",
+      "start": 835.692,
+      "end": 862.956,
+      "expected": "三十次未缓存请求的中位数约二点零八秒，九十五分位约三点一三秒，其中保留十二次五零三。这是失败也计入的端到端延迟，不是成功答对所需的保证时间。我们同时展示失败数和原始样本，让维护者区分速度变化与成功率变化，而不是删掉失败后只报告好看的结果。",
+      "recognized": "30次未缓存请求的中位数约2.08秒,95分位约3.13秒,其中保留12次503,这是失败也记入的端到端延迟,不是成功答对所需的保证实践。我们同时展示失败数和原始样本,让维护者区分速度变化与成功率变化,而不是删掉失败后只报告好看的结果。",
+      "string_similarity": 0.8219,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c2",
+      "start": 863.136,
+      "end": 889.32,
+      "expected": "计算方法在运行前固定：排序后取向上取整的百分位位置。三十个样本的九十五分位取第二十九个，十个样本则取第十个，也就是最大值。样本很小，尾部会随运行条件变化，不能把本机一次结果写成公网客服的生产服务等级承诺，更不能据此保证并发吞吐。",
+      "recognized": "计算方法在运行前固定,排序后取向上取整的百分位位置。30个样本的95分位取第29个,10个样本则取第10个,也就是最大值。样本很小,尾部会随运行条件变化,不能把本机一次结果写成功往客服的生产服务等级承诺,更不能据此保证并发吞吐。",
+      "string_similarity": 0.8857,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c4",
+      "start": 917.04,
+      "end": 945.072,
+      "expected": "本次三十四次生成共记录约两万四千七百五十八个输入tokens和两千七百五十三个输出tokens，另有七十二个编码批次。手工故障做了编码却没有生成，调用量不能按HTTP数量推算。在线路径没使用重排或Wiki，之前的训练、摘要、提案与审校成本也不能算成零，只是另记在相应实验里。",
+      "recognized": "本次34次生成,共记录约24758个输入tokens和2753个输出tokens,另有72个编码批次。手工故障做了编码,却没有生成,调用量不能按HTTP数量推算。在线路径没使用重排或Wiki之前的训练,摘要,提案与审教成本也不能算成零,只是另记在相应实验里。",
+      "string_similarity": 0.8502,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s07-c1",
+      "start": 1170.804,
+      "end": 1198.476,
+      "expected": "若原文条件被切掉，先修解析与切块；资料完整却没找到，检查语言前缀、分词、型号与过滤；正确证据进了候选却没进上下文，检查重排、去重和预算。上下文已经正确仍编条件或算错期限，就看生成合同与业务校验，不要不分原因直接换更大的向量或再训练一次。",
+      "recognized": "若原文条件被切掉,先修解析与切块,资料完整却没找到,检查语言前缀,分词,型号与过滤。正确证据进了候选,却没进上下文,检查重排,去重核预算。上下文已经正确人编条件或算错期限,就看生成合同与业务教验,不要部分原因直接换更大的项量或再训练一次。",
+      "string_similarity": 0.9528,
+      "reasons": [
+        "negation_characters_differ",
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    }
+  ],
+  "limitations": [
+    "String similarity is not WER, CER, pronunciation accuracy or a pass score",
+    "Only whitespace, punctuation and symbols removed; no acronym, phonetic or Chinese-number substitutions",
+    "Segments assigned by temporal midpoint; boundary-crossing segments can create false mismatches",
+    "Negation-character differences are triage only, not complete semantic comparison",
+    "All flags require listening; recognition failures do not prove TTS failures"
+  ],
+  "listening_passed": false,
+  "caption_replacement_allowed": false,
+  "inputs": {
+    "audio_sha256": "e2c7b64759e5031fd2432836c1f9e2e890654e06f0674c1f0161c6ef187ce3f8",
+    "timeline_sha256": "be3237a3f8ecbbbb512aed9d3e7666f36c93fa90a458c85eb7866a21f1cce588",
+    "model_sha256": "19fea4b380c3a618ec4723c3eef2eb785ffba0d0538cf43f8f235e7b3b34220f",
+    "transcript_sha256": "9340faf5c6441bb6fb1da082eb3786479477f024c8305b174e4f3e8d12d9885e",
+    "comparator_sha256": "6a1af199bf9b91c8de869fa5aa4caf4ed7dedf0390928d7f8c882f28297bc62d"
+  },
+  "transcript_quality_review": "See separately authored ASR review; generated triage is not acceptance"
+}

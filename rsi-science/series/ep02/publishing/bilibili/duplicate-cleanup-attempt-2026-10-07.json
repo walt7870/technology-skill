@@ -1,0 +1,12 @@
+{
+  "dateAsiaShanghai": "2026-10-07",
+  "accountMid": 181407346,
+  "retainedBvid": "BV19cHW6LESC",
+  "authorizedDeleteBvids": ["BV1dcHW6LEck", "BV1XwHW6yE13"],
+  "attemptedBvid": "BV1dcHW6LEck",
+  "endpoint": "https://member.bilibili.com/x/web/archive/delete",
+  "response": {"code": 340022, "message": "验证码错误", "ttl": 1},
+  "deletedBvids": [],
+  "secondDeletionAttempted": false,
+  "result": "Stopped after platform verification rejection. No CAPTCHA parameters fabricated."
+}

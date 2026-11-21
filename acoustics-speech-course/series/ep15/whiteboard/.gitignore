@@ -1,0 +1,11 @@
+/output/
+/snapshots/
+/.hyperframes/
+/node_modules/
+/assets/audio/*.wav
+/assets/audio/*.mp3
+/assets/audio/concat.txt
+/assets/audio/*.txt
+/assets/vendor/
+/qa/frames/
+*.log

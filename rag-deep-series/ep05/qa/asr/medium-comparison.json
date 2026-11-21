@@ -1,0 +1,357 @@
+{
+  "scope": "Independent ASR listening triage; source narration WAV, not final MP4 audio; no automatic caption edits",
+  "model_type": "medium",
+  "segments": 388,
+  "segment_integrity_passed": true,
+  "out_of_bounds_segments": [],
+  "expected_characters": 4056,
+  "recognized_characters": 4029,
+  "global_string_similarity": 0.9494,
+  "candidate_threshold": 0.9,
+  "candidates": [
+    {
+      "cue": "s00-c3",
+      "start": 62.268,
+      "end": 80.748,
+      "expected": "再看一直贯穿课程的问题，杯子拆封了还能退吗？它需要两份证据：拆封不等于使用的说明，以及七天内、未使用、配件齐全的申请条件。找到拆封说明，不代表已经找齐退货资格。",
+      "recognized": "再看一直贯穿课程的问题被子拆封了还能退吗它需要两份证据拆封不等于使用的说明以及7天内为使用配件齐全的申请条件找到拆封说明不代表已经找齐退货资格",
+      "string_similarity": 0.9577,
+      "reasons": [
+        "negation_characters_differ"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s00-c4",
+      "start": 80.928,
+      "end": 103.68,
+      "expected": "资料和问题都为合成教学数据。二百四十九条资料里有一条过期政策，先排除，再对二百四十八条建立搜索。十二道开发题包含型号、同义问法和多证据问题，两百四十条模板商品只是近主题干扰项，不代表真实商店分布。",
+      "recognized": "资料和问题都为合成教学数据249条资料里有一条过期政策先排除再对248条建立搜索12道开发题包含型号同意问法和多证据问题240条模板商品只是进主题干扰项不代表真实商店分布",
+      "string_similarity": 0.8229,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s01-c1",
+      "start": 145.884,
+      "end": 167.676,
+      "expected": "生产搜索引擎常用倒排索引：从一个词指向包含它的文档。相对于把每份资料逐一读一遍，先查词的文档列表可以缩小范围。这里画的是原理示意，课程实际使用内存中的词项统计库，不把它冒称完整生产搜索引擎。",
+      "recognized": "生产搜索引擎常用倒排所以从一个词指向包含它的文档相对于把每份资料逐一读一遍先查词的文档列表可以缩小范围这里画的是原理示意课程实际使用内存中的词项统计库不把它冒成完整生产搜索引擎",
+      "string_similarity": 0.9659,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "索引"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s02-c1",
+      "start": 272.412,
+      "end": 294.156,
+      "expected": "一个词出现两次通常比一次更有匹配信号，但出现一百次不该自动获得一百倍重要性。词频项会逐渐饱和，参数 k1 控制这个变化。当前 k1 为一点五，保持配置固定，避免一边调整词频，一边又改分词却混称单一优化。",
+      "recognized": "一个词出现两次通常比一次更有匹配信号但出现100次不该自动获得100倍重要性词评箱会逐渐饱和参数K1控制这个变化当前K1为1.5保持配置固定 避免一边调整词评一边诱改分词 却混成单一优化",
+      "string_similarity": 0.8603,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c0",
+      "start": 380.928,
+      "end": 400.392,
+      "expected": "向量分支仍使用上一期固定的 E5，问题加查询前缀，资料加正文前缀，两端都使用单位长度表示。每条有效资料对应三百八十四个数值。我们先构建精确内积搜索，它可以作为近似索引的参照。",
+      "recognized": "项量分支仍使用上一期固定的义务问题+查询前缀资料+正文前缀两端都使用单位长度表示每条有效资料对应384个数值我们先构建精确内机搜索它可以作为近似索引的参照",
+      "string_similarity": 0.8831,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量",
+        "内积"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c1",
+      "start": 400.572,
+      "end": 420.612,
+      "expected": "精确搜索会把问题向量与所有二百四十八条有效向量比较，再取分数最高的候选。这里精确的意思是，在当前表示和距离规则下不跳过候选；不是它百分之百理解了问题，也不是这些资料一定满足业务条件。",
+      "recognized": "精确搜索会把问题项量与所有248条有效项量比较再取分数最高的候选这里精确的意思是在当前表示和距离规则下不跳过候选不是它100%理解了问题也不是这些资料一定满足业务条件",
+      "string_similarity": 0.8862,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c2",
+      "start": 420.792,
+      "end": 441.72,
+      "expected": "不同文字可以因为语义相关而靠近，比如什么时候寄出与多久发货。当前这道同义问题里，关键词和向量都把配送规则排在第一，所以不能为了强调语义检索，虚构关键词在它上面失败。效果必须按实际题目说明。",
+      "recognized": "不同文字可以因为语意相关而靠近比如什么时候寄出与多久发货当前这道同意问题里关键词和项量都把配送规则排在第一所以不能为了强调语意检索虚构关键词在它上面失败效果必须按实际题目说明",
+      "string_similarity": 0.954,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c3",
+      "start": 441.9,
+      "end": 465.204,
+      "expected": "拆封题出现了真正的差异。关键词分支只返回拆封说明，向量的前三则包括拆封说明、缺配件处理和当前申请条件。两份黄金证据都进入前三，但中间仍有相关却非本题必需的段落，这为证据选择留下了下一步工作。",
+      "recognized": "拆封题出现了真正的差异关键词分支只返回拆封说明项量的前三则包括拆封说明缺配件处理和当前申请条件两份黄金证据都进入前三但中间仍有相关却非本题必须的段落这为证据选择留下了下一步工作",
+      "string_similarity": 0.9773,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c4",
+      "start": 465.384,
+      "end": 488.592,
+      "expected": "型号问题里，向量前三是另两款台灯和正确型号。它们都讲保修，主题非常相近。正确资料虽然进入前三，但如果后续只取第一条，就会失败。最终证据预算必须与排名质量一起检查，不能只报告一个看起来完美的召回均值。",
+      "recognized": "型号问题里项量前三是另两款台灯和正确型号他们都讲保修主题非常相近正确资料虽然进入前三但如果后续只取第一条就会失败最终证据预算必须与排名质量一起检查不能只报告一个看起来完美的照回均值",
+      "string_similarity": 0.9667,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c5",
+      "start": 488.772,
+      "end": 510.9,
+      "expected": "精确向量搜索是清晰的基线，不是任何规模下的默认终点。资料变多时，逐一比较的计算量会增加。是否要换近似索引，要同时看规模、延迟、内存和允许的召回损失；这组小资料没有必要用一次计时证明谁更快。",
+      "recognized": "精确项量搜索是清晰的基线不是任何规模下的默认终点资料变多时逐一比较的计算量会增加是否要换近似索引要同时看规模延迟内存和允许的照回损失这组小资料没有必要用一次计时证明谁更快",
+      "string_similarity": 0.9765,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c0",
+      "start": 511.32,
+      "end": 531.264,
+      "expected": "近似最近邻搜索，简称 ANN，不再保证把所有向量逐一比较。我们使用 HNSW，把向量组织成多层邻接图，查询时沿着图探索接近问题的位置。这张图只解释机制，不是本次库实际访问节点的轨迹。",
+      "recognized": "近似最近临搜索简称N不再保证把所有项量逐一比较我们使用HMSW把项量组织成多层临接图查询时沿着图探索接近问题的位置这张图只解释机制不是本次库实际访问节点的轨迹",
+      "string_similarity": 0.925,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c1",
+      "start": 531.444,
+      "end": 553.74,
+      "expected": "三个参数职责不同。M 影响图的邻接连接与存储，efConstruction 控制建图时探索，efSearch 控制查询时探索。当前固定 M 为十六、建图探索四十，只比较查询探索八和六十四，复用同一张图，不把重新建图的差别混进去。",
+      "recognized": "三个参数值则不同M影响图的临接连接与存储F-Construction控制鉴图时探索F-Search控制查询时探索当前固定M为16鉴图探索40只比较查询探索8和64附用同一张图不把重新鉴图的差别混进去",
+      "string_similarity": 0.8426,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c2",
+      "start": 553.92,
+      "end": 571.8,
+      "expected": "查询探索更充分通常有利于找回邻居，但 efSearch 不是最终返回数量，也不能把它读成保证比较恰好这么多个向量。最终我们仍取十个近似邻居，对照精确搜索的前十，检查漏了哪些。",
+      "recognized": "查询探索更充分通常有利于找回邻居但F-Search不是最终返回数量也不能把它读成保证比较恰好这么多个项量最终我们扔取10个近似邻居对照精确搜索的前十检查漏了哪些",
+      "string_similarity": 0.9494,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c3",
+      "start": 571.98,
+      "end": 593.652,
+      "expected": "第一种指标是邻居召回：近似前十里，有多少属于精确前十。十二道题取平均，探索八约为零点五九二，探索六十四约为零点九零八。它衡量复现向量排序的程度，不直接说明这些邻居是不是完整业务证据。",
+      "recognized": "第一种指标是邻居召回近似前十里有多少属于精确前十12道题取平均探索8约为0.592探索64约为0.908它衡量付现项量排序的程度不直接说明这些邻居是不是完整业务证据",
+      "string_similarity": 0.7975,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c4",
+      "start": 593.832,
+      "end": 617.736,
+      "expected": "第二种是业务证据召回：近似前三找回多少黄金证据。两种探索配置的平均值约为零点三三三和零点八三三。探索扩大后这组题改善了，但还没有达到精确分支的一。更接近向量邻居与完整找齐业务规则，是相关但不同的目标。",
+      "recognized": "第二种是业务证据召回近似前三找回多少黄金证据两种探索配置的平均值约为0.333和0.833探索扩大后这主题改善了但还没有达到精确分支的一更接近项量邻居与完整找齐业务规则是相关但不同的目标",
+      "string_similarity": 0.8804,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c0",
+      "start": 641.184,
+      "end": 662.664,
+      "expected": "关键词分数与向量内积来自不同计算，不应因为都叫分数就直接相加。一个分支的数值范围改变，会让未经校准的求和偏向它。混合检索先解决两个问题：各自拿多少候选，以及怎样把它们合成一份排名。",
+      "recognized": "关键词分数与项量内积来自不同计算不应因为都叫分数就直接相加一个分支的数值范围改变会让未经校准的求和偏向它混合检索先解决两个问题各自拿多少候选以及怎样把它们合成一份排名",
+      "string_similarity": 0.988,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c4",
+      "start": 725.448,
+      "end": 746.808,
+      "expected": "真实型号题中，关键词把正确款排第一，向量把它排第三；融合后正确款排第一。总体前三召回没有增加，因为向量本来已经命中。改善首位与提高召回是不同收益，后续还要看生成、成本和其他题有没有退化。",
+      "recognized": "真实型号题中关键词把正确款排第一项量把它排第三融合后正确款排第一总体前三照回没有增加因为项量本来已经命中改善守卫与提高照回是不同收益后续还要看生成成本和其他题有没有退化",
+      "string_similarity": 0.9286,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s06-c0",
+      "start": 768.864,
+      "end": 791.544,
+      "expected": "每题先确定黄金证据，再计算前三召回。拆封题有两条，找回一条就是二分之一，其余题各有一条。十二题平均下来，关键词约零点九五八三，精确向量和混合都是一。它不是十二题答案正确率，更不是百分之百客服可靠。",
+      "recognized": "每题先确定黄金证据再计算前三照回拆封题有两条找回一条就是二分之一其余题各有一条十二题平均下来关键词约0.9583精确项量和混合都是一它不是十二题答案正确率更不是百分之百克服可靠",
+      "string_similarity": 0.9029,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s06-c2",
+      "start": 812.952,
+      "end": 835.392,
+      "expected": "旧政策写签收后三十天，当前政策写七天。旧资料在建立本轮索引前已经排除，不是先让模型看到再要求它忘掉。向量相似不能判断政策有效性，这次固定请求日期；之后不同客户权限与历史时点也需要明确过滤规则。",
+      "recognized": "就政策写签收后30天当前政策写7天就资料在建立本轮索引前已经排除不是先让模型看到再要求它忘掉项量相似不能判断政策有效性这次固定请求日期之后不同客户权限与历史实点也需要明确过滤规则",
+      "string_similarity": 0.9213,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s06-c3",
+      "start": 835.572,
+      "end": 859.068,
+      "expected": "实际工程还有一个环境问题：向量模型与索引库同时导入时，系统发现两份并行运行库冲突。我们把模型编码放到独立子进程，索引搜索留在主进程，通过临时文件传递向量，结束后清理。不用忽略冲突的开关假装环境正常。",
+      "recognized": "实际工程还有一个环境问题项量模型与索引库同时导入时系统发现两份并行运行库冲突我们把模型编码放到独立紫进程索引搜索留在主进程通过临时文件传递项量结束后清理不用忽略冲突的开关假装环境正常",
+      "string_similarity": 0.967,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s06-c5",
+      "start": 883.068,
+      "end": 903.732,
+      "expected": "随堂练习选型号和拆封两个问题，分别解释排名变化与证据缺失。再把近似参数八和六十四对照，区分邻居与业务召回。你应该能指出问题发生在哪一环，而不只背下关键词、向量和混合这三个名字。",
+      "recognized": "随堂练习选型号和拆封两个问题分别解释排名变化与证据缺失再把近似参数8和64对照区分邻居与业务召回你应该能指出问题发生在哪一环而不止背下关键词项量和混合这三个名字",
+      "string_similarity": 0.9317,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s07-c1",
+      "start": 927.828,
+      "end": 947.772,
+      "expected": "这一期我们建立了关键词、精确向量和混合基线。关键词依靠词项与统计，向量匹配不同表达，融合整合排名信号。它们的作用有交集，也有不同失败方式，不能用某一种方法包办所有问题。",
+      "recognized": "这一期我们建立了关键词精确项量和混合机械关键词依靠词项与统计项量匹配不同表达融合整合排名信号它们的作用有交集也有不同失败方式不能用某一种方法包办所有问题",
+      "string_similarity": 0.9474,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    }
+  ],
+  "limitations": [
+    "String similarity is not WER, CER, pronunciation accuracy or a pass score",
+    "Only whitespace, punctuation and symbols removed; no acronym, phonetic or Chinese-number substitutions",
+    "Segments assigned by temporal midpoint; boundary-crossing segments can create false mismatches",
+    "Negation-character differences are triage only, not complete semantic comparison",
+    "All flags require listening; recognition failures do not prove TTS failures"
+  ],
+  "listening_passed": false,
+  "caption_replacement_allowed": false,
+  "inputs": {
+    "audio_sha256": "f226f27bba2a82a260dd5144ef0988e3e49d50c3de404695baa8b57be528b9dc",
+    "timeline_sha256": "748fda6a452c979fd3adb379faf918b74093b8564691a1a57cee09475a76ee03",
+    "model_sha256": "19fea4b380c3a618ec4723c3eef2eb785ffba0d0538cf43f8f235e7b3b34220f",
+    "transcript_sha256": "8096c39c7541be63ff6e45eaf0222889c1d54d5af4417388a58aa69f874ef357",
+    "comparator_sha256": "6a1af199bf9b91c8de869fa5aa4caf4ed7dedf0390928d7f8c882f28297bc62d"
+  },
+  "transcript_quality_review": "See separately authored ASR review; generated triage is not acceptance"
+}

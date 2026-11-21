@@ -1,0 +1,8 @@
+{
+  "text": "官方架构文档列出，模型适配器、工具注册、会话日志，甚至 Agent 循环本身，都通过插件组合。",
+  "voice": "preset_ts-050-cn-neutral-17000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "3cbfc48fe31e683e730d6b44782ed717",
+  "durationMs": "8560",
+  "contentType": "audio/wav"
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S01",
+    "title": "app.asar 不是压缩包概念的全部",
+    "textFile": "scene-01.txt",
+    "characters": 420
+  },
+  {
+    "id": "S02",
+    "title": "为什么代码不用手工解压",
+    "textFile": "scene-02.txt",
+    "characters": 506
+  },
+  {
+    "id": "S03",
+    "title": "归档限制从哪个调用暴露",
+    "textFile": "scene-03.txt",
+    "characters": 323
+  },
+  {
+    "id": "S04",
+    "title": "app.asar.unpacked 解决的是路径问题",
+    "textFile": "scene-04.txt",
+    "characters": 419
+  },
+  {
+    "id": "S05",
+    "title": "Integrity 和 Fuses 分别收紧什么",
+    "textFile": "scene-05.txt",
+    "characters": 479
+  },
+  {
+    "id": "S06",
+    "title": "回到“文件在一个包里”",
+    "textFile": "scene-06.txt",
+    "characters": 279
+  }
+]

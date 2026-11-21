@@ -1,0 +1,1 @@
+前端 bundler 处理的是模块依赖、TypeScript、CSS、图片和代码分割。它可以把 Renderer 的入口整理成浏览器加载的 bundle，也可以把 Preload 的依赖收敛到较小文件；但它不会凭空提供 Chromium、Node.js、Electron API 或 macOS 的应用外壳。DeskLab 当前示例没有额外 bundler，源码文件直接进入 app.asar，这个事实反而把阶段边界暴露得更清楚。 判断 bundler 是否完成，看输入输出文件树和入口引用，而不是看有没有 .app。如果 renderer.js 仍在源码目录，页面能加载只说明 Package 把文件带进了运行时；如果 bundle 已生成但 main.js 找不到它，问题发生在应用装配或路径配置。两个阶段可以连续执行，却不能互相证明。

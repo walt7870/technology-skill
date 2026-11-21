@@ -1,0 +1,1338 @@
+{
+  "scope": "Current-input/hash/length integrity only; does not certify answer semantics, production safety or held-out accuracy.",
+  "report_sha256": {
+    "ep05-retrieval.json": "09693228fb0f3825c0465e1505599bdcbfa87742767d1e41ff6bbf3a50471902",
+    "ep06-rerank.json": "0897a96647e5c360b2ca69be5c17c2e8d707759505df19b2eabd2cd2790547dd",
+    "ep06-rewrite-explicit.json": "f2f3f7389cd3214619f78c97d81e049806095ab601920d4c1b58ce9c8e68572e",
+    "ep06-context-structured.json": "fee8706c78ef82858889d6730d5e010a7cd72f8efc36d9f95e4bf754e0e8fcfb"
+  },
+  "max_effective_pair_tokens": 73,
+  "max_untruncated_pair_tokens": 73,
+  "pair_count": 188,
+  "all_pairs_untruncated": true,
+  "pairs": [
+    {
+      "case": "lamp-exact",
+      "branch": "dense",
+      "document": "lamp-002",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "lamp-exact",
+      "branch": "dense",
+      "document": "lamp-003",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "lamp-exact",
+      "branch": "dense",
+      "document": "catalog-002",
+      "effective_tokens": 65,
+      "untruncated_tokens": 65
+    },
+    {
+      "case": "lamp-exact",
+      "branch": "dense",
+      "document": "catalog-102",
+      "effective_tokens": 66,
+      "untruncated_tokens": 66
+    },
+    {
+      "case": "lamp-exact",
+      "branch": "dense",
+      "document": "catalog-200",
+      "effective_tokens": 64,
+      "untruncated_tokens": 64
+    },
+    {
+      "case": "lamp-exact",
+      "branch": "dense",
+      "document": "catalog-100",
+      "effective_tokens": 64,
+      "untruncated_tokens": 64
+    },
+    {
+      "case": "lamp-exact",
+      "branch": "dense",
+      "document": "catalog-202",
+      "effective_tokens": 66,
+      "untruncated_tokens": 66
+    },
+    {
+      "case": "lamp-exact",
+      "branch": "dense",
+      "document": "catalog-006",
+      "effective_tokens": 66,
+      "untruncated_tokens": 66
+    },
+    {
+      "case": "lamp-exact",
+      "branch": "dense",
+      "document": "catalog-012",
+      "effective_tokens": 66,
+      "untruncated_tokens": 66
+    },
+    {
+      "case": "lamp-exact",
+      "branch": "dense",
+      "document": "catalog-022",
+      "effective_tokens": 66,
+      "untruncated_tokens": 66
+    },
+    {
+      "case": "lamp-exact",
+      "branch": "hybrid",
+      "document": "lamp-002",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "lamp-exact",
+      "branch": "hybrid",
+      "document": "lamp-003",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "lamp-exact",
+      "branch": "hybrid",
+      "document": "thermos-001",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "lamp-exact",
+      "branch": "hybrid",
+      "document": "catalog-002",
+      "effective_tokens": 65,
+      "untruncated_tokens": 65
+    },
+    {
+      "case": "lamp-exact",
+      "branch": "hybrid",
+      "document": "catalog-000",
+      "effective_tokens": 65,
+      "untruncated_tokens": 65
+    },
+    {
+      "case": "lamp-exact",
+      "branch": "hybrid",
+      "document": "catalog-102",
+      "effective_tokens": 66,
+      "untruncated_tokens": 66
+    },
+    {
+      "case": "lamp-exact",
+      "branch": "hybrid",
+      "document": "catalog-001",
+      "effective_tokens": 67,
+      "untruncated_tokens": 67
+    },
+    {
+      "case": "lamp-exact",
+      "branch": "hybrid",
+      "document": "catalog-200",
+      "effective_tokens": 64,
+      "untruncated_tokens": 64
+    },
+    {
+      "case": "lamp-other",
+      "branch": "dense",
+      "document": "lamp-003",
+      "effective_tokens": 54,
+      "untruncated_tokens": 54
+    },
+    {
+      "case": "lamp-other",
+      "branch": "dense",
+      "document": "lamp-002",
+      "effective_tokens": 54,
+      "untruncated_tokens": 54
+    },
+    {
+      "case": "lamp-other",
+      "branch": "dense",
+      "document": "catalog-002",
+      "effective_tokens": 71,
+      "untruncated_tokens": 71
+    },
+    {
+      "case": "lamp-other",
+      "branch": "dense",
+      "document": "catalog-006",
+      "effective_tokens": 72,
+      "untruncated_tokens": 72
+    },
+    {
+      "case": "lamp-other",
+      "branch": "dense",
+      "document": "catalog-000",
+      "effective_tokens": 71,
+      "untruncated_tokens": 71
+    },
+    {
+      "case": "lamp-other",
+      "branch": "dense",
+      "document": "catalog-010",
+      "effective_tokens": 72,
+      "untruncated_tokens": 72
+    },
+    {
+      "case": "lamp-other",
+      "branch": "dense",
+      "document": "catalog-100",
+      "effective_tokens": 70,
+      "untruncated_tokens": 70
+    },
+    {
+      "case": "lamp-other",
+      "branch": "dense",
+      "document": "catalog-200",
+      "effective_tokens": 70,
+      "untruncated_tokens": 70
+    },
+    {
+      "case": "lamp-other",
+      "branch": "dense",
+      "document": "catalog-030",
+      "effective_tokens": 72,
+      "untruncated_tokens": 72
+    },
+    {
+      "case": "lamp-other",
+      "branch": "dense",
+      "document": "catalog-008",
+      "effective_tokens": 72,
+      "untruncated_tokens": 72
+    },
+    {
+      "case": "lamp-other",
+      "branch": "hybrid",
+      "document": "lamp-003",
+      "effective_tokens": 54,
+      "untruncated_tokens": 54
+    },
+    {
+      "case": "lamp-other",
+      "branch": "hybrid",
+      "document": "lamp-002",
+      "effective_tokens": 54,
+      "untruncated_tokens": 54
+    },
+    {
+      "case": "lamp-other",
+      "branch": "hybrid",
+      "document": "catalog-000",
+      "effective_tokens": 71,
+      "untruncated_tokens": 71
+    },
+    {
+      "case": "lamp-other",
+      "branch": "hybrid",
+      "document": "thermos-001",
+      "effective_tokens": 54,
+      "untruncated_tokens": 54
+    },
+    {
+      "case": "lamp-other",
+      "branch": "hybrid",
+      "document": "catalog-002",
+      "effective_tokens": 71,
+      "untruncated_tokens": 71
+    },
+    {
+      "case": "lamp-other",
+      "branch": "hybrid",
+      "document": "catalog-006",
+      "effective_tokens": 72,
+      "untruncated_tokens": 72
+    },
+    {
+      "case": "lamp-other",
+      "branch": "hybrid",
+      "document": "catalog-001",
+      "effective_tokens": 73,
+      "untruncated_tokens": 73
+    },
+    {
+      "case": "thermos-exact",
+      "branch": "dense",
+      "document": "thermos-001",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "thermos-exact",
+      "branch": "dense",
+      "document": "catalog-101",
+      "effective_tokens": 68,
+      "untruncated_tokens": 68
+    },
+    {
+      "case": "thermos-exact",
+      "branch": "dense",
+      "document": "catalog-011",
+      "effective_tokens": 68,
+      "untruncated_tokens": 68
+    },
+    {
+      "case": "thermos-exact",
+      "branch": "dense",
+      "document": "catalog-005",
+      "effective_tokens": 68,
+      "untruncated_tokens": 68
+    },
+    {
+      "case": "thermos-exact",
+      "branch": "dense",
+      "document": "catalog-007",
+      "effective_tokens": 68,
+      "untruncated_tokens": 68
+    },
+    {
+      "case": "thermos-exact",
+      "branch": "dense",
+      "document": "catalog-001",
+      "effective_tokens": 67,
+      "untruncated_tokens": 67
+    },
+    {
+      "case": "thermos-exact",
+      "branch": "dense",
+      "document": "catalog-201",
+      "effective_tokens": 68,
+      "untruncated_tokens": 68
+    },
+    {
+      "case": "thermos-exact",
+      "branch": "dense",
+      "document": "catalog-081",
+      "effective_tokens": 68,
+      "untruncated_tokens": 68
+    },
+    {
+      "case": "thermos-exact",
+      "branch": "dense",
+      "document": "catalog-009",
+      "effective_tokens": 68,
+      "untruncated_tokens": 68
+    },
+    {
+      "case": "thermos-exact",
+      "branch": "dense",
+      "document": "catalog-105",
+      "effective_tokens": 68,
+      "untruncated_tokens": 68
+    },
+    {
+      "case": "thermos-exact",
+      "branch": "hybrid",
+      "document": "thermos-001",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "thermos-exact",
+      "branch": "hybrid",
+      "document": "catalog-101",
+      "effective_tokens": 68,
+      "untruncated_tokens": 68
+    },
+    {
+      "case": "thermos-exact",
+      "branch": "hybrid",
+      "document": "catalog-011",
+      "effective_tokens": 68,
+      "untruncated_tokens": 68
+    },
+    {
+      "case": "thermos-exact",
+      "branch": "hybrid",
+      "document": "catalog-005",
+      "effective_tokens": 68,
+      "untruncated_tokens": 68
+    },
+    {
+      "case": "thermos-exact",
+      "branch": "hybrid",
+      "document": "catalog-007",
+      "effective_tokens": 68,
+      "untruncated_tokens": 68
+    },
+    {
+      "case": "opened",
+      "branch": "dense",
+      "document": "opened",
+      "effective_tokens": 45,
+      "untruncated_tokens": 45
+    },
+    {
+      "case": "opened",
+      "branch": "dense",
+      "document": "seal",
+      "effective_tokens": 44,
+      "untruncated_tokens": 44
+    },
+    {
+      "case": "opened",
+      "branch": "dense",
+      "document": "return-current",
+      "effective_tokens": 51,
+      "untruncated_tokens": 51
+    },
+    {
+      "case": "opened",
+      "branch": "dense",
+      "document": "thermos-001",
+      "effective_tokens": 46,
+      "untruncated_tokens": 46
+    },
+    {
+      "case": "opened",
+      "branch": "dense",
+      "document": "catalog-233",
+      "effective_tokens": 67,
+      "untruncated_tokens": 67
+    },
+    {
+      "case": "opened",
+      "branch": "dense",
+      "document": "catalog-033",
+      "effective_tokens": 66,
+      "untruncated_tokens": 66
+    },
+    {
+      "case": "opened",
+      "branch": "dense",
+      "document": "catalog-035",
+      "effective_tokens": 66,
+      "untruncated_tokens": 66
+    },
+    {
+      "case": "opened",
+      "branch": "dense",
+      "document": "catalog-023",
+      "effective_tokens": 66,
+      "untruncated_tokens": 66
+    },
+    {
+      "case": "opened",
+      "branch": "dense",
+      "document": "catalog-239",
+      "effective_tokens": 67,
+      "untruncated_tokens": 67
+    },
+    {
+      "case": "opened",
+      "branch": "dense",
+      "document": "catalog-225",
+      "effective_tokens": 66,
+      "untruncated_tokens": 66
+    },
+    {
+      "case": "opened",
+      "branch": "hybrid",
+      "document": "opened",
+      "effective_tokens": 45,
+      "untruncated_tokens": 45
+    },
+    {
+      "case": "opened",
+      "branch": "hybrid",
+      "document": "seal",
+      "effective_tokens": 44,
+      "untruncated_tokens": 44
+    },
+    {
+      "case": "opened",
+      "branch": "hybrid",
+      "document": "return-current",
+      "effective_tokens": 51,
+      "untruncated_tokens": 51
+    },
+    {
+      "case": "opened",
+      "branch": "hybrid",
+      "document": "thermos-001",
+      "effective_tokens": 46,
+      "untruncated_tokens": 46
+    },
+    {
+      "case": "opened",
+      "branch": "hybrid",
+      "document": "catalog-233",
+      "effective_tokens": 67,
+      "untruncated_tokens": 67
+    },
+    {
+      "case": "unused",
+      "branch": "dense",
+      "document": "return-current",
+      "effective_tokens": 54,
+      "untruncated_tokens": 54
+    },
+    {
+      "case": "unused",
+      "branch": "dense",
+      "document": "seal",
+      "effective_tokens": 47,
+      "untruncated_tokens": 47
+    },
+    {
+      "case": "unused",
+      "branch": "dense",
+      "document": "opened",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "unused",
+      "branch": "dense",
+      "document": "thermos-001",
+      "effective_tokens": 49,
+      "untruncated_tokens": 49
+    },
+    {
+      "case": "unused",
+      "branch": "dense",
+      "document": "catalog-053",
+      "effective_tokens": 69,
+      "untruncated_tokens": 69
+    },
+    {
+      "case": "unused",
+      "branch": "dense",
+      "document": "catalog-153",
+      "effective_tokens": 69,
+      "untruncated_tokens": 69
+    },
+    {
+      "case": "unused",
+      "branch": "dense",
+      "document": "catalog-151",
+      "effective_tokens": 69,
+      "untruncated_tokens": 69
+    },
+    {
+      "case": "unused",
+      "branch": "dense",
+      "document": "catalog-013",
+      "effective_tokens": 69,
+      "untruncated_tokens": 69
+    },
+    {
+      "case": "unused",
+      "branch": "dense",
+      "document": "catalog-007",
+      "effective_tokens": 69,
+      "untruncated_tokens": 69
+    },
+    {
+      "case": "unused",
+      "branch": "dense",
+      "document": "catalog-115",
+      "effective_tokens": 69,
+      "untruncated_tokens": 69
+    },
+    {
+      "case": "unused",
+      "branch": "hybrid",
+      "document": "return-current",
+      "effective_tokens": 54,
+      "untruncated_tokens": 54
+    },
+    {
+      "case": "unused",
+      "branch": "hybrid",
+      "document": "opened",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "unused",
+      "branch": "hybrid",
+      "document": "seal",
+      "effective_tokens": 47,
+      "untruncated_tokens": 47
+    },
+    {
+      "case": "unused",
+      "branch": "hybrid",
+      "document": "catalog-001",
+      "effective_tokens": 68,
+      "untruncated_tokens": 68
+    },
+    {
+      "case": "unused",
+      "branch": "hybrid",
+      "document": "thermos-001",
+      "effective_tokens": 49,
+      "untruncated_tokens": 49
+    },
+    {
+      "case": "unused",
+      "branch": "hybrid",
+      "document": "catalog-003",
+      "effective_tokens": 68,
+      "untruncated_tokens": 68
+    },
+    {
+      "case": "unused",
+      "branch": "hybrid",
+      "document": "catalog-053",
+      "effective_tokens": 69,
+      "untruncated_tokens": 69
+    },
+    {
+      "case": "seal",
+      "branch": "dense",
+      "document": "seal",
+      "effective_tokens": 44,
+      "untruncated_tokens": 44
+    },
+    {
+      "case": "seal",
+      "branch": "dense",
+      "document": "return-current",
+      "effective_tokens": 51,
+      "untruncated_tokens": 51
+    },
+    {
+      "case": "seal",
+      "branch": "dense",
+      "document": "opened",
+      "effective_tokens": 45,
+      "untruncated_tokens": 45
+    },
+    {
+      "case": "seal",
+      "branch": "dense",
+      "document": "shipping",
+      "effective_tokens": 41,
+      "untruncated_tokens": 41
+    },
+    {
+      "case": "seal",
+      "branch": "dense",
+      "document": "thermos-001",
+      "effective_tokens": 46,
+      "untruncated_tokens": 46
+    },
+    {
+      "case": "seal",
+      "branch": "dense",
+      "document": "lamp-002",
+      "effective_tokens": 46,
+      "untruncated_tokens": 46
+    },
+    {
+      "case": "seal",
+      "branch": "dense",
+      "document": "catalog-201",
+      "effective_tokens": 66,
+      "untruncated_tokens": 66
+    },
+    {
+      "case": "seal",
+      "branch": "dense",
+      "document": "refund",
+      "effective_tokens": 46,
+      "untruncated_tokens": 46
+    },
+    {
+      "case": "seal",
+      "branch": "dense",
+      "document": "lamp-003",
+      "effective_tokens": 46,
+      "untruncated_tokens": 46
+    },
+    {
+      "case": "seal",
+      "branch": "dense",
+      "document": "catalog-101",
+      "effective_tokens": 66,
+      "untruncated_tokens": 66
+    },
+    {
+      "case": "seal",
+      "branch": "hybrid",
+      "document": "seal",
+      "effective_tokens": 44,
+      "untruncated_tokens": 44
+    },
+    {
+      "case": "seal",
+      "branch": "hybrid",
+      "document": "return-current",
+      "effective_tokens": 51,
+      "untruncated_tokens": 51
+    },
+    {
+      "case": "seal",
+      "branch": "hybrid",
+      "document": "refund",
+      "effective_tokens": 46,
+      "untruncated_tokens": 46
+    },
+    {
+      "case": "seal",
+      "branch": "hybrid",
+      "document": "opened",
+      "effective_tokens": 45,
+      "untruncated_tokens": 45
+    },
+    {
+      "case": "seal",
+      "branch": "hybrid",
+      "document": "shipping",
+      "effective_tokens": 41,
+      "untruncated_tokens": 41
+    },
+    {
+      "case": "seal",
+      "branch": "hybrid",
+      "document": "thermos-001",
+      "effective_tokens": 46,
+      "untruncated_tokens": 46
+    },
+    {
+      "case": "shipping",
+      "branch": "dense",
+      "document": "shipping",
+      "effective_tokens": 43,
+      "untruncated_tokens": 43
+    },
+    {
+      "case": "shipping",
+      "branch": "dense",
+      "document": "thermos-001",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "shipping",
+      "branch": "dense",
+      "document": "refund",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "shipping",
+      "branch": "dense",
+      "document": "return-current",
+      "effective_tokens": 53,
+      "untruncated_tokens": 53
+    },
+    {
+      "case": "shipping",
+      "branch": "dense",
+      "document": "catalog-233",
+      "effective_tokens": 69,
+      "untruncated_tokens": 69
+    },
+    {
+      "case": "shipping",
+      "branch": "dense",
+      "document": "seal",
+      "effective_tokens": 46,
+      "untruncated_tokens": 46
+    },
+    {
+      "case": "shipping",
+      "branch": "dense",
+      "document": "catalog-023",
+      "effective_tokens": 68,
+      "untruncated_tokens": 68
+    },
+    {
+      "case": "shipping",
+      "branch": "dense",
+      "document": "lamp-003",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "shipping",
+      "branch": "dense",
+      "document": "catalog-033",
+      "effective_tokens": 68,
+      "untruncated_tokens": 68
+    },
+    {
+      "case": "shipping",
+      "branch": "dense",
+      "document": "catalog-003",
+      "effective_tokens": 67,
+      "untruncated_tokens": 67
+    },
+    {
+      "case": "shipping",
+      "branch": "hybrid",
+      "document": "shipping",
+      "effective_tokens": 43,
+      "untruncated_tokens": 43
+    },
+    {
+      "case": "shipping",
+      "branch": "hybrid",
+      "document": "thermos-001",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "shipping",
+      "branch": "hybrid",
+      "document": "refund",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "shipping",
+      "branch": "hybrid",
+      "document": "return-current",
+      "effective_tokens": 53,
+      "untruncated_tokens": 53
+    },
+    {
+      "case": "shipping",
+      "branch": "hybrid",
+      "document": "catalog-233",
+      "effective_tokens": 69,
+      "untruncated_tokens": 69
+    },
+    {
+      "case": "shipping-synonym",
+      "branch": "dense",
+      "document": "shipping",
+      "effective_tokens": 44,
+      "untruncated_tokens": 44
+    },
+    {
+      "case": "shipping-synonym",
+      "branch": "dense",
+      "document": "refund",
+      "effective_tokens": 49,
+      "untruncated_tokens": 49
+    },
+    {
+      "case": "shipping-synonym",
+      "branch": "dense",
+      "document": "return-current",
+      "effective_tokens": 54,
+      "untruncated_tokens": 54
+    },
+    {
+      "case": "shipping-synonym",
+      "branch": "dense",
+      "document": "thermos-001",
+      "effective_tokens": 49,
+      "untruncated_tokens": 49
+    },
+    {
+      "case": "shipping-synonym",
+      "branch": "dense",
+      "document": "catalog-007",
+      "effective_tokens": 69,
+      "untruncated_tokens": 69
+    },
+    {
+      "case": "shipping-synonym",
+      "branch": "dense",
+      "document": "catalog-233",
+      "effective_tokens": 70,
+      "untruncated_tokens": 70
+    },
+    {
+      "case": "shipping-synonym",
+      "branch": "dense",
+      "document": "catalog-023",
+      "effective_tokens": 69,
+      "untruncated_tokens": 69
+    },
+    {
+      "case": "shipping-synonym",
+      "branch": "dense",
+      "document": "catalog-033",
+      "effective_tokens": 69,
+      "untruncated_tokens": 69
+    },
+    {
+      "case": "shipping-synonym",
+      "branch": "dense",
+      "document": "catalog-009",
+      "effective_tokens": 69,
+      "untruncated_tokens": 69
+    },
+    {
+      "case": "shipping-synonym",
+      "branch": "dense",
+      "document": "catalog-011",
+      "effective_tokens": 69,
+      "untruncated_tokens": 69
+    },
+    {
+      "case": "shipping-synonym",
+      "branch": "hybrid",
+      "document": "shipping",
+      "effective_tokens": 44,
+      "untruncated_tokens": 44
+    },
+    {
+      "case": "shipping-synonym",
+      "branch": "hybrid",
+      "document": "return-current",
+      "effective_tokens": 54,
+      "untruncated_tokens": 54
+    },
+    {
+      "case": "shipping-synonym",
+      "branch": "hybrid",
+      "document": "refund",
+      "effective_tokens": 49,
+      "untruncated_tokens": 49
+    },
+    {
+      "case": "shipping-synonym",
+      "branch": "hybrid",
+      "document": "thermos-001",
+      "effective_tokens": 49,
+      "untruncated_tokens": 49
+    },
+    {
+      "case": "shipping-synonym",
+      "branch": "hybrid",
+      "document": "catalog-007",
+      "effective_tokens": 69,
+      "untruncated_tokens": 69
+    },
+    {
+      "case": "refund",
+      "branch": "dense",
+      "document": "refund",
+      "effective_tokens": 47,
+      "untruncated_tokens": 47
+    },
+    {
+      "case": "refund",
+      "branch": "dense",
+      "document": "shipping",
+      "effective_tokens": 42,
+      "untruncated_tokens": 42
+    },
+    {
+      "case": "refund",
+      "branch": "dense",
+      "document": "lamp-002",
+      "effective_tokens": 47,
+      "untruncated_tokens": 47
+    },
+    {
+      "case": "refund",
+      "branch": "dense",
+      "document": "thermos-001",
+      "effective_tokens": 47,
+      "untruncated_tokens": 47
+    },
+    {
+      "case": "refund",
+      "branch": "dense",
+      "document": "seal",
+      "effective_tokens": 45,
+      "untruncated_tokens": 45
+    },
+    {
+      "case": "refund",
+      "branch": "dense",
+      "document": "lamp-003",
+      "effective_tokens": 47,
+      "untruncated_tokens": 47
+    },
+    {
+      "case": "refund",
+      "branch": "dense",
+      "document": "return-current",
+      "effective_tokens": 52,
+      "untruncated_tokens": 52
+    },
+    {
+      "case": "refund",
+      "branch": "dense",
+      "document": "opened",
+      "effective_tokens": 46,
+      "untruncated_tokens": 46
+    },
+    {
+      "case": "refund",
+      "branch": "dense",
+      "document": "catalog-101",
+      "effective_tokens": 67,
+      "untruncated_tokens": 67
+    },
+    {
+      "case": "refund",
+      "branch": "dense",
+      "document": "catalog-018",
+      "effective_tokens": 65,
+      "untruncated_tokens": 65
+    },
+    {
+      "case": "refund",
+      "branch": "hybrid",
+      "document": "refund",
+      "effective_tokens": 47,
+      "untruncated_tokens": 47
+    },
+    {
+      "case": "refund",
+      "branch": "hybrid",
+      "document": "shipping",
+      "effective_tokens": 42,
+      "untruncated_tokens": 42
+    },
+    {
+      "case": "refund",
+      "branch": "hybrid",
+      "document": "lamp-002",
+      "effective_tokens": 47,
+      "untruncated_tokens": 47
+    },
+    {
+      "case": "refund",
+      "branch": "hybrid",
+      "document": "thermos-001",
+      "effective_tokens": 47,
+      "untruncated_tokens": 47
+    },
+    {
+      "case": "refund",
+      "branch": "hybrid",
+      "document": "seal",
+      "effective_tokens": 45,
+      "untruncated_tokens": 45
+    },
+    {
+      "case": "refund-synonym",
+      "branch": "dense",
+      "document": "refund",
+      "effective_tokens": 49,
+      "untruncated_tokens": 49
+    },
+    {
+      "case": "refund-synonym",
+      "branch": "dense",
+      "document": "shipping",
+      "effective_tokens": 44,
+      "untruncated_tokens": 44
+    },
+    {
+      "case": "refund-synonym",
+      "branch": "dense",
+      "document": "catalog-018",
+      "effective_tokens": 67,
+      "untruncated_tokens": 67
+    },
+    {
+      "case": "refund-synonym",
+      "branch": "dense",
+      "document": "catalog-068",
+      "effective_tokens": 67,
+      "untruncated_tokens": 67
+    },
+    {
+      "case": "refund-synonym",
+      "branch": "dense",
+      "document": "catalog-196",
+      "effective_tokens": 67,
+      "untruncated_tokens": 67
+    },
+    {
+      "case": "refund-synonym",
+      "branch": "dense",
+      "document": "lamp-003",
+      "effective_tokens": 49,
+      "untruncated_tokens": 49
+    },
+    {
+      "case": "refund-synonym",
+      "branch": "dense",
+      "document": "catalog-118",
+      "effective_tokens": 67,
+      "untruncated_tokens": 67
+    },
+    {
+      "case": "refund-synonym",
+      "branch": "dense",
+      "document": "catalog-168",
+      "effective_tokens": 67,
+      "untruncated_tokens": 67
+    },
+    {
+      "case": "refund-synonym",
+      "branch": "dense",
+      "document": "catalog-032",
+      "effective_tokens": 67,
+      "untruncated_tokens": 67
+    },
+    {
+      "case": "refund-synonym",
+      "branch": "dense",
+      "document": "catalog-162",
+      "effective_tokens": 67,
+      "untruncated_tokens": 67
+    },
+    {
+      "case": "refund-synonym",
+      "branch": "hybrid",
+      "document": "refund",
+      "effective_tokens": 49,
+      "untruncated_tokens": 49
+    },
+    {
+      "case": "refund-synonym",
+      "branch": "hybrid",
+      "document": "shipping",
+      "effective_tokens": 44,
+      "untruncated_tokens": 44
+    },
+    {
+      "case": "refund-synonym",
+      "branch": "hybrid",
+      "document": "catalog-018",
+      "effective_tokens": 67,
+      "untruncated_tokens": 67
+    },
+    {
+      "case": "refund-synonym",
+      "branch": "hybrid",
+      "document": "catalog-068",
+      "effective_tokens": 67,
+      "untruncated_tokens": 67
+    },
+    {
+      "case": "refund-synonym",
+      "branch": "hybrid",
+      "document": "catalog-196",
+      "effective_tokens": 67,
+      "untruncated_tokens": 67
+    },
+    {
+      "case": "old-policy",
+      "branch": "dense",
+      "document": "return-current",
+      "effective_tokens": 53,
+      "untruncated_tokens": 53
+    },
+    {
+      "case": "old-policy",
+      "branch": "dense",
+      "document": "refund",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "old-policy",
+      "branch": "dense",
+      "document": "shipping",
+      "effective_tokens": 43,
+      "untruncated_tokens": 43
+    },
+    {
+      "case": "old-policy",
+      "branch": "dense",
+      "document": "seal",
+      "effective_tokens": 46,
+      "untruncated_tokens": 46
+    },
+    {
+      "case": "old-policy",
+      "branch": "dense",
+      "document": "opened",
+      "effective_tokens": 47,
+      "untruncated_tokens": 47
+    },
+    {
+      "case": "old-policy",
+      "branch": "dense",
+      "document": "thermos-001",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "old-policy",
+      "branch": "dense",
+      "document": "lamp-003",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "old-policy",
+      "branch": "dense",
+      "document": "lamp-002",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "old-policy",
+      "branch": "dense",
+      "document": "catalog-101",
+      "effective_tokens": 68,
+      "untruncated_tokens": 68
+    },
+    {
+      "case": "old-policy",
+      "branch": "dense",
+      "document": "catalog-151",
+      "effective_tokens": 68,
+      "untruncated_tokens": 68
+    },
+    {
+      "case": "old-policy",
+      "branch": "hybrid",
+      "document": "return-current",
+      "effective_tokens": 53,
+      "untruncated_tokens": 53
+    },
+    {
+      "case": "old-policy",
+      "branch": "hybrid",
+      "document": "shipping",
+      "effective_tokens": 43,
+      "untruncated_tokens": 43
+    },
+    {
+      "case": "old-policy",
+      "branch": "hybrid",
+      "document": "opened",
+      "effective_tokens": 47,
+      "untruncated_tokens": 47
+    },
+    {
+      "case": "old-policy",
+      "branch": "hybrid",
+      "document": "refund",
+      "effective_tokens": 48,
+      "untruncated_tokens": 48
+    },
+    {
+      "case": "old-policy",
+      "branch": "hybrid",
+      "document": "seal",
+      "effective_tokens": 46,
+      "untruncated_tokens": 46
+    },
+    {
+      "case": "catalog-exact",
+      "branch": "dense",
+      "document": "lamp-002",
+      "effective_tokens": 46,
+      "untruncated_tokens": 46
+    },
+    {
+      "case": "catalog-exact",
+      "branch": "dense",
+      "document": "lamp-003",
+      "effective_tokens": 46,
+      "untruncated_tokens": 46
+    },
+    {
+      "case": "catalog-exact",
+      "branch": "dense",
+      "document": "catalog-000",
+      "effective_tokens": 63,
+      "untruncated_tokens": 63
+    },
+    {
+      "case": "catalog-exact",
+      "branch": "dense",
+      "document": "catalog-100",
+      "effective_tokens": 62,
+      "untruncated_tokens": 62
+    },
+    {
+      "case": "catalog-exact",
+      "branch": "dense",
+      "document": "catalog-002",
+      "effective_tokens": 63,
+      "untruncated_tokens": 63
+    },
+    {
+      "case": "catalog-exact",
+      "branch": "dense",
+      "document": "catalog-030",
+      "effective_tokens": 64,
+      "untruncated_tokens": 64
+    },
+    {
+      "case": "catalog-exact",
+      "branch": "dense",
+      "document": "catalog-102",
+      "effective_tokens": 64,
+      "untruncated_tokens": 64
+    },
+    {
+      "case": "catalog-exact",
+      "branch": "dense",
+      "document": "catalog-026",
+      "effective_tokens": 64,
+      "untruncated_tokens": 64
+    },
+    {
+      "case": "catalog-exact",
+      "branch": "dense",
+      "document": "catalog-010",
+      "effective_tokens": 64,
+      "untruncated_tokens": 64
+    },
+    {
+      "case": "catalog-exact",
+      "branch": "dense",
+      "document": "catalog-008",
+      "effective_tokens": 64,
+      "untruncated_tokens": 64
+    },
+    {
+      "case": "catalog-exact",
+      "branch": "hybrid",
+      "document": "catalog-000",
+      "effective_tokens": 63,
+      "untruncated_tokens": 63
+    },
+    {
+      "case": "catalog-exact",
+      "branch": "hybrid",
+      "document": "lamp-002",
+      "effective_tokens": 46,
+      "untruncated_tokens": 46
+    },
+    {
+      "case": "catalog-exact",
+      "branch": "hybrid",
+      "document": "lamp-003",
+      "effective_tokens": 46,
+      "untruncated_tokens": 46
+    },
+    {
+      "case": "catalog-exact",
+      "branch": "hybrid",
+      "document": "catalog-100",
+      "effective_tokens": 62,
+      "untruncated_tokens": 62
+    },
+    {
+      "case": "catalog-exact",
+      "branch": "hybrid",
+      "document": "catalog-002",
+      "effective_tokens": 63,
+      "untruncated_tokens": 63
+    }
+  ],
+  "checks": {
+    "code_and_input_hashes": true,
+    "same_candidate_sets": true,
+    "evidence_budget": true,
+    "missing_reference_guard": true
+  },
+  "audit_script_sha256": "c1e7c89e5af1217889d2ca52354d065d03ddedf7d346b2dfa808f8ddde5283d3"
+}

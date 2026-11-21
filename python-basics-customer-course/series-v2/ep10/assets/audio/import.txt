@@ -1,0 +1,3 @@
+from checks import missing_phone 的意思不是把 checks.py 复制一份进来，而是让 main.py 可以使用其中定义的 missing_phone 这个名字。
+入口文件读入客户列表，调用检查函数得到待补名单，再把名单交给报告函数。数据怎样流动，写在 main 里一眼可见。
+import 帮我们复用已命名的能力；谁组织流程，仍由入口文件负责。

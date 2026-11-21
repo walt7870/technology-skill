@@ -1,0 +1,38 @@
+{
+  "mode": "apply",
+  "updatedAt": "2026-08-19T15:16:01.419Z",
+  "updatedAtAsiaShanghai": "2026/8/19 23:16:01",
+  "mid": "181407346",
+  "source": {
+    "cookiePath": "/Users/niu/project/AI/技术科普/git-science/publish_bilibili/cookies.json",
+    "archivesEndpoint": "https://member.bilibili.com/x/web/archives",
+    "seasonsEndpoint": "https://member.bilibili.com/x2/creative/web/seasons"
+  },
+  "results": [
+    {
+      "key": "python-basics-customer-course",
+      "title": "Python 基础客户教程：从会运行到能交付（27集）",
+      "desiredCount": 27,
+      "matchedCount": 27,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8879714,
+        "title": "Python 基础客户教程：从会运行到能交付（27集）",
+        "state": 0,
+        "reviewStatus": 0,
+        "episodeCount": 26
+      },
+      "addedCount": 23,
+      "verifiedCount": 26,
+      "status": "created_or_updated_with_missing",
+      "missingAfterApply": [
+        {
+          "title": "EP26｜学完 Python 基础后，怎样从空目录做出第一个可用工具",
+          "bvid": "BV1ff8H6TEPd",
+          "aid": 117122801932401
+        }
+      ]
+    }
+  ]
+}

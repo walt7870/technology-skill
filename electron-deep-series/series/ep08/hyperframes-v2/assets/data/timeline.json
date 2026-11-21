@@ -1,0 +1,332 @@
+{
+  "duration": 173.904,
+  "scenes": [
+    {
+      "id": "S01",
+      "audio": "assets/audio/scene-01.wav",
+      "text": "这一集检查 Electron 交付信任链。技术点是能在开发机运行的 app 证明什么，代码签名、公证、安装格式和目标机器验证又分别证明什么。\n\nDeskLab 的主程序是 arm64 Mach-O，但 codesign 显示 Signature 等于 adhoc，TeamIdentifier 等于 not set。严格递归验签还返回资源签名状态错误。因此当前 Package 产物只能证明本机打包路径，不提供面向用户的开发者身份与完整交付信任。",
+      "start": 0,
+      "duration": 33.336,
+      "captions": [
+        {
+          "start": 0,
+          "duration": 3.25,
+          "text": "这一集检查 Electron 交付信任链。"
+        },
+        {
+          "start": 3.25,
+          "duration": 4.124,
+          "text": "技术点是能在开发机运行的 app 证明什么，"
+        },
+        {
+          "start": 7.374,
+          "duration": 3.992,
+          "text": "代码签名、公证、安装格式和目标机器验证又分"
+        },
+        {
+          "start": 11.366,
+          "duration": 1.084,
+          "text": "别证明什么。"
+        },
+        {
+          "start": 12.45,
+          "duration": 3.031,
+          "text": "DeskLab 的主程序是 arm64 Mach-O，但 "
+        },
+        {
+          "start": 15.481,
+          "duration": 3.127,
+          "text": "codesign 显示 Signature 等于 adhoc，"
+        },
+        {
+          "start": 18.608,
+          "duration": 2.729,
+          "text": "TeamIdentifier 等于 not set。"
+        },
+        {
+          "start": 21.337,
+          "duration": 3.613,
+          "text": "严格递归验签还返回资源签名状态错误。"
+        },
+        {
+          "start": 24.95,
+          "duration": 3.957,
+          "text": "因此当前 Package 产物只能证明本机打包路"
+        },
+        {
+          "start": 28.907,
+          "duration": 4.429,
+          "text": "径，不提供面向用户的开发者身份与完整交付信任。"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "audio": "assets/audio/scene-02.wav",
+      "text": "签名回答谁对文件身份与内容负责；公证是平台对提交物的服务侧检查。macOS 分发通常需要先为应用和嵌套代码签名，再提交公证，最后让目标机器获得票据。三步的凭据、命令与证据位置不同。\n\nDeskLab 没有生产证书或公证凭据，本集不伪造成功输出。是否通过必须由最终产物、递归验签和平台侧公证记录共同证明。",
+      "start": 33.336,
+      "duration": 29.952,
+      "captions": [
+        {
+          "start": 33.336,
+          "duration": 4.194,
+          "text": "签名回答谁对文件身份与内容负责；公证是平"
+        },
+        {
+          "start": 37.53,
+          "duration": 2.431,
+          "text": "台对提交物的服务侧检查。"
+        },
+        {
+          "start": 39.961,
+          "duration": 4.538,
+          "text": "macOS 分发通常需要先为应用和嵌套代码签名，"
+        },
+        {
+          "start": 44.499,
+          "duration": 3.724,
+          "text": "再提交公证，最后让目标机器获得票据。"
+        },
+        {
+          "start": 48.223,
+          "duration": 3.363,
+          "text": "三步的凭据、命令与证据位置不同。"
+        },
+        {
+          "start": 51.586,
+          "duration": 4.351,
+          "text": "DeskLab 没有生产证书或公证凭据，本集不伪"
+        },
+        {
+          "start": 55.937,
+          "duration": 1.224,
+          "text": "造成功输出。"
+        },
+        {
+          "start": 57.161,
+          "duration": 4.244,
+          "text": "是否通过必须由最终产物、递归验签和平台侧"
+        },
+        {
+          "start": 61.405,
+          "duration": 1.883,
+          "text": "公证记录共同证明。"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "audio": "assets/audio/scene-03.wav",
+      "text": "Windows 的 Authenticode、时间戳和 SmartScreen，Linux 的包仓库签名、发行格式与桌面策略，不能用 macOS 的启动结果替代。本机没有 Windows 或 Linux runner，因此这些格保留为待验证。\n\n跨平台交付先写清平台、架构、格式、哈希、签名状态和验证命令；没有对应 runner 的实际日志，就不填通过。",
+      "start": 63.288,
+      "duration": 26.808,
+      "captions": [
+        {
+          "start": 63.288,
+          "duration": 4.078,
+          "text": "Windows 的 Authenticode、时间戳和 SmartScreen，"
+        },
+        {
+          "start": 67.366,
+          "duration": 3.947,
+          "text": "Linux 的包仓库签名、发行格式与桌面策略，不"
+        },
+        {
+          "start": 71.313,
+          "duration": 2.675,
+          "text": "能用 macOS 的启动结果替代。"
+        },
+        {
+          "start": 73.988,
+          "duration": 3.978,
+          "text": "本机没有 Windows 或 Linux runner，因此这"
+        },
+        {
+          "start": 77.966,
+          "duration": 1.722,
+          "text": "些格保留为待验证。"
+        },
+        {
+          "start": 79.688,
+          "duration": 4.385,
+          "text": "跨平台交付先写清平台、架构、格式、哈希、签名"
+        },
+        {
+          "start": 84.073,
+          "duration": 4.437,
+          "text": "状态和验证命令；没有对应 runner 的实际日"
+        },
+        {
+          "start": 88.511,
+          "duration": 1.585,
+          "text": "志，就不填通过。"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "audio": "assets/audio/scene-04.wav",
+      "text": "主可执行文件有签名，不代表整个应用都符合要求。Framework、Helper、解包资源与原生动态库都可能位于最终交付物内。递归验签失败时，要先定位失败对象和资源状态，不能只复制主程序摘要。\n\nDeskLab 的严格检查已经失败，所以后续签名配置必须先修复交付物资源与嵌套代码，再谈开发者证书和公证。",
+      "start": 90.096,
+      "duration": 27.48,
+      "captions": [
+        {
+          "start": 90.096,
+          "duration": 4.725,
+          "text": "主可执行文件有签名，不代表整个应用都符合要求。"
+        },
+        {
+          "start": 94.821,
+          "duration": 4.177,
+          "text": "Framework、Helper、解包资源与原生动态库都可能"
+        },
+        {
+          "start": 98.998,
+          "duration": 1.798,
+          "text": "位于最终交付物内。"
+        },
+        {
+          "start": 100.796,
+          "duration": 4.175,
+          "text": "递归验签失败时，要先定位失败对象和资源状"
+        },
+        {
+          "start": 104.971,
+          "duration": 2.525,
+          "text": "态，不能只复制主程序摘要。"
+        },
+        {
+          "start": 107.496,
+          "duration": 4.08,
+          "text": "DeskLab 的严格检查已经失败，所以后续签名"
+        },
+        {
+          "start": 111.576,
+          "duration": 4.153,
+          "text": "配置必须先修复交付物资源与嵌套代码，再谈"
+        },
+        {
+          "start": 115.729,
+          "duration": 1.847,
+          "text": "开发者证书和公证。"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "audio": "assets/audio/scene-05.wav",
+      "text": "可信发布由 Package、签名、验签、哈希与 manifest 组成。每个目标在对应 runner 生成独立产物，安全存储只向签名步骤提供身份；日志只保留摘要和验证结果，私钥与令牌不进入仓库、视频或博客。\n\n任何一个格失败，清单就保留失败阶段。构建成功不覆盖验签失败，上传成功也不覆盖目标机器安装失败。",
+      "start": 117.576,
+      "duration": 28.392,
+      "captions": [
+        {
+          "start": 117.576,
+          "duration": 4.182,
+          "text": "可信发布由 Package、签名、验签、哈希与 "
+        },
+        {
+          "start": 121.758,
+          "duration": 1.58,
+          "text": "manifest 组成。"
+        },
+        {
+          "start": 123.338,
+          "duration": 4.177,
+          "text": "每个目标在对应 runner 生成独立产物，安全"
+        },
+        {
+          "start": 127.515,
+          "duration": 4.118,
+          "text": "存储只向签名步骤提供身份；日志只保留摘要"
+        },
+        {
+          "start": 131.633,
+          "duration": 4.48,
+          "text": "和验证结果，私钥与令牌不进入仓库、视频或博客。"
+        },
+        {
+          "start": 136.113,
+          "duration": 3.738,
+          "text": "任何一个格失败，清单就保留失败阶段。"
+        },
+        {
+          "start": 139.851,
+          "duration": 4.235,
+          "text": "构建成功不覆盖验签失败，上传成功也不覆盖"
+        },
+        {
+          "start": 144.086,
+          "duration": 1.882,
+          "text": "目标机器安装失败。"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "audio": "assets/audio/scene-06.wav",
+      "text": "DeskLab 当前的结论是 arm64 Package 已生成，但仍是 adhoc、无 Team ID、严格验签失败的开发态产物。能运行、已签名、已公证、可下载和用户侧可安装是不同状态。\n\n交付前最终检查应回到目标机器：产物哈希是否一致，签名是否可验证，安装器是否适配，应用能否启动。未运行的格必须保持未验证。",
+      "start": 145.968,
+      "duration": 27.936,
+      "captions": [
+        {
+          "start": 145.968,
+          "duration": 3.839,
+          "text": "DeskLab 当前的结论是 arm64 Package 已生"
+        },
+        {
+          "start": 149.807,
+          "duration": 3.736,
+          "text": "成，但仍是 adhoc、无 Team ID、严格验签"
+        },
+        {
+          "start": 153.543,
+          "duration": 1.637,
+          "text": "失败的开发态产物。"
+        },
+        {
+          "start": 155.18,
+          "duration": 4.669,
+          "text": "能运行、已签名、已公证、可下载和用户侧可安"
+        },
+        {
+          "start": 159.849,
+          "duration": 1.556,
+          "text": "装是不同状态。"
+        },
+        {
+          "start": 161.405,
+          "duration": 4.23,
+          "text": "交付前最终检查应回到目标机器：产物哈希是"
+        },
+        {
+          "start": 165.635,
+          "duration": 4.164,
+          "text": "否一致，签名是否可验证，安装器是否适配，应"
+        },
+        {
+          "start": 169.799,
+          "duration": 1.169,
+          "text": "用能否启动。"
+        },
+        {
+          "start": 170.968,
+          "duration": 2.936,
+          "text": "未运行的格必须保持未验证。"
+        }
+      ]
+    }
+  ],
+  "timingSource": "Edge TTS scene WAV duration with Edge SRT phrase boundaries",
+  "voice": {
+    "engine": "Microsoft Edge TTS",
+    "voice": "zh-CN-YunyangNeural",
+    "speed": "+0%",
+    "pitch": "+0Hz",
+    "language": "zh-CN",
+    "sampleRate": 48000
+  },
+  "silenceGapPolicy": {
+    "withinSceneSeconds": "native Edge TTS phrasing; 12 ms fades at scene edges",
+    "betweenScenesSeconds": 0
+  }
+}

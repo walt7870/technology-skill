@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-10-04T00:44:11.502258+00:00",
+  "passed": true,
+  "report_sha256": "e01199bca1f172eeffdca401d3f5f1cdf7b320468bad23145c8116a29cc5c2ba",
+  "cases": 24,
+  "schema_valid": 23,
+  "failed_original_query_indices": [
+    8
+  ],
+  "scope": "Known-case input and parser audit; no semantic success assertion."
+}

@@ -1,0 +1,5 @@
+双击 DeskLab 图标，操作系统执行 `Contents/MacOS/DeskLab`；Electron 装载内置的 Chromium 与 Node.js；Main 运行 `main.js`，等待应用 ready，再创建 `BrowserWindow`；窗口的 `webContents` 建立 Renderer，从 `app.asar` 加载 `index.html`，最终把页面绘制出来。
+
+所以，Electron 打包不是把网页变成原生控件，而是把应用代码与桌面运行时装配成目标平台应用。排查启动问题时，按可执行文件、Main、窗口导航、Renderer 四个位置收集证据。
+
+进程表还留下一个具体问题：一个窗口运行时，同时出现 Main、Renderer、GPU 和 Network Utility。它们为什么要分开，卡住其中一个会影响谁，需要沿着多进程模型继续追。

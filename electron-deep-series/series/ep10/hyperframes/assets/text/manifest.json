@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S01",
+    "title": "“慢”必须先变成观测点",
+    "textFile": "scene-01.txt",
+    "characters": 529
+  },
+  {
+    "id": "S02",
+    "title": "启动为什么被过早加载拖慢",
+    "textFile": "scene-02.txt",
+    "characters": 424
+  },
+  {
+    "id": "S03",
+    "title": "Main 卡顿和 Renderer 卡顿不是一种故障",
+    "textFile": "scene-03.txt",
+    "characters": 439
+  },
+  {
+    "id": "S04",
+    "title": "多窗口内存应该看哪一行",
+    "textFile": "scene-04.txt",
+    "characters": 416
+  },
+  {
+    "id": "S05",
+    "title": "重活放到哪里，何时不该选 Electron",
+    "textFile": "scene-05.txt",
+    "characters": 407
+  },
+  {
+    "id": "S06",
+    "title": "回到“卡”和“占内存”",
+    "textFile": "scene-06.txt",
+    "characters": 263
+  }
+]

@@ -1,0 +1,149 @@
+{
+  "scope": "Current source-audio/timeline/transcript/comparator fingerprints and diagnostic consistency; not complete listening or final MP4 speech QA",
+  "episodes": [
+    {
+      "episode": 1,
+      "directory": "ep01-v3",
+      "timeline_seconds": 562.02,
+      "segments": 190,
+      "listening_candidates": 7,
+      "out_of_bounds_segments": [],
+      "source_fingerprints_verified": true,
+      "process_exit": 0
+    },
+    {
+      "episode": 2,
+      "directory": "ep02",
+      "timeline_seconds": 1431.564,
+      "segments": 510,
+      "listening_candidates": 17,
+      "out_of_bounds_segments": [],
+      "source_fingerprints_verified": true,
+      "process_exit": 0
+    },
+    {
+      "episode": 3,
+      "directory": "ep03",
+      "timeline_seconds": 885.924,
+      "segments": 292,
+      "listening_candidates": 12,
+      "out_of_bounds_segments": [],
+      "source_fingerprints_verified": true,
+      "process_exit": 0
+    },
+    {
+      "episode": 4,
+      "directory": "ep04",
+      "timeline_seconds": 929.796,
+      "segments": 316,
+      "listening_candidates": 17,
+      "out_of_bounds_segments": [],
+      "source_fingerprints_verified": true,
+      "process_exit": 0
+    },
+    {
+      "episode": 5,
+      "directory": "ep05",
+      "timeline_seconds": 1031.196,
+      "segments": 388,
+      "listening_candidates": 22,
+      "out_of_bounds_segments": [],
+      "source_fingerprints_verified": true,
+      "process_exit": 0
+    },
+    {
+      "episode": 6,
+      "directory": "ep06",
+      "timeline_seconds": 1001.628,
+      "segments": 375,
+      "listening_candidates": 8,
+      "out_of_bounds_segments": [],
+      "source_fingerprints_verified": true,
+      "process_exit": 0
+    },
+    {
+      "episode": 7,
+      "directory": "ep07",
+      "timeline_seconds": 1035.852,
+      "segments": 379,
+      "listening_candidates": 6,
+      "out_of_bounds_segments": [
+        {
+          "index": 378,
+          "text": "优优独播剧场——YoYo Television Series Exclusive",
+          "offsets": {
+            "from": 1035320,
+            "to": 1040320
+          }
+        }
+      ],
+      "source_fingerprints_verified": true,
+      "process_exit": 0
+    },
+    {
+      "episode": 8,
+      "directory": "ep08",
+      "timeline_seconds": 1014.396,
+      "segments": 134,
+      "listening_candidates": 13,
+      "out_of_bounds_segments": [],
+      "source_fingerprints_verified": true,
+      "process_exit": 0
+    },
+    {
+      "episode": 9,
+      "directory": "ep09",
+      "timeline_seconds": 1010.34,
+      "segments": 359,
+      "listening_candidates": 9,
+      "out_of_bounds_segments": [],
+      "source_fingerprints_verified": true,
+      "process_exit": 0
+    },
+    {
+      "episode": 10,
+      "directory": "ep10",
+      "timeline_seconds": 1080.78,
+      "segments": 436,
+      "listening_candidates": 7,
+      "out_of_bounds_segments": [],
+      "source_fingerprints_verified": true,
+      "process_exit": 0
+    },
+    {
+      "episode": 11,
+      "directory": "ep11",
+      "timeline_seconds": 1091.772,
+      "segments": 260,
+      "listening_candidates": 14,
+      "out_of_bounds_segments": [],
+      "source_fingerprints_verified": true,
+      "process_exit": 0
+    },
+    {
+      "episode": 12,
+      "directory": "ep12",
+      "timeline_seconds": 1311.3,
+      "segments": 136,
+      "listening_candidates": 12,
+      "out_of_bounds_segments": [
+        {
+          "index": 135,
+          "text": "做到这一点,才能把演示逐步推进成值得信任的系统。",
+          "offsets": {
+            "from": 1305060,
+            "to": 1314060
+          }
+        }
+      ],
+      "source_fingerprints_verified": true,
+      "process_exit": 0
+    }
+  ],
+  "listening_passed": false,
+  "caption_replacement_allowed": false,
+  "timeline_total_seconds": 12386.568,
+  "total_candidates": 144,
+  "out_of_bounds_count": 2,
+  "diagnostic_artifacts_verified": true
+}

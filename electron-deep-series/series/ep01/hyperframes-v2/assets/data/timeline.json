@@ -1,0 +1,417 @@
+{
+  "duration": 232.896,
+  "scenes": [
+    {
+      "id": "S01",
+      "audio": "assets/audio/scene-01.wav",
+      "text": "这一集跟踪 DeskLab 的一次真实启动：npm run start 怎样进入 Electron，Main 怎样创建 BrowserWindow，loadFile 怎样让 Renderer 加载页面。画面读取启动日志中的时间、PID 和版本，把窗口出现拆成可以逐步验证的节点。\n\nDeskLab 用 DESKLAB_SMOKE=1 npm run start 运行。第一条记录是 main-module-loaded，带着 Main PID、darwin/arm64、Electron 43.3.0、Chromium 150 和 Node.js 24 的本次实验运行时。数字属于这次机器；启动链的结构才可以复用。",
+      "start": 0,
+      "duration": 40.368,
+      "captions": [
+        {
+          "start": 0,
+          "duration": 3.55,
+          "text": "这一集跟踪 DeskLab 的一次真实启动：npm"
+        },
+        {
+          "start": 3.55,
+          "duration": 3.386,
+          "text": " run start 怎样进入 Electron，Main 怎"
+        },
+        {
+          "start": 6.936,
+          "duration": 3.007,
+          "text": "样创建 BrowserWindow，loadFile 怎样让 "
+        },
+        {
+          "start": 9.942,
+          "duration": 1.545,
+          "text": "Renderer 加载页面。"
+        },
+        {
+          "start": 11.487,
+          "duration": 4.117,
+          "text": "画面读取启动日志中的时间、PID 和版本，把"
+        },
+        {
+          "start": 15.604,
+          "duration": 3.208,
+          "text": "窗口出现拆成可以逐步验证的节点。"
+        },
+        {
+          "start": 18.812,
+          "duration": 3.975,
+          "text": "DeskLab 用 DESKLAB_SMOKE=1 npm run "
+        },
+        {
+          "start": 22.787,
+          "duration": 1.225,
+          "text": "start 运行。"
+        },
+        {
+          "start": 24.012,
+          "duration": 4.013,
+          "text": "第一条记录是 main-module-loaded，带着 Main "
+        },
+        {
+          "start": 28.025,
+          "duration": 4.367,
+          "text": "PID、darwin/arm64、Electron 43.3.0、Chromium 150"
+        },
+        {
+          "start": 32.392,
+          "duration": 3.72,
+          "text": " 和 Node.js 24 的本次实验运行时。"
+        },
+        {
+          "start": 36.112,
+          "duration": 4.256,
+          "text": "数字属于这次机器；启动链的结构才可以复用。"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "audio": "assets/audio/scene-02.wav",
+      "text": "Main 模块加载后，日志依次出现 app-ready-event、when-ready-resolved 和 create-window-start。它们说明 Electron 已准备好使用原生应用资源，app.whenReady() 的 Promise 已完成，代码开始构造 BrowserWindow。\n\nMain 先向操作系统申请原生窗口和它的 webContents，再为窗口设置 Preload、Sandbox、Context Isolation 等选项。停在 ready 之前优先看应用入口和环境；窗口创建之后没有页面，优先看导航和 Renderer。这样，白屏和无窗口不会落到同一个故障分类。",
+      "start": 40.368,
+      "duration": 37.752,
+      "captions": [
+        {
+          "start": 40.368,
+          "duration": 2.858,
+          "text": "Main 模块加载后，日志依次出现 "
+        },
+        {
+          "start": 43.226,
+          "duration": 3.992,
+          "text": "app-ready-event、when-ready-resolved 和 create-window-start。"
+        },
+        {
+          "start": 47.218,
+          "duration": 3.392,
+          "text": "它们说明 Electron 已准备好使用原生应用"
+        },
+        {
+          "start": 50.61,
+          "duration": 3.563,
+          "text": "资源，app.whenReady() 的 Promise 已完成，代码"
+        },
+        {
+          "start": 54.172,
+          "duration": 1.833,
+          "text": "开始构造 BrowserWindow。"
+        },
+        {
+          "start": 56.005,
+          "duration": 3.793,
+          "text": "Main 先向操作系统申请原生窗口和它的 "
+        },
+        {
+          "start": 59.798,
+          "duration": 3.698,
+          "text": "webContents，再为窗口设置 Preload、Sandbox、"
+        },
+        {
+          "start": 63.496,
+          "duration": 2.409,
+          "text": "Context Isolation 等选项。"
+        },
+        {
+          "start": 65.905,
+          "duration": 4.016,
+          "text": "停在 ready 之前优先看应用入口和环境；窗"
+        },
+        {
+          "start": 69.921,
+          "duration": 4.097,
+          "text": "口创建之后没有页面，优先看导航和 Renderer。"
+        },
+        {
+          "start": 74.018,
+          "duration": 4.102,
+          "text": "这样，白屏和无窗口不会落到同一个故障分类。"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "audio": "assets/audio/scene-03.wav",
+      "text": "DeskLab 调用 mainWindow.loadFile('index.html') 后，日志记录 renderer-navigation-start。Renderer 正在导航到项目里的 file:// 页面。发送方 URL 也让 Main 可以确认请求来自预期的本地页面。\n\n随后出现 window-ready-to-show、renderer-dom-ready 和 renderer-finish-load。它们分别对应窗口可显示、页面 DOM 建立和资源加载完成。Renderer PID 与 Main PID 不同，说明页面执行发生在独立的系统进程中。最后一条已有日志，是定位下一步最直接的入口。",
+      "start": 78.12,
+      "duration": 38.184,
+      "captions": [
+        {
+          "start": 78.12,
+          "duration": 4.417,
+          "text": "DeskLab 调用 mainWindow.loadFile('index.html')"
+        },
+        {
+          "start": 82.537,
+          "duration": 2.895,
+          "text": " 后，日志记录 renderer-navigation-start。"
+        },
+        {
+          "start": 85.432,
+          "duration": 4.288,
+          "text": "Renderer 正在导航到项目里的 file:// 页面。"
+        },
+        {
+          "start": 89.72,
+          "duration": 3.553,
+          "text": "发送方 URL 也让 Main 可以确认请求来"
+        },
+        {
+          "start": 93.273,
+          "duration": 1.484,
+          "text": "自预期的本地页面。"
+        },
+        {
+          "start": 94.757,
+          "duration": 4.066,
+          "text": "随后出现 window-ready-to-show、renderer-dom-ready 和"
+        },
+        {
+          "start": 98.823,
+          "duration": 5.483,
+          "text": " renderer-finish-load。它们分别对应窗口可显示、页面 DOM 建立"
+        },
+        {
+          "start": 104.306,
+          "duration": 1.576,
+          "text": "和资源加载完成。"
+        },
+        {
+          "start": 105.882,
+          "duration": 3.454,
+          "text": "Renderer PID 与 Main PID 不同，说明"
+        },
+        {
+          "start": 109.336,
+          "duration": 2.734,
+          "text": "页面执行发生在独立的系统进程中。"
+        },
+        {
+          "start": 112.07,
+          "duration": 4.234,
+          "text": "最后一条已有日志，是定位下一步最直接的入口。"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "audio": "assets/audio/scene-04.wav",
+      "text": "页面显示 Electron 43.3.0、Chromium 150.0.7871.212 和 Node.js 24.18.1，不是写死的文案。Preload 从 process.versions 读取运行时信息，经 contextBridge 放到 window.deskLab.runtime，Renderer 再把数据渲染到面板。\n\nRenderer 默认不是 Node.js 后端。页面需要的信息由 Preload 以普通数据或一个明确方法提供，不需要暴露整个 Electron 对象。版本不符合预期时，先核对日志中的 Main 运行时和页面面板，再检查是否启动了另一份应用目录或缓存产物。",
+      "start": 116.304,
+      "duration": 41.304,
+      "captions": [
+        {
+          "start": 116.304,
+          "duration": 4.368,
+          "text": "页面显示 Electron 43.3.0、Chromium "
+        },
+        {
+          "start": 120.672,
+          "duration": 6.557,
+          "text": "150.0.7871.212 和 Node.js 24.18.1，不是写死的文案。"
+        },
+        {
+          "start": 127.229,
+          "duration": 3.952,
+          "text": "Preload 从 process.versions 读取运行时信息，"
+        },
+        {
+          "start": 131.181,
+          "duration": 3.415,
+          "text": "经 contextBridge 放到 window.deskLab.runtime，"
+        },
+        {
+          "start": 134.596,
+          "duration": 2.645,
+          "text": "Renderer 再把数据渲染到面板。"
+        },
+        {
+          "start": 137.241,
+          "duration": 3.238,
+          "text": "Renderer 默认不是 Node.js 后端。"
+        },
+        {
+          "start": 140.479,
+          "duration": 3.657,
+          "text": "页面需要的信息由 Preload 以普通数据或一"
+        },
+        {
+          "start": 144.136,
+          "duration": 4.043,
+          "text": "个明确方法提供，不需要暴露整个 Electron 对象。"
+        },
+        {
+          "start": 148.179,
+          "duration": 3.656,
+          "text": "版本不符合预期时，先核对日志中的 Main "
+        },
+        {
+          "start": 151.835,
+          "duration": 3.856,
+          "text": "运行时和页面面板，再检查是否启动了另一份"
+        },
+        {
+          "start": 155.691,
+          "duration": 1.917,
+          "text": "应用目录或缓存产物。"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "audio": "assets/audio/scene-05.wav",
+      "text": "执行 npm run package 后，Forge 输出 Packaging for arm64 on darwin，并生成 DeskLab.app。源码只有页面、脚本和依赖描述；应用目录还需要 Electron 可执行文件、Chromium 资源、Helper 进程和应用资源。网页代码只是这个目录的一部分。\n\nElectron 打包是把应用代码和桌面运行时装配成目标平台应用。开发态能运行而打包态启动失败时，要比较入口文件、资源路径、ASAR、原生二进制和目标架构，它们都在应用目录中有实际位置。",
+      "start": 157.608,
+      "duration": 37.2,
+      "captions": [
+        {
+          "start": 157.608,
+          "duration": 3.157,
+          "text": "执行 npm run package 后，Forge 输出"
+        },
+        {
+          "start": 160.765,
+          "duration": 2.95,
+          "text": " Packaging for arm64 on darwin，并生"
+        },
+        {
+          "start": 163.716,
+          "duration": 1.067,
+          "text": "成 DeskLab.app。"
+        },
+        {
+          "start": 164.783,
+          "duration": 4.008,
+          "text": "源码只有页面、脚本和依赖描述；应用目录还需"
+        },
+        {
+          "start": 168.791,
+          "duration": 3.617,
+          "text": "要 Electron 可执行文件、Chromium 资源、"
+        },
+        {
+          "start": 172.408,
+          "duration": 2.162,
+          "text": "Helper 进程和应用资源。"
+        },
+        {
+          "start": 174.57,
+          "duration": 2.8,
+          "text": "网页代码只是这个目录的一部分。"
+        },
+        {
+          "start": 177.37,
+          "duration": 3.858,
+          "text": "Electron 打包是把应用代码和桌面运行时装"
+        },
+        {
+          "start": 181.228,
+          "duration": 1.692,
+          "text": "配成目标平台应用。"
+        },
+        {
+          "start": 182.92,
+          "duration": 4.234,
+          "text": "开发态能运行而打包态启动失败时，要比较入"
+        },
+        {
+          "start": 187.154,
+          "duration": 4.168,
+          "text": "口文件、资源路径、ASAR、原生二进制和目标架"
+        },
+        {
+          "start": 191.323,
+          "duration": 3.485,
+          "text": "构，它们都在应用目录中有实际位置。"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "audio": "assets/audio/scene-06.wav",
+      "text": "这次启动形成了一条完整日志：Main 加载入口，应用进入 ready，窗口开始创建，Renderer 发起导航，页面 DOM 建立并完成加载。每个节点都能对应到一段代码、一个进程或一个可见结果。\n\n启动故障先找到最后一个已经出现的事件。它之前的部分已经通过，问题更可能位于它和下一节点之间。这个方法适用于窗口白屏、打包态路径错误和页面进程异常。下一集把 Main PID 和 Renderer PID 放进完整进程表，继续解释一个窗口的多进程边界。",
+      "start": 194.808,
+      "duration": 38.088,
+      "captions": [
+        {
+          "start": 194.808,
+          "duration": 3.884,
+          "text": "这次启动形成了一条完整日志：Main 加载入"
+        },
+        {
+          "start": 198.692,
+          "duration": 3.584,
+          "text": "口，应用进入 ready，窗口开始创建，Renderer "
+        },
+        {
+          "start": 202.276,
+          "duration": 3.507,
+          "text": "发起导航，页面 DOM 建立并完成加载。"
+        },
+        {
+          "start": 205.783,
+          "duration": 3.956,
+          "text": "每个节点都能对应到一段代码、一个进程或一"
+        },
+        {
+          "start": 209.739,
+          "duration": 1.094,
+          "text": "个可见结果。"
+        },
+        {
+          "start": 210.833,
+          "duration": 3.737,
+          "text": "启动故障先找到最后一个已经出现的事件。"
+        },
+        {
+          "start": 214.57,
+          "duration": 3.812,
+          "text": "它之前的部分已经通过，问题更可能位于它和"
+        },
+        {
+          "start": 218.382,
+          "duration": 1.251,
+          "text": "下一节点之间。"
+        },
+        {
+          "start": 219.633,
+          "duration": 4.179,
+          "text": "这个方法适用于窗口白屏、打包态路径错误和"
+        },
+        {
+          "start": 223.812,
+          "duration": 1.371,
+          "text": "页面进程异常。"
+        },
+        {
+          "start": 225.183,
+          "duration": 3.581,
+          "text": "下一集把 Main PID 和 Renderer PID"
+        },
+        {
+          "start": 228.764,
+          "duration": 4.132,
+          "text": " 放进完整进程表，继续解释一个窗口的多进程边界。"
+        }
+      ]
+    }
+  ],
+  "timingSource": "Edge TTS scene WAV duration with Edge SRT phrase boundaries",
+  "voice": {
+    "engine": "Microsoft Edge TTS",
+    "voice": "zh-CN-YunyangNeural",
+    "speed": "+0%",
+    "pitch": "+0Hz",
+    "language": "zh-CN",
+    "sampleRate": 48000
+  },
+  "silenceGapPolicy": {
+    "withinSceneSeconds": "native Edge TTS phrasing; 12 ms fades at scene edges",
+    "betweenScenesSeconds": 0
+  }
+}

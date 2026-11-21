@@ -1,0 +1,1 @@
+窗口跑通后执行 npm run package。Electron Forge 会把 DeskLab 的代码和 Electron 运行时装配为当前平台的应用目录。本机输出显示正在为 darwin arm64 打包，最终得到 out 目录下的 DeskLab.app。这里得到的是一个可本地启动的应用目录，不是安装器，也不代表已经发布。开发态窗口能运行、本地应用目录已经生成、用户可以下载安装，是三个需要分别验证的结果。

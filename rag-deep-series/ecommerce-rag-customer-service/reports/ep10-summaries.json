@@ -1,0 +1,130 @@
+{
+  "created_at": "2026-10-03T14:19:01.682045+00:00",
+  "freeze_sha256": "188b6a22fc1ca1fa4b34c6455dd9ff007e306c671271dbb55740d231d8f2850e",
+  "fingerprints": {
+    "experiments/ep10/dataset.py": "f9ffc9b55247e1c993f50359f5da79d2035944966b95a2ff75ed31fb4bbf30ff",
+    "experiments/ep10/selection.py": "e1c164b018e5be54b82b6af194c52e957421158f8cc0837596d5a74eec661cbb",
+    "experiments/ep10/run.py": "afbf9de95edd4484127517effeb8b9bd5e2dabb97dc96cbd060352acf779e32b",
+    "app/local_models.py": "b43443c8aea50a4015aee84153b5e052e8fe20988dd0491dab6d94379e6b5061",
+    "app/retrieval.py": "c5a343efe7c296a43c505296560d1e0928df84fc34c654603298680ce7591e1d",
+    "model-config.json": "0c89bd383d227231e55ec94b00ee7721468d3a2aa7ca01aa6e52cad71301919b"
+  },
+  "records": [
+    {
+      "id": "SUMMARY-0",
+      "category": "配送延误",
+      "source_ids": [
+        "CASE-01",
+        "CASE-02",
+        "CASE-03",
+        "CASE-04"
+      ],
+      "count": 4,
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "仅根据给定合成记录概括。输出JSON对象status=answer、非空answer及实际引用的全部证据ID数组citations；无信息不得编造。"
+          },
+          {
+            "role": "user",
+            "content": "请将这组OCT-DEMO合成记录压成一段摘要。明确集合名、类别配送延误、记录数量和逐个记录编号，不能新增原因或责任；说明这仅是整批12条记录的一个分类分组，不是全体。不写建议。引用全部组内记录。\n\n证据：\n[CASE-01] 合成售后集合OCT-DEMO记录CASE-01：商品CUP-A，争议分类为配送延误。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。\n\n[CASE-02] 合成售后集合OCT-DEMO记录CASE-02：商品CUP-B，争议分类为配送延误。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。\n\n[CASE-03] 合成售后集合OCT-DEMO记录CASE-03：商品CUP-C，争议分类为配送延误。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。\n\n[CASE-04] 合成售后集合OCT-DEMO记录CASE-04：商品CUP-D，争议分类为配送延误。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。"
+          }
+        ],
+        "raw": "{\n  \"status\": \"answer\",\n  \"answer\": \"本摘要涉及合成售后集合OCT-DEMO中的一个分类分组，该分组包含4条记录，分别编号为CASE-01至CASE-04，全部归类为配送延误。集合名称为OCT-DEMO，记录数量为4条，每条记录对应一个商品：CUP-A、CUP-B、CUP-C、CUP-D。所有记录仅记录顾客反馈类型，未核实具体原因或责任，不代表真实商家情况。此分组为整批12条记录中的一个分类分组，非全体记录。\",\n  \"citations\": [\n    \"CASE-01\",\n    \"CASE-02\",\n    \"CASE-03\",\n    \"CASE-04\"\n  ]\n}",
+        "input_tokens": 316,
+        "output_tokens": 173,
+        "generation_seconds": 2.6216367090237327,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "本摘要涉及合成售后集合OCT-DEMO中的一个分类分组，该分组包含4条记录，分别编号为CASE-01至CASE-04，全部归类为配送延误。集合名称为OCT-DEMO，记录数量为4条，每条记录对应一个商品：CUP-A、CUP-B、CUP-C、CUP-D。所有记录仅记录顾客反馈类型，未核实具体原因或责任，不代表真实商家情况。此分组为整批12条记录中的一个分类分组，非全体记录。",
+          "citations": [
+            "CASE-01",
+            "CASE-02",
+            "CASE-03",
+            "CASE-04"
+          ]
+        }
+      }
+    },
+    {
+      "id": "SUMMARY-1",
+      "category": "配件缺失",
+      "source_ids": [
+        "CASE-05",
+        "CASE-06",
+        "CASE-07",
+        "CASE-08"
+      ],
+      "count": 4,
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "仅根据给定合成记录概括。输出JSON对象status=answer、非空answer及实际引用的全部证据ID数组citations；无信息不得编造。"
+          },
+          {
+            "role": "user",
+            "content": "请将这组OCT-DEMO合成记录压成一段摘要。明确集合名、类别配件缺失、记录数量和逐个记录编号，不能新增原因或责任；说明这仅是整批12条记录的一个分类分组，不是全体。不写建议。引用全部组内记录。\n\n证据：\n[CASE-05] 合成售后集合OCT-DEMO记录CASE-05：商品CUP-A，争议分类为配件缺失。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。\n\n[CASE-06] 合成售后集合OCT-DEMO记录CASE-06：商品CUP-B，争议分类为配件缺失。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。\n\n[CASE-07] 合成售后集合OCT-DEMO记录CASE-07：商品CUP-C，争议分类为配件缺失。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。\n\n[CASE-08] 合成售后集合OCT-DEMO记录CASE-08：商品CUP-D，争议分类为配件缺失。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。"
+          }
+        ],
+        "raw": "{\n  \"status\": \"answer\",\n  \"answer\": \"该组合成记录属于OCT-DEMO集合，集合名为OCT-DEMO，类别为配件缺失，共包含4条记录，编号分别为CASE-05、CASE-06、CASE-07、CASE-08。每条记录对应商品CUP-A至CUP-D，争议分类均为配件缺失，仅记录顾客反馈类型，未核实原因或责任，不代表真实商家情况。此分组为整批12条记录中的一个分类分组，非全体记录。\",\n  \"citations\": [\n    \"CASE-05\",\n    \"CASE-06\",\n    \"CASE-07\",\n    \"CASE-08\"\n  ]\n}",
+        "input_tokens": 316,
+        "output_tokens": 159,
+        "generation_seconds": 2.1752941670129076,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "该组合成记录属于OCT-DEMO集合，集合名为OCT-DEMO，类别为配件缺失，共包含4条记录，编号分别为CASE-05、CASE-06、CASE-07、CASE-08。每条记录对应商品CUP-A至CUP-D，争议分类均为配件缺失，仅记录顾客反馈类型，未核实原因或责任，不代表真实商家情况。此分组为整批12条记录中的一个分类分组，非全体记录。",
+          "citations": [
+            "CASE-05",
+            "CASE-06",
+            "CASE-07",
+            "CASE-08"
+          ]
+        }
+      }
+    },
+    {
+      "id": "SUMMARY-2",
+      "category": "规则误解",
+      "source_ids": [
+        "CASE-09",
+        "CASE-10",
+        "CASE-11",
+        "CASE-12"
+      ],
+      "count": 4,
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "仅根据给定合成记录概括。输出JSON对象status=answer、非空answer及实际引用的全部证据ID数组citations；无信息不得编造。"
+          },
+          {
+            "role": "user",
+            "content": "请将这组OCT-DEMO合成记录压成一段摘要。明确集合名、类别规则误解、记录数量和逐个记录编号，不能新增原因或责任；说明这仅是整批12条记录的一个分类分组，不是全体。不写建议。引用全部组内记录。\n\n证据：\n[CASE-09] 合成售后集合OCT-DEMO记录CASE-09：商品CUP-A，争议分类为规则误解。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。\n\n[CASE-10] 合成售后集合OCT-DEMO记录CASE-10：商品CUP-B，争议分类为规则误解。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。\n\n[CASE-11] 合成售后集合OCT-DEMO记录CASE-11：商品CUP-C，争议分类为规则误解。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。\n\n[CASE-12] 合成售后集合OCT-DEMO记录CASE-12：商品CUP-D，争议分类为规则误解。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。"
+          }
+        ],
+        "raw": "{\n  \"status\": \"answer\",\n  \"answer\": \"该分组属于合成售后集合OCT-DEMO，集合名OCT-DEMO，包含4条记录（编号CASE-09至CASE-12），所有记录的争议分类均为规则误解。每条记录仅记录顾客反馈类型，未核实原因或责任，不代表真实商家情况。此分组为整批12条记录中的一个分类分组，不构成全体。\",\n  \"citations\": [\n    \"CASE-09\",\n    \"CASE-10\",\n    \"CASE-11\",\n    \"CASE-12\"\n  ]\n}",
+        "input_tokens": 316,
+        "output_tokens": 136,
+        "generation_seconds": 1.925948292016983,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "该分组属于合成售后集合OCT-DEMO，集合名OCT-DEMO，包含4条记录（编号CASE-09至CASE-12），所有记录的争议分类均为规则误解。每条记录仅记录顾客反馈类型，未核实原因或责任，不代表真实商家情况。此分组为整批12条记录中的一个分类分组，不构成全体。",
+          "citations": [
+            "CASE-09",
+            "CASE-10",
+            "CASE-11",
+            "CASE-12"
+          ]
+        }
+      }
+    }
+  ],
+  "review_status": "pending; not query evidence yet",
+  "completed_at": "2026-10-03T14:19:08.416532+00:00"
+}

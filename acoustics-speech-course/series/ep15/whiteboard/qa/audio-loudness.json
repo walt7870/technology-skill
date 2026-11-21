@@ -1,0 +1,8 @@
+{
+  "source": "ffmpeg ebur128=peak=true on final output/vad-whiteboard.mp4",
+  "integratedLufs": -18.5,
+  "truePeakDbfs": -1.4,
+  "loudnessRangeLu": 4.4,
+  "narrationGainDb": 5,
+  "clipping": false
+}

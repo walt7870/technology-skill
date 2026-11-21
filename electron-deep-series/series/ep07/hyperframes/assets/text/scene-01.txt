@@ -1,0 +1,7 @@
+这一集讲原生模块的 ABI 匹配：为什么普通 Node.js 依赖在 Electron 里会加载失败，跨平台构建又该怎样建立验证矩阵。
+
+DeskLab 在普通 Node 脚本里能加载 `better-sqlite3`，把同一个项目交给 Electron 43.3.0 后却报 `ERR_DLOPEN_FAILED`。错误里写着模块按 `NODE_MODULE_VERSION 137` 编译，而当前 Electron 要求 148。要读懂这条报错，需要把 JavaScript 调用、`.node` 动态库、运行时 ABI 和 macOS arm64 架构放在同一条证据链里。
+
+`.node` 文件是由 C/C++、Rust 或其他原生代码生成的动态库，JavaScript 只负责发起加载和调用。它内部链接了 V8、Node 或 Node-API 的接口，编译目标决定了能否被当前运行时接受。文件名相同不表示二进制兼容；真实判断要读 ABI、Mach-O 架构和依赖库。
+
+`require.resolve()` 只能告诉你入口 JavaScript 在哪里，真正的动态库路径通常由模块自己的加载逻辑决定。把入口、`.node` 路径和 `file` 输出放进同一份证据，才能排除“加载了另一份旧文件”的可能。打包后还要再做一次，因为 ASAR 和 unpacked 会改变相对路径。

@@ -1,0 +1,31 @@
+{
+  "mode": "dry-run",
+  "updatedAt": "2026-08-09T00:22:06.461Z",
+  "updatedAtAsiaShanghai": "2026/8/9 08:22:06",
+  "mid": "181407346",
+  "source": {
+    "cookiePath": "/Users/niu/project/AI/技术科普/git-science/publish_bilibili/cookies.json",
+    "archivesEndpoint": "https://member.bilibili.com/x/web/archives",
+    "seasonsEndpoint": "https://member.bilibili.com/x2/creative/web/seasons"
+  },
+  "results": [
+    {
+      "key": "python-concurrency-practice",
+      "title": "Python 并发实战：从基础模型到语音工程",
+      "desiredCount": 19,
+      "matchedCount": 19,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8787437,
+        "title": "Python 并发实战：从基础模型到语音工程",
+        "state": 0,
+        "reviewStatus": 0,
+        "episodeCount": 19
+      },
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_existing"
+    }
+  ]
+}

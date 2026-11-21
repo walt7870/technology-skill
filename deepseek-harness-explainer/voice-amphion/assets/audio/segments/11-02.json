@@ -1,0 +1,8 @@
+{
+  "text": "理解这条链路，就能把模型本身与它所处的运行系统区分开，也能更准确地判断失败发生在哪里。",
+  "voice": "preset_ts-050-cn-neutral-17000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "8502a8882eaaf337c09fb4771081cb27",
+  "durationMs": "9040",
+  "contentType": "audio/wav"
+}

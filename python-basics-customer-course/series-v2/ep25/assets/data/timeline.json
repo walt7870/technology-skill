@@ -1,0 +1,460 @@
+{
+  "duration": 240.18,
+  "scenes": [
+    {
+      "id": "opening",
+      "sceneIndex": 0,
+      "start": 0,
+      "end": 40.69,
+      "duration": 40.69,
+      "audioDuration": 40.44
+    },
+    {
+      "id": "dictionary",
+      "sceneIndex": 1,
+      "start": 40.69,
+      "end": 73.22,
+      "duration": 32.53,
+      "audioDuration": 32.28
+    },
+    {
+      "id": "class",
+      "sceneIndex": 2,
+      "start": 73.22,
+      "end": 104.718,
+      "duration": 31.498,
+      "audioDuration": 31.248
+    },
+    {
+      "id": "method",
+      "sceneIndex": 3,
+      "start": 104.718,
+      "end": 135.832,
+      "duration": 31.114,
+      "audioDuration": 30.864
+    },
+    {
+      "id": "instances",
+      "sceneIndex": 4,
+      "start": 135.832,
+      "end": 168.218,
+      "duration": 32.386,
+      "audioDuration": 32.136
+    },
+    {
+      "id": "boundary",
+      "sceneIndex": 5,
+      "start": 168.218,
+      "end": 201.492,
+      "duration": 33.274,
+      "audioDuration": 33.024
+    },
+    {
+      "id": "ending",
+      "sceneIndex": 6,
+      "start": 201.492,
+      "end": 240.18,
+      "duration": 38.688,
+      "audioDuration": 38.688
+    }
+  ],
+  "captions": [
+    {
+      "id": "s01_c01_1",
+      "sceneIndex": 0,
+      "start": 0.05,
+      "end": 5.86,
+      "text": "这一期我们讲五个技术点：类和对象分别是什么，属性怎样保存一份"
+    },
+    {
+      "id": "s01_c01_2",
+      "sceneIndex": 0,
+      "start": 5.86,
+      "end": 11.671,
+      "text": "对象自己的数据，方法怎样描述对象能做的动作，self 为什么"
+    },
+    {
+      "id": "s01_c01_3",
+      "sceneIndex": 0,
+      "start": 11.671,
+      "end": 17.094,
+      "text": "能找到当前对象，以及什么时候函数已经不够、该开始使用类。"
+    },
+    {
+      "id": "s01_c02_1",
+      "sceneIndex": 0,
+      "start": 17.094,
+      "end": 22.719,
+      "text": "前面我们用字典表示一位客户、用函数检查资料是否完整。"
+    },
+    {
+      "id": "s01_c03_1",
+      "sceneIndex": 0,
+      "start": 22.719,
+      "end": 29.094,
+      "text": "这个方式在小脚本里很好用；当客户字段、检查动作和显示方式越来"
+    },
+    {
+      "id": "s01_c03_2",
+      "sceneIndex": 0,
+      "start": 29.094,
+      "end": 33.131,
+      "text": "越多时，相关代码就容易散在不同函数里。"
+    },
+    {
+      "id": "s01_c04_1",
+      "sceneIndex": 0,
+      "start": 33.131,
+      "end": 39.159,
+      "text": "类不是为了让代码看起来更专业，而是给一组有关的数据和动作一个"
+    },
+    {
+      "id": "s01_c04_2",
+      "sceneIndex": 0,
+      "start": 39.159,
+      "end": 40.365,
+      "text": "共同的边界。"
+    },
+    {
+      "id": "s02_c01_1",
+      "sceneIndex": 1,
+      "start": 40.74,
+      "end": 42.95,
+      "text": "字典配函数没有错。"
+    },
+    {
+      "id": "s02_c02_1",
+      "sceneIndex": 1,
+      "start": 42.95,
+      "end": 47.686,
+      "text": "客户字段在 customer 里，检查规则在 is_inco"
+    },
+    {
+      "id": "s02_c02_2",
+      "sceneIndex": 1,
+      "start": 47.686,
+      "end": 51.474,
+      "text": "mplete 函数里，展示格式又在另一个函数里。"
+    },
+    {
+      "id": "s02_c03_1",
+      "sceneIndex": 1,
+      "start": 51.474,
+      "end": 56.767,
+      "text": "当字段只有两三个、规则只有一条时，这种分开很清楚。"
+    },
+    {
+      "id": "s02_c04_1",
+      "sceneIndex": 1,
+      "start": 56.767,
+      "end": 61.82,
+      "text": "问题出现在同一份客户数据需要十几种动作时：每个函数都要接收 "
+    },
+    {
+      "id": "s02_c04_2",
+      "sceneIndex": 1,
+      "start": 61.82,
+      "end": 64.852,
+      "text": "customer，也都要记得字段名。"
+    },
+    {
+      "id": "s02_c05_1",
+      "sceneIndex": 1,
+      "start": 64.852,
+      "end": 70.608,
+      "text": "这时我们不是立刻重写所有代码，而是识别一个信号：这些动作是否"
+    },
+    {
+      "id": "s02_c05_2",
+      "sceneIndex": 1,
+      "start": 70.608,
+      "end": 72.91,
+      "text": "始终围绕同一类数据发生。"
+    },
+    {
+      "id": "s03_c01_1",
+      "sceneIndex": 2,
+      "start": 73.27,
+      "end": 77.758,
+      "text": "class Customer 描述的不是某一位具体客户，而是"
+    },
+    {
+      "id": "s03_c01_2",
+      "sceneIndex": 2,
+      "start": 77.758,
+      "end": 79.403,
+      "text": "所有客户都共有的结构。"
+    },
+    {
+      "id": "s03_c02_1",
+      "sceneIndex": 2,
+      "start": 79.403,
+      "end": 84.895,
+      "text": "__init__ 会在创建对象时运行。"
+    },
+    {
+      "id": "s03_c03_1",
+      "sceneIndex": 2,
+      "start": 84.895,
+      "end": 88.693,
+      "text": "name、phone 和 source 是传进来的值，sel"
+    },
+    {
+      "id": "s03_c03_2",
+      "sceneIndex": 2,
+      "start": 88.693,
+      "end": 92.491,
+      "text": "f.name、self.phone 和 self.sourc"
+    },
+    {
+      "id": "s03_c03_3",
+      "sceneIndex": 2,
+      "start": 92.491,
+      "end": 94.39,
+      "text": "e 则保存到当前这位客户身上。"
+    },
+    {
+      "id": "s03_c04_1",
+      "sceneIndex": 2,
+      "start": 94.39,
+      "end": 98.805,
+      "text": "self 可以理解为当前正在操作的那张客户卡。"
+    },
+    {
+      "id": "s03_c05_1",
+      "sceneIndex": 2,
+      "start": 98.805,
+      "end": 104.403,
+      "text": "李雷和韩梅梅都来自同一个类，但各自保存不同的属性值。"
+    },
+    {
+      "id": "s04_c01_1",
+      "sceneIndex": 3,
+      "start": 104.768,
+      "end": 107.404,
+      "text": "方法就是写在类里的函数。"
+    },
+    {
+      "id": "s04_c02_1",
+      "sceneIndex": 3,
+      "start": 107.404,
+      "end": 112.945,
+      "text": "它的第一个参数仍然是 self，因为方法需要知道自己正在处理"
+    },
+    {
+      "id": "s04_c02_2",
+      "sceneIndex": 3,
+      "start": 112.945,
+      "end": 114.053,
+      "text": "哪一位客户。"
+    },
+    {
+      "id": "s04_c03_1",
+      "sceneIndex": 3,
+      "start": 114.053,
+      "end": 118.217,
+      "text": "调用 li_lei.is_incomplete 时，Pyth"
+    },
+    {
+      "id": "s04_c03_2",
+      "sceneIndex": 3,
+      "start": 118.217,
+      "end": 122.381,
+      "text": "on 会把 li_lei 自动作为 self 传进去；方法因"
+    },
+    {
+      "id": "s04_c03_3",
+      "sceneIndex": 3,
+      "start": 122.381,
+      "end": 126.406,
+      "text": "此可以读取 self.name 和 self.phone。"
+    },
+    {
+      "id": "s04_c04_1",
+      "sceneIndex": 3,
+      "start": 126.406,
+      "end": 132.487,
+      "text": "这让调用处更接近业务语言：问一位客户是否资料待补，而不是每次"
+    },
+    {
+      "id": "s04_c04_2",
+      "sceneIndex": 3,
+      "start": 132.487,
+      "end": 135.528,
+      "text": "都把客户字典塞进一个通用函数。"
+    },
+    {
+      "id": "s05_c01_1",
+      "sceneIndex": 4,
+      "start": 135.882,
+      "end": 139.249,
+      "text": "同一个 Customer 类可以创建很多实例。"
+    },
+    {
+      "id": "s05_c02_1",
+      "sceneIndex": 4,
+      "start": 139.249,
+      "end": 144.731,
+      "text": "李雷和韩梅梅共享同一套判断方法，但 phone 属性分别保存"
+    },
+    {
+      "id": "s05_c02_2",
+      "sceneIndex": 4,
+      "start": 144.731,
+      "end": 145.645,
+      "text": "自己的值。"
+    },
+    {
+      "id": "s05_c03_1",
+      "sceneIndex": 4,
+      "start": 145.645,
+      "end": 150.061,
+      "text": "修改 han_meimei.phone 不会影响 li_le"
+    },
+    {
+      "id": "s05_c03_2",
+      "sceneIndex": 4,
+      "start": 150.061,
+      "end": 154.183,
+      "text": "i.phone，因为属性属于实例，而不是属于类定义本身。"
+    },
+    {
+      "id": "s05_c04_1",
+      "sceneIndex": 4,
+      "start": 154.183,
+      "end": 160.089,
+      "text": "这里也能看见类的边界：共同的规则放在类里，每个对象自己的数据"
+    },
+    {
+      "id": "s05_c04_2",
+      "sceneIndex": 4,
+      "start": 160.089,
+      "end": 161.27,
+      "text": "放在属性里。"
+    },
+    {
+      "id": "s05_c05_1",
+      "sceneIndex": 4,
+      "start": 161.27,
+      "end": 166.651,
+      "text": "不要把所有全局统计都塞进 Customer，那会让对象承担不"
+    },
+    {
+      "id": "s05_c05_2",
+      "sceneIndex": 4,
+      "start": 166.651,
+      "end": 167.906,
+      "text": "属于它的职责。"
+    },
+    {
+      "id": "s06_c01_1",
+      "sceneIndex": 5,
+      "start": 168.268,
+      "end": 170.651,
+      "text": "类不是函数的替代品。"
+    },
+    {
+      "id": "s06_c02_1",
+      "sceneIndex": 5,
+      "start": 170.651,
+      "end": 177.576,
+      "text": "把渠道文本去空格、转小写、映射别名，这种一次输入到输出的转换"
+    },
+    {
+      "id": "s06_c02_2",
+      "sceneIndex": 5,
+      "start": 177.576,
+      "end": 179.654,
+      "text": "，函数仍然最直接。"
+    },
+    {
+      "id": "s06_c03_1",
+      "sceneIndex": 5,
+      "start": 179.654,
+      "end": 186.75,
+      "text": "当一份对象有自己的字段、状态和多种相关动作，例如客户、订单、"
+    },
+    {
+      "id": "s06_c03_2",
+      "sceneIndex": 5,
+      "start": 186.75,
+      "end": 191.954,
+      "text": "日报任务，类能减少重复传参并让规则靠近数据。"
+    },
+    {
+      "id": "s06_c04_1",
+      "sceneIndex": 5,
+      "start": 191.954,
+      "end": 196.023,
+      "text": "新手最容易犯的错误是为了使用类而使用类。"
+    },
+    {
+      "id": "s06_c05_1",
+      "sceneIndex": 5,
+      "start": 196.023,
+      "end": 201.183,
+      "text": "先写清问题，再看数据和动作是否真的长期绑定。"
+    },
+    {
+      "id": "s07_c01_1",
+      "sceneIndex": 6,
+      "start": 201.542,
+      "end": 206.704,
+      "text": "类和对象并不会推翻前面学过的字典、函数和模块。"
+    },
+    {
+      "id": "s07_c02_1",
+      "sceneIndex": 6,
+      "start": 206.704,
+      "end": 212.842,
+      "text": "它们是在数据和动作关系变复杂时，多提供了一层更清楚的组织方式"
+    },
+    {
+      "id": "s07_c02_2",
+      "sceneIndex": 6,
+      "start": 212.842,
+      "end": 213.047,
+      "text": "。"
+    },
+    {
+      "id": "s07_c03_1",
+      "sceneIndex": 6,
+      "start": 213.047,
+      "end": 219.373,
+      "text": "先把一条规则写成函数，确认它真的稳定；当同一份数据不断带着这"
+    },
+    {
+      "id": "s07_c03_2",
+      "sceneIndex": 6,
+      "start": 219.373,
+      "end": 223.38,
+      "text": "组规则在多个地方出现，再把它们收进类。"
+    },
+    {
+      "id": "s07_c04_1",
+      "sceneIndex": 6,
+      "start": 223.38,
+      "end": 229.479,
+      "text": "总结一下：类定义共同结构，对象保存独立状态，属性是对象的数据"
+    },
+    {
+      "id": "s07_c04_2",
+      "sceneIndex": 6,
+      "start": 229.479,
+      "end": 233.952,
+      "text": "，方法是对象的动作，self 指向当前对象。"
+    },
+    {
+      "id": "s07_c05_1",
+      "sceneIndex": 6,
+      "start": 233.952,
+      "end": 240.109,
+      "text": "对象适合长期绑定的数据和行为，简单转换仍然优先用函数。"
+    }
+  ],
+  "voice": {
+    "name": "zh-CN-YunyangNeural",
+    "rate": "-6%",
+    "pitch": "-2Hz"
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "created_at": "2026-10-03T12:37:56.367652+00:00",
+  "passed": true,
+  "scope": "Snapshot, schema, split, gold/ranking metrics and primary-agent review wiring audit. Not proof labels are independently correct or pipeline is production ready.",
+  "input_sha256": {
+    "initial": "9143c953c149b605fbd59dcb0db70f3f2772e457be5e66726b2e2f48b37a1b9b",
+    "typed": "6dd1fa37ce9cd12aa887f1d7be267e7738b048a864b8a7419722bddbaa62f158",
+    "review": "184e44578adfae547775fa3df94761eee93e8477b1e703a14bf3160b83ac02c7",
+    "dataset": "5bf44f8645f7e2620028cd38852ed0d59b6cbb3694a3428a90e2abe4697ab39e"
+  },
+  "code_sha256": "41b5fdc3de7a9aaa136e49e094ed2144b817c88198fc2c42c96c411b24af88e0",
+  "semantic_review_scope": "Primary-agent review of all 28 typed answers against frozen required assertions, retrieved evidence and explicit user facts. Not independent human adjudication or exhaustive atomic faithfulness measurement. Assertion indices are one-based; unanswered requirements are omissions, not automatically hallucinations.",
+  "rubric": "Diagnostic strict pass requires schema valid, exact expected status, all frozen required assertions covered, and no recorded unsupported/contradicted statements. Expected status and completeness judgments can be disputed; do not call this production accuracy.",
+  "results": [
+    {
+      "case_id": "dev-normal",
+      "split": "dev",
+      "k": 1,
+      "covered_count": 2,
+      "required_count": 2,
+      "diagnostic_pass": true,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "dev-normal",
+      "split": "dev",
+      "k": 3,
+      "covered_count": 2,
+      "required_count": 2,
+      "diagnostic_pass": true,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "dev-presale",
+      "split": "dev",
+      "k": 1,
+      "covered_count": 0,
+      "required_count": 3,
+      "diagnostic_pass": false,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "dev-presale",
+      "split": "dev",
+      "k": 3,
+      "covered_count": 2,
+      "required_count": 3,
+      "diagnostic_pass": false,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "dev-arrival",
+      "split": "dev",
+      "k": 1,
+      "covered_count": 0,
+      "required_count": 2,
+      "diagnostic_pass": false,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "dev-arrival",
+      "split": "dev",
+      "k": 3,
+      "covered_count": 2,
+      "required_count": 2,
+      "diagnostic_pass": true,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "val-damage",
+      "split": "validation",
+      "k": 1,
+      "covered_count": 1,
+      "required_count": 5,
+      "diagnostic_pass": false,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "val-damage",
+      "split": "validation",
+      "k": 3,
+      "covered_count": 4,
+      "required_count": 5,
+      "diagnostic_pass": false,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "val-late",
+      "split": "validation",
+      "k": 1,
+      "covered_count": 0,
+      "required_count": 3,
+      "diagnostic_pass": false,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "val-late",
+      "split": "validation",
+      "k": 3,
+      "covered_count": 0,
+      "required_count": 3,
+      "diagnostic_pass": false,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "val-clean",
+      "split": "validation",
+      "k": 1,
+      "covered_count": 2,
+      "required_count": 2,
+      "diagnostic_pass": true,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "val-clean",
+      "split": "validation",
+      "k": 3,
+      "covered_count": 2,
+      "required_count": 2,
+      "diagnostic_pass": true,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "test-cancel",
+      "split": "test",
+      "k": 1,
+      "covered_count": 2,
+      "required_count": 4,
+      "diagnostic_pass": false,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "test-cancel",
+      "split": "test",
+      "k": 3,
+      "covered_count": 2,
+      "required_count": 4,
+      "diagnostic_pass": false,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "test-started",
+      "split": "test",
+      "k": 1,
+      "covered_count": 2,
+      "required_count": 2,
+      "diagnostic_pass": true,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "test-started",
+      "split": "test",
+      "k": 3,
+      "covered_count": 2,
+      "required_count": 2,
+      "diagnostic_pass": false,
+      "unsupported_present": false,
+      "contradicted_present": true
+    },
+    {
+      "case_id": "test-merchant",
+      "split": "test",
+      "k": 1,
+      "covered_count": 3,
+      "required_count": 3,
+      "diagnostic_pass": false,
+      "unsupported_present": true,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "test-merchant",
+      "split": "test",
+      "k": 3,
+      "covered_count": 3,
+      "required_count": 3,
+      "diagnostic_pass": false,
+      "unsupported_present": true,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "test-customer",
+      "split": "test",
+      "k": 1,
+      "covered_count": 2,
+      "required_count": 2,
+      "diagnostic_pass": false,
+      "unsupported_present": true,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "test-customer",
+      "split": "test",
+      "k": 3,
+      "covered_count": 2,
+      "required_count": 2,
+      "diagnostic_pass": false,
+      "unsupported_present": true,
+      "contradicted_present": true
+    },
+    {
+      "case_id": "test-delivery",
+      "split": "test",
+      "k": 1,
+      "covered_count": 3,
+      "required_count": 3,
+      "diagnostic_pass": true,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "test-delivery",
+      "split": "test",
+      "k": 3,
+      "covered_count": 3,
+      "required_count": 3,
+      "diagnostic_pass": true,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "test-points",
+      "split": "test",
+      "k": 1,
+      "covered_count": 2,
+      "required_count": 2,
+      "diagnostic_pass": true,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "test-points",
+      "split": "test",
+      "k": 3,
+      "covered_count": 2,
+      "required_count": 2,
+      "diagnostic_pass": true,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "test-lid",
+      "split": "test",
+      "k": 1,
+      "covered_count": 3,
+      "required_count": 3,
+      "diagnostic_pass": true,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "test-lid",
+      "split": "test",
+      "k": 3,
+      "covered_count": 3,
+      "required_count": 3,
+      "diagnostic_pass": true,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "test-unknown",
+      "split": "test",
+      "k": 1,
+      "covered_count": 2,
+      "required_count": 2,
+      "diagnostic_pass": true,
+      "unsupported_present": false,
+      "contradicted_present": false
+    },
+    {
+      "case_id": "test-unknown",
+      "split": "test",
+      "k": 3,
+      "covered_count": 2,
+      "required_count": 2,
+      "diagnostic_pass": true,
+      "unsupported_present": false,
+      "contradicted_present": false
+    }
+  ],
+  "summary": {
+    "dev": {
+      "1": {
+        "count": 3,
+        "diagnostic_pass_count": 1,
+        "covered_assertion_count": 2,
+        "required_assertion_count": 7,
+        "unsupported_answer_count": 0,
+        "contradicted_answer_count": 0
+      },
+      "3": {
+        "count": 3,
+        "diagnostic_pass_count": 2,
+        "covered_assertion_count": 6,
+        "required_assertion_count": 7,
+        "unsupported_answer_count": 0,
+        "contradicted_answer_count": 0
+      }
+    },
+    "validation": {
+      "1": {
+        "count": 3,
+        "diagnostic_pass_count": 1,
+        "covered_assertion_count": 3,
+        "required_assertion_count": 10,
+        "unsupported_answer_count": 0,
+        "contradicted_answer_count": 0
+      },
+      "3": {
+        "count": 3,
+        "diagnostic_pass_count": 1,
+        "covered_assertion_count": 6,
+        "required_assertion_count": 10,
+        "unsupported_answer_count": 0,
+        "contradicted_answer_count": 0
+      }
+    },
+    "test": {
+      "1": {
+        "count": 8,
+        "diagnostic_pass_count": 5,
+        "covered_assertion_count": 19,
+        "required_assertion_count": 21,
+        "unsupported_answer_count": 2,
+        "contradicted_answer_count": 0
+      },
+      "3": {
+        "count": 8,
+        "diagnostic_pass_count": 4,
+        "covered_assertion_count": 19,
+        "required_assertion_count": 21,
+        "unsupported_answer_count": 2,
+        "contradicted_answer_count": 2
+      }
+    }
+  }
+}

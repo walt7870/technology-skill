@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S01",
+    "title": "Renderer 为什么没有 fs",
+    "textFile": "scene-01.txt",
+    "characters": 470
+  },
+  {
+    "id": "S02",
+    "title": "Context Isolation 隔离了哪两个世界",
+    "textFile": "scene-02.txt",
+    "characters": 415
+  },
+  {
+    "id": "S03",
+    "title": "一次打开文件请求怎样走完",
+    "textFile": "scene-03.txt",
+    "characters": 473
+  },
+  {
+    "id": "S04",
+    "title": "为什么通用 send 会放大 XSS",
+    "textFile": "scene-04.txt",
+    "characters": 378
+  },
+  {
+    "id": "S05",
+    "title": "Main 还要验证什么",
+    "textFile": "scene-05.txt",
+    "characters": 326
+  },
+  {
+    "id": "S06",
+    "title": "回到网页按钮",
+    "textFile": "scene-06.txt",
+    "characters": 413
+  }
+]

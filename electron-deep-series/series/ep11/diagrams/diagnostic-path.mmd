@@ -1,0 +1,13 @@
+flowchart LR
+  S["异常现象"] --> Q{"属于哪一层？"}
+  Q --> R["运行：启动 / 窗口 / 进程"]
+  Q --> P["权限：Preload / IPC / 生命周期"]
+  Q --> A["产物：Bundle / ASAR / ABI"]
+  Q --> T["信任：签名 / 公证 / 更新"]
+  Q --> M["性能：Main / Renderer / GPU / 网络"]
+  R --> E["读取原始证据"]
+  P --> E
+  A --> E
+  T --> E
+  M --> E
+  E --> V["沿上下游验证"]

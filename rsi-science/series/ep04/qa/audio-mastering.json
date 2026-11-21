@@ -1,0 +1,17 @@
+{
+  "targetLUFS": -18,
+  "targetTruePeakDb": -1.5,
+  "measurement": {
+    "input_i": "-25.99",
+    "input_tp": "-3.97",
+    "input_lra": "4.50",
+    "input_thresh": "-36.41",
+    "output_i": "-18.61",
+    "output_tp": "-1.50",
+    "output_lra": "3.50",
+    "output_thresh": "-29.04",
+    "normalization_type": "dynamic",
+    "target_offset": "0.61"
+  },
+  "filter": "loudnorm=I=-18:TP=-1.5:LRA=11:measured_I=-25.99:measured_TP=-3.97:measured_LRA=4.50:measured_thresh=-36.41:offset=0.61:linear=false:print_format=json"
+}

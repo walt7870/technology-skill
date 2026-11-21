@@ -1,0 +1,12 @@
+{
+  "mode": "dry-run",
+  "updatedAt": "2026-08-18T02:43:05.876Z",
+  "updatedAtAsiaShanghai": "2026/8/18 10:43:05",
+  "mid": "181407346",
+  "source": {
+    "cookiePath": "/Users/niu/project/AI/技术科普/git-science/publish_bilibili/cookies.json",
+    "archivesEndpoint": "https://member.bilibili.com/x/web/archives",
+    "seasonsEndpoint": "https://member.bilibili.com/x2/creative/web/seasons"
+  },
+  "results": []
+}

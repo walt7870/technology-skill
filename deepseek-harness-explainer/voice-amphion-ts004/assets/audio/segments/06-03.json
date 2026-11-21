@@ -1,0 +1,8 @@
+{
+  "text": "不同能力通过约定的接口协作，因此可以替换实现，但替换仍需要满足接口和配置约束。",
+  "voice": "preset_ts-004-cn-neutral-000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "2585a1da3198e599725c69493963b0dc",
+  "durationMs": "7600",
+  "contentType": "audio/wav"
+}

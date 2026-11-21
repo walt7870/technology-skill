@@ -1,0 +1,10 @@
+{
+  "name": "acoustics-vad-whiteboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build-audio.mjs && node build.mjs",
+    "check": "npx --yes hyperframes@0.7.54 check",
+    "render": "npx --yes hyperframes@0.7.54 render . --output output/vad-whiteboard.mp4 --quality high --strict"
+  }
+}

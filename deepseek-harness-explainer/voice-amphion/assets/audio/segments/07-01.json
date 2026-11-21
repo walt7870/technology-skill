@@ -1,0 +1,8 @@
+{
+  "text": "启动时，profile 描述一套组合，bundle 提供一组配置和插件。",
+  "voice": "preset_ts-050-cn-neutral-17000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "7cc4098c8ab54e1ef18ba09565cb6ddc",
+  "durationMs": "5760",
+  "contentType": "audio/wav"
+}

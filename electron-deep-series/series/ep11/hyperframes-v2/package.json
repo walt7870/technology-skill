@@ -1,0 +1,1 @@
+{"name":"electron-ep11-v2-hyperframes","private":true,"type":"module","scripts":{"check":"npx --yes hyperframes@0.7.54 check && node ../../ep00/hyperframes-v2/scripts/check-captions.mjs .","render":"npx --yes hyperframes@0.7.54 render"}}

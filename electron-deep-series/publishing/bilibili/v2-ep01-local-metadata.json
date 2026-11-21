@@ -1,0 +1,10 @@
+{
+  "status": "local-prepared-only",
+  "hold": true,
+  "episode": "EP01 V2",
+  "videoPath": "series/ep01/hyperframes-v2/renders/hyperframes-v2_2026-08-15_11-54-16.mp4",
+  "title": "Electron 启动链｜从 npm run start 到页面出现",
+  "tid": 231,
+  "tags": ["Electron", "桌面应用", "BrowserWindow", "启动流程", "JavaScript"],
+  "desc": "跟踪 DeskLab 的一次真实启动：从 npm run start、Main、BrowserWindow、loadFile 到 Renderer 页面出现，用事件日志和 PID 找到启动故障的下一步。\n\n示例代码与复现操作：\nhttps://github.com/walt7870/DeskLab\n\n配套文章、命令和启动失败排查入口：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/front/electron-series/01-electron-startup-runtime.html\n\n本地状态：仅准备元数据，未上传、未排期、未发布。"
+}

@@ -1,0 +1,1 @@
+这个例子里，main.js 做应用级工作：等待 ready，创建 BrowserWindow，注册 IPC handler，并读取固定文件。preload.js 只暴露运行时信息和 openDemoFile，不把 ipcRenderer 或 Node.js 模块交给页面。renderer.js 只绑定按钮、显示请求状态、更新文档面板。以后排查时，窗口没有出现先看 Main；按钮没有发出请求看 Renderer 和 Preload；请求被拒绝或读取失败，再看 Main 的日志。

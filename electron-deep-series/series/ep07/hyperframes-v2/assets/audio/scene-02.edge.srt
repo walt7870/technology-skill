@@ -1,0 +1,16 @@
+1
+00:00:00,050 --> 00:00:07,750
+require better-sqlite3 先执行 JavaScript 入口，再由模块的加载逻辑定位 .node 动态库。
+
+2
+00:00:07,750 --> 00:00:19,250
+require.resolve 只能证明入口文件位置；真正要记录的是候选二进制路径、是否存在、file 的架构输出，以及最后由哪个运行时加载。
+
+3
+00:00:19,250 --> 00:00:28,500
+DeskLab 的 file node_modules/better-sqlite3/build/Release/better_sqlite3.node 直接报告路径不存在。
+
+4
+00:00:28,500 --> 00:00:34,637
+这个结论比猜测 ABI 更靠前：没有动态库，运行时无从比较 ABI。
+

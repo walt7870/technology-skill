@@ -1,0 +1,4 @@
+如果交付约定是脚本和样例数据放在同一个文件夹，代码可以从脚本自身的位置寻找数据。
+BASE_DIR 等于 Path 括号 __file__ 括号，调用 resolve，再取 parent。DATA_FILE 再把 BASE_DIR 和 customers.csv 连起来。
+__file__ 指向当前脚本文件，resolve 得到规范化的绝对路径，parent 再取脚本所在目录。这样无论终端从桌面、下载目录还是项目目录启动脚本，DATA_FILE 都会指向脚本旁边的 customers.csv。
+这不是说所有路径都应该绑在脚本旁边。真实工具可能要求用户传入数据路径。这里解决的是固定随包样例和固定资源的位置问题。

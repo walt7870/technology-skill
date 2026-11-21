@@ -1,0 +1,12 @@
+{
+  "status": "local-prepared-only",
+  "hold": true,
+  "episode": "prologue-v2",
+  "title": "新手先导｜Electron 基础使用：做出第一个可操作窗口",
+  "videoPath": "/Users/niu/project/AI/技术科普/electron-deep-series/series/prologue/hyperframes-v2/renders/electron-prologue-v2-review-v4.mp4",
+  "tid": 231,
+  "tags": ["Electron", "桌面应用", "前端开发", "Node.js", "软件开发", "编程"],
+  "desc": "本集用 DeskLab 完成 Electron 的最小闭环：执行 npm run start 创建桌面窗口；点击按钮，经由 Preload 和 Main 读取固定 Markdown；执行 npm run package 生成本地 DeskLab.app。\n\n示例代码：\nhttps://github.com/walt7870/DeskLab\n\n配套博客（命令、文件、结果与后续学习路径）：\nhttps://www.niuwancheng.cn/blog/docs/devlanguage/front/electron-series/\n\n观看方式：先在视频中看命令、窗口和 IPC 调用顺序；暂停后打开代码与博客，对照文件、日志和 out 目录复现。",
+  "dynamic": "用真实命令、窗口、IPC 日志和打包结果，完成第一个 Electron 桌面应用闭环。",
+  "notes": "仅准备 V2 新手先导篇的文字介绍；未上传、未排期，不能替代旧版发布包。"
+}

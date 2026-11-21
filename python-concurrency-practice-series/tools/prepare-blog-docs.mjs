@@ -1,10 +1,11 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const blogRoot = "/Users/niu/project/blog/docs";
 const targetDir = join(blogRoot, "docs/devlanguage/python/concurrency-series");
+const publishingDir = join(projectRoot, "publishing/bilibili");
 
 mkdirSync(targetDir, { recursive: true });
 
@@ -17,10 +18,34 @@ const titleOf = (md) => {
   return first ? first.replace(/^#\s+/, "").trim() : "";
 };
 
-const publicVideoNote = [
-  "> 视频入口：B站合集《Python 并发实战：从基础模型到语音工程》在 B站审核/定时发布确认后回填正式链接。",
-  "> 本文为视频的工程展开版，补充代码模板、排查链路、状态字段和检查清单。",
-].join("\n");
+const verificationFile = existsSync(publishingDir)
+  ? readdirSync(publishingDir)
+    .filter((name) => /^bilibili-platform-verification-\d{4}-\d{2}-\d{2}\.json$/.test(name))
+    .sort()
+    .at(-1)
+  : undefined;
+const platformVerification = verificationFile
+  ? JSON.parse(readFileSync(join(publishingDir, verificationFile), "utf8"))
+  : undefined;
+const verifiedVideos = new Map((platformVerification?.episodes || []).map((episode) => [episode.ep, episode]));
+const collection = platformVerification?.collection;
+const verificationTime = platformVerification?.verifiedAtAsiaShanghai || "2026-08-01";
+
+function publicVideoNoteFor(articleName) {
+  const ep = `ep${articleName.slice(0, 2)}`;
+  const video = verifiedVideos.get(ep);
+  if (!video || !collection) {
+    return [
+      "> 视频入口：B站合集《Python 并发实战：从基础模型到语音工程》在 B站审核/定时发布确认后回填正式链接。",
+      "> 本文为视频的工程展开版，补充代码模板、排查链路、状态字段和检查清单。",
+    ].join("\n");
+  }
+  return [
+    `> 视频入口：[B站 ${video.ep.toUpperCase()} 定时稿](${video.url})（计划公开：${video.publishAt}）。`,
+    `> 对应合集：[Python 并发实战：从基础模型到语音工程](${collection.url})。`,
+    "> 本文为视频的工程展开版，补充代码模板、排查链路、状态字段和检查清单。",
+  ].join("\n");
+}
 
 const exampleMap = {
   "00-python-concurrency-engineering-map.md": "examples/ep00/concurrency_model_selector.py",
@@ -46,7 +71,7 @@ function makePublicArticle(name) {
   const source = readFileSync(join(projectRoot, "articles", name), "utf8");
   const title = titleOf(source);
   const withoutLocalMeta = source
-    .replace(/^> 对应视频：([^\n]+)\n(?:> 本地视频：[^\n]*\n)?(?:> 备用样片：[^\n]*\n)?(?:> 本地脚本：[^\n]*\n)?(?:> 最后核验：[^\n]*\n)?/m, (match, video) => `> 对应视频：${video}\n${publicVideoNote}\n> 最后核验：2026-08-01\n`)
+    .replace(/^> 对应视频：([^\n]+)\n(?:> 本地视频：[^\n]*\n)?(?:> 备用样片：[^\n]*\n)?(?:> 本地脚本：[^\n]*\n)?(?:> 最后核验：[^\n]*\n)?/m, (match, video) => `> 对应视频：${video}\n${publicVideoNoteFor(name)}\n> 最后核验：${verificationTime}\n`)
     .replace(/`output\/ep\d{2}(?:-[^`]+)?\.mp4`/g, "B站视频链接发布后回填")
     .replace(/`ep\d{2}\/script\.md`/g, "创作脚本归档")
     .replace(/完整示例见：\n\n`examples\/[^`]+`\n\n运行：\n\n```bash\npython3 examples\/[^`]+\.py\n```/g, "下方保留可直接阅读的示例代码。")
@@ -90,8 +115,8 @@ writeFileSync(join(targetDir, "index.md"), `# Python 并发实战：从基础模
 
 系列不从“线程、协程、进程谁更快”开始，而是先回到真实任务：批量文件处理、语音转码、ASR/TTS API、GPU 推理、实时语音链路和性能压测。每篇都按同一条工程链路展开：先看问题，再判断瓶颈，然后选择工具，最后用指标验证。
 
-> 对应视频合集：B站《Python 并发实战：从基础模型到语音工程》在 B站审核/定时发布确认后回填正式链接。  
-> 最后核验：2026-08-01
+> 对应视频合集：${collection ? `[Python 并发实战：从基础模型到语音工程](${collection.url})，19 集已通过审核并进入定时发布。` : "B站《Python 并发实战：从基础模型到语音工程》在 B站审核/定时发布确认后回填正式链接。"}
+> 最后核验：${verificationTime}
 
 ## 阅读路线
 

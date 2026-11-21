@@ -1,0 +1,16 @@
+{
+  "created_at": "2026-10-04T00:14:06.186588+00:00",
+  "first_sha256": "97a993f580c543c36c8769416313f8ff29156268bc739ca348383755c13bb226",
+  "script_sha256": "2fb1427a229b3b56b139dc2c234ddc05805e97c10d4201fafbc7c74f6683e8b3",
+  "system": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。",
+  "fingerprints": {
+    "experiments/ep11/dataset.py": "041ea8a56fffc7110234d795610778b0275e5abf7ddf039c0ad50e139f84bdc1",
+    "experiments/ep11/wiki.py": "598781351d619aee216849902c6fd66560cbe153d582231d797d77b77cec9588",
+    "experiments/ep11/run.py": "b04782dd9176b4764f96c4fb2a3c6e02d9a51a19348d5745309085759f10b7c8",
+    "app/access.py": "9594a53c9c120bbbd7b168dbd4177b3cc9e46b5b14fc8c5ccdaddc306187160d",
+    "app/local_models.py": "b43443c8aea50a4015aee84153b5e052e8fe20988dd0491dab6d94379e6b5061",
+    "app/retrieval.py": "c5a343efe7c296a43c505296560d1e0928df84fc34c654603298680ce7591e1d",
+    "model-config.json": "0c89bd383d227231e55ec94b00ee7721468d3a2aa7ca01aa6e52cad71301919b"
+  },
+  "scope": "All same 24 known-case inputs; protocol revision after v1/v2 failures inspected; not held-out testing."
+}

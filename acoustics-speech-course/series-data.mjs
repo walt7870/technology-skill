@@ -76,5 +76,6 @@ const foundationEpisodes = [{
   ],
 }];
 
-export const episodes = [...foundationEpisodes, ...advancedEpisodes];
+export const episodes = [...foundationEpisodes, ...advancedEpisodes, vadEpisode];
 import { advancedEpisodes } from "./series-data-advanced.mjs";
+import { vadEpisode } from "./series-data-vad.mjs";

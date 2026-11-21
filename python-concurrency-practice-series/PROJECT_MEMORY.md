@@ -1,6 +1,6 @@
 # Python 并发实战系列项目记忆
 
-更新时间：2026-08-02 09:45 CST
+更新时间：2026-08-09 08:26 CST
 
 ## 项目定位
 
@@ -65,6 +65,7 @@
 - 已接入 VitePress 侧边栏。
 - 本地 `npm run docs:build` 已通过。
 - 线上入口已发布：`https://niuwancheng.cn/blog/docs/devlanguage/python/concurrency-series/`
+- 2026-08-09 已按真实 B 站定时稿回填 19 个单集链接和合集链接，并重新部署到 jd；线上系列页 HTTPS 200，EP00 页面数据资源可读取 BV `BV1ueu56UEFd` 与合集 ID `8787437`。
 - 2026-08-02 09:42 CST 已通过 `./dep.sh` 发布到 jd，系列入口、Python 首页、EP14 页面均返回 200。
 - 远端 `/opt/blog/dist/docs/devlanguage/python/concurrency-series/` 存在 20 个 HTML：系列首页 + EP00 到 EP18。
 
@@ -81,24 +82,24 @@ cd /Users/niu/project/blog/docs
 
 - `ssh jd ...` 是错误/旧别名路径，返回 `Permission denied (publickey,password)`。
 - `ssh vspjd ...` 是错误/旧别名路径，返回 `Could not resolve hostname vspjd`。
-- 正确发布入口是博客仓库脚本里的 `root@117.72.10.198`。
-- 2026-08-02 早些时候 `root@117.72.10.198` 曾返回 `Connection closed by 117.72.10.198 port 22`，根因是服务端 sshd `MaxStartups 10:30:100` 被大量 preauth/扫描连接打满，日志出现 `beginning MaxStartups throttling` 和 `drop connection #10`。
+- 正确发布入口是博客仓库的 `dep.sh`。
+- 2026-08-02 早些时候博客服务器曾在 SSH 握手时关闭连接，根因是服务端 sshd `MaxStartups 10:30:100` 被大量 preauth 请求占满，日志出现 `beginning MaxStartups throttling` 和 `drop connection #10`。
 
 以后如果再次出现连接偶发失败，先查 `ssh -vvv` 是否有 `Exceeded MaxStartups`，再看服务端 `journalctl -u ssh -u sshd --since '2 hours ago'`。
 只有当 jd 发布完成并且线上 HTTPS URL 返回 200，才能标记为已发布。
 
 ## B 站状态
 
-- 已生成本地投放包：`publishing/bilibili/`
-- 合集名称：Python 并发实战：从基础模型到语音工程
-- 当前状态应表述为：本地发布包已准备，上传/定时/合集归档未验证完成。
-- 发布前必须确认标题、简介、标签、封面、视频路径和定时时间。
-- B 站链接存在后，再回填博客视频入口。
+- 已生成并执行本地投放包：`publishing/bilibili/`。
+- `scheduled`：EP00-EP18 共 19 集已在 B 站通过审核并进入定时发布；实际 dtime 与排期一致。逐集 BV、状态和时间见 `publishing/bilibili/bilibili-platform-verification-2026-08-09.md`。
+- 合集已创建：Python 并发实战：从基础模型到语音工程，Season ID `8787437`，后台成员数 `19`。
+- 写入顺序为 EP00 到 EP18；创作中心预览确认前四项依次为 EP00、EP01、EP02、EP03。因为全部是尚未公开的定时稿，公开合集接口暂不能返回全量成员；首集公开后再回查观众侧完整排序，届时才能标记为 `collection verified`。
+- 博客生成器已消费核验报告，19 篇文章均回填各自 B 站定时稿链接和合集链接。
 
 ## 下次继续时的优先级
 
 1. 若用户说线上 404：先查 jd 是否已部署，不要重写博客内容。
 2. 若用户说视频浅：补诊断工具、排查链路、解决方案和具体代码/命令。
 3. 若用户说音画不匹配：从 `script.md`、`video-data.mjs`、`timeline.json` 和抽帧图一起查。
-4. 若用户说继续发布：先确认是否有 B 站登录态和 jd SSH，不要直接声称成功。
+4. 若用户说继续发布：先运行 `BILI_COOKIE=/path/to/cookies.json node tools/verify-bilibili-publication.mjs` 回查实际状态；首集公开后补做公开合集顺序核验。
 5. 若用户说继续创作：沿用全屏章节内容、大标题过渡、严格音画对应、自然开头和结尾总结的标准。

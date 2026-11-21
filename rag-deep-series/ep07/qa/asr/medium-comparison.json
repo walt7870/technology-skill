@@ -1,0 +1,133 @@
+{
+  "scope": "Independent ASR listening triage; source narration WAV, not final MP4 audio; no automatic caption edits",
+  "model_type": "medium",
+  "segments": 379,
+  "segment_integrity_passed": false,
+  "out_of_bounds_segments": [
+    {
+      "index": 378,
+      "text": "优优独播剧场——YoYo Television Series Exclusive",
+      "offsets": {
+        "from": 1035320,
+        "to": 1040320
+      }
+    }
+  ],
+  "expected_characters": 4048,
+  "recognized_characters": 4075,
+  "global_string_similarity": 0.9593,
+  "candidate_threshold": 0.9,
+  "candidates": [
+    {
+      "cue": "s01-c3",
+      "start": 189.876,
+      "end": 209.172,
+      "expected": "期望行为也要单独写。顾客条件未知但有规则时，可以追问；资料根本没有杯身牌号时，应说明证据不足，不猜三零四或三一六。追问补顾客信息，拒答处理知识缺失，它们解决的不是同一问题。",
+      "recognized": "期望行为也要单独写顾客条件未知但有规则时可以追问资料根本没有背身排号时应说明证据不足不猜304或316追问补顾客信息具达处理知识缺失他们解决的不是同一问题",
+      "string_similarity": 0.8571,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "拒答"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c3",
+      "start": 439.164,
+      "end": 460.548,
+      "expected": "归一化折扣累计增益会考虑多份相关资料的位置。本次只用相关或不相关两种标签，相关项按一除以排名加一的二进制对数折扣，再除以同样截取数量下最理想的排列。先把标签与公式说清，数字才可比较。",
+      "recognized": "规移化折扣累计增益会考虑多份相关资料的位置本次只用相关或不相关两种标签相关项案一处以排名+1的二进制对数折扣再处以同样截取数量下最理想的排列先把标签与公式说清数字才可比较",
+      "string_similarity": 0.9231,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "归一化"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c4",
+      "start": 460.728,
+      "end": 481.896,
+      "expected": "刻字杯有黄金的七题，第一名都相关，所以只看首位的归一化得分都是一。但取消题还需要第二份证据，它在第三位；改看前三时平均得分约零点九八九。检查范围变了，不应把这个变化简单说成同一个排名变差了。",
+      "recognized": "客字碑有黄金的七题第一名都相关所以只看首位的规移化得分都十一但取消题还需要第二份证据它在第三位改看前三时平均得分约0.989检查范围变了不应把这个变化简单说成同一个排名变差了",
+      "string_similarity": 0.8902,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "归一化"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c5",
+      "start": 482.076,
+      "end": 503.484,
+      "expected": "杯身不锈钢牌号那题没有任何黄金证据，召回分母是零。我们记不适用，排除检索均值，另看是否拒答。不能因为资料没有答案就赠送满分，也不能把合理拒答当作检索失败。表格必须同时给有效题数和排除数。",
+      "recognized": "背身不锈钢排号那题没有任何黄金证据照回分母是零我们既不试用排除检索均值另看是否巨大不能因为资料没有答案就赠送满分也不能把合理巨大当做检索失败表格必须同时给有效题数和排除数",
+      "string_similarity": 0.8824,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "拒答"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c3",
+      "start": 571.116,
+      "end": 592.5,
+      "expected": "我们补充准确 JSON 示例，明确引用是字符串数组，拒答也要写非空原因。第二轮二十八份都通过格式检查。修复属于提示协议的一次变化，与同轮第一条和前三条对照分开记录，不能把全部变量混成一次公平比较。",
+      "recognized": "我们补充准确GSON事例明确引用是自负串数足巨大也要写飞空原因第二轮二十八份都通过格式检查修复属于提示协议的一次变化与同轮第一条和前三条对照分开记录不能把全部变量混成一次公平比较",
+      "string_similarity": 0.9101,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "拒答",
+        "JSON"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s07-c5",
+      "start": 1012.14,
+      "end": 1035.852,
+      "expected": "下一期讨论什么时候值得微调检索表示。先检查资料、输入协议与搜索基线，再准备真正影响表示的领域样本、正例和难负例。训练后仍要保留新业务的检验和旧功能回归，不能把今天的生成错误，直接解释成必须训练向量模型。",
+      "recognized": "下一期讨论什么时候值得微调检索表示先检查资料输入协议与搜索基线再准备真正影响表示的领域样本正利和难负利训练后仍要保留新业务的检验和旧功能回归不能把今天的生成错误直接解释成必须训练象量模型",
+      "string_similarity": 0.9677,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    }
+  ],
+  "limitations": [
+    "String similarity is not WER, CER, pronunciation accuracy or a pass score",
+    "Only whitespace, punctuation and symbols removed; no acronym, phonetic or Chinese-number substitutions",
+    "Segments assigned by temporal midpoint; boundary-crossing segments can create false mismatches",
+    "Negation-character differences are triage only, not complete semantic comparison",
+    "All flags require listening; recognition failures do not prove TTS failures"
+  ],
+  "listening_passed": false,
+  "caption_replacement_allowed": false,
+  "inputs": {
+    "audio_sha256": "a859c875b1095b6af0970050df501a71db7e049e6b00b31a13219f5ff8aa1268",
+    "timeline_sha256": "4359e830e14779ef90e42e8e820029fb5cc049481381dae4f09fff1eef185e6c",
+    "model_sha256": "19fea4b380c3a618ec4723c3eef2eb785ffba0d0538cf43f8f235e7b3b34220f",
+    "transcript_sha256": "0054736f77c4aa096eb65dc13da4f15c7ca37395384ade4cfd09fa1e9e070d1c",
+    "comparator_sha256": "6a1af199bf9b91c8de869fa5aa4caf4ed7dedf0390928d7f8c882f28297bc62d"
+  },
+  "transcript_quality_review": "See separately authored ASR review; generated triage is not acceptance"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "python-basics-v2-ep01",
+  "version": "1.0.0",
+  "composition": "index.html",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+}

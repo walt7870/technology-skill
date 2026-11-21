@@ -1,0 +1,9 @@
+可执行文件被装载后，Electron 找到 `package.json` 中的 `main.js`。这段代码运行在 Main，也叫主进程。它不是网页脚本所在的 Renderer。
+
+实验把每个关键事件写成一行 JSON。Main 模块加载时，PID 是 46720。此时 `process.versions` 同时给出 Electron 43.3.0、Chromium 150.0.7871.212、Node.js 24.18.1。Chromium 和 Node.js 来自当前 Electron 运行时，不依赖机器上另外安装的 Chrome 或 Node.js。
+
+约 33 毫秒后，`app` 发出 ready，`app.whenReady()` 随即完成。这个时刻表示 Electron 已经完成创建窗口所需的初始化。应用代码随后调用 `new BrowserWindow()`。
+
+这次实验的毫秒数只用于排列事件，不是启动性能成绩。换一台机器、一次冷启动或增加业务依赖，数字都会变化；调用顺序仍能回答窗口由谁创建。
+
+Main 的职责也由此确定：它接住应用生命周期，创建和管理窗口，调用菜单、对话框、托盘等桌面 API。把 Main 叫成“后台服务”并不准确，因为窗口与应用级事件都要经过它。

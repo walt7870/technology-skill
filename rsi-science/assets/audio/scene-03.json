@@ -1,0 +1,1001 @@
+{
+  "fingerprint": "db464c177aa4bfe95dabb8df47f04844f8fb95f26d4a543b4c9f5ef0c3f67689",
+  "words": [
+    {
+      "type": "WordBoundary",
+      "offset": 1020830,
+      "duration": 8463750,
+      "text": "人工智能"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 10395830,
+      "duration": 3385410,
+      "text": "并不是"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 14041660,
+      "duration": 3125000,
+      "text": "训练"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 17166660,
+      "duration": 3645830,
+      "text": "一次"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 21984580,
+      "duration": 1692500,
+      "text": "就"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 23677080,
+      "duration": 1041660,
+      "text": "能"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 24849160,
+      "duration": 3255410,
+      "text": "应对"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 28364580,
+      "duration": 3385410,
+      "text": "所有"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 31880410,
+      "duration": 4427080,
+      "text": "问题"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 42317910,
+      "duration": 3645830,
+      "text": "研发"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 46093750,
+      "duration": 3776250,
+      "text": "人员"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 50130410,
+      "duration": 2083330,
+      "text": "会"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 52343750,
+      "duration": 3385410,
+      "text": "不断"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 55859580,
+      "duration": 3906250,
+      "text": "收集"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 60026250,
+      "duration": 2995000,
+      "text": "失败"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 63151250,
+      "duration": 4036660,
+      "text": "案例"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 68229160,
+      "duration": 4297080,
+      "text": "寻找"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 72656250,
+      "duration": 4427080,
+      "text": "原因"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 78515830,
+      "duration": 3385410,
+      "text": "提出"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 82031250,
+      "duration": 5468750,
+      "text": "修改"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 88802080,
+      "duration": 4297080,
+      "text": "运行"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 93229160,
+      "duration": 4166660,
+      "text": "实验"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 99218750,
+      "duration": 2734580,
+      "text": "再"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 101953330,
+      "duration": 4297080,
+      "text": "判断"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 106510410,
+      "duration": 4036660,
+      "text": "有没有"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 110807500,
+      "duration": 4166660,
+      "text": "真正"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 115104160,
+      "duration": 4297080,
+      "text": "改善"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 125260410,
+      "duration": 3906250,
+      "text": "有时"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 129297080,
+      "duration": 2864580,
+      "text": "需要"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 132422080,
+      "duration": 1562500,
+      "text": "更"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 133984580,
+      "duration": 1822910,
+      "text": "好"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 135807500,
+      "duration": 781250,
+      "text": "的"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 136718750,
+      "duration": 3906250,
+      "text": "数据"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 142187500,
+      "duration": 3776250,
+      "text": "有时"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 146093750,
+      "duration": 2474160,
+      "text": "需要"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 148828330,
+      "duration": 2213330,
+      "text": "新"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 151041660,
+      "duration": 1432500,
+      "text": "的"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 152734580,
+      "duration": 2604160,
+      "text": "训练"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 155468750,
+      "duration": 4557500,
+      "text": "方法"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 161849160,
+      "duration": 4687500,
+      "text": "有时"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 166797080,
+      "duration": 1822910,
+      "text": "只"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 168620000,
+      "duration": 2995000,
+      "text": "需要"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 171875000,
+      "duration": 3776250,
+      "text": "修复"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 175781250,
+      "duration": 3906250,
+      "text": "工具"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 185547080,
+      "duration": 2995000,
+      "text": "这些"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 188672080,
+      "duration": 3776250,
+      "text": "步骤"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 192708330,
+      "duration": 2734580,
+      "text": "需要"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 195703330,
+      "duration": 7031250,
+      "text": "专业知识"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 204166660,
+      "duration": 2213750,
+      "text": "也"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 206510410,
+      "duration": 4297080,
+      "text": "消耗"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 211067910,
+      "duration": 3645830,
+      "text": "大量"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 214843750,
+      "duration": 4166660,
+      "text": "时间"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 224995000,
+      "duration": 3125000,
+      "text": "一个"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 228250000,
+      "duration": 3255410,
+      "text": "方案"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 231765830,
+      "duration": 1692500,
+      "text": "看"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 233458330,
+      "duration": 1953330,
+      "text": "起来"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 235672080,
+      "duration": 1432080,
+      "text": "很"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 237104160,
+      "duration": 4557500,
+      "text": "合理"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 243745000,
+      "duration": 3645830,
+      "text": "经过"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 247520830,
+      "duration": 5468750,
+      "text": "实验"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 253901250,
+      "duration": 2604160,
+      "text": "却"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 256505410,
+      "duration": 3645830,
+      "text": "可能"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 260281250,
+      "duration": 2474160,
+      "text": "没有"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 262885410,
+      "duration": 3906250,
+      "text": "收益"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 272786660,
+      "duration": 4036660,
+      "text": "发现"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 277083330,
+      "duration": 2864580,
+      "text": "有效"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 280078330,
+      "duration": 2083330,
+      "text": "方案"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 282291660,
+      "duration": 4427080,
+      "text": "之前"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 288411660,
+      "duration": 4036660,
+      "text": "往往"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 292578330,
+      "duration": 2604160,
+      "text": "需要"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 295312500,
+      "duration": 4427080,
+      "text": "尝试"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 300000000,
+      "duration": 3776250,
+      "text": "很多"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 303906250,
+      "duration": 4557500,
+      "text": "候选"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 314322910,
+      "duration": 3906250,
+      "text": "如果"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 318489580,
+      "duration": 7682500,
+      "text": "人工智能"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 327083330,
+      "duration": 1041660,
+      "text": "能"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 328255410,
+      "duration": 3255410,
+      "text": "承担"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 331770830,
+      "duration": 2995000,
+      "text": "其中"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 334895830,
+      "duration": 3255410,
+      "text": "一部分"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 338281250,
+      "duration": 4036660,
+      "text": "工作"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 343750000,
+      "duration": 1953330,
+      "text": "就"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 345833330,
+      "duration": 2864580,
+      "text": "可能"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 348828330,
+      "duration": 4687500,
+      "text": "减少"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 353776250,
+      "duration": 3645830,
+      "text": "重复"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 357552080,
+      "duration": 4166660,
+      "text": "劳动"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 364192910,
+      "duration": 4166660,
+      "text": "扩大"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 368489580,
+      "duration": 2864580,
+      "text": "能够"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 371484580,
+      "duration": 3385410,
+      "text": "探索"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 374870000,
+      "duration": 1172080,
+      "text": "的"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 376302080,
+      "duration": 2213750,
+      "text": "方案"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 378645830,
+      "duration": 4036660,
+      "text": "数量"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 388672080,
+      "duration": 1692500,
+      "text": "这"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 390364580,
+      "duration": 1302080,
+      "text": "就"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 391666660,
+      "duration": 1953330,
+      "text": "是"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 393880410,
+      "duration": 4557500,
+      "text": "自动化"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 398697910,
+      "duration": 8463750,
+      "text": "人工智能"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 408203330,
+      "duration": 4687500,
+      "text": "研发"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 412890830,
+      "duration": 1041660,
+      "text": "的"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 414062500,
+      "duration": 911660,
+      "text": "一"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 414974160,
+      "duration": 1822910,
+      "text": "项"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 416927080,
+      "duration": 4557500,
+      "text": "动机"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 427474160,
+      "duration": 2864580,
+      "text": "但"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 430599160,
+      "duration": 4427080,
+      "text": "自动化"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 435156250,
+      "duration": 4427080,
+      "text": "本身"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 439843750,
+      "duration": 2995000,
+      "text": "也有"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 442968750,
+      "duration": 4297080,
+      "text": "成本"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 453255410,
+      "duration": 5989580,
+      "text": "生成候"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 459245000,
+      "duration": 2995000,
+      "text": "选要"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 462370000,
+      "duration": 2604160,
+      "text": "调用"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 465104160,
+      "duration": 4947910,
+      "text": "模型"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 471745000,
+      "duration": 4687500,
+      "text": "实验"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 476562500,
+      "duration": 2083330,
+      "text": "要"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 478645830,
+      "duration": 1302080,
+      "text": "用"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 480208330,
+      "duration": 3125000,
+      "text": "计算"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 483463750,
+      "duration": 4687500,
+      "text": "资源"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 489974160,
+      "duration": 3515830,
+      "text": "错误"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 493620000,
+      "duration": 3776250,
+      "text": "方案"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 498177080,
+      "duration": 3255410,
+      "text": "还要"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 501562500,
+      "duration": 1302080,
+      "text": "被"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 502995000,
+      "duration": 3515830,
+      "text": "发现"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 506770830,
+      "duration": 1041660,
+      "text": "和"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 507942910,
+      "duration": 4947910,
+      "text": "淘汰"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 518880410,
+      "duration": 4427080,
+      "text": "候选"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 523437500,
+      "duration": 2734580,
+      "text": "数量"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 526302080,
+      "duration": 4427080,
+      "text": "增加"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 532291660,
+      "duration": 2604160,
+      "text": "并"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 534895830,
+      "duration": 1692910,
+      "text": "不"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 536718750,
+      "duration": 3645830,
+      "text": "等于"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 540625000,
+      "duration": 4947910,
+      "text": "有效"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 545703330,
+      "duration": 3255410,
+      "text": "进步"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 549088750,
+      "duration": 4427080,
+      "text": "增加"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 559505410,
+      "duration": 2083330,
+      "text": "递"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 561588750,
+      "duration": 2213750,
+      "text": "归"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 564062500,
+      "duration": 2864580,
+      "text": "自我"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 567057500,
+      "duration": 4557500,
+      "text": "改进"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 571875000,
+      "duration": 3776250,
+      "text": "进一步"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 575781250,
+      "duration": 3776250,
+      "text": "追问"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 580599160,
+      "duration": 4166660,
+      "text": "能否"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 584895830,
+      "duration": 1822910,
+      "text": "让"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 586979160,
+      "duration": 3515830,
+      "text": "改进"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 590625000,
+      "duration": 4817910,
+      "text": "结果"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 597526250,
+      "duration": 3906250,
+      "text": "增强"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 601562500,
+      "duration": 4166660,
+      "text": "系统"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 605989580,
+      "duration": 3385410,
+      "text": "继续"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 609505410,
+      "duration": 1562500,
+      "text": "做"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 611067910,
+      "duration": 3385410,
+      "text": "这些"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 614713750,
+      "duration": 4036660,
+      "text": "研发"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 618880410,
+      "duration": 3125000,
+      "text": "工作"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 622005410,
+      "duration": 1041660,
+      "text": "的"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 623177080,
+      "duration": 3906250,
+      "text": "能力"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 632942910,
+      "duration": 2083330,
+      "text": "它"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 635026250,
+      "duration": 1172080,
+      "text": "是"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 636328330,
+      "duration": 3125000,
+      "text": "一类"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 639713750,
+      "duration": 3515830,
+      "text": "研究"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 643359580,
+      "duration": 4427080,
+      "text": "思路"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 648047080,
+      "duration": 1432500,
+      "text": "和"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 649609580,
+      "duration": 3125000,
+      "text": "系统"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 652864580,
+      "duration": 4036660,
+      "text": "机制"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 659245000,
+      "duration": 6250000,
+      "text": "不是所有"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 665625000,
+      "duration": 3255410,
+      "text": "聊天"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 669010410,
+      "duration": 4427080,
+      "text": "软件"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 674218750,
+      "duration": 2083330,
+      "text": "都"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 676432500,
+      "duration": 3645830,
+      "text": "提供"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 680078330,
+      "duration": 1432500,
+      "text": "的"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 681640830,
+      "duration": 2083330,
+      "text": "一个"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 683854160,
+      "duration": 4687500,
+      "text": "开关"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+import fs from "node:fs";
+import {spawnSync} from "node:child_process";
+const t=JSON.parse(fs.readFileSync("assets/data/timeline.json"));
+const all=process.argv.includes("--all-cues");
+const flags=all?["--at",t.cues.map(c=>((c.start+c.end)/2).toFixed(3)).join(",")]:["--samples","22"];
+const cli=process.env.RAG_HF_CLI;
+const result=spawnSync(cli?process.execPath:"npx",cli?[cli,"check","--json",...flags]:["--yes","hyperframes@0.7.77","check","--json",...flags],{encoding:"utf8",maxBuffer:20*1024*1024});
+fs.mkdirSync("qa",{recursive:true});
+if(!result.stdout.trim())throw Error(result.stderr||"No check result");
+const report=JSON.parse(result.stdout);
+fs.writeFileSync(all?"qa/check.json":"qa/check-22.json",JSON.stringify(report,null,2)+"\n");
+console.log(JSON.stringify(report,null,2));
+if(result.status!==0)process.exit(result.status??1);

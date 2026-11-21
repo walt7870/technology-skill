@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {verifyLesson} from "../../tools/build-lesson.mjs";
+verifyLesson({scenes:8,cues:48,required:["CUP-A","LID-A","RP-A","CASE-01","解析器拒收","52/65"]});
+const e=JSON.parse(fs.readFileSync("assets/data/evidence-snapshot.json"));
+assert.ok(e.audit.passed);
+assert.equal(e.report.cases.length,65);
+assert.equal(e.report.summary.schema_valid,52);
+assert.equal(e.summaries.records.length,3);
+const narration=JSON.parse(fs.readFileSync("assets/data/cues.json")).map(c=>c.narration).join("\n");
+assert.ok(narration.startsWith("今天我们研究更复杂的检索问题"));
+assert.ok(narration.includes("漏掉第二、第三条"));
+assert.ok(!/arxiv|karpathy|参考某|引用某/.test(narration));
+console.log("PASS: frozen real experiment and preserved semantic/citation failures");

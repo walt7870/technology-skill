@@ -1,0 +1,381 @@
+{
+  "mode": "dry-run",
+  "updatedAt": "2026-08-09T00:06:54.297Z",
+  "updatedAtAsiaShanghai": "2026/8/9 08:06:54",
+  "mid": "181407346",
+  "source": {
+    "cookiePath": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/cookies.json",
+    "archivesEndpoint": "https://member.bilibili.com/x/web/archives",
+    "seasonsEndpoint": "https://member.bilibili.com/x2/creative/web/seasons"
+  },
+  "results": [
+    {
+      "key": "git",
+      "title": "Git 从原理到协作",
+      "desiredCount": 18,
+      "matchedCount": 18,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719301,
+        "title": "Git 从原理到协作",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 18
+      },
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_existing"
+    },
+    {
+      "key": "springboot-source",
+      "title": "Spring Boot 源码全流程",
+      "desiredCount": 20,
+      "matchedCount": 20,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719302,
+        "title": "Spring Boot 源码全流程",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 20
+      },
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_existing"
+    },
+    {
+      "key": "kubernetes-advanced",
+      "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+      "desiredCount": 24,
+      "matchedCount": 24,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719303,
+        "title": "Kubernetes 进阶：机制、扩展与云原生生态",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 24
+      },
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_existing"
+    },
+    {
+      "key": "ai-coding",
+      "title": "AI 编程深度系列",
+      "desiredCount": 11,
+      "matchedCount": 11,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719304,
+        "title": "AI 编程深度系列",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 11
+      },
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_existing"
+    },
+    {
+      "key": "maven-deep",
+      "title": "Maven 深入教程（12P）",
+      "desiredCount": 1,
+      "matchedCount": 1,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719342,
+        "title": "Maven 深入教程（12P）",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 1
+      },
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_existing"
+    },
+    {
+      "key": "gradle-deep",
+      "title": "Gradle 深入教程（12P）",
+      "desiredCount": 1,
+      "matchedCount": 1,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719346,
+        "title": "Gradle 深入教程（12P）",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 1
+      },
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_existing"
+    },
+    {
+      "key": "kafka-core",
+      "title": "Kafka 核心原理科普",
+      "desiredCount": 16,
+      "matchedCount": 16,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719379,
+        "title": "Kafka 核心原理科普",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 16
+      },
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_existing"
+    },
+    {
+      "key": "rocketmq-core",
+      "title": "RocketMQ 核心原理科普",
+      "desiredCount": 21,
+      "matchedCount": 21,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719380,
+        "title": "RocketMQ 核心原理科普",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 21
+      },
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_existing"
+    },
+    {
+      "key": "springboot-deep",
+      "title": "Spring Boot 深入原理教程（12P）",
+      "desiredCount": 1,
+      "matchedCount": 1,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719381,
+        "title": "Spring Boot 深入原理教程（12P）",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 1
+      },
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_existing"
+    },
+    {
+      "key": "jvm-deep",
+      "title": "JVM 深入教程（12P）",
+      "desiredCount": 1,
+      "matchedCount": 1,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719384,
+        "title": "JVM 深入教程（12P）",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 1
+      },
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_existing"
+    },
+    {
+      "key": "container-management",
+      "title": "容器与容器管理系统课（14P）",
+      "desiredCount": 1,
+      "matchedCount": 1,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719385,
+        "title": "容器与容器管理系统课（14P）",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 1
+      },
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_existing"
+    },
+    {
+      "key": "flutter-deep",
+      "title": "Flutter 从新手到高手（18P）",
+      "desiredCount": 1,
+      "matchedCount": 1,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719387,
+        "title": "Flutter 从新手到高手（18P）",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 1
+      },
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_existing"
+    },
+    {
+      "key": "togaf-enterprise-architecture",
+      "title": "TOGAF 企业架构系统课（11P）",
+      "desiredCount": 1,
+      "matchedCount": 1,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719389,
+        "title": "TOGAF 企业架构系统课（11P）",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 1
+      },
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_existing"
+    },
+    {
+      "key": "independent-cognition",
+      "title": "独立认知心法",
+      "desiredCount": 84,
+      "matchedCount": 80,
+      "missing": [
+        {
+          "order": 51,
+          "title": "不会休息的人，不是真的上进，而是不敢停下来",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/independent-cognition-51-rest-without-guilt.json"
+        },
+        {
+          "order": 52,
+          "title": "不会独处的人，不是害怕孤独，而是害怕听见自己",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/independent-cognition-52-alone-with-yourself.json"
+        },
+        {
+          "order": 53,
+          "title": "你不是缺自律，是奖励节奏被训练坏了",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/independent-cognition-53-reward-system-reset.json"
+        },
+        {
+          "order": 53,
+          "title": "你以为你在忍，其实是在把人生系统交给别人",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/independent-cognition-53-attention-still-yours.json"
+        }
+      ],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719307,
+        "title": "独立认知心法",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 80
+      },
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_existing"
+    },
+    {
+      "key": "dao-de-jing",
+      "title": "道德经现实启发",
+      "desiredCount": 20,
+      "matchedCount": 12,
+      "missing": [
+        {
+          "order": 13,
+          "title": "《道德经》13：失而复得的影子｜宠辱若惊的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep13-shi-er-fu-de-ying-zi.json"
+        },
+        {
+          "order": 14,
+          "title": "《道德经》14：无声的乐师｜大音希声的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep14-wu-sheng-de-yue-shi.json"
+        },
+        {
+          "order": 15,
+          "title": "《道德经》15：草鞋皇榜｜以无事取天下的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep15-cao-xie-huang-bang.json"
+        },
+        {
+          "order": 16,
+          "title": "《道德经》16：抱着石头过河｜知足不辱，知止不殆的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep16-bao-zhe-shi-tou-guo-he.json"
+        },
+        {
+          "order": 17,
+          "title": "《道德经》17：最好的城门｜太上，下知有之的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep17-zui-hao-de-cheng-men.json"
+        },
+        {
+          "order": 18,
+          "title": "《道德经》18：小碗的过度关心｜大道废，有仁义的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep18-xiao-wan-de-guo-du-guan-xin.json"
+        },
+        {
+          "order": 19,
+          "title": "《道德经》19：小碗的慢慢指南｜见素抱朴，少私寡欲的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep19-xiao-wan-de-man-man-zhi-nan.json"
+        },
+        {
+          "order": 20,
+          "title": "《道德经》20：凌晨三点的KPI｜绝学无忧的现实启发",
+          "config": "/Users/niu/Documents/storycreate/书籍拆解/publish/bilibili/ep20-ling-chen-san-dian-de-kpi.json"
+        }
+      ],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719309,
+        "title": "道德经现实启发",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 12
+      },
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_existing"
+    },
+    {
+      "key": "su-shu",
+      "title": "素书处世心法",
+      "desiredCount": 5,
+      "matchedCount": 5,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719310,
+        "title": "素书处世心法",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 5
+      },
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_existing"
+    },
+    {
+      "key": "psychology-books",
+      "title": "心理成长书单拆解",
+      "desiredCount": 5,
+      "matchedCount": 5,
+      "missing": [],
+      "titleMismatches": [],
+      "season": {
+        "id": 8719311,
+        "title": "心理成长书单拆解",
+        "state": 0,
+        "reviewStatus": 1,
+        "episodeCount": 5
+      },
+      "addedCount": 0,
+      "verifiedCount": 0,
+      "status": "dry_run_existing"
+    }
+  ]
+}

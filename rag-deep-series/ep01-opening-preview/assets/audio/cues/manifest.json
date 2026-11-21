@@ -1,0 +1,82 @@
+{
+  "settings": {
+    "voice": "zh-CN-YunjianNeural",
+    "rate": "-8%",
+    "pitch": "-12Hz",
+    "sampleRate": 48000,
+    "cueGap": 0.18,
+    "sceneGap": 0.42
+  },
+  "cues": [
+    {
+      "id": "s00-c00",
+      "scene": 0,
+      "hash": "be91968515652012d9b6d33400c49667d17c949daec674c6876540c2fe042ec9",
+      "duration": 11.712,
+      "files": {
+        "wav": "assets/audio/cues/s00-c00.wav",
+        "srt": "assets/audio/cues/s00-c00.srt"
+      }
+    },
+    {
+      "id": "s00-c01",
+      "scene": 0,
+      "hash": "a32caf33281033f779a43cbbe6ff397f6989ab57e60c5a70a4f471b5f70f0add",
+      "duration": 12,
+      "files": {
+        "wav": "assets/audio/cues/s00-c01.wav",
+        "srt": "assets/audio/cues/s00-c01.srt"
+      }
+    },
+    {
+      "id": "s01-c00",
+      "scene": 1,
+      "hash": "fd0a51b4699154b369f46d8870133d8e867a0152f80143cd3471caf39eef491c",
+      "duration": 14.856,
+      "files": {
+        "wav": "assets/audio/cues/s01-c00.wav",
+        "srt": "assets/audio/cues/s01-c00.srt"
+      }
+    },
+    {
+      "id": "s01-c01",
+      "scene": 1,
+      "hash": "4abb8fe1bdf361b10193b050e513645d63359195d260f8bfb7071055249e6d05",
+      "duration": 12.648,
+      "files": {
+        "wav": "assets/audio/cues/s01-c01.wav",
+        "srt": "assets/audio/cues/s01-c01.srt"
+      }
+    },
+    {
+      "id": "s02-c00",
+      "scene": 2,
+      "hash": "53ee873d2f96f0049ca854ea0b6117606e337a2158b911f584e8e4eaf94224c1",
+      "duration": 16.44,
+      "files": {
+        "wav": "assets/audio/cues/s02-c00.wav",
+        "srt": "assets/audio/cues/s02-c00.srt"
+      }
+    },
+    {
+      "id": "s03-c00",
+      "scene": 3,
+      "hash": "f6eafc6a28c8daac1f9f38ca8b6725a2ccb74a0997acc455579d0965888b1884",
+      "duration": 13.056,
+      "files": {
+        "wav": "assets/audio/cues/s03-c00.wav",
+        "srt": "assets/audio/cues/s03-c00.srt"
+      }
+    },
+    {
+      "id": "s03-c01",
+      "scene": 3,
+      "hash": "5040716ecb134ab74828c78bb1f445e083a1fbd8b27a2e04e7dafbbf4e32a11d",
+      "duration": 15.936,
+      "files": {
+        "wav": "assets/audio/cues/s03-c01.wav",
+        "srt": "assets/audio/cues/s03-c01.srt"
+      }
+    }
+  ]
+}

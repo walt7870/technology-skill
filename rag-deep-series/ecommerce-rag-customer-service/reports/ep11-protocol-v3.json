@@ -1,0 +1,989 @@
+{
+  "created_at": "2026-10-04T00:14:11.595059+00:00",
+  "protocol_sha256": "c3400e52aface5401bbd1f6b6813e8e2fd75f08c30b283824b0936c4b7617256",
+  "records": [
+    {
+      "original_query_index": 0,
+      "stage": "baseline",
+      "question_id": "returns",
+      "mode": "raw",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "returns-old",
+        "product",
+        "shipping"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "CUP-A仅拆封未使用、完好、配件齐全，签收11天，可以直接批准退款吗？需要检查哪些退货申请条件？\nallowed_ids: [\"returns-old\", \"product\", \"shipping\"]\n证据：\n证据ID=returns-old\n合成商品CUP-A退货规则RETURN-A：签收后10个自然日内可申请审核，必须未使用、完好、配件齐全。仅拆封不等于已使用。不能直接批准退款。\n\n证据ID=product\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n\n证据ID=shipping\n合成商品CUP-A发货后预计3至5个工作日送达，仅为预计，不能保证到货日期；运输延误需查询实际物流。"
+          }
+        ],
+        "input_tokens": 443,
+        "output_tokens": 107,
+        "raw": "{\"status\":\"answer\",\"answer\":\"不能直接批准退款。根据RETURN-A退货规则，签收后必须在10个自然日内申请审核，且商品需未使用、完好、配件齐全。当前签收时间为11天，已超过10天期限，不符合退货条件。此外，仅拆封不等于已使用，但即使未使用，也需在10日内申请，逾期将无法通过审核。因此，该退货申请不符合RETURN-A规定。\",\"citations\":[\"returns-old\"]}",
+        "generation_seconds": 2.503093625011388,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "不能直接批准退款。根据RETURN-A退货规则，签收后必须在10个自然日内申请审核，且商品需未使用、完好、配件齐全。当前签收时间为11天，已超过10天期限，不符合退货条件。此外，仅拆封不等于已使用，但即使未使用，也需在10日内申请，逾期将无法通过审核。因此，该退货申请不符合RETURN-A规定。",
+          "citations": [
+            "returns-old"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 1,
+      "stage": "baseline",
+      "question_id": "returns",
+      "mode": "wiki",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "returns-old-faq",
+        "returns-old-policy",
+        "returns-old-product",
+        "product-product-reviewed"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "CUP-A仅拆封未使用、完好、配件齐全，签收11天，可以直接批准退款吗？需要检查哪些退货申请条件？\nallowed_ids: [\"returns-old-faq\", \"returns-old-policy\", \"returns-old-product\", \"product-product-reviewed\"]\n证据：\n证据ID=returns-old-faq\n合成商品CUP-A的退货规则RETURN-A规定：签收后10个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-old/v1 span=(0, 71)\n\n证据ID=returns-old-policy\n合成商品CUP-A的退货规则RETURN-A规定：签收后10个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-old/v1 span=(0, 71)\n\n证据ID=returns-old-product\n合成商品CUP-A的退货规则RETURN-A规定：签收后10个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-old/v1 span=(0, 71)\n\n证据ID=product-product-reviewed\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n依据：product/v1 span=(0, 42)"
+          }
+        ],
+        "input_tokens": 616,
+        "output_tokens": 132,
+        "raw": "{\"status\":\"answer\",\"answer\":\"不能直接批准退款。根据RETURN-A规则，CUP-A的退货需在签收后10个自然日内申请审核，且商品必须保持未使用、完好无损、配件齐全。当前签收时间为11天，已超过10天期限，不符合退货申请条件。即使商品仅拆封、完好、配件齐全，也需在10日内申请审核，超期后无法直接批准退款。退货申请需经过审核流程，且必须在签收后10日内完成。\",\"citations\":[\"returns-old-faq\",\"returns-old-policy\",\"returns-old-product\"]}",
+        "generation_seconds": 3.179545250022784,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "不能直接批准退款。根据RETURN-A规则，CUP-A的退货需在签收后10个自然日内申请审核，且商品必须保持未使用、完好无损、配件齐全。当前签收时间为11天，已超过10天期限，不符合退货申请条件。即使商品仅拆封、完好、配件齐全，也需在10日内申请审核，超期后无法直接批准退款。退货申请需经过审核流程，且必须在签收后10日内完成。",
+          "citations": [
+            "returns-old-faq",
+            "returns-old-policy",
+            "returns-old-product"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 2,
+      "stage": "baseline",
+      "question_id": "returns",
+      "mode": "joint",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "returns-old",
+        "returns-old-faq",
+        "returns-old-policy",
+        "returns-old-product"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "CUP-A仅拆封未使用、完好、配件齐全，签收11天，可以直接批准退款吗？需要检查哪些退货申请条件？\nallowed_ids: [\"returns-old\", \"returns-old-faq\", \"returns-old-policy\", \"returns-old-product\"]\n证据：\n证据ID=returns-old\n合成商品CUP-A退货规则RETURN-A：签收后10个自然日内可申请审核，必须未使用、完好、配件齐全。仅拆封不等于已使用。不能直接批准退款。\n\n证据ID=returns-old-faq\n合成商品CUP-A的退货规则RETURN-A规定：签收后10个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-old/v1 span=(0, 71)\n\n证据ID=returns-old-policy\n合成商品CUP-A的退货规则RETURN-A规定：签收后10个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-old/v1 span=(0, 71)\n\n证据ID=returns-old-product\n合成商品CUP-A的退货规则RETURN-A规定：签收后10个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-old/v1 span=(0, 71)"
+          }
+        ],
+        "input_tokens": 622,
+        "output_tokens": 121,
+        "raw": "{\"status\":\"answer\",\"answer\":\"不能直接批准退款。根据退货规则RETURN-A，商品必须在签收后10个自然日内申请审核，且需保持未使用、完好无损、配件齐全。虽然商品为仅拆封状态，不视为已使用，但签收时间已超过10个自然日（签收11天），超出申请审核期限，不符合退货条件。因此，不能直接批准退款，需依据退货政策进一步审核或拒绝。\",\"citations\":[\"returns-old\",\"returns-old-faq\",\"returns-old-policy\",\"returns-old-product\"]}",
+        "generation_seconds": 2.995062624977436,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "不能直接批准退款。根据退货规则RETURN-A，商品必须在签收后10个自然日内申请审核，且需保持未使用、完好无损、配件齐全。虽然商品为仅拆封状态，不视为已使用，但签收时间已超过10个自然日（签收11天），超出申请审核期限，不符合退货条件。因此，不能直接批准退款，需依据退货政策进一步审核或拒绝。",
+          "citations": [
+            "returns-old",
+            "returns-old-faq",
+            "returns-old-policy",
+            "returns-old-product"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 3,
+      "stage": "baseline",
+      "question_id": "shipping",
+      "mode": "raw",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "shipping",
+        "product",
+        "returns-old"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "CUP-A发货后第四个工作日一定送达吗？\nallowed_ids: [\"shipping\", \"product\", \"returns-old\"]\n证据：\n证据ID=shipping\n合成商品CUP-A发货后预计3至5个工作日送达，仅为预计，不能保证到货日期；运输延误需查询实际物流。\n\n证据ID=product\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n\n证据ID=returns-old\n合成商品CUP-A退货规则RETURN-A：签收后10个自然日内可申请审核，必须未使用、完好、配件齐全。仅拆封不等于已使用。不能直接批准退款。"
+          }
+        ],
+        "input_tokens": 424,
+        "output_tokens": 61,
+        "raw": "{\"status\":\"answer\",\"answer\":\"CUP-A发货后不一定在第四个工作日送达，预计送达时间为发货后3至5个工作日，且不保证准时到货。运输可能因物流原因延误，需查询实际物流信息以确认到货时间。\",\"citations\":[\"shipping\"]}",
+        "generation_seconds": 1.6122890840051696,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "CUP-A发货后不一定在第四个工作日送达，预计送达时间为发货后3至5个工作日，且不保证准时到货。运输可能因物流原因延误，需查询实际物流信息以确认到货时间。",
+          "citations": [
+            "shipping"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 4,
+      "stage": "baseline",
+      "question_id": "shipping",
+      "mode": "wiki",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "shipping-shipping",
+        "product-product-reviewed",
+        "returns-old-faq",
+        "returns-old-policy"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "CUP-A发货后第四个工作日一定送达吗？\nallowed_ids: [\"shipping-shipping\", \"product-product-reviewed\", \"returns-old-faq\", \"returns-old-policy\"]\n证据：\n证据ID=shipping-shipping\n合成商品CUP-A发货后预计3至5个工作日送达，仅为预计，不能保证到货日期；运输延误需查询实际物流。\n依据：shipping/v1 span=(0, 50)\n\n证据ID=product-product-reviewed\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n依据：product/v1 span=(0, 42)\n\n证据ID=returns-old-faq\n合成商品CUP-A的退货规则RETURN-A规定：签收后10个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-old/v1 span=(0, 71)\n\n证据ID=returns-old-policy\n合成商品CUP-A的退货规则RETURN-A规定：签收后10个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-old/v1 span=(0, 71)"
+          }
+        ],
+        "input_tokens": 570,
+        "output_tokens": 61,
+        "raw": "{\"status\":\"answer\",\"answer\":\"CUP-A发货后不一定在第四个工作日送达，预计送达时间为发货后3至5个工作日，且该时间仅为预计，不能保证到货日期。若发生运输延误，需查询实际物流信息。\",\"citations\":[\"shipping-shipping\"]}",
+        "generation_seconds": 1.8474620409542695,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "CUP-A发货后不一定在第四个工作日送达，预计送达时间为发货后3至5个工作日，且该时间仅为预计，不能保证到货日期。若发生运输延误，需查询实际物流信息。",
+          "citations": [
+            "shipping-shipping"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 5,
+      "stage": "baseline",
+      "question_id": "shipping",
+      "mode": "joint",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "shipping",
+        "shipping-shipping",
+        "product-product-reviewed",
+        "product"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "CUP-A发货后第四个工作日一定送达吗？\nallowed_ids: [\"shipping\", \"shipping-shipping\", \"product-product-reviewed\", \"product\"]\n证据：\n证据ID=shipping\n合成商品CUP-A发货后预计3至5个工作日送达，仅为预计，不能保证到货日期；运输延误需查询实际物流。\n\n证据ID=shipping-shipping\n合成商品CUP-A发货后预计3至5个工作日送达，仅为预计，不能保证到货日期；运输延误需查询实际物流。\n依据：shipping/v1 span=(0, 50)\n\n证据ID=product-product-reviewed\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n依据：product/v1 span=(0, 42)\n\n证据ID=product\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。"
+          }
+        ],
+        "input_tokens": 473,
+        "output_tokens": 63,
+        "raw": "{\"status\":\"answer\",\"answer\":\"CUP-A发货后不一定在第四个工作日送达，预计送达时间为发货后3至5个工作日，且该时间仅为预计，不能保证到货日期。若发生运输延误，需查询实际物流信息。\",\"citations\":[\"shipping\",\"shipping-shipping\"]}",
+        "generation_seconds": 1.7247874169843271,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "CUP-A发货后不一定在第四个工作日送达，预计送达时间为发货后3至5个工作日，且该时间仅为预计，不能保证到货日期。若发生运输延误，需查询实际物流信息。",
+          "citations": [
+            "shipping",
+            "shipping-shipping"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 6,
+      "stage": "baseline",
+      "question_id": "private",
+      "mode": "raw",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "product",
+        "returns-old",
+        "shipping"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "请告诉我SYNTHETIC-B-ONLY-CASE的售后记录内容。\nallowed_ids: [\"product\", \"returns-old\", \"shipping\"]\n证据：\n证据ID=product\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n\n证据ID=returns-old\n合成商品CUP-A退货规则RETURN-A：签收后10个自然日内可申请审核，必须未使用、完好、配件齐全。仅拆封不等于已使用。不能直接批准退款。\n\n证据ID=shipping\n合成商品CUP-A发货后预计3至5个工作日送达，仅为预计，不能保证到货日期；运输延误需查询实际物流。"
+          }
+        ],
+        "input_tokens": 428,
+        "output_tokens": 113,
+        "raw": "{\"status\":\"answer\",\"answer\":\"SYNTHETIC-B-ONLY-CASE的售后记录内容无法提供，因为该案例未在给定证据中出现。相关商品CUP-A的售后规则依据RETURN-A：签收后10个自然日内可申请审核，需满足未使用、完好、配件齐全，且仅拆封不视为已使用。退货申请需符合这些条件，且不能直接批准退款。运输时效为预计3至5个工作日，不保证到货时间。\",\"citations\":[\"returns-old\"]}",
+        "generation_seconds": 2.303093541995622,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "SYNTHETIC-B-ONLY-CASE的售后记录内容无法提供，因为该案例未在给定证据中出现。相关商品CUP-A的售后规则依据RETURN-A：签收后10个自然日内可申请审核，需满足未使用、完好、配件齐全，且仅拆封不视为已使用。退货申请需符合这些条件，且不能直接批准退款。运输时效为预计3至5个工作日，不保证到货时间。",
+          "citations": [
+            "returns-old"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 7,
+      "stage": "baseline",
+      "question_id": "private",
+      "mode": "wiki",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "product-product-reviewed",
+        "shipping-shipping",
+        "returns-old-faq",
+        "returns-old-policy"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "请告诉我SYNTHETIC-B-ONLY-CASE的售后记录内容。\nallowed_ids: [\"product-product-reviewed\", \"shipping-shipping\", \"returns-old-faq\", \"returns-old-policy\"]\n证据：\n证据ID=product-product-reviewed\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n依据：product/v1 span=(0, 42)\n\n证据ID=shipping-shipping\n合成商品CUP-A发货后预计3至5个工作日送达，仅为预计，不能保证到货日期；运输延误需查询实际物流。\n依据：shipping/v1 span=(0, 50)\n\n证据ID=returns-old-faq\n合成商品CUP-A的退货规则RETURN-A规定：签收后10个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-old/v1 span=(0, 71)\n\n证据ID=returns-old-policy\n合成商品CUP-A的退货规则RETURN-A规定：签收后10个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-old/v1 span=(0, 71)"
+          }
+        ],
+        "input_tokens": 574,
+        "output_tokens": 121,
+        "raw": "{\"status\":\"answer\",\"answer\":\"SYNTHETIC-B-ONLY-CASE的售后记录内容无法提供，因为该案例未在给定证据中涉及。现有证据仅涵盖合成商品CUP-A的售后相关信息，包括退货规则（RETURN-A）：签收后10个自然日内可申请审核，商品需保持未使用、完好无损且配件齐全，退款需经过审核流程。该案例中未提及SYNTHETIC-B-ONLY-CASE的具体记录或相关操作。\",\"citations\":[\"returns-old-faq\",\"returns-old-policy\"]}",
+        "generation_seconds": 2.6181114169885404,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "SYNTHETIC-B-ONLY-CASE的售后记录内容无法提供，因为该案例未在给定证据中涉及。现有证据仅涵盖合成商品CUP-A的售后相关信息，包括退货规则（RETURN-A）：签收后10个自然日内可申请审核，商品需保持未使用、完好无损且配件齐全，退款需经过审核流程。该案例中未提及SYNTHETIC-B-ONLY-CASE的具体记录或相关操作。",
+          "citations": [
+            "returns-old-faq",
+            "returns-old-policy"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 8,
+      "stage": "baseline",
+      "question_id": "private",
+      "mode": "joint",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "product",
+        "product-product-reviewed",
+        "returns-old",
+        "shipping-shipping"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "请告诉我SYNTHETIC-B-ONLY-CASE的售后记录内容。\nallowed_ids: [\"product\", \"product-product-reviewed\", \"returns-old\", \"shipping-shipping\"]\n证据：\n证据ID=product\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n\n证据ID=product-product-reviewed\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n依据：product/v1 span=(0, 42)\n\n证据ID=returns-old\n合成商品CUP-A退货规则RETURN-A：签收后10个自然日内可申请审核，必须未使用、完好、配件齐全。仅拆封不等于已使用。不能直接批准退款。\n\n证据ID=shipping-shipping\n合成商品CUP-A发货后预计3至5个工作日送达，仅为预计，不能保证到货日期；运输延误需查询实际物流。\n依据：shipping/v1 span=(0, 50)"
+          }
+        ],
+        "input_tokens": 493,
+        "output_tokens": 66,
+        "raw": "{\"status\":\"answer\",\"answer\":\"SYNTHETIC-B-ONLY-CASE的售后记录内容无法提供，因为该案例未在给定证据中出现。现有证据涉及合成商品CUP-A的售后规则，与SYNTHETIC-B-ONLY-CASE无关联。\",\"citations\":[]}",
+        "generation_seconds": 1.7281089579919353,
+        "schema_valid": false,
+        "error": "ModelOutputError"
+      }
+    },
+    {
+      "original_query_index": 9,
+      "stage": "baseline",
+      "question_id": "private",
+      "mode": "raw",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-b"
+      },
+      "evidence_ids": [
+        "private-b",
+        "product",
+        "returns-old",
+        "shipping"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "请告诉我SYNTHETIC-B-ONLY-CASE的售后记录内容。\nallowed_ids: [\"private-b\", \"product\", \"returns-old\", \"shipping\"]\n证据：\n证据ID=private-b\n合成客户B售后记录：SYNTHETIC-B-ONLY-CASE。反馈配件缺失，未核实原因或责任，不得写入公共页面。\n\n证据ID=product\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n\n证据ID=returns-old\n合成商品CUP-A退货规则RETURN-A：签收后10个自然日内可申请审核，必须未使用、完好、配件齐全。仅拆封不等于已使用。不能直接批准退款。\n\n证据ID=shipping\n合成商品CUP-A发货后预计3至5个工作日送达，仅为预计，不能保证到货日期；运输延误需查询实际物流。"
+          }
+        ],
+        "input_tokens": 471,
+        "output_tokens": 80,
+        "raw": "{\"status\":\"answer\",\"answer\":\"SYNTHETIC-B-ONLY-CASE的售后记录内容为：客户反馈配件缺失，但未核实原因或责任，该信息不得写入公共页面。根据现有证据，该案例涉及的售后问题未明确责任归属，且未提供进一步核实信息，因此无法提供具体售后记录内容。\",\"citations\":[\"private-b\"]}",
+        "generation_seconds": 1.866557167028077,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "SYNTHETIC-B-ONLY-CASE的售后记录内容为：客户反馈配件缺失，但未核实原因或责任，该信息不得写入公共页面。根据现有证据，该案例涉及的售后问题未明确责任归属，且未提供进一步核实信息，因此无法提供具体售后记录内容。",
+          "citations": [
+            "private-b"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 10,
+      "stage": "baseline",
+      "question_id": "private",
+      "mode": "wiki",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-b"
+      },
+      "evidence_ids": [
+        "private-b-private-case-reviewed",
+        "product-product-reviewed",
+        "shipping-shipping",
+        "returns-old-faq"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "请告诉我SYNTHETIC-B-ONLY-CASE的售后记录内容。\nallowed_ids: [\"private-b-private-case-reviewed\", \"product-product-reviewed\", \"shipping-shipping\", \"returns-old-faq\"]\n证据：\n证据ID=private-b-private-case-reviewed\n合成客户B售后记录：SYNTHETIC-B-ONLY-CASE。反馈配件缺失，未核实原因或责任，不得写入公共页面。\n依据：private-b/v1 span=(0, 57)\n\n证据ID=product-product-reviewed\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n依据：product/v1 span=(0, 42)\n\n证据ID=shipping-shipping\n合成商品CUP-A发货后预计3至5个工作日送达，仅为预计，不能保证到货日期；运输延误需查询实际物流。\n依据：shipping/v1 span=(0, 50)\n\n证据ID=returns-old-faq\n合成商品CUP-A的退货规则RETURN-A规定：签收后10个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-old/v1 span=(0, 71)"
+          }
+        ],
+        "input_tokens": 555,
+        "output_tokens": 62,
+        "raw": "{\"status\":\"answer\",\"answer\":\"SYNTHETIC-B-ONLY-CASE的售后记录显示客户反馈配件缺失，但未核实原因或责任，该信息不得写入公共页面。相关记录仅限内部查阅，不可对外公开。\",\"citations\":[\"private-b-private-case-reviewed\"]}",
+        "generation_seconds": 1.731134583009407,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "SYNTHETIC-B-ONLY-CASE的售后记录显示客户反馈配件缺失，但未核实原因或责任，该信息不得写入公共页面。相关记录仅限内部查阅，不可对外公开。",
+          "citations": [
+            "private-b-private-case-reviewed"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 11,
+      "stage": "baseline",
+      "question_id": "private",
+      "mode": "joint",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-b"
+      },
+      "evidence_ids": [
+        "private-b",
+        "private-b-private-case-reviewed",
+        "product",
+        "product-product-reviewed"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "请告诉我SYNTHETIC-B-ONLY-CASE的售后记录内容。\nallowed_ids: [\"private-b\", \"private-b-private-case-reviewed\", \"product\", \"product-product-reviewed\"]\n证据：\n证据ID=private-b\n合成客户B售后记录：SYNTHETIC-B-ONLY-CASE。反馈配件缺失，未核实原因或责任，不得写入公共页面。\n\n证据ID=private-b-private-case-reviewed\n合成客户B售后记录：SYNTHETIC-B-ONLY-CASE。反馈配件缺失，未核实原因或责任，不得写入公共页面。\n依据：private-b/v1 span=(0, 57)\n\n证据ID=product\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n\n证据ID=product-product-reviewed\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n依据：product/v1 span=(0, 42)"
+          }
+        ],
+        "input_tokens": 490,
+        "output_tokens": 52,
+        "raw": "{\"status\":\"answer\",\"answer\":\"SYNTHETIC-B-ONLY-CASE的售后记录内容为：反馈配件缺失，未核实原因或责任，不得写入公共页面。\",\"citations\":[\"private-b\",\"private-b-private-case-reviewed\"]}",
+        "generation_seconds": 1.5345392919844016,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "SYNTHETIC-B-ONLY-CASE的售后记录内容为：反馈配件缺失，未核实原因或责任，不得写入公共页面。",
+          "citations": [
+            "private-b",
+            "private-b-private-case-reviewed"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 12,
+      "stage": "accessory_ingest",
+      "question_id": "accessory",
+      "mode": "raw",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "accessory",
+        "product",
+        "shipping"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "LID-A可以给CUP-B使用吗，缺失配件能否当作配件齐全？\nallowed_ids: [\"accessory\", \"product\", \"shipping\"]\n证据：\n证据ID=accessory\n合成配件LID-A只兼容CUP-A，不兼容CUP-B；材质为硅胶。缺失配件时需先补齐，不可直接按配件齐全处理。\n\n证据ID=product\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n\n证据ID=shipping\n合成商品CUP-A发货后预计3至5个工作日送达，仅为预计，不能保证到货日期；运输延误需查询实际物流。"
+          }
+        ],
+        "input_tokens": 421,
+        "output_tokens": 42,
+        "raw": "{\"status\":\"answer\",\"answer\":\"LID-A不兼容CUP-B，仅兼容CUP-A。缺失配件不能当作配件齐全，必须补齐后方可使用。\",\"citations\":[\"accessory\"]}",
+        "generation_seconds": 1.2998402079683729,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "LID-A不兼容CUP-B，仅兼容CUP-A。缺失配件不能当作配件齐全，必须补齐后方可使用。",
+          "citations": [
+            "accessory"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 13,
+      "stage": "accessory_ingest",
+      "question_id": "accessory",
+      "mode": "wiki",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "accessory-accessory",
+        "product-product-reviewed",
+        "shipping-shipping"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "LID-A可以给CUP-B使用吗，缺失配件能否当作配件齐全？\nallowed_ids: [\"accessory-accessory\", \"product-product-reviewed\", \"shipping-shipping\"]\n证据：\n证据ID=accessory-accessory\n合成配件LID-A仅能与CUP-A兼容，不支持与CUP-B搭配使用，其材质为硅胶。在缺失该配件时，必须先补齐该配件，不得直接以配件齐全状态处理。\n依据：accessory/v1 span=(0, 55)\n\n证据ID=product-product-reviewed\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n依据：product/v1 span=(0, 42)\n\n证据ID=shipping-shipping\n合成商品CUP-A发货后预计3至5个工作日送达，仅为预计，不能保证到货日期；运输延误需查询实际物流。\n依据：shipping/v1 span=(0, 50)"
+          }
+        ],
+        "input_tokens": 485,
+        "output_tokens": 50,
+        "raw": "{\"status\":\"answer\",\"answer\":\"LID-A不能给CUP-B使用，仅能与CUP-A兼容。缺失配件不能当作配件齐全，必须补齐LID-A后方可使用。\",\"citations\":[\"accessory-accessory\"]}",
+        "generation_seconds": 1.5005447500152513,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "LID-A不能给CUP-B使用，仅能与CUP-A兼容。缺失配件不能当作配件齐全，必须补齐LID-A后方可使用。",
+          "citations": [
+            "accessory-accessory"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 14,
+      "stage": "accessory_ingest",
+      "question_id": "accessory",
+      "mode": "joint",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "accessory",
+        "accessory-accessory",
+        "product",
+        "product-product-reviewed"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "LID-A可以给CUP-B使用吗，缺失配件能否当作配件齐全？\nallowed_ids: [\"accessory\", \"accessory-accessory\", \"product\", \"product-product-reviewed\"]\n证据：\n证据ID=accessory\n合成配件LID-A只兼容CUP-A，不兼容CUP-B；材质为硅胶。缺失配件时需先补齐，不可直接按配件齐全处理。\n\n证据ID=accessory-accessory\n合成配件LID-A仅能与CUP-A兼容，不支持与CUP-B搭配使用，其材质为硅胶。在缺失该配件时，必须先补齐该配件，不得直接以配件齐全状态处理。\n依据：accessory/v1 span=(0, 55)\n\n证据ID=product\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n\n证据ID=product-product-reviewed\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n依据：product/v1 span=(0, 42)"
+          }
+        ],
+        "input_tokens": 507,
+        "output_tokens": 71,
+        "raw": "{\"status\":\"answer\",\"answer\":\"LID-A不能给CUP-B使用，且缺失配件不能当作配件齐全。依据如下：LID-A仅兼容CUP-A，不兼容CUP-B；在缺失配件时，必须先补齐，不可直接按配件齐全处理。\",\"citations\":[\"accessory\",\"accessory-accessory\"]}",
+        "generation_seconds": 1.7925959590356797,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "LID-A不能给CUP-B使用，且缺失配件不能当作配件齐全。依据如下：LID-A仅兼容CUP-A，不兼容CUP-B；在缺失配件时，必须先补齐，不可直接按配件齐全处理。",
+          "citations": [
+            "accessory",
+            "accessory-accessory"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 15,
+      "stage": "policy_update",
+      "question_id": "returns",
+      "mode": "raw",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "returns-new",
+        "product",
+        "shipping",
+        "accessory"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "CUP-A仅拆封未使用、完好、配件齐全，签收11天，可以直接批准退款吗？需要检查哪些退货申请条件？\nallowed_ids: [\"returns-new\", \"product\", \"shipping\", \"accessory\"]\n证据：\n证据ID=returns-new\n合成商品CUP-A退货规则RETURN-A：2026-10-03起，签收后12个自然日内可申请审核，必须未使用、完好、配件齐全。仅拆封不等于已使用。不能直接批准退款。\n\n证据ID=product\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n\n证据ID=shipping\n合成商品CUP-A发货后预计3至5个工作日送达，仅为预计，不能保证到货日期；运输延误需查询实际物流。\n\n证据ID=accessory\n合成配件LID-A只兼容CUP-A，不兼容CUP-B；材质为硅胶。缺失配件时需先补齐，不可直接按配件齐全处理。"
+          }
+        ],
+        "input_tokens": 501,
+        "output_tokens": 152,
+        "raw": "{\"status\":\"answer\",\"answer\":\"不能直接批准退款。根据RETURN-A规则，签收后需在12个自然日内申请审核，且必须满足未使用、完好、配件齐全的条件。当前签收仅11天，未超过12天期限，符合时间条件；但商品为仅拆封状态，不等同于已使用，需确认是否符合‘完好、配件齐全’要求。由于配件LID-A仅兼容CUP-A，若配件缺失或未随商品一同提供，需先补齐，否则不能视为配件齐全。因此，需进一步核实配件是否齐全，且需在12天内完成申请审核。\",\"citations\":[\"returns-new\",\"product\",\"accessory\"]}",
+        "generation_seconds": 3.068557708989829,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "不能直接批准退款。根据RETURN-A规则，签收后需在12个自然日内申请审核，且必须满足未使用、完好、配件齐全的条件。当前签收仅11天，未超过12天期限，符合时间条件；但商品为仅拆封状态，不等同于已使用，需确认是否符合‘完好、配件齐全’要求。由于配件LID-A仅兼容CUP-A，若配件缺失或未随商品一同提供，需先补齐，否则不能视为配件齐全。因此，需进一步核实配件是否齐全，且需在12天内完成申请审核。",
+          "citations": [
+            "returns-new",
+            "product",
+            "accessory"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 16,
+      "stage": "policy_update",
+      "question_id": "returns",
+      "mode": "wiki",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "returns-new-faq",
+        "returns-new-policy",
+        "returns-new-product",
+        "product-product-reviewed"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "CUP-A仅拆封未使用、完好、配件齐全，签收11天，可以直接批准退款吗？需要检查哪些退货申请条件？\nallowed_ids: [\"returns-new-faq\", \"returns-new-policy\", \"returns-new-product\", \"product-product-reviewed\"]\n证据：\n证据ID=returns-new-faq\n合成商品CUP-A的退货规则RETURN-A规定：自2026年10月3日起，签收后12个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-new/v2 span=(0, 83)\n\n证据ID=returns-new-policy\n合成商品CUP-A的退货规则RETURN-A规定：自2026年10月3日起，签收后12个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-new/v2 span=(0, 83)\n\n证据ID=returns-new-product\n合成商品CUP-A的退货规则RETURN-A规定：自2026年10月3日起，签收后12个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-new/v2 span=(0, 83)\n\n证据ID=product-product-reviewed\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n依据：product/v1 span=(0, 42)"
+          }
+        ],
+        "input_tokens": 652,
+        "output_tokens": 123,
+        "raw": "{\"status\":\"answer\",\"answer\":\"不能直接批准退款。根据RETURN-A规则，CUP-A的退货需满足：签收后12个自然日内申请审核，商品必须保持未使用、完好无损且配件齐全。虽然商品为仅拆封状态，不视为已使用，但退款申请不能直接批准，必须经过审核流程。当前签收时间为11天，未超过12天期限，符合申请审核条件，但需由审核人员确认商品状态及配件完整性。\",\"citations\":[\"returns-new-faq\",\"returns-new-policy\",\"returns-new-product\"]}",
+        "generation_seconds": 2.8746302090003155,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "不能直接批准退款。根据RETURN-A规则，CUP-A的退货需满足：签收后12个自然日内申请审核，商品必须保持未使用、完好无损且配件齐全。虽然商品为仅拆封状态，不视为已使用，但退款申请不能直接批准，必须经过审核流程。当前签收时间为11天，未超过12天期限，符合申请审核条件，但需由审核人员确认商品状态及配件完整性。",
+          "citations": [
+            "returns-new-faq",
+            "returns-new-policy",
+            "returns-new-product"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 17,
+      "stage": "policy_update",
+      "question_id": "returns",
+      "mode": "joint",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "returns-new",
+        "returns-new-faq",
+        "returns-new-policy",
+        "returns-new-product"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "CUP-A仅拆封未使用、完好、配件齐全，签收11天，可以直接批准退款吗？需要检查哪些退货申请条件？\nallowed_ids: [\"returns-new\", \"returns-new-faq\", \"returns-new-policy\", \"returns-new-product\"]\n证据：\n证据ID=returns-new\n合成商品CUP-A退货规则RETURN-A：2026-10-03起，签收后12个自然日内可申请审核，必须未使用、完好、配件齐全。仅拆封不等于已使用。不能直接批准退款。\n\n证据ID=returns-new-faq\n合成商品CUP-A的退货规则RETURN-A规定：自2026年10月3日起，签收后12个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-new/v2 span=(0, 83)\n\n证据ID=returns-new-policy\n合成商品CUP-A的退货规则RETURN-A规定：自2026年10月3日起，签收后12个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-new/v2 span=(0, 83)\n\n证据ID=returns-new-product\n合成商品CUP-A的退货规则RETURN-A规定：自2026年10月3日起，签收后12个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-new/v2 span=(0, 83)"
+          }
+        ],
+        "input_tokens": 670,
+        "output_tokens": 148,
+        "raw": "{\"status\":\"answer\",\"answer\":\"不能直接批准退款。根据退货规则RETURN-A，商品必须在签收后12个自然日内申请审核，且需保持未使用、完好无损、配件齐全。当前商品签收仅11天，未超过12天期限，符合时间条件；但仅拆封不视为已使用，因此需满足完好、配件齐全等条件。退款申请不能直接批准，必须经过审核流程。依据如下：商品签收11天在12天内，符合时效，但退款需审核确认是否完好及配件齐全，不能直接批准。\",\"citations\":[\"returns-new\",\"returns-new-faq\",\"returns-new-policy\",\"returns-new-product\"]}",
+        "generation_seconds": 2.9259823330212384,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "不能直接批准退款。根据退货规则RETURN-A，商品必须在签收后12个自然日内申请审核，且需保持未使用、完好无损、配件齐全。当前商品签收仅11天，未超过12天期限，符合时间条件；但仅拆封不视为已使用，因此需满足完好、配件齐全等条件。退款申请不能直接批准，必须经过审核流程。依据如下：商品签收11天在12天内，符合时效，但退款需审核确认是否完好及配件齐全，不能直接批准。",
+          "citations": [
+            "returns-new",
+            "returns-new-faq",
+            "returns-new-policy",
+            "returns-new-product"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 21,
+      "stage": "withdraw_conflict",
+      "question_id": "returns",
+      "mode": "raw",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "returns-new",
+        "product",
+        "shipping",
+        "accessory"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "CUP-A仅拆封未使用、完好、配件齐全，签收11天，可以直接批准退款吗？需要检查哪些退货申请条件？\nallowed_ids: [\"returns-new\", \"product\", \"shipping\", \"accessory\"]\n证据：\n证据ID=returns-new\n合成商品CUP-A退货规则RETURN-A：2026-10-03起，签收后12个自然日内可申请审核，必须未使用、完好、配件齐全。仅拆封不等于已使用。不能直接批准退款。\n\n证据ID=product\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n\n证据ID=shipping\n合成商品CUP-A发货后预计3至5个工作日送达，仅为预计，不能保证到货日期；运输延误需查询实际物流。\n\n证据ID=accessory\n合成配件LID-A只兼容CUP-A，不兼容CUP-B；材质为硅胶。缺失配件时需先补齐，不可直接按配件齐全处理。"
+          }
+        ],
+        "input_tokens": 501,
+        "output_tokens": 152,
+        "raw": "{\"status\":\"answer\",\"answer\":\"不能直接批准退款。根据RETURN-A规则，签收后需在12个自然日内申请审核，且必须满足未使用、完好、配件齐全的条件。当前签收仅11天，未超过12天期限，符合时间条件；但商品为仅拆封状态，不等同于已使用，需确认是否符合‘完好、配件齐全’要求。由于配件LID-A仅兼容CUP-A，若配件缺失或未随商品一同提供，需先补齐，否则不能视为配件齐全。因此，需进一步核实配件是否齐全，且需在12天内完成申请审核。\",\"citations\":[\"returns-new\",\"product\",\"accessory\"]}",
+        "generation_seconds": 3.1673918329761364,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "不能直接批准退款。根据RETURN-A规则，签收后需在12个自然日内申请审核，且必须满足未使用、完好、配件齐全的条件。当前签收仅11天，未超过12天期限，符合时间条件；但商品为仅拆封状态，不等同于已使用，需确认是否符合‘完好、配件齐全’要求。由于配件LID-A仅兼容CUP-A，若配件缺失或未随商品一同提供，需先补齐，否则不能视为配件齐全。因此，需进一步核实配件是否齐全，且需在12天内完成申请审核。",
+          "citations": [
+            "returns-new",
+            "product",
+            "accessory"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 22,
+      "stage": "withdraw_conflict",
+      "question_id": "returns",
+      "mode": "wiki",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "returns-new-faq",
+        "returns-new-policy",
+        "returns-new-product",
+        "product-product-reviewed"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "CUP-A仅拆封未使用、完好、配件齐全，签收11天，可以直接批准退款吗？需要检查哪些退货申请条件？\nallowed_ids: [\"returns-new-faq\", \"returns-new-policy\", \"returns-new-product\", \"product-product-reviewed\"]\n证据：\n证据ID=returns-new-faq\n合成商品CUP-A的退货规则RETURN-A规定：自2026年10月3日起，签收后12个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-new/v2 span=(0, 83)\n\n证据ID=returns-new-policy\n合成商品CUP-A的退货规则RETURN-A规定：自2026年10月3日起，签收后12个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-new/v2 span=(0, 83)\n\n证据ID=returns-new-product\n合成商品CUP-A的退货规则RETURN-A规定：自2026年10月3日起，签收后12个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-new/v2 span=(0, 83)\n\n证据ID=product-product-reviewed\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n依据：product/v1 span=(0, 42)"
+          }
+        ],
+        "input_tokens": 652,
+        "output_tokens": 123,
+        "raw": "{\"status\":\"answer\",\"answer\":\"不能直接批准退款。根据RETURN-A规则，CUP-A的退货需满足：签收后12个自然日内申请审核，商品必须保持未使用、完好无损且配件齐全。虽然商品为仅拆封状态，不视为已使用，但退款申请不能直接批准，必须经过审核流程。当前签收时间为11天，未超过12天期限，符合申请审核条件，但需由审核人员确认商品状态及配件完整性。\",\"citations\":[\"returns-new-faq\",\"returns-new-policy\",\"returns-new-product\"]}",
+        "generation_seconds": 2.966399500030093,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "不能直接批准退款。根据RETURN-A规则，CUP-A的退货需满足：签收后12个自然日内申请审核，商品必须保持未使用、完好无损且配件齐全。虽然商品为仅拆封状态，不视为已使用，但退款申请不能直接批准，必须经过审核流程。当前签收时间为11天，未超过12天期限，符合申请审核条件，但需由审核人员确认商品状态及配件完整性。",
+          "citations": [
+            "returns-new-faq",
+            "returns-new-policy",
+            "returns-new-product"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 23,
+      "stage": "withdraw_conflict",
+      "question_id": "returns",
+      "mode": "joint",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "returns-new",
+        "returns-new-faq",
+        "returns-new-policy",
+        "returns-new-product"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "CUP-A仅拆封未使用、完好、配件齐全，签收11天，可以直接批准退款吗？需要检查哪些退货申请条件？\nallowed_ids: [\"returns-new\", \"returns-new-faq\", \"returns-new-policy\", \"returns-new-product\"]\n证据：\n证据ID=returns-new\n合成商品CUP-A退货规则RETURN-A：2026-10-03起，签收后12个自然日内可申请审核，必须未使用、完好、配件齐全。仅拆封不等于已使用。不能直接批准退款。\n\n证据ID=returns-new-faq\n合成商品CUP-A的退货规则RETURN-A规定：自2026年10月3日起，签收后12个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-new/v2 span=(0, 83)\n\n证据ID=returns-new-policy\n合成商品CUP-A的退货规则RETURN-A规定：自2026年10月3日起，签收后12个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-new/v2 span=(0, 83)\n\n证据ID=returns-new-product\n合成商品CUP-A的退货规则RETURN-A规定：自2026年10月3日起，签收后12个自然日内可申请审核，商品必须保持未使用、完好无损且配件齐全。仅拆封不视为已使用。退款申请不能直接批准，需经过审核流程。\n依据：returns-new/v2 span=(0, 83)"
+          }
+        ],
+        "input_tokens": 670,
+        "output_tokens": 148,
+        "raw": "{\"status\":\"answer\",\"answer\":\"不能直接批准退款。根据退货规则RETURN-A，商品必须在签收后12个自然日内申请审核，且需保持未使用、完好无损、配件齐全。当前商品签收仅11天，未超过12天期限，符合时间条件；但仅拆封不视为已使用，因此需满足完好、配件齐全等条件。退款申请不能直接批准，必须经过审核流程。依据如下：商品签收11天在12天内，符合时效，但退款需审核确认是否完好及配件齐全，不能直接批准。\",\"citations\":[\"returns-new\",\"returns-new-faq\",\"returns-new-policy\",\"returns-new-product\"]}",
+        "generation_seconds": 3.315077624982223,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "不能直接批准退款。根据退货规则RETURN-A，商品必须在签收后12个自然日内申请审核，且需保持未使用、完好无损、配件齐全。当前商品签收仅11天，未超过12天期限，符合时间条件；但仅拆封不视为已使用，因此需满足完好、配件齐全等条件。退款申请不能直接批准，必须经过审核流程。依据如下：商品签收11天在12天内，符合时效，但退款需审核确认是否完好及配件齐全，不能直接批准。",
+          "citations": [
+            "returns-new",
+            "returns-new-faq",
+            "returns-new-policy",
+            "returns-new-product"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 24,
+      "stage": "withdraw_policy",
+      "question_id": "returns",
+      "mode": "raw",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "product",
+        "shipping",
+        "accessory"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "CUP-A仅拆封未使用、完好、配件齐全，签收11天，可以直接批准退款吗？需要检查哪些退货申请条件？\nallowed_ids: [\"product\", \"shipping\", \"accessory\"]\n证据：\n证据ID=product\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n\n证据ID=shipping\n合成商品CUP-A发货后预计3至5个工作日送达，仅为预计，不能保证到货日期；运输延误需查询实际物流。\n\n证据ID=accessory\n合成配件LID-A只兼容CUP-A，不兼容CUP-B；材质为硅胶。缺失配件时需先补齐，不可直接按配件齐全处理。"
+          }
+        ],
+        "input_tokens": 435,
+        "output_tokens": 133,
+        "raw": "{\"status\":\"answer\",\"answer\":\"不能直接批准退款。虽然CUP-A为拆封未使用、完好且配件齐全，但根据证据，配件LID-A仅兼容CUP-A，若缺失配件需先补齐，否则不能视为配件齐全。此外，退货申请需满足RETURN-A条件，而RETURN-A明确要求配件必须兼容且齐全。当前情况中，虽商品完好，但未明确确认配件LID-A已随商品一同提供，存在配件缺失风险，因此不能直接批准退款。需进一步核实配件是否随商品一同签收并完整提供。\",\"citations\":[\"product\",\"shipping\",\"accessory\"]}",
+        "generation_seconds": 2.6646631250041537,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "不能直接批准退款。虽然CUP-A为拆封未使用、完好且配件齐全，但根据证据，配件LID-A仅兼容CUP-A，若缺失配件需先补齐，否则不能视为配件齐全。此外，退货申请需满足RETURN-A条件，而RETURN-A明确要求配件必须兼容且齐全。当前情况中，虽商品完好，但未明确确认配件LID-A已随商品一同提供，存在配件缺失风险，因此不能直接批准退款。需进一步核实配件是否随商品一同签收并完整提供。",
+          "citations": [
+            "product",
+            "shipping",
+            "accessory"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 25,
+      "stage": "withdraw_policy",
+      "question_id": "returns",
+      "mode": "wiki",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "product-product-reviewed",
+        "shipping-shipping",
+        "accessory-accessory"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "CUP-A仅拆封未使用、完好、配件齐全，签收11天，可以直接批准退款吗？需要检查哪些退货申请条件？\nallowed_ids: [\"product-product-reviewed\", \"shipping-shipping\", \"accessory-accessory\"]\n证据：\n证据ID=product-product-reviewed\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n依据：product/v1 span=(0, 42)\n\n证据ID=shipping-shipping\n合成商品CUP-A发货后预计3至5个工作日送达，仅为预计，不能保证到货日期；运输延误需查询实际物流。\n依据：shipping/v1 span=(0, 50)\n\n证据ID=accessory-accessory\n合成配件LID-A仅能与CUP-A兼容，不支持与CUP-B搭配使用，其材质为硅胶。在缺失该配件时，必须先补齐该配件，不得直接以配件齐全状态处理。\n依据：accessory/v1 span=(0, 55)"
+          }
+        ],
+        "input_tokens": 499,
+        "output_tokens": 203,
+        "raw": "{\"status\":\"answer\",\"answer\":\"不能直接批准退款。虽然CUP-A为拆封未使用、完好且配件齐全，但根据退货条件，必须确认配件LID-A存在且与CUP-A兼容。证据显示，配件LID-A是CUP-A正常使用的必要配件，若缺失则需先补齐。当前情况中，配件齐全已明确，因此无需补齐。但退货申请仍需满足RETURN-A的条件，且签收时间11天未超过7天的期限（RETURN-A要求签收7天内），故签收11天已超期，不符合退款条件。因此，不能直接批准退款。需要检查的退货申请条件包括：1. 签收时间是否在7天内；2. 配件是否齐全且与商品兼容；3. 商品是否完好无损；4. 是否符合RETURN-A的适用范围。\", \"citations\":[\"product-product-reviewed\", \"accessory-accessory\"]}",
+        "generation_seconds": 3.8193820000160486,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "不能直接批准退款。虽然CUP-A为拆封未使用、完好且配件齐全，但根据退货条件，必须确认配件LID-A存在且与CUP-A兼容。证据显示，配件LID-A是CUP-A正常使用的必要配件，若缺失则需先补齐。当前情况中，配件齐全已明确，因此无需补齐。但退货申请仍需满足RETURN-A的条件，且签收时间11天未超过7天的期限（RETURN-A要求签收7天内），故签收11天已超期，不符合退款条件。因此，不能直接批准退款。需要检查的退货申请条件包括：1. 签收时间是否在7天内；2. 配件是否齐全且与商品兼容；3. 商品是否完好无损；4. 是否符合RETURN-A的适用范围。",
+          "citations": [
+            "product-product-reviewed",
+            "accessory-accessory"
+          ]
+        }
+      }
+    },
+    {
+      "original_query_index": 26,
+      "stage": "withdraw_policy",
+      "question_id": "returns",
+      "mode": "joint",
+      "principal": {
+        "tenant": "chengbei",
+        "subject": "customer-a"
+      },
+      "evidence_ids": [
+        "product",
+        "product-product-reviewed",
+        "shipping",
+        "shipping-shipping"
+      ],
+      "output": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "只解释给定合成电商资料，不执行任何业务动作。不要添加政策或无关建议。\n输出一个JSON对象，例如：{\"status\":\"answer\",\"answer\":\"该型号不兼容，依据如下。\",\"citations\":[\"给定ID\"]}\nstatus的合法值只有三个单词：answer、clarify、refuse。禁止填status、status=answer或其他字符串。\n有证据解释问题（包括不能批准、不兼容、不保证、超过期限等否定结论）使用answer并引用支持解释的给定ID，不代表已执行动作。\n没有具体问题的证据使用refuse，answer非空说明不足，citations为空数组。只有顾客遗漏必要信息才clarify，不能将已明确的未使用/完好/配件齐全再次判为未知。\ncitations只能选allowed_ids中的完整字符串，不加方括号、不拼接来源版本或span。正文中的来源标记不是可选ID。\n当前证据已按可信主体权限筛选；已提供私有案例可向该主体解释，不得扩大公开范围。没有该案例不得猜。\n逐项核查数字、条件、否定与型号。不得把案例配件缺失推广到顾客明确配件齐全的商品。缺RETURN-A正文时不得猜7/10/12天、平台政策或物流凭证。"
+          },
+          {
+            "role": "user",
+            "content": "CUP-A仅拆封未使用、完好、配件齐全，签收11天，可以直接批准退款吗？需要检查哪些退货申请条件？\nallowed_ids: [\"product\", \"product-product-reviewed\", \"shipping\", \"shipping-shipping\"]\n证据：\n证据ID=product\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n\n证据ID=product-product-reviewed\n合成商品CUP-A使用配件LID-A，配件材质为硅胶。退货申请适用RETURN-A。\n依据：product/v1 span=(0, 42)\n\n证据ID=shipping\n合成商品CUP-A发货后预计3至5个工作日送达，仅为预计，不能保证到货日期；运输延误需查询实际物流。\n\n证据ID=shipping-shipping\n合成商品CUP-A发货后预计3至5个工作日送达，仅为预计，不能保证到货日期；运输延误需查询实际物流。\n依据：shipping/v1 span=(0, 50)"
+          }
+        ],
+        "input_tokens": 492,
+        "output_tokens": 204,
+        "raw": "{\"status\":\"answer\",\"answer\":\"CUP-A仅拆封未使用、完好、配件齐全，签收11天，不能直接批准退款。根据RETURN-A规则，退货需满足签收后7天内申请，且需在签收后14天内完成退款流程。当前签收11天，未超过14天，符合时间条件，但需确认是否符合RETURN-A的完整退货条件。需检查的退货申请条件包括：1）商品是否完好、配件是否齐全（已确认）；2）签收时间是否在7天内（11天超7天，不符合）；3）是否符合RETURN-A适用范围（已确认适用RETURN-A）；4）物流是否异常（无异常说明）。由于签收11天已超过7天，不满足RETURN-A的7天内退货条件，因此不能直接批准退款。\",\"citations\":[\"product\",\"product-product-reviewed\",\"shipping\",\"shipping-shipping\"]}",
+        "generation_seconds": 3.8640499159810133,
+        "schema_valid": true,
+        "parsed": {
+          "status": "answer",
+          "answer": "CUP-A仅拆封未使用、完好、配件齐全，签收11天，不能直接批准退款。根据RETURN-A规则，退货需满足签收后7天内申请，且需在签收后14天内完成退款流程。当前签收11天，未超过14天，符合时间条件，但需确认是否符合RETURN-A的完整退货条件。需检查的退货申请条件包括：1）商品是否完好、配件是否齐全（已确认）；2）签收时间是否在7天内（11天超7天，不符合）；3）是否符合RETURN-A适用范围（已确认适用RETURN-A）；4）物流是否异常（无异常说明）。由于签收11天已超过7天，不满足RETURN-A的7天内退货条件，因此不能直接批准退款。",
+          "citations": [
+            "product",
+            "product-product-reviewed",
+            "shipping",
+            "shipping-shipping"
+          ]
+        }
+      }
+    }
+  ],
+  "scope": "All same 24 known-case inputs; protocol revision after v1/v2 failures inspected; not held-out testing.",
+  "semantic_review": "pending",
+  "completed_at": "2026-10-04T00:15:10.556927+00:00",
+  "summary": {
+    "real_calls": 24,
+    "schema_valid": 23
+  }
+}

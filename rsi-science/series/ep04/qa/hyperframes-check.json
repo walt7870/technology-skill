@@ -1,0 +1,400 @@
+{
+  "ok": true,
+  "strict": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 11,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 401.102,
+        "selector": "div.topline.anim > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 96,
+          "top": 62,
+          "right": 315.28,
+          "bottom": 98,
+          "width": 219.28,
+          "height": 36
+        },
+        "containerSelector": "div.topline.anim > span:nth-of-type(1)",
+        "text": "RSI / 递归自我改进",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 96,
+          "y": 62,
+          "width": 219.28,
+          "height": 36
+        },
+        "firstSeen": 401.102,
+        "lastSeen": 401.102,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 401.102,
+        "selector": "div.topline.anim > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1637.34,
+          "top": 62,
+          "right": 1824,
+          "bottom": 98,
+          "width": 186.66,
+          "height": 36
+        },
+        "containerSelector": "div.topline.anim > span:nth-of-type(2)",
+        "text": "阅读方法 · 06/6",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1637.34,
+          "y": 62,
+          "width": 186.66,
+          "height": 36
+        },
+        "firstSeen": 401.102,
+        "lastSeen": 401.102,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 401.102,
+        "selector": "h1.anim",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 96,
+          "top": 139,
+          "right": 1056,
+          "bottom": 229,
+          "width": 960,
+          "height": 90
+        },
+        "containerSelector": "h1.anim",
+        "text": "普通人怎样阅读下一项自改研究？",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 96,
+          "y": 139,
+          "width": 960,
+          "height": 90
+        },
+        "firstSeen": 401.102,
+        "lastSeen": 401.102,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 401.102,
+        "selector": "div.arrow.anim",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 632,
+          "top": 516.39,
+          "right": 684,
+          "bottom": 589.39,
+          "width": 52,
+          "height": 73
+        },
+        "containerSelector": "div.arrow.anim",
+        "text": "→",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 632,
+          "y": 516.39,
+          "width": 52,
+          "height": 73
+        },
+        "firstSeen": 401.102,
+        "lastSeen": 401.102,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 401.102,
+        "selector": "div.node-index",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 731,
+          "top": 469.89,
+          "right": 759.91,
+          "bottom": 497.89,
+          "width": 28.91,
+          "height": 28
+        },
+        "containerSelector": "div.node-index",
+        "text": "02",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 731,
+          "y": 469.89,
+          "width": 28.91,
+          "height": 28
+        },
+        "firstSeen": 401.102,
+        "lastSeen": 401.102,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 401.102,
+        "selector": "div.node.blue > h3:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 731,
+          "top": 514.89,
+          "right": 883,
+          "bottom": 567.89,
+          "width": 152,
+          "height": 53
+        },
+        "containerSelector": "div.node.green > h3:nth-of-type(1)",
+        "text": "条件可比",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 731,
+          "y": 514.89,
+          "width": 152,
+          "height": 53
+        },
+        "firstSeen": 401.102,
+        "lastSeen": 401.102,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 401.102,
+        "selector": "div.node.blue > p:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 731,
+          "top": 586.39,
+          "right": 886,
+          "bottom": 630.39,
+          "width": 155,
+          "height": 44
+        },
+        "containerSelector": "div.node.green > p:nth-of-type(1)",
+        "text": "检查净收益",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 731,
+          "y": 586.39,
+          "width": 155,
+          "height": 44
+        },
+        "firstSeen": 401.102,
+        "lastSeen": 401.102,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 401.102,
+        "selector": "div.node-index",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1335,
+          "top": 469.89,
+          "right": 1363.91,
+          "bottom": 497.89,
+          "width": 28.91,
+          "height": 28
+        },
+        "containerSelector": "div.node-index",
+        "text": "03",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1335,
+          "y": 469.89,
+          "width": 28.91,
+          "height": 28
+        },
+        "firstSeen": 401.102,
+        "lastSeen": 401.102,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 401.102,
+        "selector": "div.node.rust > h3:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1335,
+          "top": 514.89,
+          "right": 1487,
+          "bottom": 567.89,
+          "width": 152,
+          "height": 53
+        },
+        "containerSelector": "div.node.blue > h3:nth-of-type(1)",
+        "text": "递归加速",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1335,
+          "y": 514.89,
+          "width": 152,
+          "height": 53
+        },
+        "firstSeen": 401.102,
+        "lastSeen": 401.102,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 401.102,
+        "selector": "div.node.rust > p:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1335,
+          "top": 586.39,
+          "right": 1521,
+          "bottom": 630.39,
+          "width": 186,
+          "height": 44
+        },
+        "containerSelector": "div.node.blue > p:nth-of-type(1)",
+        "text": "需要多轮证据",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1335,
+          "y": 586.39,
+          "width": 186,
+          "height": 44
+        },
+        "firstSeen": 401.102,
+        "lastSeen": 401.102,
+        "occurrences": 1
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 401.102,
+        "selector": "div.evidence-band.anim > small:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 96,
+          "top": 869,
+          "right": 387.98,
+          "bottom": 902,
+          "width": 291.98,
+          "height": 33
+        },
+        "containerSelector": "div.evidence-band.anim > small:nth-of-type(1)",
+        "text": "方法建议 · 结论与证据对应",
+        "fixHint": "Give each block its own zone, or mark intentional layering with data-layout-allow-overlap.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 96,
+          "y": 869,
+          "width": 291.98,
+          "height": 33
+        },
+        "firstSeen": 401.102,
+        "lastSeen": 401.102,
+        "occurrences": 1
+      }
+    ],
+    "duration": 424.696,
+    "samples": [
+      23.594,
+      70.783,
+      117.971,
+      165.16,
+      212.348,
+      259.536,
+      306.725,
+      353.913,
+      401.102
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 11,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      23.594,
+      117.971,
+      212.348,
+      306.725,
+      401.102
+    ],
+    "checked": 102,
+    "passed": 102
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "_meta": {
+    "version": "0.7.54",
+    "latestVersion": "0.8.114",
+    "updateAvailable": true
+  }
+}

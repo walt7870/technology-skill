@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920,height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="assets/data/timeline.js"></script>
+    <style>
+      @font-face {
+        font-family: PF;
+        src: local("PingFang SC");
+      }
+      @font-face {
+        font-family: M;
+        src: local("SF Mono");
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #06101f;
+        color: #edf6ff;
+        font-family: PF;
+      }
+      .clip {
+        position: absolute;
+      }
+      .scene {
+        inset: 0;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            circle at 82% 15%,
+            #17677788,
+            rgba(23, 103, 119, 0) 32%
+          ),
+          linear-gradient(135deg, #06101f, #0b1c38);
+      }
+      .scene:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(#79a9e914 1px, transparent 1px),
+          linear-gradient(90deg, #79a9e914 1px, transparent 1px);
+        background-size: 68px 68px;
+      }
+      .frame {
+        position: relative;
+        display: grid;
+        grid-template-columns: 276px 1fr;
+        gap: 46px;
+        height: 100%;
+        padding: 54px 88px 140px;
+      }
+      .rail {
+        border-right: 1px solid #89b9e044;
+        padding-right: 28px;
+      }
+      .brand {
+        color: #5de5ce;
+        font: 650 18px M;
+        letter-spacing: 0.14em;
+      }
+      .rail h2 {
+        font-size: 31px;
+      }
+      .nav {
+        display: grid;
+        gap: 15px;
+      }
+      .nav div {
+        color: #7497c7;
+        font-size: 19px;
+      }
+      .nav b {
+        color: #7da8dc;
+        font: 650 15px M;
+      }
+      .nav .on,
+      .nav .on b {
+        color: #5de5ce;
+      }
+      .chapter {
+        float: right;
+        color: #79a9e9;
+        font: 600 17px M;
+      }
+      .eyebrow {
+        padding-top: 32px;
+        color: #79a9e9;
+        font: 600 18px M;
+        letter-spacing: 0.13em;
+      }
+      .title {
+        margin: 18px 0 10px;
+        font-size: 58px;
+        line-height: 1.08;
+      }
+      .lead {
+        margin: 0;
+        color: #aec5e6;
+        font-size: 24px;
+      }
+      .evidence {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        height: 610px;
+        margin-top: 28px;
+      }
+      .panel {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #89b9e05a;
+        border-radius: 18px;
+        background: #06172fcc;
+      }
+      .label {
+        position: absolute;
+        top: 19px;
+        left: 22px;
+        color: #5de5ce;
+        font: 650 15px M;
+      }
+      .term {
+        padding: 58px 34px;
+        color: #c7d9f0;
+        font: 500 20px/1.58 M;
+      }
+      .code {
+        padding: 72px 38px;
+        color: #d5e5ff;
+        font: 500 20px/1.55 M;
+      }
+      .accent {
+        color: #5de5ce;
+      }
+      .caption {
+        z-index: 10;
+        left: 410px;
+        right: 88px;
+        bottom: 43px;
+        min-height: 74px;
+        padding: 15px 24px;
+        border-left: 4px solid #5de5ce;
+        background: #030c19f5;
+        color: #f7fbff;
+        font-size: 28px;
+        border-radius: 8px;
+      }
+      audio {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="198.744"
+      data-width="1920"
+      data-height="1080"
+    >
+      <audio
+        id="a1"
+        class="clip"
+        src="assets/audio/scene-01.wav"
+        data-start="0"
+        data-duration="37.152"
+        data-track-index="0"
+      ></audio
+      ><audio
+        id="a2"
+        class="clip"
+        src="assets/audio/scene-02.wav"
+        data-start="37.152"
+        data-duration="34.704"
+        data-track-index="1"
+      ></audio
+      ><audio
+        id="a3"
+        class="clip"
+        src="assets/audio/scene-03.wav"
+        data-start="71.856"
+        data-duration="34.776"
+        data-track-index="2"
+      ></audio
+      ><audio
+        id="a4"
+        class="clip"
+        src="assets/audio/scene-04.wav"
+        data-start="106.632"
+        data-duration="31.32"
+        data-track-index="3"
+      ></audio
+      ><audio
+        id="a5"
+        class="clip"
+        src="assets/audio/scene-05.wav"
+        data-start="137.952"
+        data-duration="33.168"
+        data-track-index="4"
+      ></audio
+      ><audio
+        id="a6"
+        class="clip"
+        src="assets/audio/scene-06.wav"
+        data-start="171.12"
+        data-duration="27.624"
+        data-track-index="5"
+      ></audio>
+    </div>
+    <script>
+      const T = window.__EP01_TIMELINE,
+        R = document.querySelector("#root"),
+        N = [
+          "当前失败",
+          "加载路径",
+          "ABI 条件",
+          "重建范围",
+          "构建矩阵",
+          "排障顺序",
+        ],
+        S = [
+          [
+            "Electron 原生模块：先找二进制，再看 ABI",
+            "本集技术点：用 DeskLab 的实际加载日志区分二进制缺失、ABI、架构与签名。",
+            "ACTUAL TWO RUNTIMES",
+            'Node 24.7.0<br>modules: <span class="accent">137</span><br>result: rejected<br><br>Electron 43.3.0<br>modules: <span class="accent">148</span><br>result: rejected',
+            "两次失败都发生在寻找 better_sqlite3.node 阶段。动态库不存在，当前不能写成 ABI mismatch。",
+          ],
+          [
+            ".node 由谁真正加载",
+            "JavaScript 入口与原生动态库路径是两份独立证据。",
+            "LOAD CHAIN",
+            'require(better-sqlite3)<br>↓<br>JavaScript entry<br>↓<br><span class="accent">better_sqlite3.node</span><br>↓<br>runtime loader',
+            "require.resolve 只说明 JS 入口。还要记录二进制候选路径、是否存在、file 架构和最终加载者。",
+          ],
+          [
+            "ABI 在什么条件下成为答案",
+            "只有动态库存在并真正进入加载，运行时才会比较 ABI。",
+            "ABI COORDINATES",
+            'Node 24 → modules <span class="accent">137</span><br>Electron 43 → modules <span class="accent">148</span><br><br>traditional ABI<br>binary ↔ runtime',
+            "ABI 是二进制与运行时能否对接的坐标。Node-API 与传统 ABI 模块需要分别验证。",
+          ],
+          [
+            "重建工具改变哪一段",
+            "electron-rebuild 的目标是生成指定 Electron 与架构的动态库。",
+            "REBUILD / VERIFY",
+            'source code<br>↓ electron-rebuild<br><span class="accent">target .node</span><br>↓<br>path · arch · ABI<br>↓<br>Electron load result',
+            "缺失二进制、源码编译失败与 ABI 拒绝是三种不同状态，不能只看命令是否返回成功。",
+          ],
+          [
+            "一个绿色构建只代表一个格",
+            "原生模块交付物必须按运行时、系统和 CPU 建立矩阵。",
+            "ARTIFACT MATRIX",
+            'Electron version × OS × CPU<br><br><span class="accent">verified now</span><br>macOS / arm64<br><br>pending evidence<br>Windows x64 · Linux x64',
+            "每一格保存 ABI、二进制架构、哈希与加载结果；一个本机成功不能代替其它平台。",
+          ],
+          [
+            "用证据顺序排障",
+            "每一步都有对应命令和可检查对象。",
+            "DEBUG ORDER",
+            "1 .node exists?<br>2 actual loaded path?<br>3 OS / CPU arch?<br>4 ABI match?<br>5 package path / signature?",
+            "DeskLab 当前停在第一步：缺少原生二进制。这个结论决定后续应重建或检查发布物，而不是猜测 SQLite 代码。",
+          ],
+        ];
+      T.scenes.forEach(function (q, i) {
+        var n = "",
+          j;
+        for (j = 0; j < N.length; j++)
+          n +=
+            "<div class='" +
+            (i === j ? "on" : "") +
+            "'><b>" +
+            String(j + 1).padStart(2, "0") +
+            "</b> " +
+            N[j] +
+            "</div>";
+        var x = document.createElement("section"),
+          s = S[i],
+          z = T.scenes[i + 1];
+        x.className = "scene clip";
+        x.dataset.start = q.start;
+        x.dataset.duration = z ? z.start - q.start + 0.5 : q.duration;
+        x.dataset.trackIndex = 10 + i;
+        x.innerHTML =
+          "<div class='frame'><aside class='rail'><div class='brand'>DESKLAB / NATIVE TRACE</div><h2>Electron<br>原生模块</h2><div class='nav'>" +
+          n +
+          "</div></aside><main><div class='chapter'>" +
+          String(i + 1).padStart(2, "0") +
+          " / 06</div><div class='eyebrow'>ELECTRON · BINARY AND ABI EVIDENCE</div><h1 class='title'>" +
+          s[0] +
+          "</h1><p class='lead'>" +
+          s[1] +
+          "</p><div class='evidence'><section class='panel'><div class='label'>" +
+          s[2] +
+          "</div><div class='term'>" +
+          s[3] +
+          "</div></section><section class='panel'><div class='code'>" +
+          s[4] +
+          "</div></section></div></main></div>";
+        R.appendChild(x);
+        q.captions.forEach(function (c) {
+          var a = document.createElement("div");
+          a.className = "caption clip";
+          a.textContent = c.text;
+          a.dataset.start = c.start;
+          a.dataset.duration = c.duration;
+          a.dataset.trackIndex = 30;
+          R.appendChild(a);
+        });
+      });
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true }),
+        sc = [...document.querySelectorAll(".scene")];
+      sc.forEach(function (x, i) {
+        var t = Number(x.dataset.start),
+          p = sc[i - 1];
+        if (i)
+          tl.to(p, { x: -1920, duration: 0.5 }, t - 0.5).fromTo(
+            x,
+            { x: 1920 },
+            { x: 0, duration: 0.5 },
+            t - 0.5,
+          );
+        else tl.set(x, { x: 0 }, 0);
+        tl.fromTo(
+          x.querySelector(".frame"),
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.45 },
+          t + 0.16,
+        );
+      });
+      document.querySelectorAll(".caption").forEach(function (x) {
+        var t = Number(x.dataset.start),
+          d = Number(x.dataset.duration);
+        tl.set(x, { opacity: 0 }, 0)
+          .to(x, { opacity: 1, duration: 0.14, overwrite: "auto" }, t)
+          .to(
+            x,
+            { opacity: 0, duration: 0.12, overwrite: "auto" },
+            Math.max(t + 0.18, t + d - 0.12),
+          );
+      });
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

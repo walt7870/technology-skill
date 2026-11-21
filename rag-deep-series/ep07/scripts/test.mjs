@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {verifyLesson} from "../../tools/build-lesson.mjs";
+verifyLesson({scenes:8,cues:48,required:["19/21","0/28","28/28","主代理","独立人类","2/3"]});
+const e=JSON.parse(fs.readFileSync("assets/data/evidence-snapshot.json"));
+assert.equal(e.typed.cases.length,14);assert.equal(e.judge.cases.length,6);
+assert.equal(e.judge.summary.agreement_with_primary_agent,2);
+assert.equal(e.audit.summary.test["1"].diagnostic_pass_count,5);
+assert.equal(e.audit.summary.test["3"].diagnostic_pass_count,4);
+assert.equal(e.initial.summary.test.excluded_no_gold,1);
+assert.ok(e.typed.cases.every(c=>c.generation.every(g=>g.schema_valid)));
+assert.ok(e.initial.cases.every(c=>c.generation.every(g=>!g.schema_valid)));
+const script=fs.readFileSync("script.md","utf8");
+assert.ok(script.includes("回归"));assert.ok(script.includes("六条"));assert.ok(script.includes("人工"));
+assert.ok(!/参考某|引用某|arxiv|huggingface|karpathy|全网最强|已经上线/.test(script));
+console.log("PASS: frozen paired results, review scope, failures and no-attribution teaching contract");

@@ -1,0 +1,530 @@
+{
+  "duration": 244.116,
+  "scenes": [
+    {
+      "id": "opening",
+      "sceneIndex": 0,
+      "start": 0,
+      "end": 51.706,
+      "duration": 51.706,
+      "audioDuration": 51.456
+    },
+    {
+      "id": "reader",
+      "sceneIndex": 1,
+      "start": 51.706,
+      "end": 80.972,
+      "duration": 29.266,
+      "audioDuration": 29.016
+    },
+    {
+      "id": "headers",
+      "sceneIndex": 2,
+      "start": 80.972,
+      "end": 110.382,
+      "duration": 29.41,
+      "audioDuration": 29.16
+    },
+    {
+      "id": "missing",
+      "sceneIndex": 3,
+      "start": 110.382,
+      "end": 134.848,
+      "duration": 24.466,
+      "audioDuration": 24.216
+    },
+    {
+      "id": "writer",
+      "sceneIndex": 4,
+      "start": 134.848,
+      "end": 165.386,
+      "duration": 30.538,
+      "audioDuration": 30.288
+    },
+    {
+      "id": "result",
+      "sceneIndex": 5,
+      "start": 165.386,
+      "end": 197.892,
+      "duration": 32.506,
+      "audioDuration": 32.256
+    },
+    {
+      "id": "ending",
+      "sceneIndex": 6,
+      "start": 197.892,
+      "end": 244.116,
+      "duration": 46.224,
+      "audioDuration": 46.224
+    }
+  ],
+  "captions": [
+    {
+      "id": "s01_c01_1",
+      "sceneIndex": 0,
+      "start": 0.05,
+      "end": 5.617,
+      "text": "这一期我们讲五个技术点：CSV 的编码和换行怎样影响读取，D"
+    },
+    {
+      "id": "s01_c01_2",
+      "sceneIndex": 0,
+      "start": 5.617,
+      "end": 11.184,
+      "text": "ictReader 怎样把一行数据变成字典，表头为什么是输入"
+    },
+    {
+      "id": "s01_c01_3",
+      "sceneIndex": 0,
+      "start": 11.184,
+      "end": 16.75,
+      "text": "契约，异常行怎样写入独立结果文件，以及为什么输入输出必须分开"
+    },
+    {
+      "id": "s01_c01_4",
+      "sceneIndex": 0,
+      "start": 16.75,
+      "end": 17.307,
+      "text": "保存。"
+    },
+    {
+      "id": "s01_c02_1",
+      "sceneIndex": 0,
+      "start": 17.307,
+      "end": 22.573,
+      "text": "客户把 customers.csv 发来，在表格软件里每一列"
+    },
+    {
+      "id": "s01_c02_2",
+      "sceneIndex": 0,
+      "start": 22.573,
+      "end": 23.451,
+      "text": "都很整齐。"
+    },
+    {
+      "id": "s01_c03_1",
+      "sceneIndex": 0,
+      "start": 23.451,
+      "end": 29.717,
+      "text": "脚本读文件时却可能遇到乱码、看不到预期表头，或者把整行当成一"
+    },
+    {
+      "id": "s01_c03_2",
+      "sceneIndex": 0,
+      "start": 29.717,
+      "end": 30.552,
+      "text": "个字段。"
+    },
+    {
+      "id": "s01_c04_1",
+      "sceneIndex": 0,
+      "start": 30.552,
+      "end": 37.321,
+      "text": "CSV 只是文本格式，能否正确读取取决于编码、分隔符和表头约"
+    },
+    {
+      "id": "s01_c04_2",
+      "sceneIndex": 0,
+      "start": 37.321,
+      "end": 37.772,
+      "text": "定。"
+    },
+    {
+      "id": "s01_c05_1",
+      "sceneIndex": 0,
+      "start": 37.772,
+      "end": 44.143,
+      "text": "先验证结构，再写检查规则，才不会对错误数据得出看似合理的结论"
+    },
+    {
+      "id": "s01_c05_2",
+      "sceneIndex": 0,
+      "start": 44.143,
+      "end": 44.355,
+      "text": "。"
+    },
+    {
+      "id": "s01_c06_1",
+      "sceneIndex": 0,
+      "start": 44.355,
+      "end": 50.561,
+      "text": "这一期沿着一份客户表，读入字典、找出待补行，再写成一份新的 "
+    },
+    {
+      "id": "s01_c06_2",
+      "sceneIndex": 0,
+      "start": 50.561,
+      "end": 51.389,
+      "text": "CSV。"
+    },
+    {
+      "id": "s02_c01_1",
+      "sceneIndex": 1,
+      "start": 51.756,
+      "end": 56.985,
+      "text": "csv.DictReader 会把第一行当作字段名，再把后续"
+    },
+    {
+      "id": "s02_c01_2",
+      "sceneIndex": 1,
+      "start": 56.985,
+      "end": 58.554,
+      "text": "每一行转换成字典。"
+    },
+    {
+      "id": "s02_c02_1",
+      "sceneIndex": 1,
+      "start": 58.554,
+      "end": 63.068,
+      "text": "这样读取 row 的 phone，代码表达的是字段含义，而不"
+    },
+    {
+      "id": "s02_c02_2",
+      "sceneIndex": 1,
+      "start": 63.068,
+      "end": 64.272,
+      "text": "是第几个单元格。"
+    },
+    {
+      "id": "s02_c03_1",
+      "sceneIndex": 1,
+      "start": 64.272,
+      "end": 69.334,
+      "text": "encoding 指定文本怎样解码；newline 交给 c"
+    },
+    {
+      "id": "s02_c03_2",
+      "sceneIndex": 1,
+      "start": 69.334,
+      "end": 74.396,
+      "text": "sv 模块处理换行细节，在不同系统生成的 CSV 之间更稳定"
+    },
+    {
+      "id": "s02_c03_3",
+      "sceneIndex": 1,
+      "start": 74.396,
+      "end": 74.565,
+      "text": "。"
+    },
+    {
+      "id": "s02_c04_1",
+      "sceneIndex": 1,
+      "start": 74.565,
+      "end": 79.513,
+      "text": "先打印 fieldnames 或一条样本记录，是确认读取成功"
+    },
+    {
+      "id": "s02_c04_2",
+      "sceneIndex": 1,
+      "start": 79.513,
+      "end": 80.668,
+      "text": "最直接的办法。"
+    },
+    {
+      "id": "s03_c01_1",
+      "sceneIndex": 2,
+      "start": 81.022,
+      "end": 85.573,
+      "text": "DictReader 不会替你判断表头是不是业务需要的字段。"
+    },
+    {
+      "id": "s03_c02_1",
+      "sceneIndex": 2,
+      "start": 85.573,
+      "end": 89.877,
+      "text": "客户把 phone 改成,电话，row 的 phone 就不"
+    },
+    {
+      "id": "s03_c02_2",
+      "sceneIndex": 2,
+      "start": 89.877,
+      "end": 91.025,
+      "text": "再是原来那个值。"
+    },
+    {
+      "id": "s03_c03_1",
+      "sceneIndex": 2,
+      "start": 91.025,
+      "end": 94.722,
+      "text": "因此先比较 fieldnames 和所需字段。"
+    },
+    {
+      "id": "s03_c04_1",
+      "sceneIndex": 2,
+      "start": 94.722,
+      "end": 100.954,
+      "text": "字段名不匹配时，应该报告收到什么、缺少什么，而不是默默把所有"
+    },
+    {
+      "id": "s03_c04_2",
+      "sceneIndex": 2,
+      "start": 100.954,
+      "end": 102.408,
+      "text": "客户判为待补。"
+    },
+    {
+      "id": "s03_c05_1",
+      "sceneIndex": 2,
+      "start": 102.408,
+      "end": 108.973,
+      "text": "表头校验把数据问题留在入口处，后面的规则才能相信自己读到的是"
+    },
+    {
+      "id": "s03_c05_2",
+      "sceneIndex": 2,
+      "start": 108.973,
+      "end": 110.067,
+      "text": "正确结构。"
+    },
+    {
+      "id": "s04_c01_1",
+      "sceneIndex": 3,
+      "start": 110.432,
+      "end": 114.559,
+      "text": "读取完成后，规则可以很直接：phone 或 city 没有内"
+    },
+    {
+      "id": "s04_c01_2",
+      "sceneIndex": 3,
+      "start": 114.559,
+      "end": 116.897,
+      "text": "容的行进入 missing 列表。"
+    },
+    {
+      "id": "s04_c02_1",
+      "sceneIndex": 3,
+      "start": 116.897,
+      "end": 120.98,
+      "text": "原始行不被覆盖，待补名单是另一份结果。"
+    },
+    {
+      "id": "s04_c03_1",
+      "sceneIndex": 3,
+      "start": 120.98,
+      "end": 127.076,
+      "text": "把输入和输出分开，运营人员能回到原表核对，也能只把待补名单交"
+    },
+    {
+      "id": "s04_c03_2",
+      "sceneIndex": 3,
+      "start": 127.076,
+      "end": 128.905,
+      "text": "给负责补资料的人。"
+    },
+    {
+      "id": "s04_c04_1",
+      "sceneIndex": 3,
+      "start": 128.905,
+      "end": 134.544,
+      "text": "这个分流不需要复杂算法，关键是每一行的去向都能说明白。"
+    },
+    {
+      "id": "s05_c01_1",
+      "sceneIndex": 4,
+      "start": 134.898,
+      "end": 138.691,
+      "text": "写回 CSV 时先固定输出列名。"
+    },
+    {
+      "id": "s05_c02_1",
+      "sceneIndex": 4,
+      "start": 138.691,
+      "end": 143.661,
+      "text": "这里不需要把所有原始字段再复制一遍，只输出 name 和 m"
+    },
+    {
+      "id": "s05_c02_2",
+      "sceneIndex": 4,
+      "start": 143.661,
+      "end": 146.975,
+      "text": "issing，让结果文件的用途一眼可见。"
+    },
+    {
+      "id": "s05_c03_1",
+      "sceneIndex": 4,
+      "start": 146.975,
+      "end": 150.905,
+      "text": "writeheader 写入第一行表头；每个 writero"
+    },
+    {
+      "id": "s05_c03_2",
+      "sceneIndex": 4,
+      "start": 150.905,
+      "end": 152.215,
+      "text": "w 写一位待补客户。"
+    },
+    {
+      "id": "s05_c04_1",
+      "sceneIndex": 4,
+      "start": 152.215,
+      "end": 157.002,
+      "text": "输出列顺序由 fieldnames 决定，不依赖字典碰巧的排"
+    },
+    {
+      "id": "s05_c04_2",
+      "sceneIndex": 4,
+      "start": 157.002,
+      "end": 157.321,
+      "text": "列。"
+    },
+    {
+      "id": "s05_c05_1",
+      "sceneIndex": 4,
+      "start": 157.321,
+      "end": 163.442,
+      "text": "如果要保留原始数据，也应明确写到另一个文件，而不是让清洗结果"
+    },
+    {
+      "id": "s05_c05_2",
+      "sceneIndex": 4,
+      "start": 163.442,
+      "end": 165.074,
+      "text": "和原表混在一起。"
+    },
+    {
+      "id": "s06_c01_1",
+      "sceneIndex": 5,
+      "start": 165.436,
+      "end": 170.34,
+      "text": "最后的 missing_customers.csv 只有两行"
+    },
+    {
+      "id": "s06_c01_2",
+      "sceneIndex": 5,
+      "start": 170.34,
+      "end": 171.157,
+      "text": "异常数据。"
+    },
+    {
+      "id": "s06_c02_1",
+      "sceneIndex": 5,
+      "start": 171.157,
+      "end": 176.144,
+      "text": "韩梅梅缺 phone，王芳缺 city，业务人员不用重新浏览"
+    },
+    {
+      "id": "s06_c02_2",
+      "sceneIndex": 5,
+      "start": 176.144,
+      "end": 177.141,
+      "text": "完整客户表。"
+    },
+    {
+      "id": "s06_c03_1",
+      "sceneIndex": 5,
+      "start": 177.141,
+      "end": 182.487,
+      "text": "结果既能双击打开，也能被下一段 Python 程序再次读取。"
+    },
+    {
+      "id": "s06_c04_1",
+      "sceneIndex": 5,
+      "start": 182.487,
+      "end": 188.471,
+      "text": "它有明确表头、稳定编码和独立文件名，所以不会依赖人的记忆来解"
+    },
+    {
+      "id": "s06_c04_2",
+      "sceneIndex": 5,
+      "start": 188.471,
+      "end": 188.87,
+      "text": "释。"
+    },
+    {
+      "id": "s06_c05_1",
+      "sceneIndex": 5,
+      "start": 188.87,
+      "end": 194.947,
+      "text": "CSV 自动化的价值不是把表格换个格式，而是让每一次读入、判"
+    },
+    {
+      "id": "s06_c05_2",
+      "sceneIndex": 5,
+      "start": 194.947,
+      "end": 197.58,
+      "text": "断和写出都留下可复查结构。"
+    },
+    {
+      "id": "s07_c01_1",
+      "sceneIndex": 6,
+      "start": 197.942,
+      "end": 203.385,
+      "text": "CSV 文件成功打开，只证明路径存在；DictReader "
+    },
+    {
+      "id": "s07_c01_2",
+      "sceneIndex": 6,
+      "start": 203.385,
+      "end": 206.469,
+      "text": "读出正确字段，才证明数据结构可用。"
+    },
+    {
+      "id": "s07_c02_1",
+      "sceneIndex": 6,
+      "start": 206.469,
+      "end": 210.724,
+      "text": "写结果文件时，同样要让表头和用途明确。"
+    },
+    {
+      "id": "s07_c03_1",
+      "sceneIndex": 6,
+      "start": 210.724,
+      "end": 217.325,
+      "text": "处理真实表格前先看一条样本、确认列名、再输出独立异常名单，这"
+    },
+    {
+      "id": "s07_c03_2",
+      "sceneIndex": 6,
+      "start": 217.325,
+      "end": 220.405,
+      "text": "些小动作能避免大量静默错误。"
+    },
+    {
+      "id": "s07_c04_1",
+      "sceneIndex": 6,
+      "start": 220.405,
+      "end": 225.977,
+      "text": "总结一下：CSV 是带约定的文本，不是天然可靠的表格。"
+    },
+    {
+      "id": "s07_c05_1",
+      "sceneIndex": 6,
+      "start": 225.977,
+      "end": 230.62,
+      "text": "encoding 和 newline 负责正确解码与换行，D"
+    },
+    {
+      "id": "s07_c05_2",
+      "sceneIndex": 6,
+      "start": 230.62,
+      "end": 235.263,
+      "text": "ictReader 依赖表头给字段命名，表头不符要在入口报告"
+    },
+    {
+      "id": "s07_c05_3",
+      "sceneIndex": 6,
+      "start": 235.263,
+      "end": 235.418,
+      "text": "。"
+    },
+    {
+      "id": "s07_c06_1",
+      "sceneIndex": 6,
+      "start": 235.418,
+      "end": 242.415,
+      "text": "原表保留不动，异常名单单独写出并带明确表头，读入、判断和写出"
+    },
+    {
+      "id": "s07_c06_2",
+      "sceneIndex": 6,
+      "start": 242.415,
+      "end": 244.048,
+      "text": "才真正可复查。"
+    }
+  ],
+  "voice": {
+    "name": "zh-CN-YunyangNeural",
+    "rate": "-6%",
+    "pitch": "-2Hz"
+  }
+}

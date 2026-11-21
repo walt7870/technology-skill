@@ -1,0 +1,492 @@
+{
+  "settings": {
+    "voice": "zh-CN-YunjianNeural",
+    "rate": "-8%",
+    "pitch": "-12Hz",
+    "sampleRate": 48000,
+    "cueGap": 0.18,
+    "sceneGap": 0.42
+  },
+  "cues": [
+    {
+      "id": "s00-c0",
+      "scene": 0,
+      "hash": "5db0a1d6e5754d2511351b11ebd7f32f7d72aa2f6b9d4be2831e5a75a7749ea9",
+      "duration": 21.36,
+      "files": {
+        "wav": "assets/audio/cues/s00-c0.wav",
+        "srt": "assets/audio/cues/s00-c0.srt"
+      }
+    },
+    {
+      "id": "s00-c1",
+      "scene": 0,
+      "hash": "0a41e8990ef4b9952ad7503761f05f21bf5b305ece68c1bee6c5bdce0fb01926",
+      "duration": 23.232,
+      "files": {
+        "wav": "assets/audio/cues/s00-c1.wav",
+        "srt": "assets/audio/cues/s00-c1.srt"
+      }
+    },
+    {
+      "id": "s00-c2",
+      "scene": 0,
+      "hash": "f43f4b2008f507b7b0677d094825c8b0dd9ae8307ea143511f3a9ec1d0a6a3c6",
+      "duration": 21.48,
+      "files": {
+        "wav": "assets/audio/cues/s00-c2.wav",
+        "srt": "assets/audio/cues/s00-c2.srt"
+      }
+    },
+    {
+      "id": "s00-c3",
+      "scene": 0,
+      "hash": "22f74e7775400bffecf79302fc5690fa130687befcf680dadf595c34b6a60cf2",
+      "duration": 18.936,
+      "files": {
+        "wav": "assets/audio/cues/s00-c3.wav",
+        "srt": "assets/audio/cues/s00-c3.srt"
+      }
+    },
+    {
+      "id": "s00-c4",
+      "scene": 0,
+      "hash": "0a4da86b3882ce57762408bbcb6bdd42e0d5c629bdf38df7351dd65747de94fb",
+      "duration": 21.048,
+      "files": {
+        "wav": "assets/audio/cues/s00-c4.wav",
+        "srt": "assets/audio/cues/s00-c4.srt"
+      }
+    },
+    {
+      "id": "s00-c5",
+      "scene": 0,
+      "hash": "59cc9473cfefb0da1929dbd4609101070ccb69de67e0f7a23b7b91054ddb1ba0",
+      "duration": 20.496,
+      "files": {
+        "wav": "assets/audio/cues/s00-c5.wav",
+        "srt": "assets/audio/cues/s00-c5.srt"
+      }
+    },
+    {
+      "id": "s01-c0",
+      "scene": 1,
+      "hash": "1547a7d6b4cb7d51fb49ba36bc0b668dad57f53698bec066c0a79d2c46fff672",
+      "duration": 21.192,
+      "files": {
+        "wav": "assets/audio/cues/s01-c0.wav",
+        "srt": "assets/audio/cues/s01-c0.srt"
+      }
+    },
+    {
+      "id": "s01-c1",
+      "scene": 1,
+      "hash": "495b454f186d71f063761c7d953110febdb2cb5d06ed0610507220c8585f8cba",
+      "duration": 20.448,
+      "files": {
+        "wav": "assets/audio/cues/s01-c1.wav",
+        "srt": "assets/audio/cues/s01-c1.srt"
+      }
+    },
+    {
+      "id": "s01-c2",
+      "scene": 1,
+      "hash": "2fb87c989c05f3d58c7c261010222c40f68f53c7e1fface5172b38c16a4671b1",
+      "duration": 19.824,
+      "files": {
+        "wav": "assets/audio/cues/s01-c2.wav",
+        "srt": "assets/audio/cues/s01-c2.srt"
+      }
+    },
+    {
+      "id": "s01-c3",
+      "scene": 1,
+      "hash": "2b760d491a204307de437aa78c29bfb90fb2d653872d499af49bca2e16478e96",
+      "duration": 19.296,
+      "files": {
+        "wav": "assets/audio/cues/s01-c3.wav",
+        "srt": "assets/audio/cues/s01-c3.srt"
+      }
+    },
+    {
+      "id": "s01-c4",
+      "scene": 1,
+      "hash": "9ecde8b18999957cfbc05b8304dd665d35d6ca524a88c32b6923c0a577e13b92",
+      "duration": 21.648,
+      "files": {
+        "wav": "assets/audio/cues/s01-c4.wav",
+        "srt": "assets/audio/cues/s01-c4.srt"
+      }
+    },
+    {
+      "id": "s01-c5",
+      "scene": 1,
+      "hash": "a6ef146e9126e69dac788dd1fe9a644fd857dbdf1578a51e3ac836de69d15c04",
+      "duration": 21.312,
+      "files": {
+        "wav": "assets/audio/cues/s01-c5.wav",
+        "srt": "assets/audio/cues/s01-c5.srt"
+      }
+    },
+    {
+      "id": "s02-c0",
+      "scene": 2,
+      "hash": "d71725096c8c7b4e082e116df82709f3d8da5ae650a4a2109aae9cc1a6327f2a",
+      "duration": 19.728,
+      "files": {
+        "wav": "assets/audio/cues/s02-c0.wav",
+        "srt": "assets/audio/cues/s02-c0.srt"
+      }
+    },
+    {
+      "id": "s02-c1",
+      "scene": 2,
+      "hash": "d94414fccd99e942bc3ef3e2e2bcb9989f31aa95fc34479a75f60d212b8e05c3",
+      "duration": 20.952,
+      "files": {
+        "wav": "assets/audio/cues/s02-c1.wav",
+        "srt": "assets/audio/cues/s02-c1.srt"
+      }
+    },
+    {
+      "id": "s02-c2",
+      "scene": 2,
+      "hash": "a65c97d2c233d4e189b1696b3055b51077b24eb3d17a1b9e95f6065cb3c47506",
+      "duration": 20.976,
+      "files": {
+        "wav": "assets/audio/cues/s02-c2.wav",
+        "srt": "assets/audio/cues/s02-c2.srt"
+      }
+    },
+    {
+      "id": "s02-c3",
+      "scene": 2,
+      "hash": "dd9ef7efed49c857b8b36f93f362ebae8dc123197895a765e038ff6c3e6adc09",
+      "duration": 19.992,
+      "files": {
+        "wav": "assets/audio/cues/s02-c3.wav",
+        "srt": "assets/audio/cues/s02-c3.srt"
+      }
+    },
+    {
+      "id": "s02-c4",
+      "scene": 2,
+      "hash": "1b6ffcb803acb40fba4fb701edfcf052b2e3abf7cac82d124ced398fd09b791e",
+      "duration": 22.224,
+      "files": {
+        "wav": "assets/audio/cues/s02-c4.wav",
+        "srt": "assets/audio/cues/s02-c4.srt"
+      }
+    },
+    {
+      "id": "s02-c5",
+      "scene": 2,
+      "hash": "7886cb202be155be8a53b0db38fe208cd93e032d9354a4359ef7222d302de850",
+      "duration": 20.832,
+      "files": {
+        "wav": "assets/audio/cues/s02-c5.wav",
+        "srt": "assets/audio/cues/s02-c5.srt"
+      }
+    },
+    {
+      "id": "s03-c0",
+      "scene": 3,
+      "hash": "516a6f629f39352696ae62e0100ab3dd41081e4354ee2d447c5cf04f75a38fa4",
+      "duration": 18.624,
+      "files": {
+        "wav": "assets/audio/cues/s03-c0.wav",
+        "srt": "assets/audio/cues/s03-c0.srt"
+      }
+    },
+    {
+      "id": "s03-c1",
+      "scene": 3,
+      "hash": "8abef80cde7e3c43fba21be73b3917ebf5cc25c3c96780c5c7878acb7084d042",
+      "duration": 20.952,
+      "files": {
+        "wav": "assets/audio/cues/s03-c1.wav",
+        "srt": "assets/audio/cues/s03-c1.srt"
+      }
+    },
+    {
+      "id": "s03-c2",
+      "scene": 3,
+      "hash": "27819e8ce0c4cda1f2a42abf75dfc98878834d496542d926c36287650f143f7b",
+      "duration": 20.112,
+      "files": {
+        "wav": "assets/audio/cues/s03-c2.wav",
+        "srt": "assets/audio/cues/s03-c2.srt"
+      }
+    },
+    {
+      "id": "s03-c3",
+      "scene": 3,
+      "hash": "bb63e9d99dae4b329ccbda0fef3c76ccaba5c40c025d58115b5df8f2ce15f369",
+      "duration": 21.384,
+      "files": {
+        "wav": "assets/audio/cues/s03-c3.wav",
+        "srt": "assets/audio/cues/s03-c3.srt"
+      }
+    },
+    {
+      "id": "s03-c4",
+      "scene": 3,
+      "hash": "fb3e9e2b5e6006e553d0de058ea05f73fe0efb0ba37e6e327522fa149b152c07",
+      "duration": 21.168,
+      "files": {
+        "wav": "assets/audio/cues/s03-c4.wav",
+        "srt": "assets/audio/cues/s03-c4.srt"
+      }
+    },
+    {
+      "id": "s03-c5",
+      "scene": 3,
+      "hash": "eb753017ff2147416edd4d27e7be58ffc242ddd35d277892e98bdd5c60dcd05c",
+      "duration": 21.408,
+      "files": {
+        "wav": "assets/audio/cues/s03-c5.wav",
+        "srt": "assets/audio/cues/s03-c5.srt"
+      }
+    },
+    {
+      "id": "s04-c0",
+      "scene": 4,
+      "hash": "c5d11fced436a01e1ac7952ae4703b69fced53783fdb7d1ff7c29c6dd9503ed7",
+      "duration": 22.848,
+      "files": {
+        "wav": "assets/audio/cues/s04-c0.wav",
+        "srt": "assets/audio/cues/s04-c0.srt"
+      }
+    },
+    {
+      "id": "s04-c1",
+      "scene": 4,
+      "hash": "9331a5037be0e766b725f0d63388411dc2ae7ab9ad15bfa1360677bafe00ff22",
+      "duration": 23.4,
+      "files": {
+        "wav": "assets/audio/cues/s04-c1.wav",
+        "srt": "assets/audio/cues/s04-c1.srt"
+      }
+    },
+    {
+      "id": "s04-c2",
+      "scene": 4,
+      "hash": "42d0e54a4344f4c6f4e21362df5442f8a79a045666d0762bde76c844e65145f7",
+      "duration": 20.424,
+      "files": {
+        "wav": "assets/audio/cues/s04-c2.wav",
+        "srt": "assets/audio/cues/s04-c2.srt"
+      }
+    },
+    {
+      "id": "s04-c3",
+      "scene": 4,
+      "hash": "897a663bae89cc0e807c9db5c0496d831362e717fcca0a31f750a9a12a67b2cf",
+      "duration": 21.384,
+      "files": {
+        "wav": "assets/audio/cues/s04-c3.wav",
+        "srt": "assets/audio/cues/s04-c3.srt"
+      }
+    },
+    {
+      "id": "s04-c4",
+      "scene": 4,
+      "hash": "0467384c3219b09bfad31aea03853fd1ed13807870b84a17d4811612a146c67b",
+      "duration": 21.024,
+      "files": {
+        "wav": "assets/audio/cues/s04-c4.wav",
+        "srt": "assets/audio/cues/s04-c4.srt"
+      }
+    },
+    {
+      "id": "s04-c5",
+      "scene": 4,
+      "hash": "c7cb77a6f4cee6f423670f6d8ff34a525af753a9c9da9e74943c62a69b38773b",
+      "duration": 20.496,
+      "files": {
+        "wav": "assets/audio/cues/s04-c5.wav",
+        "srt": "assets/audio/cues/s04-c5.srt"
+      }
+    },
+    {
+      "id": "s05-c0",
+      "scene": 5,
+      "hash": "e3aeb085ea6cbe33833813bc65bdce9dd2fa36b7a89a9e90abc6f774b8f13351",
+      "duration": 21.84,
+      "files": {
+        "wav": "assets/audio/cues/s05-c0.wav",
+        "srt": "assets/audio/cues/s05-c0.srt"
+      }
+    },
+    {
+      "id": "s05-c1",
+      "scene": 5,
+      "hash": "ce7de505f57ac105893f1c2924ada13b455f52bd9d36ed9564b2278164a154f3",
+      "duration": 21.504,
+      "files": {
+        "wav": "assets/audio/cues/s05-c1.wav",
+        "srt": "assets/audio/cues/s05-c1.srt"
+      }
+    },
+    {
+      "id": "s05-c2",
+      "scene": 5,
+      "hash": "54625409bc8778ad547668aa1b1f1f904a3e2d501252eb685ebe87aadacf9d38",
+      "duration": 21.864,
+      "files": {
+        "wav": "assets/audio/cues/s05-c2.wav",
+        "srt": "assets/audio/cues/s05-c2.srt"
+      }
+    },
+    {
+      "id": "s05-c3",
+      "scene": 5,
+      "hash": "63842f451e901e00f8b7717be8f1b71e5c119053b714cde44f35e1e3bf4079f2",
+      "duration": 21.672,
+      "files": {
+        "wav": "assets/audio/cues/s05-c3.wav",
+        "srt": "assets/audio/cues/s05-c3.srt"
+      }
+    },
+    {
+      "id": "s05-c4",
+      "scene": 5,
+      "hash": "55c1fe0861bb1cf7875b7b0f394dfabb5af9ecfddbd8646a8ee98e45e3643730",
+      "duration": 23.328,
+      "files": {
+        "wav": "assets/audio/cues/s05-c4.wav",
+        "srt": "assets/audio/cues/s05-c4.srt"
+      }
+    },
+    {
+      "id": "s05-c5",
+      "scene": 5,
+      "hash": "38a044c9867d94e7d46a1313f8b6dc48c699ae81b3d2475cbc3509d5783e71bd",
+      "duration": 21,
+      "files": {
+        "wav": "assets/audio/cues/s05-c5.wav",
+        "srt": "assets/audio/cues/s05-c5.srt"
+      }
+    },
+    {
+      "id": "s06-c0",
+      "scene": 6,
+      "hash": "2eaa1440e42bf91234ec97a27dd1c3655fad20d3fefa47a9154213182885d26c",
+      "duration": 21.552,
+      "files": {
+        "wav": "assets/audio/cues/s06-c0.wav",
+        "srt": "assets/audio/cues/s06-c0.srt"
+      }
+    },
+    {
+      "id": "s06-c1",
+      "scene": 6,
+      "hash": "2a92a224acea8ab357672d244885fd54ddf45f748e09fde20743da6a3602d4eb",
+      "duration": 21.48,
+      "files": {
+        "wav": "assets/audio/cues/s06-c1.wav",
+        "srt": "assets/audio/cues/s06-c1.srt"
+      }
+    },
+    {
+      "id": "s06-c2",
+      "scene": 6,
+      "hash": "ba958069869b7de872dc65116f8c8400dc76bc78b9eed0afc6be6d675a2da204",
+      "duration": 21.504,
+      "files": {
+        "wav": "assets/audio/cues/s06-c2.wav",
+        "srt": "assets/audio/cues/s06-c2.srt"
+      }
+    },
+    {
+      "id": "s06-c3",
+      "scene": 6,
+      "hash": "7a6f49ded0b9b7f103220f839fd5aa740dd396bac19f0cb06ed3541b90049c1b",
+      "duration": 19.296,
+      "files": {
+        "wav": "assets/audio/cues/s06-c3.wav",
+        "srt": "assets/audio/cues/s06-c3.srt"
+      }
+    },
+    {
+      "id": "s06-c4",
+      "scene": 6,
+      "hash": "c76b85e63e1beeec6ce68971fd3d2363aae24dabc8ed4d95ae2f46c924042670",
+      "duration": 22.824,
+      "files": {
+        "wav": "assets/audio/cues/s06-c4.wav",
+        "srt": "assets/audio/cues/s06-c4.srt"
+      }
+    },
+    {
+      "id": "s06-c5",
+      "scene": 6,
+      "hash": "51db783d6e1c2ef69b22b1c94774ea01fc6aca26d728932bfe421b8e8d14c2a2",
+      "duration": 21.456,
+      "files": {
+        "wav": "assets/audio/cues/s06-c5.wav",
+        "srt": "assets/audio/cues/s06-c5.srt"
+      }
+    },
+    {
+      "id": "s07-c0",
+      "scene": 7,
+      "hash": "f996f9c3163f7cdac9b06eb5e2907a9e90f2376fba4fc2960ea56ebebef47de7",
+      "duration": 23.592,
+      "files": {
+        "wav": "assets/audio/cues/s07-c0.wav",
+        "srt": "assets/audio/cues/s07-c0.srt"
+      }
+    },
+    {
+      "id": "s07-c1",
+      "scene": 7,
+      "hash": "57b2c6035c01d9436a96c988282aa87914accf330509fb84e95604e03915ea9a",
+      "duration": 22.632,
+      "files": {
+        "wav": "assets/audio/cues/s07-c1.wav",
+        "srt": "assets/audio/cues/s07-c1.srt"
+      }
+    },
+    {
+      "id": "s07-c2",
+      "scene": 7,
+      "hash": "14632a8bfabc2c1f782345ca0c8167cd3adba63a90a6e29f024b4dad1118cd79",
+      "duration": 23.304,
+      "files": {
+        "wav": "assets/audio/cues/s07-c2.wav",
+        "srt": "assets/audio/cues/s07-c2.srt"
+      }
+    },
+    {
+      "id": "s07-c3",
+      "scene": 7,
+      "hash": "353a26cd6cedec33f692a647395b367e234b5b578ba6eda50ed21150480d2a84",
+      "duration": 22.296,
+      "files": {
+        "wav": "assets/audio/cues/s07-c3.wav",
+        "srt": "assets/audio/cues/s07-c3.srt"
+      }
+    },
+    {
+      "id": "s07-c4",
+      "scene": 7,
+      "hash": "9a2da6bb1188e2c8caa7163fab20af4d784c5c989be684eb9043993fd61efe95",
+      "duration": 22.656,
+      "files": {
+        "wav": "assets/audio/cues/s07-c4.wav",
+        "srt": "assets/audio/cues/s07-c4.srt"
+      }
+    },
+    {
+      "id": "s07-c5",
+      "scene": 7,
+      "hash": "276b5eecd0b920edd692a2277f9b7b6c3f9265fe1cb085b2ddf474cb50d3fcc0",
+      "duration": 23.712,
+      "files": {
+        "wav": "assets/audio/cues/s07-c5.wav",
+        "srt": "assets/audio/cues/s07-c5.srt"
+      }
+    }
+  ]
+}

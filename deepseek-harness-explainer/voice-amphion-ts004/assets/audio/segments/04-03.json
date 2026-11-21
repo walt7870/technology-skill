@@ -1,0 +1,8 @@
+{
+  "text": "测试通过也不自动证明业务完全正确，仍要看测试覆盖和实际证据。",
+  "voice": "preset_ts-004-cn-neutral-000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "e22c6a1009ee461bdab1d423ae06cab0",
+  "durationMs": "6560",
+  "contentType": "audio/wav"
+}

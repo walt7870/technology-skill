@@ -1,0 +1,34 @@
+{
+  "verifiedAt": "2026-10-03T12:01:34.094Z",
+  "account": {
+    "mid": 181407346,
+    "name": "薛定牛"
+  },
+  "episode": {
+    "title": "EP01 RSI 递归自我改进：AI 如何改进自己，又会改变什么？",
+    "aid": 117376859244924,
+    "bvid": "BV1BXHe6nET2",
+    "url": "https://www.bilibili.com/video/BV1BXHe6nET2",
+    "state": -30,
+    "stateDescription": "审核中",
+    "dtime": 1791117000,
+    "publishAt": "2026-10-04 20:30",
+    "scheduleMatches": true,
+    "cid": 42428924027
+  },
+  "collection": {
+    "id": 9235646,
+    "title": "RSI 递归自我改进：原理、实践与影响",
+    "url": "https://space.bilibili.com/181407346/lists/9235646?type=season",
+    "memberCount": 1,
+    "members": [
+      {
+        "aid": 117376859244924,
+        "bvid": "BV1BXHe6nET2",
+        "title": "EP01 RSI 递归自我改进：AI 如何改进自己，又会改变什么？",
+        "order": 1
+      }
+    ],
+    "verified": true
+  }
+}

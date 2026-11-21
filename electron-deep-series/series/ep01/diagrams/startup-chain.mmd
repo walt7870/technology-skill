@@ -1,0 +1,25 @@
+%% EP01 evidence: one observed DeskLab startup path
+flowchart TD
+    start([Double-click DeskLab])
+    os[OS loads Contents/MacOS/DeskLab]
+    main[Main executes main.js]
+    ready{app ready?}
+    create[Create BrowserWindow]
+    nav[loadFile: app.asar/index.html]
+    loaded{did-finish-load?}
+    renderer[Renderer builds DOM]
+    failure([Startup evidence stops])
+    usable([DeskLab window is usable])
+
+    start ==> os ==> main ==> ready
+    ready -->|yes| create ==> nav ==> loaded
+    loaded -->|yes| renderer ==> usable
+    ready -.->|error| failure
+    loaded -.->|error / white screen| failure
+
+    classDef critical fill:#142c60,stroke:#77a4ff,color:#f4f7ff,stroke-width:2px
+    classDef decision fill:#3b2a12,stroke:#f3b562,color:#fff1d6,stroke-width:2px
+    classDef failure fill:#381b26,stroke:#ff8f9f,color:#ffe5e8,stroke-width:2px
+    class start,os,main,create,nav,renderer,usable critical
+    class ready,loaded decision
+    class failure failure

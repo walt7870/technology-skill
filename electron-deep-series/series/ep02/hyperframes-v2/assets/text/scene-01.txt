@@ -1,0 +1,3 @@
+这一集读取 DeskLab 的真实进程快照，把 Browser、Tab、GPU 和 Utility 四类进程与 Main、页面和任务职责对应起来。目标是从一个卡顿或崩溃现象先判断影响范围，而不是背进程名。
+
+DeskLab 的 smoke 日志调用 app.getAppMetrics()。本次 macOS arm64 运行返回 Browser、GPU、Utility 和 Tab 四行记录，每行都有 PID、CPU 和工作集。窗口只有一个，进程却不只一个；进程数量和内存数值属于这次版本、机器和窗口条件，只能作为可比较测量的起点。

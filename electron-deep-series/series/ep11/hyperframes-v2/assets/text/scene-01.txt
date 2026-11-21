@@ -1,0 +1,3 @@
+这一集收束整个 Electron 系列。技术点是一个桌面应用从系统启动到用户交付，要经过哪些可观察边界；遇到问题时应先回到哪一类原始证据。
+
+DeskLab 的证据链从 main-module-loaded 开始，经过 BrowserWindow、Preload 与 IPC，到 app、app.asar、原生模块、签名、更新选择和进程指标。它把能运行拆成多条可以分别验证的结论。

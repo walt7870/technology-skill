@@ -1,0 +1,21 @@
+{
+  "ep": "ep03",
+  "title": "EP03 递归反馈如何进入真实软件循环？",
+  "dtime": 1791462600,
+  "publishAt": "2026-10-08T20:30:00.000+08:00",
+  "videoSha256": "5e393e3795eb191b22fef1b19895b4326cf8c634619ec165994665cb51c46a13",
+  "startedAt": "2026-10-07T07:06:06.244Z",
+  "state": "scheduled",
+  "cliExitCode": 0,
+  "error": null,
+  "aid": 117398350858850,
+  "bvid": "BV1mepM6hEBa",
+  "cid": 42534832313,
+  "stateDescription": "通过审核，等待发布",
+  "ptime": 1791356770,
+  "status": "scheduled",
+  "url": "https://www.bilibili.com/video/BV1mepM6hEBa",
+  "scheduleVerified": true,
+  "verifiedAt": "2026-10-07T07:15:38.833Z",
+  "previousUncertainty": "Reconciliation found 0 archives; keep uncertain lock"
+}

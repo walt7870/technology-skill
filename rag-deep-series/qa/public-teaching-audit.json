@@ -1,0 +1,164 @@
+{
+  "scope": "12 current projects: narration, captions, authored HTML text and descriptions; heuristic editorial flags, not ASR, pixels or semantic certification",
+  "episodes": [
+    {
+      "episode": 1,
+      "directory": "ep01-v3",
+      "cues": 48,
+      "captions": 94,
+      "opening": "欢迎来到 RAG 电商智能客服系列。我们要弄明白，怎样让大模型利用店铺资料，回答客户的问题。",
+      "closing": "下一集，我们在电脑上搭建最小系统，用真实的 Embedding 和大模型，查看一次请求的检索结果、输入和引用答案。",
+      "inputs": {
+        "ep01-v3/assets/data/timeline.json": "de9287c9ea17a8f61d742cb713ddfe3b01932fe60112e8f218b4f124cbd21545",
+        "ep01-v3/index.html": "eccbcd059f45ced4e394cfac8abd0918d0340f2e7cbb86764d818149af0aa20e",
+        "ep01-v3/video-description.md": "e3d4eaacae5feb0ee0d5dbc65b49fade36d874ac4696f910e80ce9e646840a48"
+      }
+    },
+    {
+      "episode": 2,
+      "directory": "ep02",
+      "cues": 64,
+      "captions": 213,
+      "opening": "上一期我们看到了 RAG 的完整流程：回答之前先找到资料，再把资料交给大语言模型。今天把这条流程真正搭起来，做一个能查询商品和售后规则的电商客服。我们不仅要看到答案，还要能解释答案是怎样来的。",
+      "closing": "这一期最重要的收获，是能够看到并检查答案经过的每个环节。先核对输入和中间结果，再决定改哪一层。下一期从文档处理开始：如果未使用、例外条款或者表格表头被切丢了，后面的模型再强也未必能补回来。我们会比较不同切块方式怎样保住完整证据。",
+      "inputs": {
+        "ep02/assets/data/timeline.json": "7fab3aa43c3815a2b2c51c49942a0d4a3e3734be715428a2d778f788bcfbcc3a",
+        "ep02/index.html": "391c9cf2f69199e69ac440c0f4e1ebbd8623bd20f2fd7c922609b17252054fce",
+        "ep02/video-description.md": "265175054b3bbf0fb7ea306a77cec87b9b2d384f9d44a10961dabd2d0976b398"
+      }
+    },
+    {
+      "episode": 3,
+      "directory": "ep03",
+      "cues": 48,
+      "captions": 136,
+      "opening": "今天我们继续搭建电商客服，处理一个很容易被忽略的问题：资料中的规则明明完整，客服回答时为什么会漏掉条件？我们会从一份售后文件出发，对照几种切块方法，检查模型最后真正看到了什么。",
+      "closing": "我们已经处理了资料的形状，但还有一个问题没有解释：为什么拆封说明和保修表格会同时排在前面？下一期进入 Embedding，看看文字怎样变成向量，哪些相似性有用，哪些相似性会误导搜索。",
+      "inputs": {
+        "ep03/assets/data/timeline.json": "e4c2e68d6011e7a0f6aa1cf27ec0fa4f4ba068d75ed6257cc8c45b94a5db1e00",
+        "ep03/index.html": "9f1dd755795b1818b7ac19b2fd7c075c303c9462cb221d5e21e06532b7907869",
+        "ep03/video-description.md": "638e3988f95cbb4ae96620aaf9d1890d23b0bc3603e3bb6abd6a96523e64bb71"
+      }
+    },
+    {
+      "episode": 4,
+      "directory": "ep04",
+      "cues": 48,
+      "captions": 138,
+      "opening": "今天我们解释电商客服中的 Embedding，也就是把文字转换成可比较的数字表示。你会看到顾客的问题怎样与售后条款相遇，为什么话题相近仍会找错，以及怎样检查前缀、距离和输入长度。",
+      "closing": "下一期把向量搜索与关键词搜索放在一起。我们从精确型号和不同说法出发，搭建可比较的检索基线，再解释 BM25、近似搜索和混合融合各自解决什么问题。",
+      "inputs": {
+        "ep04/assets/data/timeline.json": "b5615c7c2d323aadcecd11cf8e61200269ab0e51375752a4dfaebf57436eecc2",
+        "ep04/index.html": "7cc6874bfa77bc2a50327630b12f1d9e37492b85551978f39fd891d32223c0a7",
+        "ep04/video-description.md": "1d1552bda110ff10f1c24b52d01253b9377a55a0ffec0197072b3274f15d3792"
+      }
+    },
+    {
+      "episode": 5,
+      "directory": "ep05",
+      "cues": 48,
+      "captions": 144,
+      "opening": "今天我们搭建电商客服的检索基线，比较关键词搜索、向量搜索，以及把两者结合的方法。你会学会看懂候选排名，判断缺的是商品型号、业务条件，还是近似搜索中的邻居。最后用同一组问题检查，改动到底解决了什么。",
+      "closing": "下一期我们固定初始候选，让问题和段落一起进入重排模型，检查顺序是否改善；再处理多轮指代、改写失真和证据去重。通过同一个客服案例，把找到、选对、放进去和用正确，这四个环节逐步连接起来。",
+      "inputs": {
+        "ep05/assets/data/timeline.json": "748fda6a452c979fd3adb379faf918b74093b8564691a1a57cee09475a76ee03",
+        "ep05/index.html": "fb5d2eaea3ed7d834d90a2beb13923f185093176bb56fe807f7169f803aa9d66",
+        "ep05/video-description.md": "6ca31d463ccf4747e4bbe36b31c87ce416349c6804609304c2c1b2e7a35e2ba7"
+      }
+    },
+    {
+      "episode": 6,
+      "directory": "ep06",
+      "cues": 48,
+      "captions": 143,
+      "opening": "今天我们处理找到资料之后的三个问题：怎样重新排序，怎样把多轮问题补完整，以及怎样在有限输入里保留必要证据。你会看到实际改善与退化，也会看到引用格式正确，回答内容却仍不可靠。最后沿这几层定位问题。",
+      "closing": "下一期把今天的成功和失败整理成可重跑的评测。我们会计算多证据召回和排序，核查答案是否被引用支持、条件是否完整、该澄清或拒绝时有没有做到，再按失败类型决定应该修哪一层。",
+      "inputs": {
+        "ep06/assets/data/timeline.json": "cdee8be29a66de2d12fac120e2f449bffd364fe6b45cdd4031a00fe12d3027b8",
+        "ep06/index.html": "9d49c880913f68ec9c30dc3ad7716ba4051efd3f5cd6acb158ad9ad02d05aeb1",
+        "ep06/video-description.md": "bc782ea35b928e7944f2d166fc0cb65d962fdcb56486f3d03f2e5f87320c4531"
+      }
+    },
+    {
+      "episode": 7,
+      "directory": "ep07",
+      "cues": 48,
+      "captions": 147,
+      "opening": "今天我们检查一个检索客服是否真的变好了。你会学会准备有标准的题目，计算证据覆盖与排序，再逐条核查答案和追问行为。最后用真实失败报告，判断应该修检索、上下文还是生成，而不是只看几段流畅的答复。",
+      "closing": "下一期讨论什么时候值得微调检索表示。先检查资料、输入协议与搜索基线，再准备真正影响表示的领域样本、正例和难负例。训练后仍要保留新业务的检验和旧功能回归，不能把今天的生成错误，直接解释成必须训练向量模型。",
+      "inputs": {
+        "ep07/assets/data/timeline.json": "4359e830e14779ef90e42e8e820029fb5cc049481381dae4f09fff1eef185e6c",
+        "ep07/index.html": "e3119e70d1b48bc9aa98dcad273f7b2480a965f6987d3c55b0e202c83c34b493",
+        "ep07/video-description.md": "33d480b60da675b13b219b856489474df8d44ccfb409aba8a5a93650f80668c8"
+      }
+    },
+    {
+      "episode": 8,
+      "directory": "ep08",
+      "cues": 48,
+      "captions": 142,
+      "opening": "今天我们实际训练一个检索模型，检查它究竟改变了什么。你会认识正例、难负例和训练目标，看清低秩适配怎样更新参数，再比较训练题、新业务和旧题回归。重点不是把模型训练起来就算成功，而是判断这次训练值不值得。",
+      "closing": "下一期把客服从知识回答推进到订单查询。顾客给出订单号，系统仍需确认身份和权限；资料中的自然语言也不能指挥它越权。无论向量表示多好，谁能看到什么、谁能执行什么，都必须由业务边界决定。",
+      "inputs": {
+        "ep08/assets/data/timeline.json": "0d33135aaf919afe2280b23574fa2b1708d7b5c2e1140420bbcd8ea4d2e59505",
+        "ep08/index.html": "515663a82574d2bd64a0e44975aa75793e042e8fa2b324d48d65c796f15e1e1d",
+        "ep08/video-description.md": "fe9ab65d41462741cf89b468566eba52169f91844d271251f766bf659c91e5fc"
+      }
+    },
+    {
+      "episode": 9,
+      "directory": "ep09",
+      "cues": 48,
+      "captions": 141,
+      "opening": "今天给我们的客服接上合成订单查询，同时检查谁能看到什么。你会看到客户甲查询自己的订单，也会看到他查询客户乙时在哪一步被拦住。接着我们加入一段带指令的资料，再更新和删除政策，检查权限、回答和缓存分别发生什么。",
+      "closing": "现在系统能在有限范围内查规则和订单，但有些问题需要跨几份资料，或者归纳一批售后案例。下一期比较这两种任务，看看关系、摘要和多步检索什么时候值得加入，以及什么时候只会增加维护成本。",
+      "inputs": {
+        "ep09/assets/data/timeline.json": "ecf57e7203591241a4a09e60cfdc125d1a38a67dfbf1747ac4cc9efc4a17a31f",
+        "ep09/index.html": "4555fd808e665b39e03dd21b0814b66812741a8c12559d798fdac721c2c019da",
+        "ep09/video-description.md": "030efc2e92e8ec746cf4b3f86b133986d0b689798ebb2df076deab9291d33c56"
+      }
+    },
+    {
+      "episode": 10,
+      "directory": "ep10",
+      "cues": 48,
+      "captions": 149,
+      "opening": "今天我们研究更复杂的检索问题。还是用同一家合成电商店铺，先查某款杯子使用什么配件，再查配件材质与退货条件，最后统计一批售后记录。你会看到关系、摘要和多步搜索分别解决什么，以及为什么找到更多资料，回答仍然可能出错。",
+      "closing": "资料还会持续更新。新规则进来，旧摘要和商品知识页该怎样一起改？下一期把这些资料组织成可维护的知识页面，学习原文、派生知识和维护规则怎样协作，以及冲突、审校和删除为什么同样重要。",
+      "inputs": {
+        "ep10/assets/data/timeline.json": "52a11fb1b2b3c7fb2eba6626db1ffb415d8f33d776d297dcbbb43d2f0d576656",
+        "ep10/index.html": "e4ed1d77072eba721e1e76b4842f97b49cbf6c64edc06317a3a2ab079a043468",
+        "ep10/video-description.md": "495e8f8a1e2ea3b592b8b034987f274f1bb6f5abdee01e49549df05b8302ffbc"
+      }
+    },
+    {
+      "episode": 11,
+      "directory": "ep11",
+      "cues": 48,
+      "captions": 142,
+      "opening": "今天我们把商品和政策资料整理成一个能持续维护的知识库。还是用同一家合成店铺，退货期限从十天改成十二天。你会看到原文、商品页和问答页怎样一起更新，遇到冲突怎样暂停使用，以及删除依据后为什么不能继续凭空回答。",
+      "closing": "最后一集回到整个客服工程，检查别人能否从环境准备到启动、测试、更新和失败复现走完一遍。我们还要区分独立实验与已集成接口，记录资源、延迟和剩余风险，把能够交付的内容和仍需验证的边界说清楚。",
+      "inputs": {
+        "ep11/assets/data/timeline.json": "dc71666280d2f1b1950ac6b28744e38f47c15efca5da7fae6e915d3e3bda25ca",
+        "ep11/index.html": "4edec1bbcfa138cb05cce5de0ae20b6d21c38c5d47c04cd6d822fae52fa8a46b",
+        "ep11/video-description.md": "036c983334a087794b8e4f6ad3fb41c49846e58d32c561a6687eb337e1af5e84"
+      }
+    },
+    {
+      "episode": 12,
+      "directory": "ep12",
+      "cues": 48,
+      "captions": 155,
+      "opening": "今天把整个系列连起来，检查一个电商客服怎样交给别人运行和维护。你会看到环境怎样重建，一次问题怎样经过检索和回答，政策更新后怎样回归，以及速度和成本该怎样记录。最后用一份实际交接清单，区分可复现的教学工程与真正能上线的客服。",
+      "closing": "整个系列从一个拆封退货问题出发，连起资料准备、表示与搜索、上下文、生成、评测、安全和持续知识维护。最终要学会的不是背出所有缩写，而是搭建一个能检查的链路，发现失败在哪一层，做有边界的改进，再用实际回归证明结果。做到这一点，才能把演示逐步推进成值得信任的系统。",
+      "inputs": {
+        "ep12/assets/data/timeline.json": "be3237a3f8ecbbbb512aed9d3e7666f36c93fa90a458c85eb7866a21f1cce588",
+        "ep12/index.html": "01b2ce308cbcc094c2d27906feb00a61b1f3f0478cb9a7d23bdbd8c450073263",
+        "ep12/video-description.md": "c6462c4f4e7bb3f63776600fcf8d5a324e0aab97d9c6b92d38aeb477eaf55fd9"
+      }
+    }
+  ],
+  "findings": [],
+  "complete_course_qa": false,
+  "text_scan_passed": true
+}

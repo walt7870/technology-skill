@@ -1,0 +1,59 @@
+{
+  "verifiedAt": "2026-10-04T03:10:01.437Z",
+  "status": "published",
+  "https": [
+    {
+      "url": "https://niuwancheng.cn/blog/docs/ai/rsi/index.html",
+      "status": 200,
+      "contentType": "text/html",
+      "sha256": "cfe9d261a267637849f559068c7a825fec9a4166cbaba55ff4b82d51ea660848",
+      "matchesLocal": true
+    },
+    {
+      "url": "https://niuwancheng.cn/blog/docs/ai/rsi/01-recursive-self-improvement.html",
+      "status": 200,
+      "contentType": "text/html",
+      "sha256": "17e56ac6ce395aa02e0bb6fe0ef05a388feb6a74ee28562b413441dfc3bc11a3",
+      "matchesLocal": true
+    },
+    {
+      "url": "https://niuwancheng.cn/blog/ai/rsi/two-round-feedback.svg",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "sha256": "eb843c634cd71c9fdbc8b4885c743b3a4eec6e53a468775c482d29291eaccaba",
+      "matchesLocal": true
+    }
+  ],
+  "browser": {
+    "views": [
+      {
+        "name": "desktop",
+        "title": "RSI 递归自我改进：机制、实践与影响 ​",
+        "images": [
+          {
+            "src": "https://niuwancheng.cn/blog/ai/rsi/two-round-feedback.svg",
+            "ok": true
+          }
+        ],
+        "hasVideoLink": true,
+        "hasSidebarEntry": true,
+        "horizontalOverflow": false
+      },
+      {
+        "name": "mobile",
+        "title": "RSI 递归自我改进：机制、实践与影响 ​",
+        "images": [
+          {
+            "src": "https://niuwancheng.cn/blog/ai/rsi/two-round-feedback.svg",
+            "ok": true
+          }
+        ],
+        "hasVideoLink": true,
+        "hasSidebarEntry": true,
+        "horizontalOverflow": false
+      }
+    ],
+    "indexToArticleNavigation": true,
+    "errors": []
+  }
+}

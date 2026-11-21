@@ -1,0 +1,8 @@
+{
+  "text": "一次模型请求以及它调用的工具，官方文档称为一个 step；一个 turn 可以包含多个 step。",
+  "voice": "preset_ts-050-cn-neutral-17000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "10aa762c0906096ca188b767340c9e8f",
+  "durationMs": "6560",
+  "contentType": "audio/wav"
+}

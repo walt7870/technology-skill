@@ -1,0 +1,481 @@
+{
+  "duration": 240.9,
+  "scenes": [
+    {
+      "id": "two-machines",
+      "sceneIndex": 0,
+      "start": 0,
+      "end": 41.866,
+      "duration": 41.866,
+      "audioDuration": 41.616
+    },
+    {
+      "id": "inspect",
+      "sceneIndex": 1,
+      "start": 41.866,
+      "end": 69.356,
+      "duration": 27.49,
+      "audioDuration": 27.24
+    },
+    {
+      "id": "venv",
+      "sceneIndex": 2,
+      "start": 69.356,
+      "end": 96.414,
+      "duration": 27.058,
+      "audioDuration": 26.808
+    },
+    {
+      "id": "commands",
+      "sceneIndex": 3,
+      "start": 96.414,
+      "end": 120.088,
+      "duration": 23.674,
+      "audioDuration": 23.424
+    },
+    {
+      "id": "requirements",
+      "sceneIndex": 4,
+      "start": 120.088,
+      "end": 145.394,
+      "duration": 25.306,
+      "audioDuration": 25.056
+    },
+    {
+      "id": "failures",
+      "sceneIndex": 5,
+      "start": 145.394,
+      "end": 170.436,
+      "duration": 25.042,
+      "audioDuration": 24.792
+    },
+    {
+      "id": "ending",
+      "sceneIndex": 6,
+      "start": 170.436,
+      "end": 240.9,
+      "duration": 70.464,
+      "audioDuration": 70.464
+    }
+  ],
+  "captions": [
+    {
+      "id": "s01_c01_1",
+      "sceneIndex": 0,
+      "start": 0.05,
+      "end": 5.146,
+      "text": "这一期我们讲五个技术点：解释器和依赖为什么绑定，venv 怎"
+    },
+    {
+      "id": "s01_c01_2",
+      "sceneIndex": 0,
+      "start": 5.146,
+      "end": 10.242,
+      "text": "样隔离环境，pip 到底安装给谁，requirements "
+    },
+    {
+      "id": "s01_c01_3",
+      "sceneIndex": 0,
+      "start": 10.242,
+      "end": 13.47,
+      "text": "怎样描述依赖，以及如何诊断环境不一致。"
+    },
+    {
+      "id": "s01_c02_1",
+      "sceneIndex": 0,
+      "start": 13.47,
+      "end": 18.51,
+      "text": "脚本在作者电脑能运行，到同事电脑却提示 ModuleNotF"
+    },
+    {
+      "id": "s01_c02_2",
+      "sceneIndex": 0,
+      "start": 18.51,
+      "end": 23.549,
+      "text": "oundError，常见原因不是代码突然坏了，而是两台机器启"
+    },
+    {
+      "id": "s01_c02_3",
+      "sceneIndex": 0,
+      "start": 23.549,
+      "end": 24.893,
+      "text": "动了不同解释器。"
+    },
+    {
+      "id": "s01_c03_1",
+      "sceneIndex": 0,
+      "start": 24.893,
+      "end": 28.257,
+      "text": "pip 安装的库属于某个解释器环境。"
+    },
+    {
+      "id": "s01_c04_1",
+      "sceneIndex": 0,
+      "start": 28.257,
+      "end": 32.611,
+      "text": "只说已经 pip install 过，仍然不足以证明运行脚本"
+    },
+    {
+      "id": "s01_c04_2",
+      "sceneIndex": 0,
+      "start": 32.611,
+      "end": 34.933,
+      "text": "的 python 能看见那个库。"
+    },
+    {
+      "id": "s01_c05_1",
+      "sceneIndex": 0,
+      "start": 34.933,
+      "end": 41.141,
+      "text": "先把版本和解释器路径打印出来，环境问题就从猜测变成可比较的证"
+    },
+    {
+      "id": "s01_c05_2",
+      "sceneIndex": 0,
+      "start": 41.141,
+      "end": 41.555,
+      "text": "据。"
+    },
+    {
+      "id": "s02_c01_1",
+      "sceneIndex": 1,
+      "start": 41.916,
+      "end": 46.725,
+      "text": "sys.version 说明当前版本，sys.executa"
+    },
+    {
+      "id": "s02_c01_2",
+      "sceneIndex": 1,
+      "start": 46.725,
+      "end": 51.534,
+      "text": "ble 给出真正运行的解释器文件，requirements "
+    },
+    {
+      "id": "s02_c01_3",
+      "sceneIndex": 1,
+      "start": 51.534,
+      "end": 54.259,
+      "text": "是否存在则确认交付包里有依赖清单。"
+    },
+    {
+      "id": "s02_c02_1",
+      "sceneIndex": 1,
+      "start": 54.259,
+      "end": 60.11,
+      "text": "这三行不是配置细节，而是排查同事电脑问题的第一份回传信息。"
+    },
+    {
+      "id": "s02_c03_1",
+      "sceneIndex": 1,
+      "start": 60.11,
+      "end": 65.881,
+      "text": "它能立即区分命令入口错了、环境没建，还是交付文件漏了。"
+    },
+    {
+      "id": "s02_c04_1",
+      "sceneIndex": 1,
+      "start": 65.881,
+      "end": 69.059,
+      "text": "环境可观察，问题才可复现。"
+    },
+    {
+      "id": "s03_c01_1",
+      "sceneIndex": 2,
+      "start": 69.406,
+      "end": 73.101,
+      "text": "python -m venv .venv 会在项目里创建独立"
+    },
+    {
+      "id": "s03_c01_2",
+      "sceneIndex": 2,
+      "start": 73.101,
+      "end": 73.717,
+      "text": "环境目录。"
+    },
+    {
+      "id": "s03_c02_1",
+      "sceneIndex": 2,
+      "start": 73.717,
+      "end": 78.096,
+      "text": "以后用其中的 python 和 pip，依赖不会和系统 Py"
+    },
+    {
+      "id": "s03_c02_2",
+      "sceneIndex": 2,
+      "start": 78.096,
+      "end": 80.286,
+      "text": "thon 或其他项目混在一起。"
+    },
+    {
+      "id": "s03_c03_1",
+      "sceneIndex": 2,
+      "start": 80.286,
+      "end": 85.79,
+      "text": "虚拟环境不是把 Python 打包进文件夹，而是把解释器路径"
+    },
+    {
+      "id": "s03_c03_2",
+      "sceneIndex": 2,
+      "start": 85.79,
+      "end": 89.276,
+      "text": "、第三方库安装位置和项目约定收敛起来。"
+    },
+    {
+      "id": "s03_c04_1",
+      "sceneIndex": 2,
+      "start": 89.276,
+      "end": 94.158,
+      "text": "项目目录里保留 requirements.txt，才能告诉另"
+    },
+    {
+      "id": "s03_c04_2",
+      "sceneIndex": 2,
+      "start": 94.158,
+      "end": 96.111,
+      "text": "一台电脑需要安装哪些库。"
+    },
+    {
+      "id": "s04_c01_1",
+      "sceneIndex": 3,
+      "start": 96.464,
+      "end": 100.693,
+      "text": "命令里让 python -m pip 执行安装，是为了明确 "
+    },
+    {
+      "id": "s04_c01_2",
+      "sceneIndex": 3,
+      "start": 100.693,
+      "end": 102.384,
+      "text": "pip 属于哪个解释器。"
+    },
+    {
+      "id": "s04_c02_1",
+      "sceneIndex": 3,
+      "start": 102.384,
+      "end": 106.533,
+      "text": "随后也用同一个 .venv/bin/python 运行脚本。"
+    },
+    {
+      "id": "s04_c03_1",
+      "sceneIndex": 3,
+      "start": 106.533,
+      "end": 112.779,
+      "text": "不同系统的激活命令有所差异，但核心不变：安装和运行必须指向同"
+    },
+    {
+      "id": "s04_c03_2",
+      "sceneIndex": 3,
+      "start": 112.779,
+      "end": 113.82,
+      "text": "一个环境。"
+    },
+    {
+      "id": "s04_c04_1",
+      "sceneIndex": 3,
+      "start": 113.82,
+      "end": 119.778,
+      "text": "如果不想依赖激活状态，直接写出虚拟环境解释器路径也很清楚。"
+    },
+    {
+      "id": "s05_c01_1",
+      "sceneIndex": 4,
+      "start": 120.138,
+      "end": 125.065,
+      "text": "requirements.txt 应写第三方库及需要锁定的版"
+    },
+    {
+      "id": "s05_c01_2",
+      "sceneIndex": 4,
+      "start": 125.065,
+      "end": 125.393,
+      "text": "本。"
+    },
+    {
+      "id": "s05_c02_1",
+      "sceneIndex": 4,
+      "start": 125.393,
+      "end": 130.191,
+      "text": "csv、pathlib 这类标准库随 Python 自带，不"
+    },
+    {
+      "id": "s05_c02_2",
+      "sceneIndex": 4,
+      "start": 130.191,
+      "end": 131.311,
+      "text": "需要放进清单。"
+    },
+    {
+      "id": "s05_c03_1",
+      "sceneIndex": 4,
+      "start": 131.311,
+      "end": 137.899,
+      "text": "版本是否精确锁定取决于交付风险，但至少要能知道某次成功运行使"
+    },
+    {
+      "id": "s05_c03_2",
+      "sceneIndex": 4,
+      "start": 137.899,
+      "end": 139.436,
+      "text": "用了哪些依赖。"
+    },
+    {
+      "id": "s05_c04_1",
+      "sceneIndex": 4,
+      "start": 139.436,
+      "end": 145.088,
+      "text": "依赖清单与解释器版本一起，构成同事复现运行环境的说明。"
+    },
+    {
+      "id": "s06_c01_1",
+      "sceneIndex": 5,
+      "start": 145.444,
+      "end": 150.687,
+      "text": "终端找不到 python，是命令入口问题；Python 找不"
+    },
+    {
+      "id": "s06_c01_2",
+      "sceneIndex": 5,
+      "start": 150.687,
+      "end": 155.58,
+      "text": "到模块，是当前环境没有依赖；版本冲突则需要对照依赖约束。"
+    },
+    {
+      "id": "s06_c02_1",
+      "sceneIndex": 5,
+      "start": 155.58,
+      "end": 159.729,
+      "text": "三种错误都和安装有关，处理位置却不同。"
+    },
+    {
+      "id": "s06_c03_1",
+      "sceneIndex": 5,
+      "start": 159.729,
+      "end": 164.862,
+      "text": "先打印解释器路径和错误最后一行，能避免无效的重装。"
+    },
+    {
+      "id": "s06_c04_1",
+      "sceneIndex": 5,
+      "start": 164.862,
+      "end": 170.114,
+      "text": "环境问题越早被分类，交付给同事的操作步骤就越短。"
+    },
+    {
+      "id": "s07_c01_1",
+      "sceneIndex": 6,
+      "start": 170.486,
+      "end": 175.795,
+      "text": "虚拟环境把这个项目需要的解释器和第三方库放在清晰边界里；re"
+    },
+    {
+      "id": "s07_c01_2",
+      "sceneIndex": 6,
+      "start": 175.795,
+      "end": 180.396,
+      "text": "quirements 让另一台电脑知道如何补齐依赖。"
+    },
+    {
+      "id": "s07_c02_1",
+      "sceneIndex": 6,
+      "start": 180.396,
+      "end": 185.409,
+      "text": "运行前打印版本和路径，出现问题时也能快速定位。"
+    },
+    {
+      "id": "s07_c03_1",
+      "sceneIndex": 6,
+      "start": 185.409,
+      "end": 190.675,
+      "text": "环境不再是作者电脑上的隐含条件，而是交付包的一部分。"
+    },
+    {
+      "id": "s07_c04_1",
+      "sceneIndex": 6,
+      "start": 190.675,
+      "end": 195.908,
+      "text": "当脚本还是报错时，下一步要学的不是躲开红字，而是从 trac"
+    },
+    {
+      "id": "s07_c04_2",
+      "sceneIndex": 6,
+      "start": 195.908,
+      "end": 199.571,
+      "text": "eback 中准确读出失败的位置和触发值。"
+    },
+    {
+      "id": "s07_c05_1",
+      "sceneIndex": 6,
+      "start": 199.571,
+      "end": 204.628,
+      "text": "总结一下：虚拟环境隔离的是解释器、安装目录和依赖集合；pip"
+    },
+    {
+      "id": "s07_c05_2",
+      "sceneIndex": 6,
+      "start": 204.628,
+      "end": 209.685,
+      "text": " 要跟实际解释器绑定，requirements 只描述需要什"
+    },
+    {
+      "id": "s07_c05_3",
+      "sceneIndex": 6,
+      "start": 209.685,
+      "end": 211.539,
+      "text": "么，不能代替版本验证。"
+    },
+    {
+      "id": "s07_c06_1",
+      "sceneIndex": 6,
+      "start": 211.539,
+      "end": 215.755,
+      "text": "交付时把环境事实和运行命令一起说明。"
+    },
+    {
+      "id": "s07_c07_1",
+      "sceneIndex": 6,
+      "start": 215.755,
+      "end": 220.387,
+      "text": "诊断时不要只看终端里的 pip 成功提示，要同时打印 sys"
+    },
+    {
+      "id": "s07_c07_2",
+      "sceneIndex": 6,
+      "start": 220.387,
+      "end": 225.019,
+      "text": ".executable，并用这个解释器执行 -m pip s"
+    },
+    {
+      "id": "s07_c07_3",
+      "sceneIndex": 6,
+      "start": 225.019,
+      "end": 226.1,
+      "text": "how 包名。"
+    },
+    {
+      "id": "s07_c08_1",
+      "sceneIndex": 6,
+      "start": 226.1,
+      "end": 232.284,
+      "text": "两个命令指向同一环境，安装结果才真正属于正在运行的程序。"
+    },
+    {
+      "id": "s07_c09_1",
+      "sceneIndex": 6,
+      "start": 232.284,
+      "end": 238.122,
+      "text": "环境问题优先核对路径，再核对版本，最后才考虑重新安装。"
+    },
+    {
+      "id": "s07_c10_1",
+      "sceneIndex": 6,
+      "start": 238.122,
+      "end": 240.834,
+      "text": "先确认事实，再动依赖。"
+    }
+  ],
+  "voice": {
+    "name": "zh-CN-YunyangNeural",
+    "rate": "-6%",
+    "pitch": "-2Hz"
+  }
+}

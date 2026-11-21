@@ -1,0 +1,1 @@
+开发态窗口跑通后，执行 npm run package。Electron Forge 会把应用代码和 Electron 运行时放进 out 目录，生成目标平台可以启动的应用目录。macOS 上会看到 DeskLab.app；Windows 和 Linux 会生成各自平台的产物结构。 npm run start 解决的是“开发时能否运行”；npm run package 解决的是“是否已有一个本地桌面应用目录”。之后的 npm run make 才会继续生成 ZIP、DMG、MSI 等分发格式。三个命令对应三种不同结果，不能互相替代。 第一次学习只要在文件管理器中打开 out，找到生成的应用并双击它。能从终端运行，也能从产物目录启动，说明你已经完成了 Electron 最小交付闭环。

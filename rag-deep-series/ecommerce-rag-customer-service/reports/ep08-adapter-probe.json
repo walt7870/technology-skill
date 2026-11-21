@@ -1,0 +1,132 @@
+{
+  "created_at": "2026-10-03T13:01:24.527211+00:00",
+  "scope": "Two authored synthetic triplets, one real CPU fp32 optimizer step; API and parameter update only, not retrieval quality or held-out evaluation.",
+  "previous_failure": {
+    "peft": "0.18.0",
+    "transformers": "5.18.0",
+    "error": "The version of PEFT you are using is not compatible, please use a version >= 0.20.0",
+    "observed": "add_adapter raised before training; dependency resolver accepted packages"
+  },
+  "versions": {
+    "peft": "0.20.0",
+    "transformers": "5.18.0",
+    "sentence-transformers": "6.1.0",
+    "torch": "2.14.1",
+    "accelerate": "1.15.0",
+    "psutil": "7.2.2"
+  },
+  "model": {
+    "repo_id": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "local_dir": ".models/multilingual-e5-small",
+    "dimensions": 384,
+    "max_tokens": 512,
+    "query_prefix": "query: ",
+    "passage_prefix": "passage: ",
+    "normalize": true,
+    "device": "cpu",
+    "allow_patterns": [
+      "*.json",
+      "model.safetensors",
+      "sentencepiece.bpe.model",
+      "1_Pooling/config.json",
+      "README.md"
+    ]
+  },
+  "seed": 808,
+  "device": "cpu",
+  "dtype": "float32",
+  "lora": {
+    "r": 4,
+    "alpha": 8,
+    "target_modules": [
+      "query",
+      "value"
+    ],
+    "dropout": 0,
+    "bias": "none"
+  },
+  "inputs": {
+    "queries": [
+      "query: 刻字和确认稿不一致怎么办？",
+      "query: 未使用的杯子可以申请退货吗？"
+    ],
+    "positives": [
+      "passage: 商家刻字与确认稿不一致，转人工核验制作差错。",
+      "passage: 杯子未使用且配件齐全，可按售后规则申请退货审核。"
+    ],
+    "explicit_negatives": [
+      "passage: 确认稿本身有误，但实际刻字与确认稿一致，转人工核验顾客确认记录。",
+      "passage: 已使用杯子不能按未使用退货规则处理。"
+    ]
+  },
+  "total_parameters": 117727488,
+  "trainable_parameters": 73728,
+  "trainable_tensors": 48,
+  "matched_linear_layers": 24,
+  "initial_embedding_max_abs_error": 0.0,
+  "pair_loss": 0.21721744537353516,
+  "explicit_negative_loss": 0.9638614654541016,
+  "adapter_gradient_l1": 40.63437041640282,
+  "parameter_max_abs_deltas": {
+    "0.model.encoder.layer.0.attention.self.query.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.0.attention.self.query.lora_B.default.weight": 9.999934991355985e-05,
+    "0.model.encoder.layer.0.attention.self.value.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.0.attention.self.value.lora_B.default.weight": 9.999985923059285e-05,
+    "0.model.encoder.layer.1.attention.self.query.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.1.attention.self.query.lora_B.default.weight": 9.999951726058498e-05,
+    "0.model.encoder.layer.1.attention.self.value.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.1.attention.self.value.lora_B.default.weight": 9.999986650655046e-05,
+    "0.model.encoder.layer.2.attention.self.query.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.2.attention.self.query.lora_B.default.weight": 9.999964822782204e-05,
+    "0.model.encoder.layer.2.attention.self.value.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.2.attention.self.value.lora_B.default.weight": 9.99999392661266e-05,
+    "0.model.encoder.layer.3.attention.self.query.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.3.attention.self.query.lora_B.default.weight": 9.999942994909361e-05,
+    "0.model.encoder.layer.3.attention.self.value.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.3.attention.self.value.lora_B.default.weight": 9.999993199016899e-05,
+    "0.model.encoder.layer.4.attention.self.query.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.4.attention.self.query.lora_B.default.weight": 9.999953181250021e-05,
+    "0.model.encoder.layer.4.attention.self.value.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.4.attention.self.value.lora_B.default.weight": 9.999993199016899e-05,
+    "0.model.encoder.layer.5.attention.self.query.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.5.attention.self.query.lora_B.default.weight": 9.999967733165249e-05,
+    "0.model.encoder.layer.5.attention.self.value.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.5.attention.self.value.lora_B.default.weight": 9.99998883344233e-05,
+    "0.model.encoder.layer.6.attention.self.query.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.6.attention.self.query.lora_B.default.weight": 9.999977191910148e-05,
+    "0.model.encoder.layer.6.attention.self.value.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.6.attention.self.value.lora_B.default.weight": 9.999989561038092e-05,
+    "0.model.encoder.layer.7.attention.self.query.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.7.attention.self.query.lora_B.default.weight": 9.999964095186442e-05,
+    "0.model.encoder.layer.7.attention.self.value.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.7.attention.self.value.lora_B.default.weight": 9.999991016229615e-05,
+    "0.model.encoder.layer.8.attention.self.query.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.8.attention.self.query.lora_B.default.weight": 9.999976464314386e-05,
+    "0.model.encoder.layer.8.attention.self.value.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.8.attention.self.value.lora_B.default.weight": 9.999993199016899e-05,
+    "0.model.encoder.layer.9.attention.self.query.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.9.attention.self.query.lora_B.default.weight": 9.999977191910148e-05,
+    "0.model.encoder.layer.9.attention.self.value.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.9.attention.self.value.lora_B.default.weight": 9.999991743825376e-05,
+    "0.model.encoder.layer.10.attention.self.query.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.10.attention.self.query.lora_B.default.weight": 9.999985195463523e-05,
+    "0.model.encoder.layer.10.attention.self.value.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.10.attention.self.value.lora_B.default.weight": 9.999990288633853e-05,
+    "0.model.encoder.layer.11.attention.self.query.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.11.attention.self.query.lora_B.default.weight": 9.99997864710167e-05,
+    "0.model.encoder.layer.11.attention.self.value.lora_A.default.weight": 5.21540641784668e-08,
+    "0.model.encoder.layer.11.attention.self.value.lora_B.default.weight": 9.999988105846569e-05
+  },
+  "one_backward_optimizer_seconds": 0.02524054201785475,
+  "updated_embedding_max_abs_delta": 0.0001797303557395935,
+  "adapter_files": [
+    "adapter_config.json",
+    "adapter_model.safetensors"
+  ],
+  "adapter_bytes": 302478,
+  "reload_embedding_max_abs_error": 0.0,
+  "disabled_embedding_max_abs_error": 0.0,
+  "code_sha256": "c0e31adbcae76e3c33b6afc2bdf52226aaaf31ac8ca29c22c63d347cf64894c7",
+  "passed": true
+}

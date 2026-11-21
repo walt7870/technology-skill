@@ -1,0 +1,8 @@
+{
+  "text": "模型可以写出下一步建议，但它自己不会打开文件，也不会执行命令。",
+  "voice": "preset_ts-050-cn-neutral-17000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "964d436bce27f72a05a5b33e550c48d4",
+  "durationMs": "5360",
+  "contentType": "audio/wav"
+}

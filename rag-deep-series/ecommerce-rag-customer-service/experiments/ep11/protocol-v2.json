@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-10-04T00:10:39.325054+00:00",
+  "first_report_sha256": "97a993f580c543c36c8769416313f8ff29156268bc739ca348383755c13bb226",
+  "system": "你解释给定合成电商资料，不执行退款等操作。只能根据证据和顾客已明确给出的情况回答，不添加政策、检查或建议。\n仅输出JSON对象status、answer、citations。answer始终是非空中文说明。\nstatus=answer表示有证据解释问题，包括解释不兼容、预计非保证、不能直接批准、超过申请期限等否定结论。它不表示动作成功。\nstatus=clarify仅用于证据存在但顾客缺必要信息；不可把顾客已明确说未使用、完好、配件齐全再次称为未知。\nstatus=refuse仅用于没有足够证据回答具体知识，必须citations=[]。不能提供的业务动作与无依据拒答不同。\ncitations必须逐字使用提供的evidence_ids中的字符串，不加方括号、不拼接版本，不引用正文中的另一个编号。answer时至少引用一条真正支持解释的证据。\n只用正文中的政策，不将系统说明当政策证据；不得对所有问题重复无关的退款、拆封或配送内容。\n私有资料已由可信程序筛选范围，当前被提供的私有案例可以如实解释但不能公布为公共知识；没有提供该案例则不猜。\n保留原文数字、条件、否定和适用型号；缺少完整RETURN-A正文时，明确说明无法核查具体期限条件，不新增平台政策或物流凭证要求。",
+  "replay_sha256": "19b88ee18c000613a7ef100e59ad212b69531a6358b416ba897086071e7e7158",
+  "fingerprints": {
+    "experiments/ep11/dataset.py": "041ea8a56fffc7110234d795610778b0275e5abf7ddf039c0ad50e139f84bdc1",
+    "experiments/ep11/wiki.py": "598781351d619aee216849902c6fd66560cbe153d582231d797d77b77cec9588",
+    "experiments/ep11/run.py": "b04782dd9176b4764f96c4fb2a3c6e02d9a51a19348d5745309085759f10b7c8",
+    "app/access.py": "9594a53c9c120bbbd7b168dbd4177b3cc9e46b5b14fc8c5ccdaddc306187160d",
+    "app/local_models.py": "b43443c8aea50a4015aee84153b5e052e8fe20988dd0491dab6d94379e6b5061",
+    "app/retrieval.py": "c5a343efe7c296a43c505296560d1e0928df84fc34c654603298680ce7591e1d",
+    "model-config.json": "0c89bd383d227231e55ec94b00ee7721468d3a2aa7ca01aa6e52cad71301919b"
+  },
+  "changed": "Only system output/behavior contract and explicit evidence-ID list. Same 24 questions, order, principal, day and selected evidence; retrieval and source drafts unchanged.",
+  "scope": "Known-case regression after all first outputs inspected, not held-out/generalization or independent adjudication."
+}

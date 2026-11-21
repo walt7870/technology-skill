@@ -1,6 +1,19 @@
 # Python 基础客户教程本地校验报告
 
-更新时间：2026-08-02 20:12 CST
+> 当前对外质量基线为 `series-v2/`。下方旧版 `series/` 记录保留作历史技术记录。
+
+## V2 当前 QA（2026-08-15）
+
+- 范围：EP00–EP26，共 27 个高质量 MP4；总时长 6920.812 秒（约 115 分 20.8 秒）。
+- 逐集证据：`series-v2/epXX/qa/report.md` 与 `series-v2/epXX/qa/contact-sheet.jpg`，27/27 均为 `QA passed`。
+- 叙事与配音：27 集首段均明确说明本集内容，末场含独立总结或结论；所有音频缓存均为 `zh-CN-YunyangNeural|-6%|-2Hz|v1`。
+- HyperFrames：EP00–EP26 全部通过 `npx --yes hyperframes@0.7.54 check --json`；lint、runtime、layout、motion、contrast 均无错误。
+- 视频编码：EP00–EP26 全部为 1920x1080、30fps、H.264 + AAC；黑帧 0 段、长静音 0 段。
+- 视觉复核：每集抽取 7–8 个场景中点帧并生成人工检查过的接触表；未见空白画面、左侧导航残留或明显字幕遮挡；科技导览仅用于开场技术点定位。
+- 逐集清单：`series-v2/qa-per-episode-2026-08-15.md`。目录树组件已完成回归修复并重渲染 EP10、EP12、EP16、EP17、EP22、EP24；EP22 抽帧确认完整目录无裁切。
+- 发布边界：视频仍为 `local-only`；未执行上传、排期或发布。
+
+更新时间：2026-08-15 CST
 
 ## 范围
 

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S01",
+    "title": "客户端如何知道该下载谁",
+    "textFile": "scene-01.txt",
+    "characters": 415
+  },
+  {
+    "id": "S02",
+    "title": "Publisher 和更新服务各负责什么",
+    "textFile": "scene-02.txt",
+    "characters": 394
+  },
+  {
+    "id": "S03",
+    "title": "下载完成为什么还不能直接替换",
+    "textFile": "scene-03.txt",
+    "characters": 409
+  },
+  {
+    "id": "S04",
+    "title": "失败、重试和回滚怎样留在系统里",
+    "textFile": "scene-04.txt",
+    "characters": 351
+  },
+  {
+    "id": "S05",
+    "title": "更新怎样和应用生命周期配合",
+    "textFile": "scene-05.txt",
+    "characters": 374
+  },
+  {
+    "id": "S06",
+    "title": "回到“服务器上已经放了 2.0”",
+    "textFile": "scene-06.txt",
+    "characters": 217
+  }
+]

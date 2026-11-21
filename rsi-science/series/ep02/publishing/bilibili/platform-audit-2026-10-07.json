@@ -1,0 +1,109 @@
+{
+  "verifiedAt": "2026-10-07T06:38:15.556Z",
+  "account": {
+    "mid": 181407346,
+    "name": "薛定牛"
+  },
+  "episodes": [
+    {
+      "aid": 117385868609337,
+      "bvid": "BV19cHW6LESC",
+      "title": "EP02 AI 系统、Agent 与“自己”改了什么？",
+      "url": "https://www.bilibili.com/video/BV19cHW6LESC",
+      "state": 0,
+      "stateDescription": "开放浏览",
+      "dtime": 0,
+      "ptime": 1791289800,
+      "publishedAt": "2026-10-06T12:30:00.000Z",
+      "publicVerified": true,
+      "publishStatus": "published",
+      "plannedTimestampMatches": true
+    },
+    {
+      "aid": 117385851833340,
+      "bvid": "BV1XwHW6yE13",
+      "title": "EP02 AI 系统、Agent 与“自己”改了什么？",
+      "url": "https://www.bilibili.com/video/BV1XwHW6yE13",
+      "state": 0,
+      "stateDescription": "开放浏览",
+      "dtime": 0,
+      "ptime": 1791289800,
+      "publishedAt": "2026-10-06T12:30:00.000Z",
+      "publicVerified": true,
+      "publishStatus": "published",
+      "plannedTimestampMatches": true
+    },
+    {
+      "aid": 117385868613464,
+      "bvid": "BV1dcHW6LEck",
+      "title": "EP02 AI 系统、Agent 与“自己”改了什么？",
+      "url": "https://www.bilibili.com/video/BV1dcHW6LEck",
+      "state": 0,
+      "stateDescription": "开放浏览",
+      "dtime": 0,
+      "ptime": 1791289800,
+      "publishedAt": "2026-10-06T12:30:00.000Z",
+      "publicVerified": true,
+      "publishStatus": "published",
+      "plannedTimestampMatches": true
+    },
+    {
+      "aid": 117376859244924,
+      "bvid": "BV1BXHe6nET2",
+      "title": "EP01 RSI 递归自我改进：AI 如何改进自己，又会改变什么？",
+      "url": "https://www.bilibili.com/video/BV1BXHe6nET2",
+      "state": 0,
+      "stateDescription": "开放浏览",
+      "dtime": 0,
+      "ptime": 1791117000,
+      "publishedAt": "2026-10-04T12:30:00.000Z",
+      "publicVerified": true,
+      "publishStatus": "published",
+      "plannedTimestampMatches": null
+    }
+  ],
+  "ep02Unique": false,
+  "ep02Count": 3,
+  "retainedBvid": "BV19cHW6LESC",
+  "collection": {
+    "id": 9235646,
+    "title": "RSI 递归自我改进：原理、实践与影响",
+    "memberCount": 1,
+    "members": [
+      {
+        "aid": 117376859244924,
+        "bvid": "BV1BXHe6nET2",
+        "title": "EP01 RSI 递归自我改进：AI 如何改进自己，又会改变什么？",
+        "order": 1
+      }
+    ],
+    "ep01MembershipVerified": true,
+    "ep02MembershipVerified": false
+  },
+  "cleanup": {
+    "required": true,
+    "pendingDeleteBvids": [
+      "BV1XwHW6yE13",
+      "BV1dcHW6LEck"
+    ],
+    "lastDeletionAttempt": {
+      "dateAsiaShanghai": "2026-10-07",
+      "accountMid": 181407346,
+      "retainedBvid": "BV19cHW6LESC",
+      "authorizedDeleteBvids": [
+        "BV1dcHW6LEck",
+        "BV1XwHW6yE13"
+      ],
+      "attemptedBvid": "BV1dcHW6LEck",
+      "endpoint": "https://member.bilibili.com/x/web/archive/delete",
+      "response": {
+        "code": 340022,
+        "message": "验证码错误",
+        "ttl": 1
+      },
+      "deletedBvids": [],
+      "secondDeletionAttempted": false,
+      "result": "Stopped after platform verification rejection. No CAPTCHA parameters fabricated."
+    }
+  }
+}

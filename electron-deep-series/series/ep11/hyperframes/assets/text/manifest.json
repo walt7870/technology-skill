@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S01",
+    "title": "一条完整的 Electron 工程链",
+    "textFile": "scene-01.txt",
+    "characters": 268
+  },
+  {
+    "id": "S02",
+    "title": "运行模型：入口、窗口和进程",
+    "textFile": "scene-02.txt",
+    "characters": 367
+  },
+  {
+    "id": "S03",
+    "title": "能力边界：Preload 与生命周期",
+    "textFile": "scene-03.txt",
+    "characters": 307
+  },
+  {
+    "id": "S04",
+    "title": "产物边界：打包、ASAR 与原生模块",
+    "textFile": "scene-04.txt",
+    "characters": 339
+  },
+  {
+    "id": "S05",
+    "title": "交付信任：签名、公证和更新",
+    "textFile": "scene-05.txt",
+    "characters": 305
+  },
+  {
+    "id": "S06",
+    "title": "性能观测与全系列结论",
+    "textFile": "scene-06.txt",
+    "characters": 368
+  }
+]

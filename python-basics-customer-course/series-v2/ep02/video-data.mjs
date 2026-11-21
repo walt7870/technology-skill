@@ -1,0 +1,163 @@
+export default {
+  id: "ep02",
+  no: "EP02",
+  title: "脚本明明在电脑里，Python 为什么说找不到",
+  subtitle: "解释器入口、当前目录与脚本目录",
+  scenes: [
+    {
+      id: "failure",
+      chapter: "报错现场",
+      title: "Python 已经启动，却打不开脚本",
+      visual: "terminal-failure",
+      terminal: [
+        { kind: "prompt", text: "$ python3 hello_customer.py" },
+        { kind: "error", text: "python3: can't open file 'hello_customer.py'" },
+        { kind: "meta", text: "[Errno 2] No such file or directory" },
+      ],
+      badges: ["解释器：已启动", "脚本：未找到"],
+      narration: [
+        "这一期我们讲四个技术点：Python 解释器怎样被终端找到，脚本路径和当前工作目录有什么区别，相对路径为什么会导致数据文件找不到，以及怎样用 pathlib 和 __file__ 写出更稳定的路径。",
+        "一位同事把 hello_customer.py 放进 customer_tool 文件夹，打开终端，输入 python3 hello_customer.py，屏幕却说 can't open file，没有这个文件。",
+        "这条报错很容易被误解成 Python 没装好。但错误来自 Python 本身，说明解释器其实已经启动。它失败的地方，是在当前目录里没找到 hello_customer.py。",
+      ],
+    },
+    {
+      id: "command",
+      chapter: "拆开命令",
+      title: "终端先找解释器，解释器再找脚本",
+      visual: "command-map",
+      command: [
+        { token: "python3", label: "解释器入口" },
+        { token: "hello_customer.py", label: "脚本路径" },
+      ],
+      terminal: [
+        { kind: "prompt", text: "$ python3 --version" },
+        { kind: "success", text: "Python 3.13.5" },
+        { kind: "meta", text: "sys.executable → /opt/homebrew/bin/python3" },
+      ],
+      narration: [
+        "python3 hello_customer.py 可以拆成两部分。",
+        "前面的 python3 是要启动的程序名。终端会按系统的路径配置找到一个 Python 解释器。macOS 和 Linux 常见的是 python3；Windows 还常见 py 或 python。",
+        "后面的 hello_customer.py 是交给解释器打开的脚本路径。解释器能启动，只证明前半段找到了；脚本能不能打开，还要看后半段指向哪里。",
+      ],
+    },
+    {
+      id: "cwd",
+      chapter: "终端站在哪里",
+      title: "相对路径从当前目录出发",
+      visual: "directory-trace",
+      terminal: [
+        { kind: "prompt", text: "$ pwd" },
+        { kind: "output", text: "/Users/mei/Desktop" },
+        { kind: "prompt", text: "$ ls" },
+        { kind: "output", text: "customer_tool" },
+      ],
+      tree: [
+        { depth: 0, name: "Desktop/", state: "cwd" },
+        { depth: 1, name: "customer_tool/", state: "folder" },
+        { depth: 2, name: "hello_customer.py", state: "script" },
+        { depth: 2, name: "customers.csv", state: "data" },
+      ],
+      actions: [
+        "cd customer_tool && python3 hello_customer.py",
+        "python3 customer_tool/hello_customer.py",
+      ],
+      narration: [
+        "终端始终站在一个具体目录里。在 macOS 或 Linux 里输入 pwd，可以看到当前位置；PowerShell 可以用 Get-Location。输入 ls 或 dir，可以看当前位置有哪些文件。",
+        "假设终端站在桌面，而脚本位于桌面下的 customer_tool 文件夹。此时只写 hello_customer.py，Python 就会去桌面找，当然找不到。",
+        "有两种改法。第一种是先输入 cd customer_tool，进入脚本目录，再运行 python3 hello_customer.py。第二种是不切换目录，直接写出路径：python3 customer_tool/hello_customer.py。",
+      ],
+    },
+    {
+      id: "two-locations",
+      chapter: "脚本打开之后",
+      title: "工作目录不会自动跟着脚本移动",
+      visual: "location-compare",
+      columns: [
+        { title: "当前工作目录", value: "/Users/mei/Desktop", note: "open('customers.csv') 从这里找" },
+        { title: "脚本所在目录", value: "/Users/mei/Desktop/customer_tool", note: "hello_customer.py 实际在这里" },
+      ],
+      terminal: [
+        { kind: "prompt", text: "$ python3 customer_tool/hello_customer.py" },
+        { kind: "error", text: "FileNotFoundError: customers.csv" },
+      ],
+      narration: [
+        "直接写出脚本路径能打开脚本，但还有一个容易忽略的细节：进程的当前工作目录仍然是桌面，并不会因为脚本放在 customer_tool 里就自动改变。",
+        "如果代码直接写 open customers.csv，这个相对路径通常会从当前工作目录出发。终端还在桌面，程序就会去桌面找 customers.csv，即使数据文件明明和脚本放在一起，也可能得到 FileNotFoundError。",
+        "所以这里有两个位置：终端的当前工作目录，以及脚本文件自己的目录。它们经常相同，但不是一回事。",
+      ],
+    },
+    {
+      id: "script-dir",
+      chapter: "让数据跟着脚本走",
+      title: "从 __file__ 得到稳定的数据路径",
+      visual: "code-path",
+      code: [
+        "from pathlib import Path",
+        "",
+        "BASE_DIR = Path(__file__).resolve().parent",
+        "DATA_FILE = BASE_DIR / \"customers.csv\"",
+      ],
+      flow: ["__file__", "resolve()", "parent", "customers.csv"],
+      narration: [
+        "如果交付约定是脚本和样例数据放在同一个文件夹，代码可以从脚本自身的位置寻找数据。",
+        "BASE_DIR 等于 Path 括号 __file__ 括号，调用 resolve，再取 parent。DATA_FILE 再把 BASE_DIR 和 customers.csv 连起来。",
+        "__file__ 指向当前脚本文件，resolve 得到规范化的绝对路径，parent 再取脚本所在目录。这样无论终端从桌面、下载目录还是项目目录启动脚本，DATA_FILE 都会指向脚本旁边的 customers.csv。",
+        "这不是说所有路径都应该绑在脚本旁边。真实工具可能要求用户传入数据路径。这里解决的是固定随包样例和固定资源的位置问题。",
+      ],
+    },
+    {
+      id: "diagnostics",
+      chapter: "输出不是装饰",
+      title: "报告程序实际使用的解释器和路径",
+      visual: "terminal-success",
+      terminal: [
+        { kind: "success", text: "Python 客户教程运行检查" },
+        { kind: "output", text: "Python 版本：3.13.5" },
+        { kind: "output", text: "解释器路径：/opt/homebrew/bin/python3" },
+        { kind: "output", text: "脚本所在目录：.../customer_tool" },
+        { kind: "success", text: "客户表是否存在：是" },
+      ],
+      narration: [
+        "一个可交接的运行检查，不该只打印成功。它至少可以报告 Python 版本、解释器路径、脚本目录，以及客户表是否存在。",
+        "现有的 hello_customer.py 会输出这些信息。如果客户说我这里不能跑，把这几行结果发回来，就能知道他用了哪个 Python、程序从哪里找数据、文件是否真的存在。",
+        "可观察的输出把一句模糊的没反应，变成几个可以核对的事实。",
+      ],
+    },
+    {
+      id: "error-layers",
+      chapter: "三类错误别混在一起",
+      title: "同样是找不到，失败层级并不相同",
+      visual: "error-layers",
+      rows: [
+        { error: "command not found", layer: "解释器入口", action: "检查命令与安装路径" },
+        { error: "can't open file", layer: "脚本路径", action: "检查 cwd 与脚本参数" },
+        { error: "FileNotFoundError", layer: "数据路径", action: "检查代码读取位置" },
+      ],
+      narration: [
+        "如果终端直接说 command not found，失败发生在解释器入口：系统没有找到你输入的 python3。",
+        "如果 Python 报 can't open file，解释器已经启动，但脚本路径不对。",
+        "如果 traceback 最后是 FileNotFoundError，脚本已经运行，失败的是代码要读取的数据路径。",
+        "三种提示都和找不到有关，处理位置却完全不同。先辨认是哪一层，再改命令或代码，比反复重装 Python 更有效。",
+      ],
+    },
+    {
+      id: "ending",
+      chapter: "把运行变成固定步骤",
+      title: "解释器、工作目录、脚本目录各有职责",
+      visual: "run-checklist",
+      steps: [
+        { command: "python3 --version", label: "确认解释器入口" },
+        { command: "pwd / Get-Location", label: "确认当前工作目录" },
+        { command: "python3 路径/脚本.py", label: "确认脚本参数" },
+        { command: "Path(__file__).parent", label: "确认固定资源位置" },
+      ],
+      narration: [
+        "拿到一个 Python 小工具时，可以按固定顺序检查：先用 version 确认解释器入口，再用 pwd 或 Get-Location 看当前目录，然后确认脚本路径，最后核对数据文件从哪里读取。",
+        "命令负责把解释器和脚本连起来；工作目录决定普通相对路径从哪里出发；脚本目录可以通过 __file__ 明确得到。",
+        "这三个位置说清楚以后，脚本就不再依赖刚好从作者电脑上的某个文件夹启动，而是变成别人也能重复执行的工具。",
+        "请记住今天的结论：解释器入口解决的是用谁来运行，脚本路径解决的是运行哪个文件，当前工作目录决定相对路径从哪里出发；需要跟随脚本分发的固定资源，再用 Path(__file__).resolve().parent 定位。遇到找不到文件时，先判断失败在哪一层，再修改对应位置。",
+      ],
+    },
+  ],
+};

@@ -1,0 +1,278 @@
+{
+  "scope": "Local Markdown links, JSON syntax and Python-command explicit script/discovery/requirements paths; no command execution",
+  "articles": [
+    {
+      "file": "README.md",
+      "sha256": "ffed6b8294c9d200019af14d8c09edf89025e84523ec330281daf0ec4a0329ec",
+      "local_links": [
+        "series-guide.md",
+        "practice-guide.md",
+        "ep01-rag-overview.md",
+        "ep02-local-customer-service.md",
+        "ep03-document-chunking.md",
+        "ep04-embedding.md",
+        "ep05-hybrid-retrieval.md",
+        "ep06-rerank-context.md",
+        "ep07-evaluation.md",
+        "ep08-embedding-training.md",
+        "ep09-security-lifecycle.md",
+        "ep10-graph-multistep.md",
+        "ep11-llm-wiki.md",
+        "ep12-reproducible-delivery.md"
+      ],
+      "shell_inputs": [],
+      "json_examples": 0,
+      "shell_blocks": 0,
+      "placeholders": [],
+      "findings": []
+    },
+    {
+      "file": "ep01-rag-overview.md",
+      "sha256": "e1f1dd9b017b1c2893cfd38ac4225d9d89a5312bbd027b2bc3b7b2cc517173de",
+      "local_links": [],
+      "shell_inputs": [],
+      "json_examples": 0,
+      "shell_blocks": 0,
+      "placeholders": [],
+      "findings": []
+    },
+    {
+      "file": "ep02-local-customer-service.md",
+      "sha256": "a2a853fdf39980aa3927534835c98cf9aedf3bb9ec75c306cb257ee0b8fb8eec",
+      "local_links": [],
+      "shell_inputs": [
+        "requirements-local.lock.txt",
+        "scripts/download_models.py",
+        "scripts/server.py",
+        "tests",
+        "scripts/verify_local.py",
+        "scripts/verify_http_local.py"
+      ],
+      "json_examples": 1,
+      "shell_blocks": 5,
+      "placeholders": [
+        {
+          "line": 133,
+          "command": "curl -s http://127.0.0.1:8091/traces/<实际返回的trace_id>"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "file": "ep03-document-chunking.md",
+      "sha256": "4729c6d997927532791ac3b5ce751a55fa5eeda9ffd7a1291b61091204362c6c",
+      "local_links": [],
+      "shell_inputs": [
+        "experiments/ep03",
+        "experiments/ep03/run.py"
+      ],
+      "json_examples": 0,
+      "shell_blocks": 1,
+      "placeholders": [],
+      "findings": []
+    },
+    {
+      "file": "ep04-embedding.md",
+      "sha256": "7306eb95453a62fab49d2ad7eae6720085ac8bd1a2a5f1682a534ffcf5a0d6fb",
+      "local_links": [
+        "practice-guide.md"
+      ],
+      "shell_inputs": [
+        "experiments/ep04",
+        "experiments/ep04/run.py"
+      ],
+      "json_examples": 0,
+      "shell_blocks": 2,
+      "placeholders": [],
+      "findings": []
+    },
+    {
+      "file": "ep05-hybrid-retrieval.md",
+      "sha256": "02f19abaa8b18b8565c48ec905cb7336c016a0d09626889f47ad2cc924cd9698",
+      "local_links": [
+        "practice-guide.md"
+      ],
+      "shell_inputs": [
+        "experiments/ep05",
+        "requirements-experiments.lock.txt",
+        "experiments/ep05/run.py"
+      ],
+      "json_examples": 0,
+      "shell_blocks": 2,
+      "placeholders": [],
+      "findings": []
+    },
+    {
+      "file": "ep06-rerank-context.md",
+      "sha256": "88dc6106400a28b4350d7603cca462c8f35306088546e6af8cb7f19d7e37c352",
+      "local_links": [
+        "practice-guide.md"
+      ],
+      "shell_inputs": [
+        "experiments/ep06",
+        "experiments/ep06/audit.py",
+        "experiments/ep06/download.py",
+        "experiments/ep06/rerank.py",
+        "experiments/ep06/rewrite.py",
+        "experiments/ep06/rewrite.py",
+        "experiments/ep06/context.py",
+        "experiments/ep06/context.py",
+        "experiments/ep06/audit.py"
+      ],
+      "json_examples": 2,
+      "shell_blocks": 2,
+      "placeholders": [],
+      "findings": []
+    },
+    {
+      "file": "ep07-evaluation.md",
+      "sha256": "4165aee8c524ad88882d373073f8d18e49455bc0ccedbeb820e699967336729d",
+      "local_links": [],
+      "shell_inputs": [
+        "experiments/ep07",
+        "experiments/ep07/run.py",
+        "experiments/ep07/run.py",
+        "experiments/ep07/run_typed.py",
+        "experiments/ep07/run_typed.py",
+        "experiments/ep07/judge.py",
+        "experiments/ep07/audit.py"
+      ],
+      "json_examples": 3,
+      "shell_blocks": 1,
+      "placeholders": [],
+      "findings": []
+    },
+    {
+      "file": "ep08-embedding-training.md",
+      "sha256": "29cf79a5306af5740a6d8bb8e47519d5a666688f207935686b944f640512f9a1",
+      "local_links": [],
+      "shell_inputs": [
+        "requirements-training.txt",
+        "experiments/ep08",
+        "experiments/ep08/probe.py",
+        "experiments/ep08/run.py",
+        "experiments/ep08/run.py",
+        "experiments/ep08/audit.py"
+      ],
+      "json_examples": 0,
+      "shell_blocks": 1,
+      "placeholders": [],
+      "findings": []
+    },
+    {
+      "file": "ep09-security-lifecycle.md",
+      "sha256": "0a26588a427be40cb5e180009b747d5676c4b5ec2d4471c8cc6d9991675fc014",
+      "local_links": [],
+      "shell_inputs": [
+        "tests",
+        "experiments/ep09/audit.py"
+      ],
+      "json_examples": 0,
+      "shell_blocks": 1,
+      "placeholders": [],
+      "findings": []
+    },
+    {
+      "file": "ep10-graph-multistep.md",
+      "sha256": "e54d7f30e32b255a29de8caf1ec1b32b7fa79ea014602d478fdee783ed895a78",
+      "local_links": [],
+      "shell_inputs": [
+        "experiments/ep10",
+        "experiments/ep10/audit.py"
+      ],
+      "json_examples": 0,
+      "shell_blocks": 1,
+      "placeholders": [],
+      "findings": []
+    },
+    {
+      "file": "ep11-llm-wiki.md",
+      "sha256": "53b3d21cefc7979e9a1b59006cb64b49bdcb399ecdecae928d843db8e218808d",
+      "local_links": [],
+      "shell_inputs": [
+        "experiments/ep11",
+        "experiments/ep11/audit.py",
+        "experiments/ep11/audit_v2.py",
+        "experiments/ep11/audit_v3.py",
+        "experiments/ep11/audit_gated.py"
+      ],
+      "json_examples": 0,
+      "shell_blocks": 1,
+      "placeholders": [],
+      "findings": []
+    },
+    {
+      "file": "ep12-reproducible-delivery.md",
+      "sha256": "ceb31828e6f18227b05416738a468d43246dc3ced67f529c1d5cba20a52aebaf",
+      "local_links": [],
+      "shell_inputs": [
+        "requirements-delivery.lock.txt",
+        "experiments/ep12",
+        "experiments/ep12/audit.py",
+        "experiments/ep12/verify_all.py",
+        "experiments/ep12/run.py",
+        "experiments/ep12/run.py"
+      ],
+      "json_examples": 3,
+      "shell_blocks": 2,
+      "placeholders": [],
+      "findings": []
+    },
+    {
+      "file": "practice-guide.md",
+      "sha256": "5f588cadf8e7a82ac8c1702ade5fcc4f8a9da154fc4bff7cb7287972270d9a5f",
+      "local_links": [
+        "series-guide.md",
+        "ep02-local-customer-service.md"
+      ],
+      "shell_inputs": [
+        "requirements-delivery.lock.txt",
+        "tests",
+        "experiments/ep11",
+        "experiments/ep11/audit_gated.py"
+      ],
+      "json_examples": 0,
+      "shell_blocks": 2,
+      "placeholders": [],
+      "findings": []
+    },
+    {
+      "file": "series-guide.md",
+      "sha256": "a97e572d51c63265000a60a32f6ce49921f681a1758b08b73c0a9ec52505f6b1",
+      "local_links": [
+        "practice-guide.md",
+        "ep01-rag-overview.md",
+        "ep02-local-customer-service.md",
+        "ep03-document-chunking.md",
+        "ep04-embedding.md",
+        "ep05-hybrid-retrieval.md",
+        "ep06-rerank-context.md",
+        "ep07-evaluation.md",
+        "ep08-embedding-training.md",
+        "ep09-security-lifecycle.md",
+        "ep10-graph-multistep.md",
+        "ep11-llm-wiki.md",
+        "ep12-reproducible-delivery.md"
+      ],
+      "shell_inputs": [],
+      "json_examples": 0,
+      "shell_blocks": 0,
+      "placeholders": [],
+      "findings": []
+    }
+  ],
+  "findings": [],
+  "local_links_checked": 32,
+  "command_inputs_checked": 54,
+  "json_examples_checked": 9,
+  "structural_checks_passed": true,
+  "limitations": [
+    "Does not validate remote URLs, anchor IDs or every inline path",
+    "Does not execute commands, load models, validate API output or judge pedagogy/technical semantics",
+    "Shell quoting is parsed, not an assertion that the command is safe to run",
+    "Virtual environments and generated outputs need not exist in a fresh reader checkout"
+  ],
+  "commands_executed": false,
+  "blog_published": false,
+  "course_complete": false
+}

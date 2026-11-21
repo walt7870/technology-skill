@@ -1,0 +1,287 @@
+{
+  "scope": "Independent ASR listening triage; source narration WAV, not final MP4 audio; no automatic caption edits",
+  "model_type": "medium",
+  "segments": 316,
+  "segment_integrity_passed": true,
+  "out_of_bounds_segments": [],
+  "expected_characters": 3630,
+  "recognized_characters": 3593,
+  "global_string_similarity": 0.9403,
+  "candidate_threshold": 0.9,
+  "candidates": [
+    {
+      "cue": "s01-c0",
+      "start": 110.76,
+      "end": 128.976,
+      "expected": "向量就是一组按固定顺序排列的数字。本项目的模型把一段文字表示为三百八十四个数字。不是三百八十四条店铺规则，也不是每一维都能人工命名为价格、时间或使用状态。",
+      "recognized": "向量就是一组按固定顺序排列的数字本项目的模型把一段文字表示为384个数字不是384条店铺规则也不是每一位都能人工命名为价格时间或使用状态",
+      "string_similarity": 0.8714,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s01-c5",
+      "start": 207.348,
+      "end": 226.716,
+      "expected": "维度首先是接口约束。索引保存三百八十四维，就不能直接混入另一个模型的一千零二十四维。即使两个模型维度相同，数字也未必来自兼容空间，换模型通常要重新编码资料并重建索引。",
+      "recognized": "维度首先是接口约数虽保存384维就不能直接混入另一个模型的1024维即使两个模型维度相同数字也未必来自兼容空间换模型通常要重新编码资料并重建所以",
+      "string_similarity": 0.8188,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "索引"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s02-c1",
+      "start": 246.348,
+      "end": 265.644,
+      "expected": "搜索时，正文向量通常提前算好存入索引，新的问题只编码一次。两边分别处理，再比较数值，这叫双编码检索。当前实现两边使用同一个模型的权重，通过输入形式区分任务角色。",
+      "recognized": "搜索时正文项量通常提前算好存入所以新的问题只编码一次两边分别处理再比较数值这叫双编码检索当前实现两边使用同一个模型的权重通过输入形式区分任务角色",
+      "string_similarity": 0.9583,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量",
+        "索引"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s02-c2",
+      "start": 265.824,
+      "end": 283.272,
+      "expected": "如果只改查询前缀而沿用旧正文向量，改变的是一侧输入。如果两端都改，正文必须重新编码。实验要记录到底改了哪一侧，否则结果变了，也无法知道原因来自哪里。",
+      "recognized": "如果只改查询前缀而沿用就正文项量改变的是一侧输入如果两端都改正文必须重新编码实验要记录到底改了哪一侧否则结果变了也无法知道原因来自哪里",
+      "string_similarity": 0.9701,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s02-c3",
+      "start": 283.452,
+      "end": 304.02,
+      "expected": "我们比较规范前缀、漏查询前缀、两端均无前缀和前缀交换。九个块与十二道题固定，每个配置按自己的正文输入重新编码。平均前三召回分别是零点八七五、零点八七五、零点九五八三和零点八七五。",
+      "recognized": "我们比较规范前缀漏查询前缀两端均无前缀和前缀交换九个块与十二道题固定每个配置按自己的正文输入重新编码平均前三兆回分别是0.8750.8750.9583和0.875",
+      "string_similarity": 0.7468,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c0",
+      "start": 346.32,
+      "end": 363.672,
+      "expected": "有了向量，还要指定怎样比较。内积把对应数字相乘后相加，余弦比较方向，欧氏距离衡量坐标差。内积和余弦越大越靠前，距离越小越靠前；搜索代码必须匹配排序方向。",
+      "recognized": "有了向量还要指定怎样比较内机把对应数字相乘后相加鱼弦比较方向欧式距离衡量坐标差内机和鱼弦越大越靠前距离越小越靠前搜索代码必须匹配排序方向",
+      "string_similarity": 0.9265,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "余弦",
+        "内积"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c1",
+      "start": 363.852,
+      "end": 380.772,
+      "expected": "余弦会除以两个向量的长度，把方向相似和向量模长分开。归一化把向量缩放到长度为一，不改方向。此时余弦和内积数值一致，比较内积就可以比较方向相似。",
+      "recognized": "鱼弦汇出以两个向量的长度把方向相似和向量模长分开规一化把向量缩放到长度为1不改方向此时鱼弦和内机数值一致比较内机就可以比较方向相似",
+      "string_similarity": 0.8769,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "归一化",
+        "余弦",
+        "内积"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c2",
+      "start": 380.952,
+      "end": 398.088,
+      "expected": "对单位向量，平方欧氏距离等于二减二倍内积。因此最大内积、最大余弦和最小平方距离会得到相同排序。这是有条件的数学关系，不适用于任意未归一化向量。",
+      "recognized": "对单位向量平方欧式距离等于2减2倍内机因此最大内机最大鱼弦和最小平方距离会得到相同排序这是有条件的数学关系不是用于任意位规一化向量",
+      "string_similarity": 0.8615,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "negation_characters_differ",
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "归一化",
+        "余弦",
+        "内积"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c4",
+      "start": 417.504,
+      "end": 438.264,
+      "expected": "还有一个容易误解的开关。调用时设置不再归一化，并不必然得到原始向量。当前模型本身含有归一化层，即使关闭调用参数，输出仍接近单位长度。必须检查模型结构和真实输出，不能只看参数名字。",
+      "recognized": "还有一个容易误解的开关调用时设置不再规一化并不必然得到原始向量当前模型本身含有规一化层即使关闭调用参数输出仍接近单位长度必须检查模型结构和真实输出不能只看参数名字",
+      "string_similarity": 0.9753,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "归一化"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c5",
+      "start": 438.444,
+      "end": 458.1,
+      "expected": "未归一化的区别用手工二维向量更容易看清。问题是一零，候选是一零和二二。内积偏向二二，而余弦偏向方向完全一致的一零。这里是数学算例，不是本次 E5 实测出来的异常排名。",
+      "recognized": "未规一化的区别用手工二维向量更容易看清问题是E0候选是E0和22内机偏向22而鱼弦偏向方向完全一致的E0这里是数学算例不是本次E50测出来的异常排名",
+      "string_similarity": 0.8108,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "归一化",
+        "余弦",
+        "内积"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c0",
+      "start": 458.52,
+      "end": 477.936,
+      "expected": "拆封问题对拆封说明的相似度约零点九三八，对完整条件列表约零点八九零。相关的解释段落排第一，却不表示它独自就能回答申请资格。向量排序优化的是匹配，不自动凑齐整套业务证据。",
+      "recognized": "拆封问题对拆封说明的相似度约0.938对完整条件列表约0.890相关的解释段落排第一却不表示它独自就能回答申请资格向量排序优化的是匹配不自动凑齐整套业务证据",
+      "string_similarity": 0.8831,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c1",
+      "start": 478.116,
+      "end": 497.436,
+      "expected": "这些分数不是百分之九十三点八的正确概率。当前模型的分数集中在比较高的区间，即使保修表格也有约零点八九一。不能随手设一个零点九阈值，就认为所有低于它的必要条款都可以丢弃。",
+      "recognized": "这些分数不是93.8%的证据概率当前模型的分数集中在比较高的区间即使保修表格也有约0.891不能随手设一个0.9域值就认为所有低于它的必要条款都可以丢弃",
+      "string_similarity": 0.7947,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c2",
+      "start": 497.616,
+      "end": 518.448,
+      "expected": "未使用与已经使用在字面上只差少数词，也都属于退货主题。编码表示可能把它们放得很近，之后还要依据具体条款判断条件。不能把最相似的段落直接当作允许退货的结论，更不能用距离替代真假逻辑。",
+      "recognized": "为使用与已经使用在字面上只差少数次也都属于退货主题编码表示可能把它们放得很近之后还要依据具体条款判断条件不能把最相似的段落直接当做允许退货的结论更不能用距离替代真假逻辑",
+      "string_similarity": 0.9643,
+      "reasons": [
+        "negation_characters_differ"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c0",
+      "start": 579,
+      "end": 598.92,
+      "expected": "模型有输入长度上限，超长文字可能在编码前被截断。我们构造两段长资料，前面都是相同说明，最后分别写不同识别标记。完整文本各有一千二百一十九个词元，实际预处理只保留五百一十二个。",
+      "recognized": "模型有输入长度上限超长文字可能在编码前被截断我们构造两段长资料前面都是相同说明最后分别写不同识别标记完整文本各有1219个词元实际预处理只保留512个",
+      "string_similarity": 0.8774,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c4",
+      "start": 658.728,
+      "end": 678.336,
+      "expected": "每种批量先预热，再测三次。当前运行的中位总时间约零点二八秒和零点一一秒，输出最大差约为亿分之七。它说明这一次批量编码更快且数值接近，不是其他电脑或所有长度下的速度保证。",
+      "recognized": "每种批量先预热再测三次当前运行的中位总时间约0.28秒和0.1秒输出最大差距为1分之7它说明这一次批量编码更快且数值接近不是其他电脑或所有长度下的速度保证",
+      "string_similarity": 0.8758,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s06-c1",
+      "start": 718.092,
+      "end": 737.148,
+      "expected": "第二步核对输入协议：问题与正文是否要不同前缀，怎样池化，是否已归一化，最大词元长度是多少。模型换了，这些设置也可能变。兼容性是先决条件，不是提高成绩后才补写的说明。",
+      "recognized": "第二步核对输入协议问题与正文是否要不同前缀怎样持划是否已规一划最大词原长度是多少模型换了这些设置也可能变兼容性是先决条件不是提高成绩后才不写的说明",
+      "string_similarity": 0.9178,
+      "reasons": [
+        "negation_characters_differ",
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "归一化"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s07-c0",
+      "start": 816.288,
+      "end": 837.264,
+      "expected": "工程中先运行数值测试，再执行 Embedding 实验。测试检查排序稳定、单位向量关系和未归一化反例；实验保存十二题的排名、分数、批量计时和截断输入。两者用途不同，算例通过不等于真实检索通过。",
+      "recognized": "工程中先运行数值测试再执行Invalid实验测试检查排序稳定单位向量关系和未规一化反例实验保存12题的排名、分数、批量计时和阶段输入两者用途不同算力通过不等于真实检索通过",
+      "string_similarity": 0.8571,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "归一化",
+        "Embedding"
+      ],
+      "review_status": "pending_listening"
+    }
+  ],
+  "limitations": [
+    "String similarity is not WER, CER, pronunciation accuracy or a pass score",
+    "Only whitespace, punctuation and symbols removed; no acronym, phonetic or Chinese-number substitutions",
+    "Segments assigned by temporal midpoint; boundary-crossing segments can create false mismatches",
+    "Negation-character differences are triage only, not complete semantic comparison",
+    "All flags require listening; recognition failures do not prove TTS failures"
+  ],
+  "listening_passed": false,
+  "caption_replacement_allowed": false,
+  "inputs": {
+    "audio_sha256": "d395dace838d54d041364338bb89b6466b9030ea745dd52332d2a426d3b4ed8e",
+    "timeline_sha256": "b5615c7c2d323aadcecd11cf8e61200269ab0e51375752a4dfaebf57436eecc2",
+    "model_sha256": "19fea4b380c3a618ec4723c3eef2eb785ffba0d0538cf43f8f235e7b3b34220f",
+    "transcript_sha256": "ce8e06052ee549f099e5bd5a232df1da2ec57f371275e34bd75d58f5d315e95d",
+    "comparator_sha256": "6a1af199bf9b91c8de869fa5aa4caf4ed7dedf0390928d7f8c882f28297bc62d"
+  },
+  "transcript_quality_review": "See separately authored ASR review; generated triage is not acceptance"
+}

@@ -1,0 +1,3 @@
+这一集跟踪 DeskLab 关闭一个窗口后的生命周期。技术点是 close、closed、window-all-closed 和 before-quit 分别表示什么，以及窗口消失为什么不必然等于应用退出。
+
+执行 DESKLAB_LIFECYCLE_SMOKE=1 npm run start 后，窗口加载完成，测试命令请求关闭。实际日志依次记录 lifecycle-close-command-issued、window-close-requested、window-closed、window-all-closed 和 before-quit。close 时窗口仍然存在，代码可以阻止关闭或改为隐藏；closed 才表示原生窗口已销毁，应清掉窗口引用。

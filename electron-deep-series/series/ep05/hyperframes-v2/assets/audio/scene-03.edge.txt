@@ -1,0 +1,1 @@
+接着执行 npm run make，日志先写出 Running package command，随后才是 Making a zip distributable for darwin/arm64。这说明 Make 不是跳过 Package 的另一套编译，而是消费已经装配好的应用目录，换成面向分发的文件形态。 DeskLab 当前只配置了 @electron-forge/maker-zip，所以实际生成 DeskLab-darwin-arm64-0.1.0.zip，大小 129MB。换成 DMG、MSI 或 DEB，Maker 和目标平台会变；但先有 packaged app、再有分发物的边界不变。

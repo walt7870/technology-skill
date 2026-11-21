@@ -1,10 +1,11 @@
 # 资料登记与时效说明
 
-> 最后统一核验：2026-07-21  
+> 原系列统一核验：2026-07-21；附加专题资料核验：2026-10-24
 > 原则：产品能力使用官方文档；协议使用规范站点；效能结论优先使用原始调查和研究。文章中的时效性事实在成稿前再次核验。
 
 ## Agent 与产品
 
+- [Bilibili：Claude Code 的记忆机制到底强在哪？六维记忆体系深度解析](https://www.bilibili.com/video/BV1z6SXBzEYh/)：用户提供的视频；用于整理 Claude Code 记忆源码解读，具体实现按视频发布时的源码快照理解，不能替代当前版本官方文档。
 - [OpenAI Codex](https://github.com/openai/codex)
 - [Claude Code Overview](https://code.claude.com/docs/en/overview)
 - [Claude Code Best Practices](https://code.claude.com/docs/en/best-practices)

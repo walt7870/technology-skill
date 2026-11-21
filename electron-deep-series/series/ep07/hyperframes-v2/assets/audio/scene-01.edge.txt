@@ -1,0 +1,1 @@
+这一集跟踪 DeskLab 加载 better-sqlite3 的完整边界。技术点是原生模块为什么不能只看 JavaScript 包名，以及排障时为什么先检查 .node 文件与加载路径，再检查 ABI、架构和签名。 这次实测中，普通 Node 24.7.0 和 Electron 43.3.0 都在寻找 better_sqlite3.node 时失败。Node 的 modules 是 137，Electron 的 modules 是 148；但动态库根本不存在，所以当前证据还不能称为 ABI mismatch。

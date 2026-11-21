@@ -1,0 +1,474 @@
+{
+  "duration": 240.972,
+  "scenes": [
+    {
+      "id": "wall",
+      "sceneIndex": 0,
+      "start": 0,
+      "end": 51.61,
+      "duration": 51.61,
+      "audioDuration": 51.36
+    },
+    {
+      "id": "tree",
+      "sceneIndex": 1,
+      "start": 51.61,
+      "end": 78.908,
+      "duration": 27.298,
+      "audioDuration": 27.048
+    },
+    {
+      "id": "parse",
+      "sceneIndex": 2,
+      "start": 78.908,
+      "end": 111.582,
+      "duration": 32.674,
+      "audioDuration": 32.424
+    },
+    {
+      "id": "records",
+      "sceneIndex": 3,
+      "start": 111.582,
+      "end": 140.032,
+      "duration": 28.45,
+      "audioDuration": 28.2
+    },
+    {
+      "id": "boundary",
+      "sceneIndex": 4,
+      "start": 140.032,
+      "end": 168.266,
+      "duration": 28.234,
+      "audioDuration": 27.984
+    },
+    {
+      "id": "sample",
+      "sceneIndex": 5,
+      "start": 168.266,
+      "end": 196.932,
+      "duration": 28.666,
+      "audioDuration": 28.416
+    },
+    {
+      "id": "ending",
+      "sceneIndex": 6,
+      "start": 196.932,
+      "end": 240.972,
+      "duration": 44.04,
+      "audioDuration": 44.04
+    }
+  ],
+  "captions": [
+    {
+      "id": "s01_c01_1",
+      "sceneIndex": 0,
+      "start": 0.05,
+      "end": 5.459,
+      "text": "这一期我们讲五个技术点：JSON 文本怎样解析成 Pytho"
+    },
+    {
+      "id": "s01_c01_2",
+      "sceneIndex": 0,
+      "start": 5.459,
+      "end": 10.867,
+      "text": "n 对象，dict 和 list 怎样决定访问方式，嵌套路径"
+    },
+    {
+      "id": "s01_c01_3",
+      "sceneIndex": 0,
+      "start": 10.867,
+      "end": 16.276,
+      "text": "怎样逐层验证，get 默认值解决什么问题，以及为什么接口成功"
+    },
+    {
+      "id": "s01_c01_4",
+      "sceneIndex": 0,
+      "start": 16.276,
+      "end": 19.701,
+      "text": "、结构正确和业务字段可用必须分开检查。"
+    },
+    {
+      "id": "s01_c02_1",
+      "sceneIndex": 0,
+      "start": 19.701,
+      "end": 25.046,
+      "text": "接口返回的 JSON 往往像一大段花括号和方括号。"
+    },
+    {
+      "id": "s01_c03_1",
+      "sceneIndex": 0,
+      "start": 25.046,
+      "end": 29.418,
+      "text": "面对它，最容易犯的错是直接猜 customers 在最外层，"
+    },
+    {
+      "id": "s01_c03_2",
+      "sceneIndex": 0,
+      "start": 29.418,
+      "end": 32.187,
+      "text": "然后得到 KeyError 或空结果。"
+    },
+    {
+      "id": "s01_c04_1",
+      "sceneIndex": 0,
+      "start": 32.187,
+      "end": 36.675,
+      "text": "JSON 的结构和 Python 的 dict、list 很"
+    },
+    {
+      "id": "s01_c04_2",
+      "sceneIndex": 0,
+      "start": 36.675,
+      "end": 41.163,
+      "text": "接近：花括号对应带 key 的对象，方括号对应有顺序的列表。"
+    },
+    {
+      "id": "s01_c05_1",
+      "sceneIndex": 0,
+      "start": 41.163,
+      "end": 44.993,
+      "text": "先画层级，比先写长链式索引可靠。"
+    },
+    {
+      "id": "s01_c06_1",
+      "sceneIndex": 0,
+      "start": 44.993,
+      "end": 49.282,
+      "text": "这份 CRM 响应里，客户不在顶层，而在 data 下面的 "
+    },
+    {
+      "id": "s01_c06_2",
+      "sceneIndex": 0,
+      "start": 49.282,
+      "end": 51.283,
+      "text": "customers 列表里。"
+    },
+    {
+      "id": "s02_c01_1",
+      "sceneIndex": 1,
+      "start": 51.66,
+      "end": 55.423,
+      "text": "解析后的 payload 是一个字典，先取得 data，再从"
+    },
+    {
+      "id": "s02_c01_2",
+      "sceneIndex": 1,
+      "start": 55.423,
+      "end": 57.806,
+      "text": " data 取得 customers。"
+    },
+    {
+      "id": "s02_c02_1",
+      "sceneIndex": 1,
+      "start": 57.806,
+      "end": 61.796,
+      "text": "customers 才是一批可以循环处理的客户记录。"
+    },
+    {
+      "id": "s02_c03_1",
+      "sceneIndex": 1,
+      "start": 61.796,
+      "end": 66.596,
+      "text": "每一层都先问两个问题：当前对象是字典还是列表？"
+    },
+    {
+      "id": "s02_c04_1",
+      "sceneIndex": 1,
+      "start": 66.596,
+      "end": 70.971,
+      "text": "我要用 key 取字段，还是用索引或循环取元素？"
+    },
+    {
+      "id": "s02_c05_1",
+      "sceneIndex": 1,
+      "start": 70.971,
+      "end": 76.987,
+      "text": "把路径拆开后，嵌套 JSON 不再是长长一行代码，而是一段能"
+    },
+    {
+      "id": "s02_c05_2",
+      "sceneIndex": 1,
+      "start": 76.987,
+      "end": 78.591,
+      "text": "逐层验证的路线。"
+    },
+    {
+      "id": "s03_c01_1",
+      "sceneIndex": 2,
+      "start": 78.958,
+      "end": 83.208,
+      "text": "json.loads 把收到的 JSON 文本解析成 Pyt"
+    },
+    {
+      "id": "s03_c01_2",
+      "sceneIndex": 2,
+      "start": 83.208,
+      "end": 84.2,
+      "text": "hon 对象。"
+    },
+    {
+      "id": "s03_c02_1",
+      "sceneIndex": 2,
+      "start": 84.2,
+      "end": 90.025,
+      "text": "只有解析成功，后面才能像使用字典和列表那样访问数据。"
+    },
+    {
+      "id": "s03_c03_1",
+      "sceneIndex": 2,
+      "start": 90.025,
+      "end": 94.939,
+      "text": "get 给路径提供默认值：data 缺失时先得到空字典，cu"
+    },
+    {
+      "id": "s03_c03_2",
+      "sceneIndex": 2,
+      "start": 94.939,
+      "end": 97.724,
+      "text": "stomers 缺失时得到空列表。"
+    },
+    {
+      "id": "s03_c04_1",
+      "sceneIndex": 2,
+      "start": 97.724,
+      "end": 103.694,
+      "text": "这样可以把结构异常转换成可检查的结果，而不是在半路崩溃。"
+    },
+    {
+      "id": "s03_c05_1",
+      "sceneIndex": 2,
+      "start": 103.694,
+      "end": 110.011,
+      "text": "默认空列表不等于接口一定正常；它只是让程序有机会进一步报告没"
+    },
+    {
+      "id": "s03_c05_2",
+      "sceneIndex": 2,
+      "start": 110.011,
+      "end": 111.275,
+      "text": "有客户数据。"
+    },
+    {
+      "id": "s04_c01_1",
+      "sceneIndex": 3,
+      "start": 111.632,
+      "end": 115.881,
+      "text": "取到 customers 以后，后续逻辑和 CSV 场景一致"
+    },
+    {
+      "id": "s04_c01_2",
+      "sceneIndex": 3,
+      "start": 115.881,
+      "end": 120.13,
+      "text": "：循环中的 customer 是一位客户字典，name、ph"
+    },
+    {
+      "id": "s04_c01_3",
+      "sceneIndex": 3,
+      "start": 120.13,
+      "end": 122.113,
+      "text": "one 等字段都在这张卡里。"
+    },
+    {
+      "id": "s04_c02_1",
+      "sceneIndex": 3,
+      "start": 122.113,
+      "end": 127.953,
+      "text": "必填并且已经校验过的字段可以直接索引；可选字段用 get，并"
+    },
+    {
+      "id": "s04_c02_2",
+      "sceneIndex": 3,
+      "start": 127.953,
+      "end": 131.847,
+      "text": "准备人能理解的默认显示，例如手机号待补。"
+    },
+    {
+      "id": "s04_c03_1",
+      "sceneIndex": 3,
+      "start": 131.847,
+      "end": 138.072,
+      "text": "接口格式改变的风险主要在外层路径，业务字段的处理仍然应该遵守"
+    },
+    {
+      "id": "s04_c03_2",
+      "sceneIndex": 3,
+      "start": 138.072,
+      "end": 139.732,
+      "text": "自己的数据约定。"
+    },
+    {
+      "id": "s05_c01_1",
+      "sceneIndex": 4,
+      "start": 140.082,
+      "end": 145.026,
+      "text": "接口返回成功状态，只说明请求得到回应，不说明 data 里一"
+    },
+    {
+      "id": "s05_c01_2",
+      "sceneIndex": 4,
+      "start": 145.026,
+      "end": 149.805,
+      "text": "定有 customers，也不说明每位客户都有需要的字段。"
+    },
+    {
+      "id": "s05_c02_1",
+      "sceneIndex": 4,
+      "start": 149.805,
+      "end": 156.56,
+      "text": "把传输、结构和业务检查分开，错误信息会更准确：是请求失败、响"
+    },
+    {
+      "id": "s05_c02_2",
+      "sceneIndex": 4,
+      "start": 156.56,
+      "end": 159.938,
+      "text": "应变形，还是客户资料本身待补。"
+    },
+    {
+      "id": "s05_c03_1",
+      "sceneIndex": 4,
+      "start": 159.938,
+      "end": 166.44,
+      "text": "这三层判断也避免了把空客户列表误当成系统故障，或把字段缺失误"
+    },
+    {
+      "id": "s05_c03_2",
+      "sceneIndex": 4,
+      "start": 166.44,
+      "end": 167.957,
+      "text": "当成网络问题。"
+    },
+    {
+      "id": "s06_c01_1",
+      "sceneIndex": 5,
+      "start": 168.316,
+      "end": 174.599,
+      "text": "调试接口数据时，先打印状态、客户数量和少量样例，比把整段 J"
+    },
+    {
+      "id": "s06_c01_2",
+      "sceneIndex": 5,
+      "start": 174.599,
+      "end": 178.159,
+      "text": "SON 倾倒到终端更容易定位问题。"
+    },
+    {
+      "id": "s06_c02_1",
+      "sceneIndex": 5,
+      "start": 178.159,
+      "end": 183.764,
+      "text": "这里数量是二，且每条样例都能按预期读出姓名和手机号状态，说明"
+    },
+    {
+      "id": "s06_c02_2",
+      "sceneIndex": 5,
+      "start": 183.764,
+      "end": 189.368,
+      "text": " data 到 customers 的路径和字段读取都已连通"
+    },
+    {
+      "id": "s06_c02_3",
+      "sceneIndex": 5,
+      "start": 189.368,
+      "end": 189.555,
+      "text": "。"
+    },
+    {
+      "id": "s06_c03_1",
+      "sceneIndex": 5,
+      "start": 189.555,
+      "end": 195.619,
+      "text": "样本输出也能成为与接口同事沟通的证据：到底收到什么结构，一眼"
+    },
+    {
+      "id": "s06_c03_2",
+      "sceneIndex": 5,
+      "start": 195.619,
+      "end": 196.63,
+      "text": "就能复现。"
+    },
+    {
+      "id": "s07_c01_1",
+      "sceneIndex": 6,
+      "start": 196.982,
+      "end": 202.118,
+      "text": "JSON 并不神秘，它只是把字典和列表嵌套在一起。"
+    },
+    {
+      "id": "s07_c02_1",
+      "sceneIndex": 6,
+      "start": 202.118,
+      "end": 207.916,
+      "text": "先确认当前层的类型，再走下一层 key，路径就能被逐步验证。"
+    },
+    {
+      "id": "s07_c03_1",
+      "sceneIndex": 6,
+      "start": 207.916,
+      "end": 214.149,
+      "text": "get 提供受控默认值，样本输出证明真实响应确实符合预期；随"
+    },
+    {
+      "id": "s07_c03_2",
+      "sceneIndex": 6,
+      "start": 214.149,
+      "end": 217.889,
+      "text": "后每位客户又回到熟悉的字典字段处理。"
+    },
+    {
+      "id": "s07_c04_1",
+      "sceneIndex": 6,
+      "start": 217.889,
+      "end": 222.604,
+      "text": "总结一下：json.loads 把文本变成对象；当前层是 d"
+    },
+    {
+      "id": "s07_c04_2",
+      "sceneIndex": 6,
+      "start": 222.604,
+      "end": 227.32,
+      "text": "ict 就按 key 取，当前层是 list 就用索引或循环"
+    },
+    {
+      "id": "s07_c04_3",
+      "sceneIndex": 6,
+      "start": 227.32,
+      "end": 227.477,
+      "text": "。"
+    },
+    {
+      "id": "s07_c05_1",
+      "sceneIndex": 6,
+      "start": 227.477,
+      "end": 233.358,
+      "text": "get 的默认值让异常结构可报告，但不能把异常伪装成正常结果"
+    },
+    {
+      "id": "s07_c05_2",
+      "sceneIndex": 6,
+      "start": 233.358,
+      "end": 233.554,
+      "text": "。"
+    },
+    {
+      "id": "s07_c06_1",
+      "sceneIndex": 6,
+      "start": 233.554,
+      "end": 240.239,
+      "text": "传输、结构和业务字段逐层验证，才能知道接口到底在哪一层不满足"
+    },
+    {
+      "id": "s07_c06_2",
+      "sceneIndex": 6,
+      "start": 240.239,
+      "end": 240.908,
+      "text": "任务。"
+    }
+  ],
+  "voice": {
+    "name": "zh-CN-YunyangNeural",
+    "rate": "-6%",
+    "pitch": "-2Hz"
+  }
+}

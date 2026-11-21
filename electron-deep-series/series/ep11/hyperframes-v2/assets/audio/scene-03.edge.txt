@@ -1,0 +1,1 @@
+npm run package 生成可启动的 app，npm run make 才生成 ZIP。app.asar 支持受控读取，却拒绝写入与切换目录；需要真实路径的资源才进入 unpacked 位置。源码能运行不代表交付物文件布局正确。 原生模块还要先确认 .node 是否存在与实际加载路径，再检查操作系统、CPU 架构和 ABI。DeskLab 当前实验就在二进制缺失阶段停止，这比把它泛称为 ABI 错误更能指导下一步。

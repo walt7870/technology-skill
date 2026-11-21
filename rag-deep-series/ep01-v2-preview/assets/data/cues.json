@@ -1,0 +1,17 @@
+[
+  {"id":"s00-c00","scene":0,"narration":"这一期，我们不从名词表开始，而是直接做一个电商智能客服。你会看到：用户的问题怎样找到商品和售后证据，证据怎样进入模型，最后又怎样变成一个可以核查的回答。","subtitle":["这一期，我们直接做一个电商智能客服。","看问题怎样找到证据，再变成可核查的回答。"],"visual":{"focus":"opening","action":"reveal-learning-goal"}},
+  {"id":"s00-c01","scene":0,"narration":"先记住四个问题：RAG 增加了什么，文档怎样进入索引，检索为什么会找错，以及我们怎样知道一次优化真的有效。先看一个没有知识库的客服回答。","subtitle":["四个问题：增加了什么、怎样建索引、为什么会找错、","怎样证明优化有效。先看没有知识库的回答。"],"visual":{"focus":"opening","action":"set-four-questions"}},
+  {"id":"s01-c00","scene":1,"narration":"用户问：随行保温杯多久能到？普通模型可以生成一段听起来合理的话，但它没有看到我们店铺的配送政策，也不知道这件商品的地区说明。","subtitle":["普通模型可以说得很像客服，","但它没有看到店铺政策和商品说明。"],"visual":{"focus":"baseline","action":"show-no-evidence"}},
+  {"id":"s01-c01","scene":1,"narration":"RAG 的关键不是临时改写模型参数，而是在这一次回答前，先从外部资料里找到证据，再把证据放进当前输入。","subtitle":["RAG 不是临时改写模型参数。","它先找外部证据，再把证据放进当前输入。"],"visual":{"focus":"rag-definition","action":"route-evidence-to-context"}},
+  {"id":"s02-c00","scene":2,"narration":"第一步是离线建库。我们准备三类合成资料：商品说明、配送政策和退换货政策。它们都带有来源、版本和生效日期。","subtitle":["离线建库：商品说明、配送政策、退换货政策。","每份资料都保留来源、版本和生效日期。"],"visual":{"focus":"documents","action":"load-corpus"}},
+  {"id":"s02-c01","scene":2,"narration":"原始文档不能直接当成一条检索结果。系统先把长文档切成较小的 Chunk，每个 Chunk 保留自己的来源身份，后面才能回到原文。","subtitle":["长文档先切成较小的 Chunk，","每个 Chunk 都保留来源身份。"],"visual":{"focus":"chunks","action":"split-documents"}},
+  {"id":"s02-c02","scene":2,"narration":"接着，Embedding 模型把每个 Chunk 映射成向量，索引同时保存向量和 Metadata。这里的版本、地区和权限，不是装饰，而是以后排除错误证据的条件。","subtitle":["Embedding 把 Chunk 映射成向量。","向量和版本、地区、权限等 Metadata 一起进索引。"],"visual":{"focus":"index","action":"embed-and-upsert"}},
+  {"id":"s03-c00","scene":3,"narration":"用户再次提问时，系统用同一种 Embedding 方法编码问题，然后从索引里找出相近候选。Top-K 只表示返回多少个候选，不代表这些候选都正确。","subtitle":["查询也会被编码成向量，再返回 Top-K 候选。","Top-K 是数量，不是正确性保证。"],"visual":{"focus":"retrieve","action":"rank-candidates"}},
+  {"id":"s03-c01","scene":3,"narration":"如果问题涉及具体商品，系统还要把商品 Chunk 和通用配送政策放在一起比较；如果问题涉及版本，就要用生效日期过滤掉旧资料。","subtitle":["候选还要结合商品、版本和生效日期判断。","相关，不等于适用。"],"visual":{"focus":"metadata","action":"filter-candidates"}},
+  {"id":"s03-c02","scene":3,"narration":"选出的证据会和用户问题、系统指令一起组成 Prompt。模型看到的是这次请求里的上下文，不是把新知识永久写进了参数。","subtitle":["证据、问题和指令一起组成 Prompt。","新知识进入当前上下文，不会永久写进参数。"],"visual":{"focus":"prompt","action":"compose-context"}},
+  {"id":"s04-c00","scene":4,"narration":"现在看一个真实的失败：同一个退货问题同时召回旧版和当前版政策。旧版排在前面时，模型可能忠实地引用一条已经过期的规则。","subtitle":["失败案例：旧版和当前版同时被召回。","旧版排在前面，答案就可能跟着过期。"],"visual":{"focus":"failure","action":"show-stale-evidence"}},
+  {"id":"s04-c01","scene":4,"narration":"这不是一句“模型不聪明”就能解释的故障。第一步要回放 Trace，看错在语料、切块、召回、过滤、上下文，还是生成。","subtitle":["排错不能只说模型不聪明。","要沿 Trace 检查语料、切块、召回、过滤、上下文和生成。"],"visual":{"focus":"trace","action":"walk-debug-chain"}},
+  {"id":"s04-c02","scene":4,"narration":"后续优化会从版本过滤开始，再比较混合检索和 Reranker。每次改动都要用同一批问题重新评测，而不是只挑一个看起来答对的例子。","subtitle":["后续从版本过滤、混合检索和 Reranker 优化。","每次改动都要用同一批问题重新评测。"],"visual":{"focus":"optimization","action":"preview-next-experiments"}},
+  {"id":"s05-c00","scene":5,"narration":"总结一下：这一期先说明了 RAG 要解决什么，再用电商客服跑通了文档、Chunk、Embedding、索引、检索、Prompt 和引用这条链。我们也看到了旧版本召回会怎样制造错误。","subtitle":["本期跑通：文档、Chunk、Embedding、索引、检索、Prompt 和引用。","也看到了旧版本召回造成的错误。"],"visual":{"focus":"summary","action":"replay-pipeline"}},
+  {"id":"s05-c01","scene":5,"narration":"下一期会固定这个失败问题，逐项比较 Metadata 过滤、混合检索和 Reranker；最后用评测指标判断哪种改动真的改善了系统。","subtitle":["下一期：用同一个失败问题做检索优化，","再用评测指标判断改动是否有效。"],"visual":{"focus":"summary","action":"handoff-next-episode"}}
+]

@@ -1,0 +1,127 @@
+{
+  "scope": "Independent ASR listening triage; source narration WAV, not final MP4 audio; no automatic caption edits",
+  "model_type": "medium",
+  "segments": 436,
+  "segment_integrity_passed": true,
+  "out_of_bounds_segments": [],
+  "expected_characters": 4230,
+  "recognized_characters": 4223,
+  "global_string_similarity": 0.9502,
+  "candidate_threshold": 0.9,
+  "candidates": [
+    {
+      "cue": "s00-c3",
+      "start": 69.948,
+      "end": 92.964,
+      "expected": "这次使用二十四条自编资料，四道单条题、四道链式题、四道整批题，再加一道未知商品题。比较五条路径，共生成六十五份真实回答。资料和商品共享模板，题目不是盲评，只用于观察机制和失败，不能推广为真实客服的成功率。",
+      "recognized": "这次使用24条自编资料4到单条题4到练试题4到整批题再加1到未知商品题比较5条路径共生成65份真实回答资料和商品共享模板题目不是盲评只用于观察机制和失败不能推广为真实克服的成功率",
+      "string_similarity": 0.8111,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s01-c0",
+      "start": 135.048,
+      "end": 161.232,
+      "expected": "商品甲页说明使用配件甲，但没有材质和退货期限。配件甲页说材质为硅胶，并指向规则甲。规则甲规定签收后十个自然日内可申请审核，还要未使用、完好、配件齐全，不能直接批准退款。每段各管一部分，不能把编号出现过当成已经读过正文。",
+      "recognized": "商品甲也说明使用配件甲但没有材质和退货期限配件甲也说材质为归交并指向规则甲规则甲规定签收后10个自然日内可申请审核还要为使用完好配件齐全不能直接批准退款每段各管一部分不能把编号出现过当成已经读过正文",
+      "string_similarity": 0.934,
+      "reasons": [
+        "negation_characters_differ"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s01-c4",
+      "start": 229.728,
+      "end": 251.544,
+      "expected": "证据不足时，部分回答说明无法提供期限，但状态仍然写回答；另一些拒答把说明留空，被解析器拒收。一个诚实的缺信息判断，也要符合接口合同，给出可理解的原因。不能用空白拒答，让顾客猜系统出了什么问题。",
+      "recognized": "证据不足时部分回答说明无法提供期限但状态仍然写回答另一些巨大把说明流控被解析器拒收一个诚实的缺信息判断也要符合接口合同给出可理解的原因不能用空白巨大让顾客猜系统出了什么问题",
+      "string_similarity": 0.9302,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "拒答"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s02-c2",
+      "start": 316.128,
+      "end": 338.736,
+      "expected": "四道链式题的三段原文都被取得，原证据召回率都是一。模型分别回答硅胶、塑料、不锈钢和玻璃，期限是十、十二、八和十五天，并保留三个条件。这说明这组题的证据缺口被补上，不说明所有多跳题都能这样解决。",
+      "recognized": "四道练试题的三段原文都被取得原证据召汇率都是1模型分别回答硅胶塑料不锈钢和玻璃期限适时128和15天并保留三个条件这说明这组题的证据缺口被补上不说明所有多条题都能这样解决",
+      "string_similarity": 0.8588,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s03-c4",
+      "start": 492.768,
+      "end": 515.712,
+      "expected": "另一道题甚至把配送延误记录算进规则误解，输出五条规则误解加两条配送，还与自己的列举冲突。提示要求证据不齐就拒答，但模型仍可能没有照做。全局统计需要程序取得可信集合范围，并验证计数，而不是只有一句不要猜。",
+      "recognized": "另一道题甚至把配送延误记录算进规则误解输出5条规则误解加两条配送还与自己的列举冲突提示要求证据不齐就巨大但模型仍可能没有照做全局统计需要程序取得可信集合范围并验证技术而不是只有一句不要猜",
+      "string_similarity": 0.9462,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "拒答"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c4",
+      "start": 625.416,
+      "end": 648.216,
+      "expected": "三次摘要生成合计约六点七秒、九百四十八个输入词元，还要加资料分组和审校劳动。整批在线输入约七百三十多个词元，六条原文约五百多个；预算不相同。不能把更多信息和人工校验带来的结果，全部归功于一个方法名称。",
+      "recognized": "三次摘要生成合计约6.7秒948个输入资源还要加资料分组和神教劳动整批在线输入约730多个词源6条原文约500多个预算不相同不能把更多信息和人工教验带来的结果全部归功于一个方法名称",
+      "string_similarity": 0.7845,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c5",
+      "start": 782.94,
+      "end": 806.412,
+      "expected": "整批记录没有后续引用，多步路径一轮就结束，只得到两条。未知商品虽然没有编造答案，五条路径都返回空白拒答而被拒收。预算、事实判断和接口可用性要分别验证；不然一次看似保守的停止，仍然无法给顾客可理解的结果。",
+      "recognized": "整批记录没有后续引用多步路径一轮就结束只得到两条未知商品虽然没有编造答案五条路径都返回空白巨达而被拒收预算试试判断和接口可用性要分别验证不然一次看似保守的停止仍然无法给顾客可理解的结果",
+      "string_similarity": 0.9565,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "拒答"
+      ],
+      "review_status": "pending_listening"
+    }
+  ],
+  "limitations": [
+    "String similarity is not WER, CER, pronunciation accuracy or a pass score",
+    "Only whitespace, punctuation and symbols removed; no acronym, phonetic or Chinese-number substitutions",
+    "Segments assigned by temporal midpoint; boundary-crossing segments can create false mismatches",
+    "Negation-character differences are triage only, not complete semantic comparison",
+    "All flags require listening; recognition failures do not prove TTS failures"
+  ],
+  "listening_passed": false,
+  "caption_replacement_allowed": false,
+  "inputs": {
+    "audio_sha256": "1a4719365a7c5a30f8a1a7f0c9ebb819338ee1c74338be955de1c30369a55798",
+    "timeline_sha256": "52a11fb1b2b3c7fb2eba6626db1ffb415d8f33d776d297dcbbb43d2f0d576656",
+    "model_sha256": "19fea4b380c3a618ec4723c3eef2eb785ffba0d0538cf43f8f235e7b3b34220f",
+    "transcript_sha256": "b26a35feca20d11c16fd9e872724cf662aed2fdbea0d17eb70252bf18d89fc40",
+    "comparator_sha256": "6a1af199bf9b91c8de869fa5aa4caf4ed7dedf0390928d7f8c882f28297bc62d"
+  },
+  "transcript_quality_review": "See separately authored ASR review; generated triage is not acceptance"
+}

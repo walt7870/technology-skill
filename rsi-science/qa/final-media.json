@@ -1,0 +1,261 @@
+{
+  "duration": 1143.2,
+  "bytes": 77193551,
+  "sha256": "b625891828fd2609008a0261acf68726a6f8e42abb0c35e559b63dcfd73b8b01",
+  "blackSegments": 0,
+  "longSilenceSegments": 0,
+  "meanVolumeDb": "-22.0",
+  "maxVolumeDb": "-1.2",
+  "masteringAlignment": [
+    {
+      "at": 5,
+      "lagMs": 0.0,
+      "correlation": 0.99997
+    },
+    {
+      "at": 280,
+      "lagMs": 0.0,
+      "correlation": 1.0
+    },
+    {
+      "at": 570,
+      "lagMs": 0.0,
+      "correlation": 1.0
+    },
+    {
+      "at": 850,
+      "lagMs": 0.0,
+      "correlation": 1.0
+    },
+    {
+      "at": 1100,
+      "lagMs": 0.0,
+      "correlation": 1.0
+    }
+  ],
+  "audioAlignment": [
+    {
+      "at": 5,
+      "lagMs": 0.0,
+      "correlation": 0.99974
+    },
+    {
+      "at": 280,
+      "lagMs": 0.0,
+      "correlation": 0.99969
+    },
+    {
+      "at": 570,
+      "lagMs": 0.0,
+      "correlation": 0.99933
+    },
+    {
+      "at": 850,
+      "lagMs": 0.0,
+      "correlation": 0.99973
+    },
+    {
+      "at": 1100,
+      "lagMs": 0.0,
+      "correlation": 0.9985
+    }
+  ],
+  "stableStates": 48,
+  "sceneMidpoints": 16,
+  "transitionFrames": 141,
+  "ok": true,
+  "encodedFrameComparison": [
+    {
+      "id": "s01-b0",
+      "meanAbsolutePixelDifference": 2.7335
+    },
+    {
+      "id": "s01-b1",
+      "meanAbsolutePixelDifference": 2.733
+    },
+    {
+      "id": "s01-b2",
+      "meanAbsolutePixelDifference": 2.7322
+    },
+    {
+      "id": "s02-b0",
+      "meanAbsolutePixelDifference": 2.8573
+    },
+    {
+      "id": "s02-b1",
+      "meanAbsolutePixelDifference": 2.6897
+    },
+    {
+      "id": "s02-b2",
+      "meanAbsolutePixelDifference": 2.7951
+    },
+    {
+      "id": "s03-b0",
+      "meanAbsolutePixelDifference": 2.8569
+    },
+    {
+      "id": "s03-b1",
+      "meanAbsolutePixelDifference": 2.7979
+    },
+    {
+      "id": "s03-b2",
+      "meanAbsolutePixelDifference": 2.7229
+    },
+    {
+      "id": "s04-b0",
+      "meanAbsolutePixelDifference": 2.6582
+    },
+    {
+      "id": "s04-b1",
+      "meanAbsolutePixelDifference": 2.9467
+    },
+    {
+      "id": "s04-b2",
+      "meanAbsolutePixelDifference": 2.9012
+    },
+    {
+      "id": "s05-b0",
+      "meanAbsolutePixelDifference": 2.8316
+    },
+    {
+      "id": "s05-b1",
+      "meanAbsolutePixelDifference": 2.8195
+    },
+    {
+      "id": "s05-b2",
+      "meanAbsolutePixelDifference": 2.7633
+    },
+    {
+      "id": "s06-b0",
+      "meanAbsolutePixelDifference": 2.8356
+    },
+    {
+      "id": "s06-b1",
+      "meanAbsolutePixelDifference": 2.8497
+    },
+    {
+      "id": "s06-b2",
+      "meanAbsolutePixelDifference": 2.8213
+    },
+    {
+      "id": "s07-b0",
+      "meanAbsolutePixelDifference": 2.8765
+    },
+    {
+      "id": "s07-b1",
+      "meanAbsolutePixelDifference": 2.7174
+    },
+    {
+      "id": "s07-b2",
+      "meanAbsolutePixelDifference": 2.694
+    },
+    {
+      "id": "s08-b0",
+      "meanAbsolutePixelDifference": 2.8793
+    },
+    {
+      "id": "s08-b1",
+      "meanAbsolutePixelDifference": 2.838
+    },
+    {
+      "id": "s08-b2",
+      "meanAbsolutePixelDifference": 2.9466
+    },
+    {
+      "id": "s09-b0",
+      "meanAbsolutePixelDifference": 2.8308
+    },
+    {
+      "id": "s09-b1",
+      "meanAbsolutePixelDifference": 2.8816
+    },
+    {
+      "id": "s09-b2",
+      "meanAbsolutePixelDifference": 2.8792
+    },
+    {
+      "id": "s10-b0",
+      "meanAbsolutePixelDifference": 2.9166
+    },
+    {
+      "id": "s10-b1",
+      "meanAbsolutePixelDifference": 3.0115
+    },
+    {
+      "id": "s10-b2",
+      "meanAbsolutePixelDifference": 2.9329
+    },
+    {
+      "id": "s11-b0",
+      "meanAbsolutePixelDifference": 2.9995
+    },
+    {
+      "id": "s11-b1",
+      "meanAbsolutePixelDifference": 2.9326
+    },
+    {
+      "id": "s11-b2",
+      "meanAbsolutePixelDifference": 3.0692
+    },
+    {
+      "id": "s12-b0",
+      "meanAbsolutePixelDifference": 2.8966
+    },
+    {
+      "id": "s12-b1",
+      "meanAbsolutePixelDifference": 2.8514
+    },
+    {
+      "id": "s12-b2",
+      "meanAbsolutePixelDifference": 2.8415
+    },
+    {
+      "id": "s13-b0",
+      "meanAbsolutePixelDifference": 2.9984
+    },
+    {
+      "id": "s13-b1",
+      "meanAbsolutePixelDifference": 2.9848
+    },
+    {
+      "id": "s13-b2",
+      "meanAbsolutePixelDifference": 2.9366
+    },
+    {
+      "id": "s14-b0",
+      "meanAbsolutePixelDifference": 2.9143
+    },
+    {
+      "id": "s14-b1",
+      "meanAbsolutePixelDifference": 2.7485
+    },
+    {
+      "id": "s14-b2",
+      "meanAbsolutePixelDifference": 2.9895
+    },
+    {
+      "id": "s15-b0",
+      "meanAbsolutePixelDifference": 2.803
+    },
+    {
+      "id": "s15-b1",
+      "meanAbsolutePixelDifference": 3.5422
+    },
+    {
+      "id": "s15-b2",
+      "meanAbsolutePixelDifference": 2.6818
+    },
+    {
+      "id": "s16-b0",
+      "meanAbsolutePixelDifference": 2.7945
+    },
+    {
+      "id": "s16-b1",
+      "meanAbsolutePixelDifference": 2.7151
+    },
+    {
+      "id": "s16-b2",
+      "meanAbsolutePixelDifference": 2.8607
+    }
+  ]
+}

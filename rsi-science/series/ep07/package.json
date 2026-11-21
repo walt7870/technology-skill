@@ -1,0 +1,17 @@
+{
+  "name": "rsi-science-ep07",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "audio": ".venv/bin/python tools/build_audio.py",
+    "master:audio": ".venv/bin/python tools/master-audio.py",
+    "build": "node tools/build.mjs",
+    "check": "npx --yes hyperframes@0.7.54 check --json",
+    "inspect": "npx --yes hyperframes@0.7.54 inspect --json --samples 24",
+    "render": "npx --yes hyperframes@0.7.54 render --output output/rsi-ep07.mp4 --quality high --fps 30 --workers 3"
+  },
+  "dependencies": {
+    "gsap": "3.14.2",
+    "puppeteer": "24.16.0"
+  }
+}

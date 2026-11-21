@@ -1,0 +1,135 @@
+{
+  "scope": "Independent ASR listening triage; source narration WAV, not final MP4 audio; no automatic caption edits",
+  "model_type": "medium",
+  "segments": 190,
+  "segment_integrity_passed": true,
+  "out_of_bounds_segments": [],
+  "expected_characters": 2118,
+  "recognized_characters": 2119,
+  "global_string_similarity": 0.9771,
+  "candidate_threshold": 0.9,
+  "candidates": [
+    {
+      "cue": "s04-c2",
+      "start": 206.784,
+      "end": 220.008,
+      "expected": "如果允许退货和仅限未使用，被切到两个片段，系统可能只找到前半句，丢掉限制。这是切块问题，不一定是模型太弱。",
+      "recognized": "如果允许退货和紧线为使用被切到两个片段系统可能只找到前半句丢掉限制这是切块问题不一定是模型太弱",
+      "string_similarity": 0.9362,
+      "reasons": [
+        "negation_characters_differ"
+      ],
+      "missing_terms": [],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c3",
+      "start": 220.188,
+      "end": 232.524,
+      "expected": "每个片段还要保留来源、条款位置、生效日期和适用范围。这些附带字段叫元数据，用来追溯、过滤和更新。",
+      "recognized": "每个片段还要保留来源条款位置生效日期和适用范围这些附带字段叫原数据用来追溯过滤和更新",
+      "string_similarity": 0.9762,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "元数据"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c1",
+      "start": 244.836,
+      "end": 255.852,
+      "expected": "Embedding 模型把文本转成一串数，叫向量。合适的模型会让相关问题和段落，在这个表示空间里更接近。",
+      "recognized": "embedding模型把文本转成一串数叫相量合适的模型会让相关问题和段落在这个表示空间里更接近",
+      "string_similarity": 0.9787,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c2",
+      "start": 256.032,
+      "end": 266.928,
+      "expected": "文档向量提前存入索引。用户提问时，再生成问题向量，检索器比较它们，返回相似的候选片段。",
+      "recognized": "文档相量提前存入所以用户提问时在生成问题相量检索器比较他们返回相似的候选片段",
+      "string_similarity": 0.8421,
+      "reasons": [
+        "string_similarity_below_threshold",
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量",
+        "索引"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c3",
+      "start": 267.108,
+      "end": 278.58,
+      "expected": "但一个已过期的政策，也可能非常相似。向量分数回答的是像不像，不直接回答是否有效、是否适用或是否正确。",
+      "recognized": "但一个已过期的政策也可能非常相似相量分数回答的事项不像不直接回答是否有效是否适用或是否正确",
+      "string_similarity": 0.9333,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "向量"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s06-c0",
+      "start": 279,
+      "end": 289.56,
+      "expected": "现在客户发来问题。系统先理解检索需要什么，必要时补上对话中的商品信息，再查询已经准备好的索引。",
+      "recognized": "现在客户发来问题系统先理解检索需要什么必要使补上对话中的商品信息在查询已经准备好的缩影",
+      "string_similarity": 0.907,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "索引"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s11-c1",
+      "start": 527.268,
+      "end": 539.244,
+      "expected": "这就是今天的完整地图。离线把资料解析、切块、建索引；在线找到有效证据，加入输入，再生成可核查的回答。",
+      "recognized": "这就是今天的完整地图离线把资料解析切块键锁也在线找到有效证据加入输入再生成可核查的回答",
+      "string_similarity": 0.9302,
+      "reasons": [
+        "technical_terms_not_recognized_verbatim"
+      ],
+      "missing_terms": [
+        "索引"
+      ],
+      "review_status": "pending_listening"
+    }
+  ],
+  "limitations": [
+    "String similarity is not WER, CER, pronunciation accuracy or a pass score",
+    "Only whitespace, punctuation and symbols removed; no acronym, phonetic or Chinese-number substitutions",
+    "Segments assigned by temporal midpoint; boundary-crossing segments can create false mismatches",
+    "Negation-character differences are triage only, not complete semantic comparison",
+    "All flags require listening; recognition failures do not prove TTS failures"
+  ],
+  "listening_passed": false,
+  "caption_replacement_allowed": false,
+  "inputs": {
+    "audio_sha256": "9606fb5ea114fb4d12838717645615a9870f79c2d28908bd0d78f24720813200",
+    "timeline_sha256": "de9287c9ea17a8f61d742cb713ddfe3b01932fe60112e8f218b4f124cbd21545",
+    "model_sha256": "19fea4b380c3a618ec4723c3eef2eb785ffba0d0538cf43f8f235e7b3b34220f",
+    "transcript_sha256": "40c40d39839228050c771616b33945ad96453fe5db030cc8a173345f62226853",
+    "comparator_sha256": "6a1af199bf9b91c8de869fa5aa4caf4ed7dedf0390928d7f8c882f28297bc62d"
+  },
+  "transcript_quality_review": "See separately authored ASR review; generated triage is not acceptance"
+}

@@ -1,0 +1,90 @@
+{
+  "collectionName": "RSI 递归自我改进：原理、实践与影响",
+  "collectionDescription": "解释递归自我改进的机制、证据、实践方式与影响，区分系统改进、答案修订和智能爆炸。",
+  "timezone": "Asia/Shanghai",
+  "publishSlots": "20:30",
+  "uploadSpacingSeconds": 90,
+  "tid": 231,
+  "tags": [
+    "RSI",
+    "递归自我改进",
+    "人工智能",
+    "AI",
+    "智能体",
+    "大模型",
+    "AGI",
+    "技术科普"
+  ],
+  "episodes": [
+    {
+      "order": 3,
+      "ep": "ep03",
+      "title": "EP03 递归反馈如何进入真实软件循环？",
+      "videoPath": "/Users/niu/project/AI/技术科普/rsi-science/series/ep03/output/rsi-ep03.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/rsi-science/series/ep03/publishing/bilibili/ep03-cover.jpg",
+      "desc": "RSI 递归自我改进系列第 03 集。\n\n从文件编辑工具的失败出发，建立候选补丁、沙箱、外部验收、版本档案与第二轮回流；明确这是工程教学示意。\n\n章节：\n00:00 工具说“失败”，下一步该改哪里？\n01:09 怎样把一次建议变成可追溯候选？\n02:20 沙箱究竟要限制什么？\n03:34 通过测试就能替换稳定版本吗？\n04:46 第二轮怎样体现递归回流？\n05:59 开发者怎样开始，何时应该停止？\n\n资料：\nSelf-Refine：https://arxiv.org/abs/2303.17651\nDGM：https://arxiv.org/abs/2505.22954\nAlphaEvolve：https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/\n\n配套入门博客：https://niuwancheng.cn/blog/docs/ai/rsi/",
+      "dynamic": "EP03 从文件编辑工具的失败出发，建立候选补丁、沙箱、外部验收、版本档案与第二轮回流；明确这是工程教学示意。",
+      "dtime": 1791462600,
+      "publishAt": "2026-10-08T20:30:00.000+08:00"
+    },
+    {
+      "order": 4,
+      "ep": "ep04",
+      "title": "EP04 Self-Refine、AlphaEvolve、DGM 的证据边界",
+      "videoPath": "/Users/niu/project/AI/技术科普/rsi-science/series/ep04/output/rsi-ep04.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/rsi-science/series/ep04/publishing/bilibili/ep04-cover.jpg",
+      "desc": "RSI 递归自我改进系列第 04 集。\n\n对照输出修订、程序搜索和 Agent 代码修改三条路线；解释评测与回流，不把不同论文的数字画成排行榜。\n\n章节：\n00:00 三个“自己改自己”，为什么不能混为一谈？\n01:10 Self-Refine 到底改了什么？\n02:24 AlphaEvolve 为什么需要自动评测？\n03:37 DGM 怎样修改自己的 Agent？\n04:46 成绩上升还缺哪些证明？\n05:57 普通人怎样阅读下一项自改研究？\n\n资料：\nSelf-Refine：https://arxiv.org/abs/2303.17651\nDGM：https://arxiv.org/abs/2505.22954\nAlphaEvolve：https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/\n\n配套入门博客：https://niuwancheng.cn/blog/docs/ai/rsi/",
+      "dynamic": "EP04 对照输出修订、程序搜索和 Agent 代码修改三条路线；解释评测与回流，不把不同论文的数字画成排行榜。",
+      "dtime": 1791549000,
+      "publishAt": "2026-10-09T20:30:00.000+08:00"
+    },
+    {
+      "order": 5,
+      "ep": "ep05",
+      "title": "EP05 评测、目标投机与回滚：分数涨了，能力就涨了吗？",
+      "videoPath": "/Users/niu/project/AI/技术科普/rsi-science/series/ep05/output/rsi-ep05.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/rsi-science/series/ep05/publishing/bilibili/ep05-cover.jpg",
+      "desc": "RSI 递归自我改进系列第 05 集。\n\n用错误分类工具说明过拟合、预算变化和目标投机；建立独立评测、日志完整性与可恢复发布。\n\n章节：\n00:00 测试全通过，为什么实际工作还失败？\n01:12 怎样区分过拟合和真正泛化？\n02:21 更多调用和目标投机有什么区别？\n03:32 谁来评测，怎样保护评测器？\n04:42 回滚为什么不只是恢复一份代码？\n05:50 什么结果足以支持一次改进？\n\n资料：\nSelf-Refine：https://arxiv.org/abs/2303.17651\nDGM：https://arxiv.org/abs/2505.22954\nAlphaEvolve：https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/\n\n配套入门博客：https://niuwancheng.cn/blog/docs/ai/rsi/",
+      "dynamic": "EP05 用错误分类工具说明过拟合、预算变化和目标投机；建立独立评测、日志完整性与可恢复发布。",
+      "dtime": 1791635400,
+      "publishAt": "2026-10-10T20:30:00.000+08:00"
+    },
+    {
+      "order": 6,
+      "ep": "ep06",
+      "title": "EP06 RSI、AGI 与智能爆炸：反馈为何不等于无限加速？",
+      "videoPath": "/Users/niu/project/AI/技术科普/rsi-science/series/ep06/output/rsi-ep06.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/rsi-science/series/ep06/publishing/bilibili/ep06-cover.jpg",
+      "desc": "RSI 递归自我改进系列第 06 集。\n\n区分改进机制、通用能力与增长速度；用有明确假设的成本和约束分析说明正反馈为什么不自动推出智能爆炸。\n\n章节：\n00:00 修好一个工具，为什么不等于 AGI？\n01:12 正反馈究竟怎样加快改进？\n02:22 为什么改进会遇到收益递减？\n03:30 什么证据才能支持持续加速？\n04:35 如果没有智能爆炸，RSI 还重要吗？\n05:43 怎样看待一条“即将失控”的消息？\n\n资料：\nSelf-Refine：https://arxiv.org/abs/2303.17651\nDGM：https://arxiv.org/abs/2505.22954\nAlphaEvolve：https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/\n\n配套入门博客：https://niuwancheng.cn/blog/docs/ai/rsi/",
+      "dynamic": "EP06 区分改进机制、通用能力与增长速度；用有明确假设的成本和约束分析说明正反馈为什么不自动推出智能爆炸。",
+      "dtime": 1791721800,
+      "publishAt": "2026-10-11T20:30:00.000+08:00"
+    },
+    {
+      "order": 7,
+      "ep": "ep07",
+      "title": "EP07 RSI 会怎样影响软件、科研、企业和普通用户？",
+      "videoPath": "/Users/niu/project/AI/技术科普/rsi-science/series/ep07/output/rsi-ep07.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/rsi-science/series/ep07/publishing/bilibili/ep07-cover.jpg",
+      "desc": "RSI 递归自我改进系列第 07 集。\n\n沿着工具改进到流程变化的机制链讨论收益、成本、权限和责任；社会影响属于条件推演而非既成事实。\n\n章节：\n00:00 一次工具改进，怎样传到真实工作？\n01:13 软件开发最可能在哪些地方受益？\n02:24 科研中的反馈为什么更慢？\n03:35 企业采用时，先问哪些问题？\n04:45 普通用户怎样使用，怎样保护自己？\n05:59 什么变化值得长期关注？\n\n资料：\nSelf-Refine：https://arxiv.org/abs/2303.17651\nDGM：https://arxiv.org/abs/2505.22954\nAlphaEvolve：https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/\n\n配套入门博客：https://niuwancheng.cn/blog/docs/ai/rsi/",
+      "dynamic": "EP07 沿着工具改进到流程变化的机制链讨论收益、成本、权限和责任；社会影响属于条件推演而非既成事实。",
+      "dtime": 1791808200,
+      "publishAt": "2026-10-12T20:30:00.000+08:00"
+    },
+    {
+      "order": 8,
+      "ep": "ep08",
+      "title": "EP08 如何判断一条“AI 自我升级”消息？",
+      "videoPath": "/Users/niu/project/AI/技术科普/rsi-science/series/ep08/output/rsi-ep08.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/rsi-science/series/ep08/publishing/bilibili/ep08-cover.jpg",
+      "desc": "RSI 递归自我改进系列第 08 集。\n\n用改动、验收、回流、净收益四问法检查研究与产品消息；提供从证据缺失到结论边界的完整判断路径。\n\n章节：\n00:00 “自己升级三次”，先别被次数说服\n01:05 第一问：到底是哪一部分变了？\n02:13 第二问：分数是谁测出来的？\n03:21 第三问：改动怎样参与下一轮？\n04:28 第四问：净收益能延续到哪里？\n05:38 四问之后，怎样形成一个准确结论？\n\n资料：\nSelf-Refine：https://arxiv.org/abs/2303.17651\nDGM：https://arxiv.org/abs/2505.22954\nAlphaEvolve：https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/\n\n配套入门博客：https://niuwancheng.cn/blog/docs/ai/rsi/",
+      "dynamic": "EP08 用改动、验收、回流、净收益四问法检查研究与产品消息；提供从证据缺失到结论边界的完整判断路径。",
+      "dtime": 1791894600,
+      "publishAt": "2026-10-13T20:30:00.000+08:00"
+    }
+  ],
+  "collectionId": 9235646,
+  "sectionId": 10326040,
+  "copyright": 1,
+  "noReprint": 1
+}

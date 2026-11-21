@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S01",
+    "title": "开发机能启动只证明了什么",
+    "textFile": "scene-01.txt",
+    "characters": 517
+  },
+  {
+    "id": "S02",
+    "title": "macOS 的签名和公证不是一步",
+    "textFile": "scene-02.txt",
+    "characters": 470
+  },
+  {
+    "id": "S03",
+    "title": "Windows 的发布者警告落在哪一层",
+    "textFile": "scene-03.txt",
+    "characters": 421
+  },
+  {
+    "id": "S04",
+    "title": "Linux 没有一条统一 Gatekeeper 链",
+    "textFile": "scene-04.txt",
+    "characters": 386
+  },
+  {
+    "id": "S05",
+    "title": "CI 怎样产出可信矩阵",
+    "textFile": "scene-05.txt",
+    "characters": 411
+  },
+  {
+    "id": "S06",
+    "title": "回到“能运行”和“能交付”",
+    "textFile": "scene-06.txt",
+    "characters": 283
+  }
+]

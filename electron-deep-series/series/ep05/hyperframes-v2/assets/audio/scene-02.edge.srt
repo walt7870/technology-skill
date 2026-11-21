@@ -1,0 +1,20 @@
+1
+00:00:00,050 --> 00:00:13,287
+Forge 的 Package 阶段读取产品名、版本、平台、架构和应用源码，然后把 Electron 运行时与 DeskLab 组装到 out/DeskLab-darwin-arm64/DeskLab.app。
+
+2
+00:00:13,287 --> 00:00:26,262
+目录中的可执行入口、Frameworks、Helpers 和 Resources 分工不同；应用自己的代码放在 app.asar，大部分体积来自 Electron 运行时而不是业务 JavaScript。
+
+3
+00:00:26,262 --> 00:00:31,087
+DeskLab 的 forge.config.js 显式设置 asar: true。
+
+4
+00:00:31,087 --> 00:00:37,350
+所以源码已进入应用、应用能从系统入口启动，都属于 Package 的证据。
+
+5
+00:00:37,350 --> 00:00:43,462
+它不证明安装体验、签名、远端可下载性或更新服务已经存在。
+

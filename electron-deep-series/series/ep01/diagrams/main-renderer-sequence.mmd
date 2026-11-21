@@ -1,0 +1,19 @@
+%% EP01 evidence: observed event sequence, not a timing benchmark
+sequenceDiagram
+    participant OS as "OS"
+    participant M as "Main · PID 46720"
+    participant R as "Renderer · PID 46825"
+
+    OS->>M: execute Contents/MacOS/DeskLab
+    M->>M: main-module-loaded · 0.668 ms
+    M->>M: app-ready-event · 33.243 ms
+    M->>M: when-ready-resolved
+    M->>M: create BrowserWindow · 33.357 ms
+    M->>R: loadFile(index.html)
+    R-->>M: renderer-navigation-start · app.asar/index.html
+    R->>R: preload exposes deskLab.runtime
+    R->>R: renderer.js writes runtime panel
+    R-->>M: renderer-dom-ready · 160.951 ms
+    R-->>M: renderer-finish-load · 169.083 ms
+    M->>R: executeJavaScript(data-runtime)
+    R-->>M: smoke-ui-observed · 170.282 ms

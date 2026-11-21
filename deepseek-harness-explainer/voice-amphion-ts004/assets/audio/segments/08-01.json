@@ -1,0 +1,8 @@
+{
+  "text": "会话日志保存已经提交的消息、工具调用和工具结果等事件。",
+  "voice": "preset_ts-004-cn-neutral-000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "8d5972d51f0184ca027d48b415c559ac",
+  "durationMs": "5600",
+  "contentType": "audio/wav"
+}

@@ -1,0 +1,474 @@
+{
+  "duration": 242.916,
+  "scenes": [
+    {
+      "id": "stop",
+      "sceneIndex": 0,
+      "start": 0,
+      "end": 45.226,
+      "duration": 45.226,
+      "audioDuration": 44.976
+    },
+    {
+      "id": "parse",
+      "sceneIndex": 1,
+      "start": 45.226,
+      "end": 72.548,
+      "duration": 27.322,
+      "audioDuration": 27.072
+    },
+    {
+      "id": "branch",
+      "sceneIndex": 2,
+      "start": 72.548,
+      "end": 102.39,
+      "duration": 29.842,
+      "audioDuration": 29.592
+    },
+    {
+      "id": "evidence",
+      "sceneIndex": 3,
+      "start": 102.39,
+      "end": 132.52,
+      "duration": 30.13,
+      "audioDuration": 29.88
+    },
+    {
+      "id": "scope",
+      "sceneIndex": 4,
+      "start": 132.52,
+      "end": 160.754,
+      "duration": 28.234,
+      "audioDuration": 27.984
+    },
+    {
+      "id": "result",
+      "sceneIndex": 5,
+      "start": 160.754,
+      "end": 187.884,
+      "duration": 27.13,
+      "audioDuration": 26.88
+    },
+    {
+      "id": "ending",
+      "sceneIndex": 6,
+      "start": 187.884,
+      "end": 242.916,
+      "duration": 55.032,
+      "audioDuration": 55.032
+    }
+  ],
+  "captions": [
+    {
+      "id": "s01_c01_1",
+      "sceneIndex": 0,
+      "start": 0.05,
+      "end": 5.472,
+      "text": "这一期我们讲五个技术点：批处理为什么会被一行脏数据中断，tr"
+    },
+    {
+      "id": "s01_c01_2",
+      "sceneIndex": 0,
+      "start": 5.472,
+      "end": 10.895,
+      "text": "y/except 怎样捕获异常，哪些错误可以记录跳过，哪些错"
+    },
+    {
+      "id": "s01_c01_3",
+      "sceneIndex": 0,
+      "start": 10.895,
+      "end": 14.148,
+      "text": "误必须停止，以及如何保留错误上下文。"
+    },
+    {
+      "id": "s01_c02_1",
+      "sceneIndex": 0,
+      "start": 14.148,
+      "end": 20.171,
+      "text": "批量处理一千行客户时，韩梅梅的日期写成 2026/07/xx"
+    },
+    {
+      "id": "s01_c02_2",
+      "sceneIndex": 0,
+      "start": 20.171,
+      "end": 20.372,
+      "text": "。"
+    },
+    {
+      "id": "s01_c03_1",
+      "sceneIndex": 0,
+      "start": 20.372,
+      "end": 24.78,
+      "text": "若没有异常策略，strptime 抛出 ValueError"
+    },
+    {
+      "id": "s01_c03_2",
+      "sceneIndex": 0,
+      "start": 24.78,
+      "end": 26.396,
+      "text": "，任务在第二行就停止。"
+    },
+    {
+      "id": "s01_c04_1",
+      "sceneIndex": 0,
+      "start": 26.396,
+      "end": 32.859,
+      "text": "停止有时是正确选择，但日期字段的一行脏数据通常不该让前面已处"
+    },
+    {
+      "id": "s01_c04_2",
+      "sceneIndex": 0,
+      "start": 32.859,
+      "end": 37.167,
+      "text": "理的结果和后面待处理的客户一起失去机会。"
+    },
+    {
+      "id": "s01_c05_1",
+      "sceneIndex": 0,
+      "start": 37.167,
+      "end": 42.695,
+      "text": "先把失败分成可跳过、可修复和必须停止三类，才知道 try/e"
+    },
+    {
+      "id": "s01_c05_2",
+      "sceneIndex": 0,
+      "start": 42.695,
+      "end": 44.906,
+      "text": "xcept 应放在哪里。"
+    },
+    {
+      "id": "s02_c01_1",
+      "sceneIndex": 1,
+      "start": 45.276,
+      "end": 48.909,
+      "text": "parse_contact 不把错误藏起来。"
+    },
+    {
+      "id": "s02_c02_1",
+      "sceneIndex": 1,
+      "start": 48.909,
+      "end": 54.165,
+      "text": "成功时返回日期和 None，失败时返回 None 和原因文本"
+    },
+    {
+      "id": "s02_c02_2",
+      "sceneIndex": 1,
+      "start": 54.165,
+      "end": 56.968,
+      "text": "，调用者可以决定怎样处理当前行。"
+    },
+    {
+      "id": "s02_c03_1",
+      "sceneIndex": 1,
+      "start": 56.968,
+      "end": 61.164,
+      "text": "空值在进入 strptime 前先被识别；格式错误由 exc"
+    },
+    {
+      "id": "s02_c03_2",
+      "sceneIndex": 1,
+      "start": 61.164,
+      "end": 64.8,
+      "text": "ept ValueError 捕获，并保留原始文本。"
+    },
+    {
+      "id": "s02_c04_1",
+      "sceneIndex": 1,
+      "start": 64.8,
+      "end": 71.557,
+      "text": "函数返回值把正常路径和异常路径都变成数据，批处理循环就能继续"
+    },
+    {
+      "id": "s02_c04_2",
+      "sceneIndex": 1,
+      "start": 71.557,
+      "end": 72.233,
+      "text": "向前。"
+    },
+    {
+      "id": "s03_c01_1",
+      "sceneIndex": 2,
+      "start": 72.598,
+      "end": 75.845,
+      "text": "循环拿到每一行后先解析日期。"
+    },
+    {
+      "id": "s03_c02_1",
+      "sceneIndex": 2,
+      "start": 75.845,
+      "end": 81.078,
+      "text": "成功的记录进入回访计算；格式错误这类预期脏数据进入 bad_"
+    },
+    {
+      "id": "s03_c02_2",
+      "sceneIndex": 2,
+      "start": 81.078,
+      "end": 84.915,
+      "text": "rows，然后 continue 到下一行。"
+    },
+    {
+      "id": "s03_c03_1",
+      "sceneIndex": 2,
+      "start": 84.915,
+      "end": 89.85,
+      "text": "continue 的意思不是忽略问题，而是当前行已被记录，不"
+    },
+    {
+      "id": "s03_c03_2",
+      "sceneIndex": 2,
+      "start": 89.85,
+      "end": 91.989,
+      "text": "再执行依赖日期的后续动作。"
+    },
+    {
+      "id": "s03_c04_1",
+      "sceneIndex": 2,
+      "start": 91.989,
+      "end": 98.289,
+      "text": "如果是输出目录无法写入、配置缺失等系统性错误，继续跑只会制造"
+    },
+    {
+      "id": "s03_c04_2",
+      "sceneIndex": 2,
+      "start": 98.289,
+      "end": 102.069,
+      "text": "更多不可信结果，应让任务停止并报警。"
+    },
+    {
+      "id": "s04_c01_1",
+      "sceneIndex": 3,
+      "start": 102.44,
+      "end": 106.113,
+      "text": "bad_rows 不能只保存一个计数。"
+    },
+    {
+      "id": "s04_c02_1",
+      "sceneIndex": 3,
+      "start": 106.113,
+      "end": 112.506,
+      "text": "韩梅梅和王芳的问题不同，回到源系统的人需要客户身份、字段名、"
+    },
+    {
+      "id": "s04_c02_2",
+      "sceneIndex": 3,
+      "start": 112.506,
+      "end": 114.424,
+      "text": "原始值和规则原因。"
+    },
+    {
+      "id": "s04_c03_1",
+      "sceneIndex": 3,
+      "start": 114.424,
+      "end": 119.796,
+      "text": "这些记录既能写进异常 CSV，也能在日报里汇总数量。"
+    },
+    {
+      "id": "s04_c04_1",
+      "sceneIndex": 3,
+      "start": 119.796,
+      "end": 124.371,
+      "text": "原始行没有被偷偷修复，处理过程因此可审计。"
+    },
+    {
+      "id": "s04_c05_1",
+      "sceneIndex": 3,
+      "start": 124.371,
+      "end": 130.721,
+      "text": "异常信息足够具体，业务人员才能决定补数据、修改映射，还是确认"
+    },
+    {
+      "id": "s04_c05_2",
+      "sceneIndex": 3,
+      "start": 130.721,
+      "end": 132.203,
+      "text": "某条特殊约定。"
+    },
+    {
+      "id": "s05_c01_1",
+      "sceneIndex": 4,
+      "start": 132.57,
+      "end": 137.475,
+      "text": "try/except 应围住最可能发生、且知道如何处理的动作"
+    },
+    {
+      "id": "s05_c01_2",
+      "sceneIndex": 4,
+      "start": 137.475,
+      "end": 137.639,
+      "text": "。"
+    },
+    {
+      "id": "s05_c02_1",
+      "sceneIndex": 4,
+      "start": 137.639,
+      "end": 142.462,
+      "text": "日期转换可以捕获 ValueError，因为我们知道怎样记录"
+    },
+    {
+      "id": "s05_c02_2",
+      "sceneIndex": 4,
+      "start": 142.462,
+      "end": 143.105,
+      "text": "这一行。"
+    },
+    {
+      "id": "s05_c03_1",
+      "sceneIndex": 4,
+      "start": 143.105,
+      "end": 148.029,
+      "text": "如果把整个 main 包在裸 except 里，路径错误、权"
+    },
+    {
+      "id": "s05_c03_2",
+      "sceneIndex": 4,
+      "start": 148.029,
+      "end": 152.954,
+      "text": "限错误甚至代码 bug 都可能被一句跳过掩盖，结果反而不可信"
+    },
+    {
+      "id": "s05_c03_3",
+      "sceneIndex": 4,
+      "start": 152.954,
+      "end": 153.118,
+      "text": "。"
+    },
+    {
+      "id": "s05_c04_1",
+      "sceneIndex": 4,
+      "start": 153.118,
+      "end": 159.398,
+      "text": "捕获具体异常、保留上下文、让未知错误继续暴露，是批处理保持透"
+    },
+    {
+      "id": "s05_c04_2",
+      "sceneIndex": 4,
+      "start": 159.398,
+      "end": 160.445,
+      "text": "明的底线。"
+    },
+    {
+      "id": "s06_c01_1",
+      "sceneIndex": 5,
+      "start": 160.804,
+      "end": 166.818,
+      "text": "批处理结束后，正常结果告诉我们有多少记录进入后续流程，异常明"
+    },
+    {
+      "id": "s06_c01_2",
+      "sceneIndex": 5,
+      "start": 166.818,
+      "end": 172.23,
+      "text": "细告诉我们哪几行需要补数据，总输入数用于核对没有漏掉。"
+    },
+    {
+      "id": "s06_c02_1",
+      "sceneIndex": 5,
+      "start": 172.23,
+      "end": 177.363,
+      "text": "如果二千等于成功数加异常数，任务范围就有基本闭环。"
+    },
+    {
+      "id": "s06_c03_1",
+      "sceneIndex": 5,
+      "start": 177.363,
+      "end": 181.831,
+      "text": "若不相等，应先解释哪些行被过滤或停止。"
+    },
+    {
+      "id": "s06_c04_1",
+      "sceneIndex": 5,
+      "start": 181.831,
+      "end": 187.562,
+      "text": "继续运行不等于假装没有错误，而是让每类错误有清晰去向。"
+    },
+    {
+      "id": "s07_c01_1",
+      "sceneIndex": 6,
+      "start": 187.934,
+      "end": 193.854,
+      "text": "异常处理的目的不是让程序永远不报错，而是把预期的脏数据变成可"
+    },
+    {
+      "id": "s07_c01_2",
+      "sceneIndex": 6,
+      "start": 193.854,
+      "end": 197.604,
+      "text": "跟进的结果，同时不掩盖真正的系统故障。"
+    },
+    {
+      "id": "s07_c02_1",
+      "sceneIndex": 6,
+      "start": 197.604,
+      "end": 204.178,
+      "text": "一行日期错误进入异常名单，后续客户继续处理；写文件失败或配置"
+    },
+    {
+      "id": "s07_c02_2",
+      "sceneIndex": 6,
+      "start": 204.178,
+      "end": 207.684,
+      "text": "错误则应停止，让人及时修复环境。"
+    },
+    {
+      "id": "s07_c03_1",
+      "sceneIndex": 6,
+      "start": 207.684,
+      "end": 214.038,
+      "text": "当任务能继续并留下证据，下一次再追问昨晚到底处理了什么时，日"
+    },
+    {
+      "id": "s07_c03_2",
+      "sceneIndex": 6,
+      "start": 214.038,
+      "end": 216.58,
+      "text": "志会提供完整的时间轨迹。"
+    },
+    {
+      "id": "s07_c04_1",
+      "sceneIndex": 6,
+      "start": 216.58,
+      "end": 220.782,
+      "text": "总结一下：异常处理不是把所有错误都吞掉。"
+    },
+    {
+      "id": "s07_c05_1",
+      "sceneIndex": 6,
+      "start": 220.782,
+      "end": 227.642,
+      "text": "可预期的单行坏数据要记录原值、行号和原因后继续；环境、配置和"
+    },
+    {
+      "id": "s07_c05_2",
+      "sceneIndex": 6,
+      "start": 227.642,
+      "end": 230.157,
+      "text": "输出失败通常必须停止。"
+    },
+    {
+      "id": "s07_c06_1",
+      "sceneIndex": 6,
+      "start": 230.157,
+      "end": 233.096,
+      "text": "继续运行的前提是证据完整。"
+    },
+    {
+      "id": "s07_c07_1",
+      "sceneIndex": 6,
+      "start": 233.096,
+      "end": 239.603,
+      "text": "错误清单和成功结果要分开输出，处理总数、成功数与失败数也要能"
+    },
+    {
+      "id": "s07_c07_2",
+      "sceneIndex": 6,
+      "start": 239.603,
+      "end": 242.857,
+      "text": "对上，批处理才不是表面上跑完。"
+    }
+  ],
+  "voice": {
+    "name": "zh-CN-YunyangNeural",
+    "rate": "-6%",
+    "pitch": "-2Hz"
+  }
+}

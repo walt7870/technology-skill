@@ -1,0 +1,8 @@
+{
+  "text": "官方明确标记它仍处于开发者预览阶段，可能出现不兼容变更，而且尚未经过安全审计。",
+  "voice": "preset_ts-004-cn-neutral-000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "ebc33c8f775b2fbc9be8d4ce8d90fa7a",
+  "durationMs": "7920",
+  "contentType": "audio/wav"
+}

@@ -1,0 +1,332 @@
+{
+  "duration": 199.152,
+  "scenes": [
+    {
+      "id": "S01",
+      "audio": "assets/audio/scene-01.wav",
+      "text": "这一集检查 DeskLab 打包后 Contents/Resources/app.asar 的行为。技术点是 ASAR 为什么能像目录一样被读取，为什么它不能被当作普通目录写入，以及哪些资源必须放在归档外。\n\n重新运行 npm run package 后，实验用 Electron 执行 scripts/asar-observe.js。它从 app.asar/package.json 读到了 desklab-electron-sample 和版本 0.1.0；这不是解压后的临时目录，而是 Electron 对归档路径提供的读取适配。",
+      "start": 0,
+      "duration": 33.984,
+      "captions": [
+        {
+          "start": 0,
+          "duration": 5.125,
+          "text": "这一集检查 DeskLab 打包后 Contents/Resources/app.asar 的行为。"
+        },
+        {
+          "start": 5.125,
+          "duration": 3.755,
+          "text": "技术点是 ASAR 为什么能像目录一样被读取，"
+        },
+        {
+          "start": 8.88,
+          "duration": 3.57,
+          "text": "为什么它不能被当作普通目录写入，以及哪些"
+        },
+        {
+          "start": 12.45,
+          "duration": 1.725,
+          "text": "资源必须放在归档外。"
+        },
+        {
+          "start": 14.175,
+          "duration": 4.078,
+          "text": "重新运行 npm run package 后，实验用"
+        },
+        {
+          "start": 18.253,
+          "duration": 2.872,
+          "text": " Electron 执行 scripts/asar-observe.js。"
+        },
+        {
+          "start": 21.125,
+          "duration": 4.48,
+          "text": "它从 app.asar/package.json 读到了 desklab-electron-sample"
+        },
+        {
+          "start": 25.605,
+          "duration": 4.188,
+          "text": " 和版本 0.1.0；这不是解压后的临时目录，而"
+        },
+        {
+          "start": 29.793,
+          "duration": 4.191,
+          "text": "是 Electron 对归档路径提供的读取适配。"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "audio": "assets/audio/scene-02.wav",
+      "text": "同一条实验还能列出 main.js、preload.js、index.html、scripts 和 test-fixtures。Electron 与 Node 的受支持文件 API 能识别 app.asar 加文件名，按归档索引定位内容，应用不需要在启动时先把源码复制出来。\n\n这不表示所有程序都理解这个路径。调用前先区分它是 Electron 的读取 API、原生模块还是外部进程；只有前者的透明读取能力，不能替后两者提供真实目录句柄。",
+      "start": 33.984,
+      "duration": 34.56,
+      "captions": [
+        {
+          "start": 33.984,
+          "duration": 4.777,
+          "text": "同一条实验还能列出 main.js、preload.js、"
+        },
+        {
+          "start": 38.761,
+          "duration": 4.16,
+          "text": "index.html、scripts 和 test-fixtures。"
+        },
+        {
+          "start": 42.921,
+          "duration": 3.446,
+          "text": "Electron 与 Node 的受支持文件 API "
+        },
+        {
+          "start": 46.367,
+          "duration": 3.704,
+          "text": "能识别 app.asar 加文件名，按归档索引定位"
+        },
+        {
+          "start": 50.071,
+          "duration": 3.763,
+          "text": "内容，应用不需要在启动时先把源码复制出来。"
+        },
+        {
+          "start": 53.834,
+          "duration": 3.4,
+          "text": "这不表示所有程序都理解这个路径。"
+        },
+        {
+          "start": 57.234,
+          "duration": 3.935,
+          "text": "调用前先区分它是 Electron 的读取 API、"
+        },
+        {
+          "start": 61.169,
+          "duration": 3.927,
+          "text": "原生模块还是外部进程；只有前者的透明读取"
+        },
+        {
+          "start": 65.095,
+          "duration": 3.449,
+          "text": "能力，不能替后两者提供真实目录句柄。"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "audio": "assets/audio/scene-03.wav",
+      "text": "实验向 app.asar/write-test.txt 写入时返回 ENOTDIR，调用 process.chdir(app.asar) 也返回 ENOTDIR。这两个失败直接说明归档不是可修改、可进入的物理目录；错误不是应用源码损坏。\n\n日志、缓存、用户文档和数据库应写入 app.getPath('userData') 等可写位置。把工作目录、缓存路径或下载目录拼到 app.asar 下面，会在交付态暴露这种边界。",
+      "start": 68.544,
+      "duration": 30.456,
+      "captions": [
+        {
+          "start": 68.544,
+          "duration": 4.466,
+          "text": "实验向 app.asar/write-test.txt 写入时返回 ENOTDIR，"
+        },
+        {
+          "start": 73.01,
+          "duration": 4.346,
+          "text": "调用 process.chdir(app.asar) 也返回 ENOTDIR。"
+        },
+        {
+          "start": 77.356,
+          "duration": 4.092,
+          "text": "这两个失败直接说明归档不是可修改、可进入"
+        },
+        {
+          "start": 81.448,
+          "duration": 3.321,
+          "text": "的物理目录；错误不是应用源码损坏。"
+        },
+        {
+          "start": 84.769,
+          "duration": 3.272,
+          "text": "日志、缓存、用户文档和数据库应写入 "
+        },
+        {
+          "start": 88.041,
+          "duration": 3.39,
+          "text": "app.getPath('userData') 等可写位置。"
+        },
+        {
+          "start": 91.431,
+          "duration": 3.597,
+          "text": "把工作目录、缓存路径或下载目录拼到 "
+        },
+        {
+          "start": 95.028,
+          "duration": 3.972,
+          "text": "app.asar 下面，会在交付态暴露这种边界。"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "audio": "assets/audio/scene-04.wav",
+      "text": "JavaScript、HTML 和静态资源可以留在归档内；需要真实文件路径的原生 .node、可执行文件、共享库或某些动态加载资源，应按调用契约配置到 app.asar.unpacked。它们仍随 .app 分发，但操作系统拿到的是实际路径。\n\n解包只解决真实路径，不解决 ABI 或签名。原生模块还要匹配 Electron ABI，外置二进制也必须进入签名范围；先问调用方要字节内容还是目录路径，再决定文件布局。",
+      "start": 99,
+      "duration": 35.4,
+      "captions": [
+        {
+          "start": 99,
+          "duration": 4.443,
+          "text": "JavaScript、HTML 和静态资源可以留在归档内；"
+        },
+        {
+          "start": 103.443,
+          "duration": 4.292,
+          "text": "需要真实文件路径的原生 .node、可执行文件、共"
+        },
+        {
+          "start": 107.735,
+          "duration": 4.359,
+          "text": "享库或某些动态加载资源，应按调用契约配置"
+        },
+        {
+          "start": 112.094,
+          "duration": 1.881,
+          "text": "到 app.asar.unpacked。"
+        },
+        {
+          "start": 113.975,
+          "duration": 4.725,
+          "text": "它们仍随 .app 分发，但操作系统拿到的是实际路径。"
+        },
+        {
+          "start": 118.7,
+          "duration": 4.425,
+          "text": "解包只解决真实路径，不解决 ABI 或签名。"
+        },
+        {
+          "start": 123.125,
+          "duration": 4.073,
+          "text": "原生模块还要匹配 Electron ABI，外置二进"
+        },
+        {
+          "start": 127.198,
+          "duration": 4.064,
+          "text": "制也必须进入签名范围；先问调用方要字节内"
+        },
+        {
+          "start": 131.262,
+          "duration": 3.138,
+          "text": "容还是目录路径，再决定文件布局。"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "audio": "assets/audio/scene-05.wav",
+      "text": "ASAR Integrity 检查归档内容是否被改动，Fuse 控制应用允许运行哪些加载和调试能力，代码签名证明平台可验证的身份与嵌套文件完整性。三者可以配合，却不是同一个开关。\n\nDeskLab 本轮实验只证明读取适配与只读边界，不把开发态产物写成已启用完整性保护。是否启用 Integrity 或 Fuse，必须针对最终产物读取配置并做篡改前后的启动验证。",
+      "start": 134.4,
+      "duration": 31.104,
+      "captions": [
+        {
+          "start": 134.4,
+          "duration": 3.775,
+          "text": "ASAR Integrity 检查归档内容是否被改动，"
+        },
+        {
+          "start": 138.175,
+          "duration": 4.039,
+          "text": "Fuse 控制应用允许运行哪些加载和调试能力，"
+        },
+        {
+          "start": 142.214,
+          "duration": 4.436,
+          "text": "代码签名证明平台可验证的身份与嵌套文件完整性。"
+        },
+        {
+          "start": 146.65,
+          "duration": 3.212,
+          "text": "三者可以配合，却不是同一个开关。"
+        },
+        {
+          "start": 149.862,
+          "duration": 4.238,
+          "text": "DeskLab 本轮实验只证明读取适配与只读边界，"
+        },
+        {
+          "start": 154.1,
+          "duration": 3.675,
+          "text": "不把开发态产物写成已启用完整性保护。"
+        },
+        {
+          "start": 157.775,
+          "duration": 4.088,
+          "text": "是否启用 Integrity 或 Fuse，必须针对最终"
+        },
+        {
+          "start": 161.863,
+          "duration": 3.641,
+          "text": "产物读取配置并做篡改前后的启动验证。"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "audio": "assets/audio/scene-06.wav",
+      "text": "DeskLab 的结果很明确：归档内文件可由受支持 API 读取，写入和切换目录被拒绝，需要真实路径的资源放在 app.asar.unpacked。先定位路径在归档内还是外，再判断调用方是否要求真实文件，最后检查 ABI、完整性与签名。\n\n这个顺序能把开发态能用、打包后失败定位到具体边界，而不是把所有问题都归为 ASAR。下一步会继续用原生模块实验检查真实路径之外的运行时 ABI 条件。",
+      "start": 165.504,
+      "duration": 33.648,
+      "captions": [
+        {
+          "start": 165.504,
+          "duration": 3.856,
+          "text": "DeskLab 的结果很明确：归档内文件可由受支"
+        },
+        {
+          "start": 169.36,
+          "duration": 3.945,
+          "text": "持 API 读取，写入和切换目录被拒绝，需要"
+        },
+        {
+          "start": 173.305,
+          "duration": 3.274,
+          "text": "真实路径的资源放在 app.asar.unpacked。"
+        },
+        {
+          "start": 176.579,
+          "duration": 4.185,
+          "text": "先定位路径在归档内还是外，再判断调用方是"
+        },
+        {
+          "start": 180.764,
+          "duration": 4.552,
+          "text": "否要求真实文件，最后检查 ABI、完整性与签名。"
+        },
+        {
+          "start": 185.316,
+          "duration": 4.056,
+          "text": "这个顺序能把开发态能用、打包后失败定位到"
+        },
+        {
+          "start": 189.372,
+          "duration": 3.919,
+          "text": "具体边界，而不是把所有问题都归为 ASAR。"
+        },
+        {
+          "start": 193.291,
+          "duration": 3.7,
+          "text": "下一步会继续用原生模块实验检查真实路径之"
+        },
+        {
+          "start": 196.991,
+          "duration": 2.161,
+          "text": "外的运行时 ABI 条件。"
+        }
+      ]
+    }
+  ],
+  "timingSource": "Edge TTS scene WAV duration with Edge SRT phrase boundaries",
+  "voice": {
+    "engine": "Microsoft Edge TTS",
+    "voice": "zh-CN-YunyangNeural",
+    "speed": "+0%",
+    "pitch": "+0Hz",
+    "language": "zh-CN",
+    "sampleRate": 48000
+  },
+  "silenceGapPolicy": {
+    "withinSceneSeconds": "native Edge TTS phrasing; 12 ms fades at scene edges",
+    "betweenScenesSeconds": 0
+  }
+}

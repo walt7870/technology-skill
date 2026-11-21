@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import crypto from "node:crypto";
+import {verifyLesson} from "../../tools/build-lesson.mjs";
+import beats from "../episode.mjs";
+verifyLesson({scenes:8,cues:48,required:["SKU-LAMP-200","10.1286","0.944444","0.958333","Product field absent","326","116","照片","随附配件"]});
+const e=JSON.parse(fs.readFileSync("assets/data/evidence-snapshot.json"));
+for(const [f,h] of Object.entries(e.audit.report_sha256))assert.equal(crypto.createHash("sha256").update(fs.readFileSync("../ecommerce-rag-customer-service/reports/"+f)).digest("hex"),h,f);
+assert.equal(e.context.generation.filter(g=>g.schema_valid).length,4);
+assert.equal(e.context.selection[0].gold_coverage,.5);assert.equal(e.context.selection[1].gold_coverage,1);
+assert.equal(e.rewrite.cases.find(c=>c.id==="missing-reference").route.action,"clarify");
+const narration=beats.flatMap(s=>s[2].map(c=>c[0])).join("");
+assert.ok(!/参考文献|参考资料|karpathy|最强|彻底解决了幻觉/i.test(narration.replace("不会说提示词彻底解决了幻觉","")));
+assert.ok(narration.includes("今天我们处理"));assert.ok(narration.includes("这一期我们把候选"));
+console.log("PASS: frozen multi-stage evidence and failure scope");

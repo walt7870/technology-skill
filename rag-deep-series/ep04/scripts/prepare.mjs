@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import beats from "../episode.mjs";
+const base="../ecommerce-rag-customer-service/";
+const report=JSON.parse(fs.readFileSync(base+"reports/ep04-embedding-final.json","utf8"));
+const sha=p=>crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
+for(const [p,h] of Object.entries(report.code_fingerprints))assert.equal(sha(base+p),h,p);
+assert.equal(sha(base+"experiments/ep03/structured-policy.md"),report.fixture_sha256);
+assert.equal(report.questions.length,12);assert.ok(report.distances.same_normalized_rank);
+assert.ok(report.truncation.effective_input_ids_identical);
+const cues=beats.flatMap((s,i)=>s[2].map((c,j)=>({id:"s"+String(i).padStart(2,"0")+"-c"+j,scene:i,narration:c[0],subtitle:[c[0]],visual:{main:c[1],note:c[2]}})));
+assert.equal(cues.length,48);fs.mkdirSync("assets/data",{recursive:true});
+fs.writeFileSync("assets/data/cues.json",JSON.stringify(cues,null,2)+"\n");
+fs.writeFileSync("assets/data/evidence-snapshot.json",JSON.stringify(report,null,2)+"\n");
+fs.writeFileSync("script.md","# EP04：Embedding 为什么找得到，也会找错\n\n"+beats.map((s,i)=>"## "+(i+1)+". "+s[0]+"\n\n"+s[2].map(c=>c[0]).join("\n\n")).join("\n\n")+"\n");
+console.log(JSON.stringify({scenes:beats.length,cues:cues.length,characters:cues.reduce((n,c)=>n+c.narration.length,0),fingerprints:"verified"}));

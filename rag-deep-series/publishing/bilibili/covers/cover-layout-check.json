@@ -1,0 +1,125 @@
+{
+  "scope": "Local 1280x720 cover layout and pixels; semantic review separately",
+  "covers": [
+    {
+      "episode": 1,
+      "width": 1280,
+      "height": 720,
+      "layout": "passed",
+      "textOverlap": "passed",
+      "nonblank": "passed",
+      "html_sha256": "ac5c65076ea2d598f32fd518c71bf5b5c4931fdc14f6f6f22460b18d90b5c7d2",
+      "png_sha256": "72fd6fbef7d2a8acaae077b0cca76139cd025975596e6d7ae7fdfa5c171dbdda"
+    },
+    {
+      "episode": 2,
+      "width": 1280,
+      "height": 720,
+      "layout": "passed",
+      "textOverlap": "passed",
+      "nonblank": "passed",
+      "html_sha256": "8ee08e3b52a0ce844ac70f82907102fd4d0ba12dab30e90402784f7218298f8f",
+      "png_sha256": "2152be2d7c5f0db58cdb833c387946cd8ce01492636758e5e9a63379c534dd01"
+    },
+    {
+      "episode": 3,
+      "width": 1280,
+      "height": 720,
+      "layout": "passed",
+      "textOverlap": "passed",
+      "nonblank": "passed",
+      "html_sha256": "a88e6e463ee1383e43c2421f02828fc434e7d15e43bc2f47598efd88ed5f0471",
+      "png_sha256": "3fed478f45b67117fc302fba7edc063a966dbb693fc08ba936f8c70ed1b018b5"
+    },
+    {
+      "episode": 4,
+      "width": 1280,
+      "height": 720,
+      "layout": "passed",
+      "textOverlap": "passed",
+      "nonblank": "passed",
+      "html_sha256": "37faa9ab7c18573402555c22894bfdc6ccf2361829b3fab57dab6b8c1e48a65a",
+      "png_sha256": "9d340e7ebca5609ecfa2363aac6e2bb614b91901b70d0fb3c4bf1569ce25c9fe"
+    },
+    {
+      "episode": 5,
+      "width": 1280,
+      "height": 720,
+      "layout": "passed",
+      "textOverlap": "passed",
+      "nonblank": "passed",
+      "html_sha256": "248f2e1ec3e7a8b14026c3f3f806f16a703ac5fa2cff85f7ee09d594fc4aed4e",
+      "png_sha256": "e1542dc8f0acc8b0d93055e07320c505ab390118639878a745c51d36f2afa5f9"
+    },
+    {
+      "episode": 6,
+      "width": 1280,
+      "height": 720,
+      "layout": "passed",
+      "textOverlap": "passed",
+      "nonblank": "passed",
+      "html_sha256": "f5135bce1a49af35b78e326d047c9c857b1b7167ed1416bc5ac534a8a4e0592d",
+      "png_sha256": "276c47d1db8d6aa26e4e4b088163e349e1e020135ea2da44b410140566d28ff9"
+    },
+    {
+      "episode": 7,
+      "width": 1280,
+      "height": 720,
+      "layout": "passed",
+      "textOverlap": "passed",
+      "nonblank": "passed",
+      "html_sha256": "88886babeca05c3fc932611530ca55b8987216ca65e7c28924d7f5eeb986b16d",
+      "png_sha256": "85c667ba1c2a0997fbb9dd1508976f1c5f1eaad35c5d069ca569866956db317e"
+    },
+    {
+      "episode": 8,
+      "width": 1280,
+      "height": 720,
+      "layout": "passed",
+      "textOverlap": "passed",
+      "nonblank": "passed",
+      "html_sha256": "ac3147aa15aecbfcd0793648aa273d7648852ce88237c65b3e9c9c1c4790de41",
+      "png_sha256": "1047f70ec992c658483f2360219ddc220f1d20678599e6a9ad272f27db45a926"
+    },
+    {
+      "episode": 9,
+      "width": 1280,
+      "height": 720,
+      "layout": "passed",
+      "textOverlap": "passed",
+      "nonblank": "passed",
+      "html_sha256": "2739183e3fa02e9d8628f7735dcba17cb464777c242b7c48851ed6036afc4118",
+      "png_sha256": "606cb80d701aa817f5ac44ed36d4dcae97fc6723d4712242e0fc523a550065a7"
+    },
+    {
+      "episode": 10,
+      "width": 1280,
+      "height": 720,
+      "layout": "passed",
+      "textOverlap": "passed",
+      "nonblank": "passed",
+      "html_sha256": "c9f2cd13c8e1530987c4d9d3496b418b814f138a9c4b597d2f4c3893ebe69a36",
+      "png_sha256": "d93255030fccb700b7e61359f1dca01d4ee0674836940b5fa068ae64b34aef92"
+    },
+    {
+      "episode": 11,
+      "width": 1280,
+      "height": 720,
+      "layout": "passed",
+      "textOverlap": "passed",
+      "nonblank": "passed",
+      "html_sha256": "7bbcfc4e3de60ea74fa238a9d6539bcd1e38c08f60f9071c457b502eee91997b",
+      "png_sha256": "1922336cba2e6d9e671d5e3ebf4c8ea56dd763c46fa347708664ec82e5d78c9c"
+    },
+    {
+      "episode": 12,
+      "width": 1280,
+      "height": 720,
+      "layout": "passed",
+      "textOverlap": "passed",
+      "nonblank": "passed",
+      "html_sha256": "1fa58e1caa1d731ac3862cb3a232fb6cebb0addd9437ac50326526e958bc8959",
+      "png_sha256": "24ef750c6c40c8be7cc4b19e0b734419ffdf0a846f5422e495a87f83f33f96de"
+    }
+  ]
+}

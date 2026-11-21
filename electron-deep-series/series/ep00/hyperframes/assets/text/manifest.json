@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S01",
+    "title": "这套系列解决什么问题",
+    "textFile": "scene-01.txt",
+    "characters": 297
+  },
+  {
+    "id": "S02",
+    "title": "代码为什么会变成桌面应用",
+    "textFile": "scene-02.txt",
+    "characters": 311
+  },
+  {
+    "id": "S03",
+    "title": "运行链：EP01 到 EP04",
+    "textFile": "scene-03.txt",
+    "characters": 388
+  },
+  {
+    "id": "S04",
+    "title": "产物链：EP05 到 EP07",
+    "textFile": "scene-04.txt",
+    "characters": 325
+  },
+  {
+    "id": "S05",
+    "title": "信任与交付：EP08 到 EP10",
+    "textFile": "scene-05.txt",
+    "characters": 289
+  },
+  {
+    "id": "S06",
+    "title": "怎样使用这张学习地图",
+    "textFile": "scene-06.txt",
+    "characters": 318
+  }
+]

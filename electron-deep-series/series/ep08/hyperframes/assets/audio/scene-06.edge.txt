@@ -1,0 +1,1 @@
+DeskLab 能在开发机上启动，证明的是当前机器愿意执行这份 .app；Signature=adhoc 和缺少 Team ID 说明它还没有提供面向用户的身份信任证据。macOS 签名、公证、Windows 文件签名和 Linux 分发规则解决的是不同层，安装器格式也不能替代它们。 交付前最后看的不是 make succeeded，而是目标机器能否验签、安装、启动，产物哈希是否和清单一致。没有 Windows runner、Apple 公证凭据或目标 Linux 发行渠道时，应把相应格标成未验证。这样留下的边界比一张伪造的全平台通过截图更有用。

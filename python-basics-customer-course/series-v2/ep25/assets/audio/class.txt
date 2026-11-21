@@ -1,0 +1,3 @@
+class Customer 描述的不是某一位具体客户，而是所有客户都共有的结构。
+__init__ 会在创建对象时运行。name、phone 和 source 是传进来的值，self.name、self.phone 和 self.source 则保存到当前这位客户身上。
+self 可以理解为当前正在操作的那张客户卡。李雷和韩梅梅都来自同一个类，但各自保存不同的属性值。

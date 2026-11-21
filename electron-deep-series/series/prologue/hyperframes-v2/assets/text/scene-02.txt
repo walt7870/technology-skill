@@ -1,0 +1,1 @@
+先进入 DeskLab 目录，执行 npm run start。package.json 把它定义为 electron 点，也就是让 Electron 从当前项目读取配置，找到 main.js，再启动应用进程。真实日志显示 Main 已加载，随后应用 ready，BrowserWindow 创建并加载 index.html。窗口里的 Electron、Chromium 和 Node.js 版本，是这次运行时的组成，不是所有项目固定相同的版本。

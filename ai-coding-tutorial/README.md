@@ -4,7 +4,7 @@
 
 ## 交付物
 
-- `articles/`：16 篇深度博客正文。
+- `articles/`：16 篇系列正文，另含 1 篇本地附加专题。
 - `visuals/`：文章图形源数据、SVG、PNG 和逐篇联系表。
 - `demo/order-service/`：具有可复现 Git 节点的 Spring Boot 订单服务。
 - `video/ep01/` 至 `video/ep13/`：11 集已排期视频与 2 集本地机制补篇，包含脚本、时间轴、工程、成片、封面与 QA。
@@ -17,6 +17,7 @@
 3. 第 09 至 11 篇用订单取消功能走完真实 Brownfield 交付。
 4. 第 12 至 14 篇讨论异步 Agent、安全治理与真实效能。
 5. 第 15、16 篇补全 Agent Loop 与 Harness Engineering 两个基础运行机制。
+6. 附加专题解释 Claude Code 的六层记忆架构、Session Memory 与 AutoDream。
 
 ## 系列目录
 
@@ -36,6 +37,8 @@
 14. [AI 编程到底有没有提效](articles/14-does-ai-coding-improve-productivity.md)
 15. [Agent Loop：从一次模型调用到持续行动](articles/15-agent-loop-runtime.md)
 16. [Harness Engineering：模型之外，谁在控制 Agent](articles/16-harness-engineering.md)
+
+附加专题：[Claude Code 的记忆系统：从 CLAUDE.md 到 AutoDream](articles/claude-code-memory-architecture.md)（本地）
 
 ## 实战节点
 

@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {verifyLesson} from "../../tools/build-lesson.mjs";
+verifyLesson({scenes:8,cues:48,required:["73,728","12/16","14/16","query:","B(A(x))"]});
+const e=JSON.parse(fs.readFileSync("assets/data/evidence-snapshot.json"));
+assert.equal(e.report.steps.length,12);
+assert.ok(e.audit.negative_gradient_l1>0);
+assert.equal(e.report.baseline.summary.test.mean_recall1,e.report.trained_rebuilt_index.summary.test.mean_recall1);
+assert.ok(e.report.base_parameters_unchanged);
+console.log("PASS: real parameter updates, preserved no-new-test-gain result and evidence scope");

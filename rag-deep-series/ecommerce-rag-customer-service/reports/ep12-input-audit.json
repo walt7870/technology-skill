@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-10-04T02:00:07.692800+00:00",
+  "passed": true,
+  "report_sha256": "08f7d968a05f74439c15cba0e57cd805d1b6a5e9f53de57e7c0752a991b45370",
+  "freeze_sha256": "416bb6c9d77ba6dd09e35492206f6761762c12b6c30883df5c13faf6f6d11f4e",
+  "http_requests": 68,
+  "real_generations": 34,
+  "uncached": 30,
+  "isolated_test_count": 133,
+  "limits": [
+    "Input/source/ACL/protocol audit, not semantic business acceptance.",
+    "Token counts are runtime measurements, not independently retokenized.",
+    "Known repeated cases, no blind evaluation or production SLA."
+  ]
+}

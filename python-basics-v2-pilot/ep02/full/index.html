@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920,height=1080">
+    <title>Python 基础全景课 EP02 正式试播</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="./assets/data/episode-data.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      @font-face { font-family: "PingFang SC"; src: local("PingFang SC"); }
+      @font-face { font-family: "Noto Sans CJK SC"; src: local("Noto Sans CJK SC"); }
+      @font-face { font-family: "Microsoft YaHei"; src: local("Microsoft YaHei"); }
+      @font-face { font-family: "SF Mono"; src: local("SF Mono"); }
+      html, body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #eef2ee;
+        color: #172629;
+        font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background:
+          linear-gradient(90deg, rgba(18, 56, 60, 0.052) 1px, transparent 1px),
+          linear-gradient(rgba(18, 56, 60, 0.052) 1px, transparent 1px),
+          #eef2ee;
+        background-size: 56px 56px;
+      }
+      .layout {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: 396px 1fr;
+      }
+      .rail {
+        padding: 50px 34px;
+        background: #12383c;
+        color: #f4faf8;
+        border-right: 7px solid #d9a441;
+      }
+      .mark {
+        width: 32px;
+        height: 32px;
+        margin-bottom: 26px;
+        border-radius: 7px;
+        background: #c94b3d;
+        transform: rotate(45deg);
+      }
+      .rail h2 {
+        margin: 0;
+        font-size: 29px;
+        line-height: 1.22;
+        letter-spacing: 0;
+      }
+      .meta {
+        margin-top: 12px;
+        color: #b9d0ce;
+        font-size: 18px;
+        line-height: 1.45;
+      }
+      .nav {
+        margin: 42px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 8px;
+      }
+      .nav li {
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        align-items: center;
+        min-height: 42px;
+        padding: 8px 10px;
+        border-left: 4px solid transparent;
+        color: #d9e6e4;
+        font-size: 16px;
+        line-height: 1.25;
+      }
+      .nav li.active {
+        background: rgba(255, 255, 255, 0.08);
+        border-left-color: #d9a441;
+        color: #fff;
+      }
+      .nav b {
+        color: #f0c86a;
+        font-family: "SF Mono", ui-monospace, monospace;
+        font-size: 13px;
+      }
+      .stage {
+        position: relative;
+        padding: 58px 78px 166px;
+        overflow: hidden;
+      }
+      .scene {
+        position: absolute;
+        inset: 58px 78px 166px;
+        display: grid;
+        grid-template-rows: auto auto auto 1fr;
+        gap: 22px;
+        opacity: 0;
+      }
+      .kicker {
+        color: #2f75ff;
+        font-size: 23px;
+        font-weight: 850;
+      }
+      .scene h1 {
+        margin: 0;
+        max-width: 1180px;
+        color: #172629;
+        font-size: 58px;
+        line-height: 1.13;
+        letter-spacing: 0;
+      }
+      .summary {
+        max-width: 1240px;
+        min-height: 78px;
+        padding: 18px 24px;
+        border-left: 7px solid #c94b3d;
+        background: rgba(255, 255, 255, 0.75);
+        box-shadow: 0 18px 42px rgba(23, 38, 41, 0.1);
+        color: #26383b;
+        font-size: 25px;
+        line-height: 1.42;
+      }
+      .visual {
+        min-height: 0;
+        padding: 34px;
+        border: 2px solid rgba(18, 56, 60, 0.24);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 24px 58px rgba(18, 56, 60, 0.13);
+        overflow: hidden;
+      }
+      .node-grid {
+        height: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        align-items: center;
+      }
+      .node {
+        min-height: 120px;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        border: 2px solid rgba(18, 56, 60, 0.24);
+        border-radius: 7px;
+        background: #f9fbf8;
+        color: #1c3133;
+        font-size: 27px;
+        font-weight: 850;
+        line-height: 1.25;
+        text-align: center;
+      }
+      .node.hot {
+        border-color: rgba(47, 117, 255, 0.62);
+        background: #eef4ff;
+        color: #1d4fcc;
+      }
+      .flow {
+        height: 100%;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 18px;
+        align-items: center;
+      }
+      .flow .node {
+        min-height: 136px;
+      }
+      .layers {
+        height: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      .layer {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        padding: 28px;
+        border-top: 8px solid #d9a441;
+        border-radius: 7px;
+        background: #f9fbf8;
+        box-shadow: 0 14px 34px rgba(18, 56, 60, 0.1);
+      }
+      .layer b {
+        color: #c94b3d;
+        font-family: "SF Mono", ui-monospace, monospace;
+        font-size: 20px;
+      }
+      .layer span {
+        align-self: center;
+        color: #182a2d;
+        font-size: 28px;
+        line-height: 1.32;
+        font-weight: 850;
+      }
+      .code-window {
+        height: 100%;
+        margin: 0;
+        padding: 30px;
+        border-radius: 7px;
+        background: #172629;
+        color: #eef8f5;
+        font-family: "SF Mono", ui-monospace, monospace;
+        font-size: 28px;
+        line-height: 1.38;
+        white-space: pre-wrap;
+      }
+      .caption {
+        position: absolute;
+        left: 448px;
+        right: 76px;
+        bottom: 48px;
+        min-height: 80px;
+        display: grid;
+        place-items: center;
+        padding: 16px 36px;
+        border-radius: 8px;
+        background: rgba(18, 56, 60, 0.94);
+        color: #fff;
+        font-size: 32px;
+        line-height: 1.25;
+        text-align: center;
+        opacity: 0;
+      }
+      .progress {
+        position: absolute;
+        left: 396px;
+        right: 0;
+        bottom: 0;
+        height: 12px;
+        background: rgba(18, 56, 60, 0.12);
+      }
+      .progress i {
+        display: block;
+        width: 100%;
+        height: 100%;
+        transform-origin: left center;
+        transform: scaleX(0);
+        background: #d9a441;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="python-basics-v2-ep02-full" data-start="0" data-width="1920" data-height="1080">
+      <audio id="narration" src="./assets/audio/narration.wav" data-start="0" data-track-index="3"></audio>
+      <div class="layout">
+        <aside class="rail">
+          <div class="mark"></div>
+          <h2>Python 基础全景课</h2>
+          <div class="meta">EP02<br>解释器和运行环境</div>
+          <ul class="nav" id="nav"></ul>
+        </aside>
+        <main class="stage" id="stage"></main>
+      </div>
+      <div class="caption" id="caption"></div>
+      <div class="progress"><i></i></div>
+    </div>
+    <script>
+      const episode = window.PYTHON_V2_EP02;
+      const root = document.getElementById("root");
+      root.dataset.duration = String(episode.duration);
+      document.getElementById("narration").dataset.duration = String(episode.duration);
+
+      const nav = document.getElementById("nav");
+      const stage = document.getElementById("stage");
+
+      const visuals = {
+        map: ["同一代码", "不同电脑", "能跑 / 报错", "先看环境"],
+        general: ["源代码", "解释器", "终端", "操作系统", "输出结果"],
+        runtime: ["代码文件", "Python 解释器", "终端命令", "当前环境", "执行结果"],
+        basics: ["工作目录", "相对路径", "Python 版本", "库版本", "报错差异"],
+        ecosystem: ["Python 版本", "第三方库", "当前目录"],
+        ai: ["版本差异", "依赖变化", "同一段代码", "不同表现"],
+        llm: ["文件", "解释器", "终端", "环境"],
+        summary: ["文件", "解释器", "终端", "环境"]
+      };
+
+      const summaries = {
+        opening: "同一份代码在不同电脑上表现不同，往往是运行方式和环境出了差别。",
+        what: "先把 .py 文件、解释器和执行者的角色分开，才不会把文件当成程序本身。",
+        runtime: "解释器读取代码并执行，输出结果不是文件自己产生的。",
+        easy: "终端只是入口，真正干活的是系统里的 Python 解释器。",
+        ecosystem: "环境里除了 Python 版本，还有第三方库、系统路径和当前目录。",
+        basics: "工作目录一变，相对路径就可能失效。",
+        ai: "不同 Python 版本和依赖版本，可能让同一段代码表现不同。",
+        llm: "一个最小例子已经说明完整链路：写文件、交给解释器、看到结果。",
+        summary: "把文件、解释器、终端和环境串起来，你就看懂了 Python 的运行逻辑。",
+        why: "这集最重要的结论，是先看执行链条，再看代码本身。"
+      };
+
+      const visualHtml = (scene) => {
+        const items = visuals[scene.visual] || [];
+        if (scene.visual === "runtime") {
+          return `<div class="flow">${items.map((item, index) => `<div class="node ${index === 1 ? "hot" : ""}">${item}</div>`).join("")}</div>`;
+        }
+        if (scene.visual === "ecosystem") {
+          return `<div class="layers">
+            <div class="layer"><b>01</b><span>Python 版本<br>决定语法和行为边界</span></div>
+            <div class="layer"><b>02</b><span>第三方库<br>决定你能调用什么能力</span></div>
+            <div class="layer"><b>03</b><span>当前目录<br>决定程序从哪里找文件</span></div>
+          </div>`;
+        }
+        if (scene.visual === "llm") {
+          return `<div class="flow">${items.map((item, index) => `<div class="node ${index === 2 ? "hot" : ""}">${item}</div>`).join("")}</div>`;
+        }
+        if (scene.visual === "easy") {
+          return `<pre class="code-window">$ python app.py
+
+name = "Python"
+print("Hello,", name)
+
+# 先发起运行，再看到结果</pre>`;
+        }
+        return `<div class="node-grid">${items.map((item) => `<div class="node ${/AI|模型/.test(item) ? "hot" : ""}">${item}</div>`).join("")}</div>`;
+      };
+
+      episode.scenes.forEach((scene, index) => {
+        const navItem = document.createElement("li");
+        navItem.dataset.nav = scene.id;
+        navItem.innerHTML = `<b>${String(index + 1).padStart(2, "0")}</b><span>${scene.nav}</span>`;
+        nav.appendChild(navItem);
+
+        const section = document.createElement("section");
+        section.className = "scene";
+        section.id = `scene-${scene.id}`;
+        section.innerHTML = `
+          <div class="kicker">${scene.kicker}</div>
+          <h1>${scene.title}</h1>
+          <div class="summary">${summaries[scene.id]}</div>
+          <div class="visual">${visualHtml(scene)}</div>
+        `;
+        stage.appendChild(section);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const setNav = (id) => {
+        document.querySelectorAll(".nav li").forEach((item) => {
+          item.classList.toggle("active", item.dataset.nav === id);
+        });
+      };
+
+      episode.scenes.forEach((scene) => {
+        const selector = `#scene-${scene.id}`;
+        tl.set(selector, { opacity: 1 }, scene.start);
+        tl.call(() => setNav(scene.id), [], scene.start);
+        tl.from(`${selector} h1`, { y: 28, opacity: 0, duration: 0.65, ease: "power3.out" }, scene.start + 0.12);
+        tl.from(`${selector} .summary`, { y: 18, opacity: 0, duration: 0.55, ease: "power3.out" }, scene.start + 0.38);
+        tl.from(`${selector} .visual`, { y: 22, opacity: 0, duration: 0.65, ease: "power3.out" }, scene.start + 0.64);
+        tl.to(selector, { opacity: 0, duration: 0.36, ease: "power1.inOut" }, Math.max(scene.start, scene.end - 0.36));
+      });
+
+      const caption = document.getElementById("caption");
+      episode.captions.forEach((cue) => {
+        tl.call(() => { caption.textContent = cue.text; }, [], cue.start);
+        tl.set(caption, { opacity: 1 }, cue.start);
+        tl.set(caption, { opacity: 0 }, cue.end);
+      });
+      tl.to(".progress i", { scaleX: 1, duration: episode.duration, ease: "none" }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["python-basics-v2-ep02-full"] = tl;
+    </script>
+  </body>
+</html>

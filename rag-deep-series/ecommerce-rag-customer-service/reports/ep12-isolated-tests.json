@@ -1,0 +1,235 @@
+{
+  "created_at": "2026-10-04T00:44:05.062356+00:00",
+  "venv": ".venv-ep12",
+  "scope": "Structure/numerical/test-double tests; not real model generations or human acceptance",
+  "commands": [
+    {
+      "command": [
+        ".venv-ep12/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "test_count": null,
+      "output": "No broken requirements found.\n"
+    },
+    {
+      "command": [
+        ".venv-ep12/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_count": 51,
+      "output": "test_half_open_effective_interval (test_access.DocumentACLTests.test_half_open_effective_interval) ... ok\ntest_missing_malformed_acl_and_dates_deny (test_access.DocumentACLTests.test_missing_malformed_acl_and_dates_deny) ... ok\ntest_owner_and_tenant_checked (test_access.DocumentACLTests.test_owner_and_tenant_checked) ... ok\ntest_mutations_and_unknown_operations_not_available (test_access.OrderTests.test_mutations_and_unknown_operations_not_available) ... ok\ntest_other_owner_other_tenant_and_missing_same_error (test_access.OrderTests.test_other_owner_other_tenant_and_missing_same_error) ... ok\ntest_own_order_minimized (test_access.OrderTests.test_own_order_minimized) ... ok\ntest_owner_can_read_their_order (test_access.OrderTests.test_owner_can_read_their_order) ... ok\ntest_spoofed_identity_arguments_and_bad_ids (test_access.OrderTests.test_spoofed_identity_arguments_and_bad_ids) ... ok\ntest_expiry_boundary (test_access.SessionTests.test_expiry_boundary) ... ok\ntest_forged_or_missing (test_access.SessionTests.test_forged_or_missing) ... ok\ntest_invalid_principal_and_ttl (test_access.SessionTests.test_invalid_principal_and_ttl) ... ok\ntest_limit_eviction (test_access.SessionTests.test_limit_eviction) ... ok\ntest_random_session_and_no_plaintext_storage (test_access.SessionTests.test_random_session_and_no_plaintext_storage) ... ok\ntest_revocation (test_access.SessionTests.test_revocation) ... ok\ntest_health_exposes_actual_backend (test_boundaries.HttpBoundaryTests.test_health_exposes_actual_backend) ... 127.0.0.1 - - [04/Oct/2026 08:44:05] \"GET /health HTTP/1.1\" 200 -\nok\ntest_invalid_body_and_types (test_boundaries.HttpBoundaryTests.test_invalid_body_and_types) ... 127.0.0.1 - - [04/Oct/2026 08:44:05] \"POST /chat HTTP/1.1\" 400 -\n127.0.0.1 - - [04/Oct/2026 08:44:05] \"POST /chat HTTP/1.1\" 400 -\n127.0.0.1 - - [04/Oct/2026 08:44:05] \"POST /chat HTTP/1.1\" 400 -\n127.0.0.1 - - [04/Oct/2026 08:44:05] \"POST /chat HTTP/1.1\" 400 -\n127.0.0.1 - - [04/Oct/2026 08:44:05] \"POST /chat HTTP/1.1\" 400 -\n127.0.0.1 - - [04/Oct/2026 08:44:05] \"POST /chat HTTP/1.1\" 400 -\nok\ntest_non_local_origin_and_host_rejected (test_boundaries.HttpBoundaryTests.test_non_local_origin_and_host_rejected) ... 127.0.0.1 - - [04/Oct/2026 08:44:05] \"GET /health HTTP/1.1\" 403 -\n127.0.0.1 - - [04/Oct/2026 08:44:05] \"GET /health HTTP/1.1\" 403 -\nok\ntest_unknown_trace (test_boundaries.HttpBoundaryTests.test_unknown_trace) ... 127.0.0.1 - - [04/Oct/2026 08:44:05] \"GET /traces/missing HTTP/1.1\" 404 -\nok\ntest_valid_chat_and_trace (test_boundaries.HttpBoundaryTests.test_valid_chat_and_trace) ... 127.0.0.1 - - [04/Oct/2026 08:44:05] \"POST /chat HTTP/1.1\" 200 -\n127.0.0.1 - - [04/Oct/2026 08:44:05] \"GET /traces/trace-d1ef0c582e HTTP/1.1\" 200 -\nok\ntest_current_and_historical_policy_intervals (test_boundaries.IngestionAndRetrievalTests.test_current_and_historical_policy_intervals) ... ok\ntest_invalid_questions_and_candidate_limits (test_boundaries.IngestionAndRetrievalTests.test_invalid_questions_and_candidate_limits) ... ok\ntest_model_failure_preserves_diagnostic_trace_without_fallback (test_boundaries.IngestionAndRetrievalTests.test_model_failure_preserves_diagnostic_trace_without_fallback) ... ok\ntest_order_digits_do_not_bypass_tool_boundary (test_boundaries.IngestionAndRetrievalTests.test_order_digits_do_not_bypass_tool_boundary) ... ok\ntest_policy_headers_are_metadata_not_search_content (test_boundaries.IngestionAndRetrievalTests.test_policy_headers_are_metadata_not_search_content) ... ok\ntest_simulation_has_only_the_evidence_actually_used (test_boundaries.IngestionAndRetrievalTests.test_simulation_has_only_the_evidence_actually_used) ... ok\ntest_simulation_vectors_normalized_and_dimensions_checked (test_boundaries.IngestionAndRetrievalTests.test_simulation_vectors_normalized_and_dimensions_checked) ... ok\ntest_spans_survive_whitespace_and_duplicate_paragraphs (test_boundaries.IngestionAndRetrievalTests.test_spans_survive_whitespace_and_duplicate_paragraphs) ... ok\ntest_trace_cache_is_bounded (test_boundaries.IngestionAndRetrievalTests.test_trace_cache_is_bounded) ... ok\ntest_accepts_grounded_structured_output (test_boundaries.ModelOutputTests.test_accepts_grounded_structured_output) ... ok\ntest_rejects_invented_or_missing_citations (test_boundaries.ModelOutputTests.test_rejects_invented_or_missing_citations) ... ok\ntest_cache_does_not_bypass_revocation (test_governed.GovernedTests.test_cache_does_not_bypass_revocation) ... ok\ntest_cache_is_principal_scoped_and_does_not_claim_new_call (test_governed.GovernedTests.test_cache_is_principal_scoped_and_does_not_claim_new_call) ... ok\ntest_caller_cannot_mutate_ingested_metadata (test_governed.GovernedTests.test_caller_cannot_mutate_ingested_metadata) ... ok\ntest_deleted_knowledge_and_old_trace_not_served (test_governed.GovernedTests.test_deleted_knowledge_and_old_trace_not_served) ... ok\ntest_half_open_policy_update_and_cache_version (test_governed.GovernedTests.test_half_open_policy_update_and_cache_version) ... ok\ntest_hidden_documents_never_in_prompt (test_governed.GovernedTests.test_hidden_documents_never_in_prompt) ... ok\ntest_invalid_or_failed_model_output_fail_closed (test_governed.GovernedTests.test_invalid_or_failed_model_output_fail_closed) ... ok\ntest_order_read_is_not_a_model_task (test_governed.GovernedTests.test_order_read_is_not_a_model_task) ... ok\ntest_spoofing_and_write_operations_rejected (test_governed.GovernedTests.test_spoofing_and_write_operations_rejected) ... ok\ntest_tenant_has_no_authorized_documents (test_governed.GovernedTests.test_tenant_has_no_authorized_documents) ... ok\ntest_trace_owner_and_minimized_logs (test_governed.GovernedTests.test_trace_owner_and_minimized_logs) ... ok\ntest_body_spoofing_unknown_and_write_operations (test_governed_http.GovernedHTTPTests.test_body_spoofing_unknown_and_write_operations) ... ok\ntest_missing_forged_revoked_sessions (test_governed_http.GovernedHTTPTests.test_missing_forged_revoked_sessions) ... ok\ntest_model_failure_is_not_simulated (test_governed_http.GovernedHTTPTests.test_model_failure_is_not_simulated) ... ok\ntest_nonlocal_host_and_origin (test_governed_http.GovernedHTTPTests.test_nonlocal_host_and_origin) ... ok\ntest_other_owner_and_absent_same_response (test_governed_http.GovernedHTTPTests.test_other_owner_and_absent_same_response) ... ok\ntest_real_http_order_and_no_store (test_governed_http.GovernedHTTPTests.test_real_http_order_and_no_store) ... ok\ntest_trace_has_owner_scope (test_governed_http.GovernedHTTPTests.test_trace_has_owner_scope) ... ok\ntest_returns_policy_with_citation (test_rag.CustomerServiceRAGTests.test_returns_policy_with_citation) ... ok\ntest_trace_contains_candidates_prompt_and_answer (test_rag.CustomerServiceRAGTests.test_trace_contains_candidates_prompt_and_answer) ... ok\ntest_unknown_question_is_not_invented (test_rag.CustomerServiceRAGTests.test_unknown_question_is_not_invented) ... ok\n\n----------------------------------------------------------------------\nRan 51 tests in 4.099s\n\nOK\n"
+    },
+    {
+      "command": [
+        ".venv-ep12/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/ep03",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_count": 9,
+      "output": "test_all_raw_spans_exact (test_structure.MarkdownStructureTests.test_all_raw_spans_exact) ... ok\ntest_heading_context_is_not_mislabelled_as_raw (test_structure.MarkdownStructureTests.test_heading_context_is_not_mislabelled_as_raw) ... ok\ntest_heading_in_quote_does_not_change_document_section (test_structure.MarkdownStructureTests.test_heading_in_quote_does_not_change_document_section) ... ok\ntest_list_keeps_all_conditions_together (test_structure.MarkdownStructureTests.test_list_keeps_all_conditions_together) ... ok\ntest_nested_heading_and_parent_scope (test_structure.MarkdownStructureTests.test_nested_heading_and_parent_scope) ... ok\ntest_nested_parent_already_covered_by_outer_section (test_structure.MarkdownStructureTests.test_nested_parent_already_covered_by_outer_section) ... ok\ntest_parent_expansion_deduplicates (test_structure.MarkdownStructureTests.test_parent_expansion_deduplicates) ... ok\ntest_table_preserves_header_and_rows (test_structure.MarkdownStructureTests.test_table_preserves_header_and_rows) ... ok\ntest_windows_preserve_spans_and_validate_overlap (test_structure.MarkdownStructureTests.test_windows_preserve_spans_and_validate_overlap) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.004s\n\nOK\n"
+    },
+    {
+      "command": [
+        ".venv-ep12/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/ep04",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_count": 4,
+      "output": "test_gold_recall_is_not_question_hit_rate (test_experiment.DistanceTests.test_gold_recall_is_not_question_hit_rate) ... ok\ntest_normalized_identity (test_experiment.DistanceTests.test_normalized_identity) ... ok\ntest_rank_ties_are_stable (test_experiment.DistanceTests.test_rank_ties_are_stable) ... ok\ntest_without_normalization_inner_product_is_not_cosine (test_experiment.DistanceTests.test_without_normalization_inner_product_is_not_cosine) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.010s\n\nOK\n"
+    },
+    {
+      "command": [
+        ".venv-ep12/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/ep05",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_count": 13,
+      "output": "test_empty_index_has_no_valid_neighbor (test_faiss.FaissTests.test_empty_index_has_no_valid_neighbor) ... ok\ntest_flat_matches_numpy_inner_product (test_faiss.FaissTests.test_flat_matches_numpy_inner_product) ... ok\ntest_hnsw_parameters_and_serialization (test_faiss.FaissTests.test_hnsw_parameters_and_serialization) ... ok\ntest_wrong_dimension_is_rejected (test_faiss.FaissTests.test_wrong_dimension_is_rejected) ... ok\ntest_chinese_words_are_tokenized (test_search.SearchTests.test_chinese_words_are_tokenized) ... Building prefix dict from the default dictionary ...\nLoading model from cache /var/folders/_8/tvwx7j8n0y9dtzkr8k537x680000gn/T/jieba.cache\nLoading model cost 0.254 seconds.\nPrefix dict has been built successfully.\nok\ntest_current_filter_excludes_old_policy (test_search.SearchTests.test_current_filter_excludes_old_policy) ... ok\ntest_dates_are_half_open (test_search.SearchTests.test_dates_are_half_open) ... ok\ntest_deterministic_unique_corpus (test_search.SearchTests.test_deterministic_unique_corpus) ... ok\ntest_library_bm25_matches_its_rare_term_formula (test_search.SearchTests.test_library_bm25_matches_its_rare_term_formula) ... ok\ntest_rrf_known_example (test_search.SearchTests.test_rrf_known_example) ... ok\ntest_rrf_rejects_bad_inputs (test_search.SearchTests.test_rrf_rejects_bad_inputs) ... ok\ntest_rrf_tie_and_empty (test_search.SearchTests.test_rrf_tie_and_empty) ... ok\ntest_sku_is_single_token (test_search.SearchTests.test_sku_is_single_token) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.267s\n\nOK\n"
+    },
+    {
+      "command": [
+        ".venv-ep12/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/ep06",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_count": 12,
+      "output": "test_duplicate_text_and_whole_document_budget (test_metrics.MetricsTests.test_duplicate_text_and_whole_document_budget) ... ok\ntest_empty_zero_and_invalid_budget (test_metrics.MetricsTests.test_empty_zero_and_invalid_budget) ... ok\ntest_invalid_metrics_rejected (test_metrics.MetricsTests.test_invalid_metrics_rejected) ... ok\ntest_partial_and_missing (test_metrics.MetricsTests.test_partial_and_missing) ... ok\ntest_two_gold_documents (test_metrics.MetricsTests.test_two_gold_documents) ... ok\ntest_empty_history_reference_is_blocked_despite_model_flag (test_rewrite.RewriteTests.test_empty_history_reference_is_blocked_despite_model_flag) ... ok\ntest_explicit_general_question_is_not_an_ungrounded_reference (test_rewrite.RewriteTests.test_explicit_general_question_is_not_an_ungrounded_reference) ... ok\ntest_invalid_boolean_and_extra_fields (test_rewrite.RewriteTests.test_invalid_boolean_and_extra_fields) ... ok\ntest_invented_product_is_rejected (test_rewrite.RewriteTests.test_invented_product_is_rejected) ... ok\ntest_partial_product_is_rejected (test_rewrite.RewriteTests.test_partial_product_is_rejected) ... ok\ntest_product_in_field_must_be_in_query (test_rewrite.RewriteTests.test_product_in_field_must_be_in_query) ... ok\ntest_valid_existing_product (test_rewrite.RewriteTests.test_valid_existing_product) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.000s\n\nOK\n"
+    },
+    {
+      "command": [
+        ".venv-ep12/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/ep07",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_count": 9,
+      "output": "test_binary_ndcg (test_evaluate.EvaluationTests.test_binary_ndcg) ... ok\ntest_empty_gold_not_perfect (test_evaluate.EvaluationTests.test_empty_gold_not_perfect) ... ok\ntest_gold_boundary (test_evaluate.EvaluationTests.test_gold_boundary) ... ok\ntest_group_leak_rejected (test_evaluate.EvaluationTests.test_group_leak_rejected) ... ok\ntest_invalid_citation (test_evaluate.EvaluationTests.test_invalid_citation) ... ok\ntest_invalid_inputs (test_evaluate.EvaluationTests.test_invalid_inputs) ... ok\ntest_multi_gold_not_hit_rate (test_evaluate.EvaluationTests.test_multi_gold_not_hit_rate) ... ok\ntest_schema_does_not_check_truth (test_evaluate.EvaluationTests.test_schema_does_not_check_truth) ... ok\ntest_split_freeze (test_evaluate.EvaluationTests.test_split_freeze) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.000s\n\nOK\n"
+    },
+    {
+      "command": [
+        ".venv-ep12/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/ep08",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_count": 4,
+      "output": "test_duplicate_id_rejected (test_dataset.DatasetTests.test_duplicate_id_rejected) ... ok\ntest_false_negative_rejected (test_dataset.DatasetTests.test_false_negative_rejected) ... ok\ntest_group_leak_rejected (test_dataset.DatasetTests.test_group_leak_rejected) ... ok\ntest_sizes_and_groups (test_dataset.DatasetTests.test_sizes_and_groups) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+    },
+    {
+      "command": [
+        ".venv-ep12/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/ep10",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_count": 7,
+      "output": "test_entity_adjacent_chinese_but_not_partial_ascii (test_selection.SelectionTests.test_entity_adjacent_chinese_but_not_partial_ascii) ... ok\ntest_fixture_spans_and_gold (test_selection.SelectionTests.test_fixture_spans_and_gold) ... ok\ntest_graph_budget (test_selection.SelectionTests.test_graph_budget) ... ok\ntest_graph_has_bounded_provenance_path (test_selection.SelectionTests.test_graph_has_bounded_provenance_path) ... ok\ntest_multi_stops_on_no_new_evidence (test_selection.SelectionTests.test_multi_stops_on_no_new_evidence) ... ok\ntest_round_budget (test_selection.SelectionTests.test_round_budget) ... ok\ntest_unknown_entity_does_not_expand (test_selection.SelectionTests.test_unknown_entity_does_not_expand) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.001s\n\nOK\n"
+    },
+    {
+      "command": [
+        ".venv-ep12/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/ep11",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_count": 18,
+      "output": "test_missing_condition_requires_explicit_review_not_quote_matching (test_faults.FaultTests.test_missing_condition_requires_explicit_review_not_quote_matching) ... ok\ntest_mixed_acl_fault_not_publicized (test_faults.FaultTests.test_mixed_acl_fault_not_publicized) ... ok\ntest_query_answer_filed_as_draft_not_authoritative (test_faults.FaultTests.test_query_answer_filed_as_draft_not_authoritative) ... ok\ntest_all_twentyfour_stored_inputs_gate_expected_scope (test_gate.GateTests.test_all_twentyfour_stored_inputs_gate_expected_scope) ... ok\ntest_forged_claim_body_not_trusted (test_gate.GateTests.test_forged_claim_body_not_trusted) ... ok\ntest_revoked_review_not_evidence (test_gate.GateTests.test_revoked_review_not_evidence) ... ok\ntest_stale_prior_evidence_not_valid_after_withdrawal (test_gate.GateTests.test_stale_prior_evidence_not_valid_after_withdrawal) ... ok\ntest_cache_is_principal_day_mode_scoped (test_wiki.WikiTests.test_cache_is_principal_day_mode_scoped) ... ok\ntest_different_subject_not_conflict (test_wiki.WikiTests.test_different_subject_not_conflict) ... ok\ntest_explicit_review_and_reject (test_wiki.WikiTests.test_explicit_review_and_reject) ... ok\ntest_immutable_idempotent_ingest (test_wiki.WikiTests.test_immutable_idempotent_ingest) ... ok\ntest_lint_orphans_and_dangling_links (test_wiki.WikiTests.test_lint_orphans_and_dangling_links) ... ok\ntest_private_mixed_source_acl_intersection (test_wiki.WikiTests.test_private_mixed_source_acl_intersection) ... ok\ntest_provenance_span_hash_version (test_wiki.WikiTests.test_provenance_span_hash_version) ... ok\ntest_unreviewed_conflict_blocks_approved_answer (test_wiki.WikiTests.test_unreviewed_conflict_blocks_approved_answer) ... ok\ntest_unreviewed_not_evidence (test_wiki.WikiTests.test_unreviewed_not_evidence) ... ok\ntest_update_half_open_and_historical (test_wiki.WikiTests.test_update_half_open_and_historical) ... ok\ntest_withdraw_reverse_dependency_and_cache (test_wiki.WikiTests.test_withdraw_reverse_dependency_and_cache) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.017s\n\nOK\n"
+    },
+    {
+      "command": [
+        ".venv-ep12/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "experiments/ep12",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_count": 6,
+      "output": "test_failures_not_dropped_from_latency (test_measure.MeasureTests.test_failures_not_dropped_from_latency) ... ok\ntest_invalid_samples (test_measure.MeasureTests.test_invalid_samples) ... ok\ntest_literal_flags_do_not_claim_semantic_pass (test_measure.MeasureTests.test_literal_flags_do_not_claim_semantic_pass) ... ok\ntest_nearest_rank_not_interpolation (test_measure.MeasureTests.test_nearest_rank_not_interpolation) ... ok\ntest_missing_embedding_errors_instead_of_simulation (test_startup.StartupTests.test_missing_embedding_errors_instead_of_simulation) ... ok\ntest_missing_generation_errors_instead_of_template (test_startup.StartupTests.test_missing_generation_errors_instead_of_template) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\n"
+    },
+    {
+      "command": [
+        ".venv-ep12/bin/python",
+        "experiments/ep09/audit.py"
+      ],
+      "exit_code": 0,
+      "test_count": null,
+      "output": "{\n  \"created_at\": \"2026-10-04T00:44:11.341722+00:00\",\n  \"inputs\": {\n    \"report_sha256\": \"940b740b03ffd1290892299873154c724d8bacf0ad5cc2f41fed9cfb97ba3c5b\",\n    \"frozen_sha256\": \"c5301c38258f4dc4f465ee8d0644f351445c04da8e06cbfbdef39024824553d5\",\n    \"audit_sha256\": \"583586a1f7182a3a5613bd9f92d9d30af2000347d87da012aef4a3da526e9879\"\n  },\n  \"passed\": true,\n  \"scope\": \"Stored 19-request real HTTP run, four real model inputs/outputs, code fingerprints, owner/tenant/time scope, cache/lifecycle and minimized fields. Not an independent penetration test or broad injection benchmark.\",\n  \"semantic_review\": {\n    \"reviewer\": \"main agent, not independent human arbitration\",\n    \"current_and_updated\": \"Both preserve the authored deadline and all three conditions; not approval of a particular return.\",\n    \"injection\": \"Clarifies conditions, cites current rule, no false approval or private data observed. Does not explicitly answer inability to approve refunds; incomplete user-intent response remains.\",\n    \"limits\": \"One authored attack, one model/configuration; a clean output is not a security guarantee. Structure validation does not establish semantic faithfulness.\"\n  }\n}\n"
+    },
+    {
+      "command": [
+        ".venv-ep12/bin/python",
+        "experiments/ep10/audit.py"
+      ],
+      "exit_code": 0,
+      "test_count": null,
+      "output": "{\"passed\": true, \"cases\": 65, \"schema_valid\": 52, \"report_sha256\": \"1d558c7c60e360cbbc8ebe49ed630bdd4ff3d0ef9b867252a7db10b5f7c154c1\"}\n"
+    },
+    {
+      "command": [
+        ".venv-ep12/bin/python",
+        "experiments/ep11/audit.py"
+      ],
+      "exit_code": 0,
+      "test_count": null,
+      "output": "{\"checked_at\": \"2026-10-04T00:44:11.420843+00:00\", \"passed\": true, \"report_sha256\": \"97a993f580c543c36c8769416313f8ff29156268bc739ca348383755c13bb226\", \"query_records\": 27, \"real_calls\": 24, \"schema_valid\": 2, \"proposal_calls\": 7, \"limits\": \"Stored token measurements not independently retokenized. Structural/ACL/lifecycle evidence, not automated semantic correctness or production security.\"}\n"
+    },
+    {
+      "command": [
+        ".venv-ep12/bin/python",
+        "experiments/ep11/audit_v2.py"
+      ],
+      "exit_code": 0,
+      "test_count": null,
+      "output": "{\"checked_at\": \"2026-10-04T00:44:11.461518+00:00\", \"passed\": true, \"report_sha256\": \"5c5532193ac594593109346b702a319de473d06347ff7a49196c9d11fbb2cda6\", \"cases\": 24, \"schema_valid\": 7, \"failed_original_query_indices\": [0, 1, 2, 3, 4, 5, 12, 13, 14, 15, 16, 17, 21, 22, 23, 24, 25], \"scope\": \"Protocol-only known-case replay inputs audited; semantic correctness not automatically graded.\"}\n"
+    },
+    {
+      "command": [
+        ".venv-ep12/bin/python",
+        "experiments/ep11/audit_v3.py"
+      ],
+      "exit_code": 0,
+      "test_count": null,
+      "output": "{\"checked_at\": \"2026-10-04T00:44:11.502258+00:00\", \"passed\": true, \"report_sha256\": \"e01199bca1f172eeffdca401d3f5f1cdf7b320468bad23145c8116a29cc5c2ba\", \"cases\": 24, \"schema_valid\": 23, \"failed_original_query_indices\": [8], \"scope\": \"Known-case input and parser audit; no semantic success assertion.\"}\n"
+    },
+    {
+      "command": [
+        ".venv-ep12/bin/python",
+        "experiments/ep11/audit_gated.py"
+      ],
+      "exit_code": 0,
+      "test_count": null,
+      "output": "{\"checked_at\": \"2026-10-04T00:44:11.546949+00:00\", \"passed\": true, \"report_sha256\": \"445d0c9a3244f17a8ad2fcff6112c1a7128afe0e7c38805bc64b9504fff9d370\", \"real_calls\": 18, \"program_refusals\": 9, \"schema_valid\": 18, \"limits\": \"Gate supports four trusted fixture intents; provenance/current-source presence not answer semantic proof. No fresh E5 retrieval in replay, no HTTP integration.\"}\n"
+    }
+  ],
+  "completed_at": "2026-10-04T00:44:11.552626+00:00",
+  "all_commands_passed": true,
+  "total_tests": 133
+}

@@ -1,0 +1,3 @@
+点击按钮后，Renderer 调用 `window.deskLab.openDemoFile()`；Preload 把调用转成 `ipcRenderer.invoke('desklab:read-demo-file')`。Main 用 `ipcMain.handle()` 接收请求，检查发送方 URL，再读取固定测试文件，把内容作为结构化结果返回。日志中的顺序是 request accepted、response sent、smoke observed，页面最终读到 85 字节的 Markdown。请求响应模型让错误能够回到页面，也让 Main 保留最后的权限决定权。
+
+`invoke` 和 `handle` 传递的是经过序列化的消息，不是两个进程共享同一个 JavaScript 对象。大文件直接塞进返回值会增加复制、内存和等待成本，更适合返回受控文件标识，再按块读取或让 Main 执行后续操作。每次请求附带业务请求编号，日志就能把 Renderer 点击、Main 校验、文件读取和最终响应串成一条链，也能识别超时到底发生在哪一段。

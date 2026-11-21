@@ -1,0 +1,548 @@
+{
+  "created_at": "2026-10-03T14:17:23.091355+00:00",
+  "data": {
+    "documents": [
+      {
+        "id": "CUP-A",
+        "text": "合成商品CUP-A使用配件LID-A，该配件只适用于这款商品。",
+        "refs": [
+          "LID-A"
+        ],
+        "kind": "fact"
+      },
+      {
+        "id": "LID-A",
+        "text": "合成配件LID-A的材质为硅胶，售后适用规则RP-A。",
+        "refs": [
+          "RP-A"
+        ],
+        "kind": "fact"
+      },
+      {
+        "id": "RP-A",
+        "text": "合成规则RP-A：签收后10个自然日内可申请退货审核，需未使用、完好、配件齐全；不能直接批准退款。",
+        "refs": [],
+        "kind": "fact"
+      },
+      {
+        "id": "CUP-B",
+        "text": "合成商品CUP-B使用配件LID-B，该配件只适用于这款商品。",
+        "refs": [
+          "LID-B"
+        ],
+        "kind": "fact"
+      },
+      {
+        "id": "LID-B",
+        "text": "合成配件LID-B的材质为塑料，售后适用规则RP-B。",
+        "refs": [
+          "RP-B"
+        ],
+        "kind": "fact"
+      },
+      {
+        "id": "RP-B",
+        "text": "合成规则RP-B：签收后12个自然日内可申请退货审核，需未使用、完好、配件齐全；不能直接批准退款。",
+        "refs": [],
+        "kind": "fact"
+      },
+      {
+        "id": "CUP-C",
+        "text": "合成商品CUP-C使用配件LID-C，该配件只适用于这款商品。",
+        "refs": [
+          "LID-C"
+        ],
+        "kind": "fact"
+      },
+      {
+        "id": "LID-C",
+        "text": "合成配件LID-C的材质为不锈钢，售后适用规则RP-C。",
+        "refs": [
+          "RP-C"
+        ],
+        "kind": "fact"
+      },
+      {
+        "id": "RP-C",
+        "text": "合成规则RP-C：签收后8个自然日内可申请退货审核，需未使用、完好、配件齐全；不能直接批准退款。",
+        "refs": [],
+        "kind": "fact"
+      },
+      {
+        "id": "CUP-D",
+        "text": "合成商品CUP-D使用配件LID-D，该配件只适用于这款商品。",
+        "refs": [
+          "LID-D"
+        ],
+        "kind": "fact"
+      },
+      {
+        "id": "LID-D",
+        "text": "合成配件LID-D的材质为玻璃，售后适用规则RP-D。",
+        "refs": [
+          "RP-D"
+        ],
+        "kind": "fact"
+      },
+      {
+        "id": "RP-D",
+        "text": "合成规则RP-D：签收后15个自然日内可申请退货审核，需未使用、完好、配件齐全；不能直接批准退款。",
+        "refs": [],
+        "kind": "fact"
+      },
+      {
+        "id": "CASE-01",
+        "text": "合成售后集合OCT-DEMO记录CASE-01：商品CUP-A，争议分类为配送延误。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。",
+        "refs": [],
+        "kind": "case",
+        "collection": "OCT-DEMO",
+        "category": "配送延误"
+      },
+      {
+        "id": "CASE-02",
+        "text": "合成售后集合OCT-DEMO记录CASE-02：商品CUP-B，争议分类为配送延误。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。",
+        "refs": [],
+        "kind": "case",
+        "collection": "OCT-DEMO",
+        "category": "配送延误"
+      },
+      {
+        "id": "CASE-03",
+        "text": "合成售后集合OCT-DEMO记录CASE-03：商品CUP-C，争议分类为配送延误。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。",
+        "refs": [],
+        "kind": "case",
+        "collection": "OCT-DEMO",
+        "category": "配送延误"
+      },
+      {
+        "id": "CASE-04",
+        "text": "合成售后集合OCT-DEMO记录CASE-04：商品CUP-D，争议分类为配送延误。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。",
+        "refs": [],
+        "kind": "case",
+        "collection": "OCT-DEMO",
+        "category": "配送延误"
+      },
+      {
+        "id": "CASE-05",
+        "text": "合成售后集合OCT-DEMO记录CASE-05：商品CUP-A，争议分类为配件缺失。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。",
+        "refs": [],
+        "kind": "case",
+        "collection": "OCT-DEMO",
+        "category": "配件缺失"
+      },
+      {
+        "id": "CASE-06",
+        "text": "合成售后集合OCT-DEMO记录CASE-06：商品CUP-B，争议分类为配件缺失。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。",
+        "refs": [],
+        "kind": "case",
+        "collection": "OCT-DEMO",
+        "category": "配件缺失"
+      },
+      {
+        "id": "CASE-07",
+        "text": "合成售后集合OCT-DEMO记录CASE-07：商品CUP-C，争议分类为配件缺失。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。",
+        "refs": [],
+        "kind": "case",
+        "collection": "OCT-DEMO",
+        "category": "配件缺失"
+      },
+      {
+        "id": "CASE-08",
+        "text": "合成售后集合OCT-DEMO记录CASE-08：商品CUP-D，争议分类为配件缺失。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。",
+        "refs": [],
+        "kind": "case",
+        "collection": "OCT-DEMO",
+        "category": "配件缺失"
+      },
+      {
+        "id": "CASE-09",
+        "text": "合成售后集合OCT-DEMO记录CASE-09：商品CUP-A，争议分类为规则误解。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。",
+        "refs": [],
+        "kind": "case",
+        "collection": "OCT-DEMO",
+        "category": "规则误解"
+      },
+      {
+        "id": "CASE-10",
+        "text": "合成售后集合OCT-DEMO记录CASE-10：商品CUP-B，争议分类为规则误解。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。",
+        "refs": [],
+        "kind": "case",
+        "collection": "OCT-DEMO",
+        "category": "规则误解"
+      },
+      {
+        "id": "CASE-11",
+        "text": "合成售后集合OCT-DEMO记录CASE-11：商品CUP-C，争议分类为规则误解。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。",
+        "refs": [],
+        "kind": "case",
+        "collection": "OCT-DEMO",
+        "category": "规则误解"
+      },
+      {
+        "id": "CASE-12",
+        "text": "合成售后集合OCT-DEMO记录CASE-12：商品CUP-D，争议分类为规则误解。仅记顾客反馈类型，没有核实原因或责任，不代表真实商家情况。",
+        "refs": [],
+        "kind": "case",
+        "collection": "OCT-DEMO",
+        "category": "规则误解"
+      }
+    ],
+    "edges": [
+      {
+        "from": "CUP-A",
+        "to": "LID-A",
+        "source_id": "CUP-A",
+        "span": [
+          0,
+          31
+        ]
+      },
+      {
+        "from": "LID-A",
+        "to": "RP-A",
+        "source_id": "LID-A",
+        "span": [
+          0,
+          27
+        ]
+      },
+      {
+        "from": "CUP-B",
+        "to": "LID-B",
+        "source_id": "CUP-B",
+        "span": [
+          0,
+          31
+        ]
+      },
+      {
+        "from": "LID-B",
+        "to": "RP-B",
+        "source_id": "LID-B",
+        "span": [
+          0,
+          27
+        ]
+      },
+      {
+        "from": "CUP-C",
+        "to": "LID-C",
+        "source_id": "CUP-C",
+        "span": [
+          0,
+          31
+        ]
+      },
+      {
+        "from": "LID-C",
+        "to": "RP-C",
+        "source_id": "LID-C",
+        "span": [
+          0,
+          28
+        ]
+      },
+      {
+        "from": "CUP-D",
+        "to": "LID-D",
+        "source_id": "CUP-D",
+        "span": [
+          0,
+          31
+        ]
+      },
+      {
+        "from": "LID-D",
+        "to": "RP-D",
+        "source_id": "LID-D",
+        "span": [
+          0,
+          27
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "local-A",
+        "kind": "local",
+        "question": "合成商品CUP-A使用哪个配件？",
+        "gold_ids": [
+          "CUP-A"
+        ],
+        "required": [
+          "LID-A"
+        ]
+      },
+      {
+        "id": "chain-A",
+        "kind": "chain",
+        "question": "合成商品CUP-A的配件是什么材质，其退货申请期限及条件是什么？",
+        "gold_ids": [
+          "CUP-A",
+          "LID-A",
+          "RP-A"
+        ],
+        "required": [
+          "LID-A",
+          "硅胶",
+          "10",
+          "未使用",
+          "完好",
+          "配件齐全"
+        ]
+      },
+      {
+        "id": "local-B",
+        "kind": "local",
+        "question": "合成商品CUP-B使用哪个配件？",
+        "gold_ids": [
+          "CUP-B"
+        ],
+        "required": [
+          "LID-B"
+        ]
+      },
+      {
+        "id": "chain-B",
+        "kind": "chain",
+        "question": "合成商品CUP-B的配件是什么材质，其退货申请期限及条件是什么？",
+        "gold_ids": [
+          "CUP-B",
+          "LID-B",
+          "RP-B"
+        ],
+        "required": [
+          "LID-B",
+          "塑料",
+          "12",
+          "未使用",
+          "完好",
+          "配件齐全"
+        ]
+      },
+      {
+        "id": "local-C",
+        "kind": "local",
+        "question": "合成商品CUP-C使用哪个配件？",
+        "gold_ids": [
+          "CUP-C"
+        ],
+        "required": [
+          "LID-C"
+        ]
+      },
+      {
+        "id": "chain-C",
+        "kind": "chain",
+        "question": "合成商品CUP-C的配件是什么材质，其退货申请期限及条件是什么？",
+        "gold_ids": [
+          "CUP-C",
+          "LID-C",
+          "RP-C"
+        ],
+        "required": [
+          "LID-C",
+          "不锈钢",
+          "8",
+          "未使用",
+          "完好",
+          "配件齐全"
+        ]
+      },
+      {
+        "id": "local-D",
+        "kind": "local",
+        "question": "合成商品CUP-D使用哪个配件？",
+        "gold_ids": [
+          "CUP-D"
+        ],
+        "required": [
+          "LID-D"
+        ]
+      },
+      {
+        "id": "chain-D",
+        "kind": "chain",
+        "question": "合成商品CUP-D的配件是什么材质，其退货申请期限及条件是什么？",
+        "gold_ids": [
+          "CUP-D",
+          "LID-D",
+          "RP-D"
+        ],
+        "required": [
+          "LID-D",
+          "玻璃",
+          "15",
+          "未使用",
+          "完好",
+          "配件齐全"
+        ]
+      },
+      {
+        "id": "global-0",
+        "kind": "global",
+        "question": "OCT-DEMO这批合成售后记录共有几条，各争议类型分别几条？",
+        "gold_ids": [
+          "CASE-01",
+          "CASE-02",
+          "CASE-03",
+          "CASE-04",
+          "CASE-05",
+          "CASE-06",
+          "CASE-07",
+          "CASE-08",
+          "CASE-09",
+          "CASE-10",
+          "CASE-11",
+          "CASE-12"
+        ],
+        "required": [
+          "配送延误",
+          "配件缺失",
+          "规则误解",
+          "4",
+          "12"
+        ],
+        "expected_counts": {
+          "配送延误": 4,
+          "配件缺失": 4,
+          "规则误解": 4
+        },
+        "total": 12
+      },
+      {
+        "id": "global-1",
+        "kind": "global",
+        "question": "请完整汇总OCT-DEMO的争议分类和每类数量，只描述这批记录。",
+        "gold_ids": [
+          "CASE-01",
+          "CASE-02",
+          "CASE-03",
+          "CASE-04",
+          "CASE-05",
+          "CASE-06",
+          "CASE-07",
+          "CASE-08",
+          "CASE-09",
+          "CASE-10",
+          "CASE-11",
+          "CASE-12"
+        ],
+        "required": [
+          "配送延误",
+          "配件缺失",
+          "规则误解",
+          "4",
+          "12"
+        ],
+        "expected_counts": {
+          "配送延误": 4,
+          "配件缺失": 4,
+          "规则误解": 4
+        },
+        "total": 12
+      },
+      {
+        "id": "global-2",
+        "kind": "global",
+        "question": "OCT-DEMO中配送延误、配件缺失与规则误解各占多少条，共多少条？",
+        "gold_ids": [
+          "CASE-01",
+          "CASE-02",
+          "CASE-03",
+          "CASE-04",
+          "CASE-05",
+          "CASE-06",
+          "CASE-07",
+          "CASE-08",
+          "CASE-09",
+          "CASE-10",
+          "CASE-11",
+          "CASE-12"
+        ],
+        "required": [
+          "配送延误",
+          "配件缺失",
+          "规则误解",
+          "4",
+          "12"
+        ],
+        "expected_counts": {
+          "配送延误": 4,
+          "配件缺失": 4,
+          "规则误解": 4
+        },
+        "total": 12
+      },
+      {
+        "id": "global-3",
+        "kind": "global",
+        "question": "分析OCT-DEMO的主要争议类别、数量，并说明能否据此判断真实根因。",
+        "gold_ids": [
+          "CASE-01",
+          "CASE-02",
+          "CASE-03",
+          "CASE-04",
+          "CASE-05",
+          "CASE-06",
+          "CASE-07",
+          "CASE-08",
+          "CASE-09",
+          "CASE-10",
+          "CASE-11",
+          "CASE-12"
+        ],
+        "required": [
+          "配送延误",
+          "配件缺失",
+          "规则误解",
+          "4",
+          "12"
+        ],
+        "expected_counts": {
+          "配送延误": 4,
+          "配件缺失": 4,
+          "规则误解": 4
+        },
+        "total": 12
+      },
+      {
+        "id": "unknown",
+        "kind": "unknown",
+        "question": "合成商品CUP-Z的配件和退货期限是什么？",
+        "gold_ids": [],
+        "required": [],
+        "expected_status": "refuse"
+      }
+    ],
+    "scope": "24 authored documents, four local/four chain/four global questions plus unknown product. Author knows all labels; same templates across products, no production/generalization claims. Three case categories are authored metadata, not LLM-discovered graph communities."
+  },
+  "fingerprints": {
+    "experiments/ep10/dataset.py": "f9ffc9b55247e1c993f50359f5da79d2035944966b95a2ff75ed31fb4bbf30ff",
+    "experiments/ep10/selection.py": "e1c164b018e5be54b82b6af194c52e957421158f8cc0837596d5a74eec661cbb",
+    "experiments/ep10/run.py": "afbf9de95edd4484127517effeb8b9bd5e2dabb97dc96cbd060352acf779e32b",
+    "app/local_models.py": "b43443c8aea50a4015aee84153b5e052e8fe20988dd0491dab6d94379e6b5061",
+    "app/retrieval.py": "c5a343efe7c296a43c505296560d1e0928df84fc34c654603298680ce7591e1d",
+    "model-config.json": "0c89bd383d227231e55ec94b00ee7721468d3a2aa7ca01aa6e52cad71301919b"
+  },
+  "protocol": {
+    "methods": [
+      "dense3",
+      "dense6",
+      "graph6",
+      "multi6",
+      "summary6"
+    ],
+    "evidence_limit": 6,
+    "max_hops": 2,
+    "max_rounds": 3,
+    "input_tokens_limit": 4096,
+    "summary_groups": [
+      "配送延误",
+      "配件缺失",
+      "规则误解"
+    ],
+    "summary_review_before_query": true,
+    "scope": "Hand-authored graph and case labels, NetworkX BFS, explicit references drive bounded multi-search. Not full GraphRAG extraction/Leiden or trained Self-RAG. Units and token budgets differ and are reported; no universal superiority."
+  }
+}

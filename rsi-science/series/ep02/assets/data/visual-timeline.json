@@ -1,0 +1,845 @@
+[
+  {
+    "anchor": "一个编程助手",
+    "type": "flow",
+    "heading": "一次修改不只有模型输出",
+    "nodes": [
+      {
+        "title": "目标",
+        "detail": "换掉旧地址",
+        "tone": "green"
+      },
+      {
+        "title": "模型",
+        "detail": "提出文件与动作",
+        "tone": "teal"
+      },
+      {
+        "title": "工具",
+        "detail": "读取并写入文件",
+        "tone": "rust"
+      },
+      {
+        "title": "验收",
+        "detail": "测试与人检查",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "建议 → 执行 → 结果 → 检查",
+    "note": "",
+    "scene": "s01",
+    "sceneIndex": 0,
+    "index": 0,
+    "id": "s01-b0",
+    "start": 0.102083,
+    "chapter": "系统地图",
+    "title": "一次工具调用里，谁在做决定？",
+    "kind": "机制示意",
+    "source": "教学情境 · 目标、模型、工具与验收分开",
+    "end": 25.46875,
+    "duration": 25.366667
+  },
+  {
+    "anchor": "如果文件不存在",
+    "type": "flow",
+    "heading": "失败结果也有不同原因",
+    "nodes": [
+      {
+        "title": "路径错误",
+        "detail": "文件不存在",
+        "tone": "rust"
+      },
+      {
+        "title": "内容错误",
+        "detail": "目标没找到",
+        "tone": "red"
+      },
+      {
+        "title": "权限错误",
+        "detail": "不允许写入",
+        "tone": "teal"
+      }
+    ],
+    "feedback": "只说“失败”无法指导下一步",
+    "note": "",
+    "scene": "s01",
+    "sceneIndex": 0,
+    "index": 1,
+    "id": "s01-b1",
+    "start": 25.46875,
+    "chapter": "系统地图",
+    "title": "一次工具调用里，谁在做决定？",
+    "kind": "机制示意",
+    "source": "教学情境 · 目标、模型、工具与验收分开",
+    "end": 54.348958,
+    "duration": 28.880208000000003
+  },
+  {
+    "anchor": "把这些位置分开",
+    "type": "compare",
+    "heading": "先问系统改了哪一块",
+    "nodes": [
+      {
+        "title": "模型",
+        "detail": "产生建议",
+        "tone": "teal"
+      },
+      {
+        "title": "控制程序",
+        "detail": "安排调用",
+        "tone": "green"
+      },
+      {
+        "title": "工具",
+        "detail": "执行动作",
+        "tone": "rust"
+      }
+    ],
+    "note": "执行权限与验收标准在系统外部",
+    "scene": "s01",
+    "sceneIndex": 0,
+    "index": 2,
+    "id": "s01-b2",
+    "start": 54.348958,
+    "chapter": "系统地图",
+    "title": "一次工具调用里，谁在做决定？",
+    "kind": "机制示意",
+    "source": "教学情境 · 目标、模型、工具与验收分开",
+    "end": 60.662083,
+    "duration": 6.313124999999999
+  },
+  {
+    "anchor": "只回答一次问题",
+    "type": "flow",
+    "heading": "Agent 不止生成一段文字",
+    "nodes": [
+      {
+        "title": "观察",
+        "detail": "读取当前状态",
+        "tone": "green"
+      },
+      {
+        "title": "决定",
+        "detail": "选择下一步",
+        "tone": "teal"
+      },
+      {
+        "title": "行动",
+        "detail": "调用工具",
+        "tone": "rust"
+      },
+      {
+        "title": "验证",
+        "detail": "检查结果",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "观察 → 决定 → 行动 → 验证",
+    "note": "",
+    "scene": "s02",
+    "sceneIndex": 1,
+    "index": 0,
+    "id": "s02-b0",
+    "start": 60.662083,
+    "chapter": "系统地图",
+    "title": "Agent 为什么要不断观察和行动？",
+    "kind": "状态循环",
+    "source": "Agent = 模型 + 工具 + 状态 + 控制程序",
+    "end": 83.685,
+    "duration": 23.022917
+  },
+  {
+    "anchor": "如果它只把同一个请求",
+    "type": "compare",
+    "heading": "相同失败，产生不同后果",
+    "nodes": [
+      {
+        "title": "重复尝试",
+        "detail": "消耗更多成本",
+        "tone": "rust"
+      },
+      {
+        "title": "读取反馈",
+        "detail": "缩小动作范围",
+        "tone": "teal"
+      },
+      {
+        "title": "记录状态",
+        "detail": "知道下一步依据",
+        "tone": "blue"
+      }
+    ],
+    "note": "反馈必须能改变后续决定",
+    "scene": "s02",
+    "sceneIndex": 1,
+    "index": 1,
+    "id": "s02-b1",
+    "start": 83.685,
+    "chapter": "系统地图",
+    "title": "Agent 为什么要不断观察和行动？",
+    "kind": "状态循环",
+    "source": "Agent = 模型 + 工具 + 状态 + 控制程序",
+    "end": 105.599083,
+    "duration": 21.91408299999999
+  },
+  {
+    "anchor": "Agent 不是一个神秘的新模型",
+    "type": "flow",
+    "heading": "要观察完整系统",
+    "nodes": [
+      {
+        "title": "模型",
+        "detail": "提出可能动作",
+        "tone": "teal"
+      },
+      {
+        "title": "工具",
+        "detail": "改变外部状态",
+        "tone": "rust"
+      },
+      {
+        "title": "日志",
+        "detail": "记录参数与结果",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "改动是否影响循环，决定“改自己”的范围",
+    "note": "",
+    "scene": "s02",
+    "sceneIndex": 1,
+    "index": 2,
+    "id": "s02-b2",
+    "start": 105.599083,
+    "chapter": "系统地图",
+    "title": "Agent 为什么要不断观察和行动？",
+    "kind": "状态循环",
+    "source": "Agent = 模型 + 工具 + 状态 + 控制程序",
+    "end": 123.310083,
+    "duration": 17.711000000000013
+  },
+  {
+    "anchor": "第一类改动",
+    "type": "compare",
+    "heading": "提示与上下文",
+    "nodes": [
+      {
+        "title": "任务要求",
+        "detail": "目标更清楚",
+        "tone": "green"
+      },
+      {
+        "title": "参考资料",
+        "detail": "信息更相关",
+        "tone": "teal"
+      },
+      {
+        "title": "模型参数",
+        "detail": "保持不变",
+        "tone": "blue"
+      }
+    ],
+    "note": "当前任务更好，不等于系统更会自改",
+    "scene": "s03",
+    "sceneIndex": 2,
+    "index": 0,
+    "id": "s03-b0",
+    "start": 123.310083,
+    "chapter": "改动边界",
+    "title": "“改自己”究竟可以改什么？",
+    "kind": "系统分层",
+    "source": "四类改动对象 · 不构成必经阶梯",
+    "end": 135.473625,
+    "duration": 12.163541999999993
+  },
+  {
+    "anchor": "第二类改动",
+    "type": "compare",
+    "heading": "工具、训练与权重",
+    "nodes": [
+      {
+        "title": "工具与程序",
+        "detail": "预览、诊断、流程",
+        "tone": "green"
+      },
+      {
+        "title": "训练数据",
+        "detail": "筛选候选",
+        "tone": "teal"
+      },
+      {
+        "title": "模型权重",
+        "detail": "重新训练",
+        "tone": "blue"
+      }
+    ],
+    "note": "每一层需要不同的验收方式",
+    "scene": "s03",
+    "sceneIndex": 2,
+    "index": 1,
+    "id": "s03-b1",
+    "start": 135.473625,
+    "chapter": "改动边界",
+    "title": "“改自己”究竟可以改什么？",
+    "kind": "系统分层",
+    "source": "四类改动对象 · 不构成必经阶梯",
+    "end": 163.403333,
+    "duration": 27.929708000000005
+  },
+  {
+    "anchor": "这四类不是",
+    "type": "flow",
+    "heading": "每次都问三个问题",
+    "nodes": [
+      {
+        "title": "改了什么？",
+        "detail": "明确对象",
+        "tone": "green"
+      },
+      {
+        "title": "怎样验收？",
+        "detail": "明确收益证据",
+        "tone": "blue"
+      },
+      {
+        "title": "如何回流？",
+        "detail": "帮助后续改进",
+        "tone": "teal"
+      }
+    ],
+    "feedback": "不把层次画成必然升级阶梯",
+    "note": "",
+    "scene": "s03",
+    "sceneIndex": 2,
+    "index": 2,
+    "id": "s03-b2",
+    "start": 163.403333,
+    "chapter": "改动边界",
+    "title": "“改自己”究竟可以改什么？",
+    "kind": "系统分层",
+    "source": "四类改动对象 · 不构成必经阶梯",
+    "end": 187.278083,
+    "duration": 23.874750000000006
+  },
+  {
+    "anchor": "原来的文件工具",
+    "type": "compare",
+    "heading": "一句“失败”遮住了三种原因",
+    "nodes": [
+      {
+        "title": "文件不存在",
+        "detail": "路径错误",
+        "tone": "rust"
+      },
+      {
+        "title": "目标没找到",
+        "detail": "内容不匹配",
+        "tone": "red"
+      },
+      {
+        "title": "匹配不唯一",
+        "detail": "需要缩小范围",
+        "tone": "teal"
+      }
+    ],
+    "note": "V0：诊断信息不足",
+    "scene": "s04",
+    "sceneIndex": 3,
+    "index": 0,
+    "id": "s04-b0",
+    "start": 187.278083,
+    "chapter": "改动边界",
+    "title": "为什么改工具也可能算系统自我改进？",
+    "kind": "机制示意",
+    "source": "文件诊断例子 · 模型权重可以冻结",
+    "end": 198.191625,
+    "duration": 10.913541999999978
+  },
+  {
+    "anchor": "工程师让助手提出",
+    "type": "flow",
+    "heading": "候选补丁先接受外部验收",
+    "nodes": [
+      {
+        "title": "候选版本",
+        "detail": "增加错误分类",
+        "tone": "teal"
+      },
+      {
+        "title": "隔离运行",
+        "detail": "检查边界",
+        "tone": "rust"
+      },
+      {
+        "title": "测试",
+        "detail": "旧功能仍正常",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "通过才保留，失败就回滚",
+    "note": "",
+    "scene": "s04",
+    "sceneIndex": 3,
+    "index": 1,
+    "id": "s04-b1",
+    "start": 198.191625,
+    "chapter": "改动边界",
+    "title": "为什么改工具也可能算系统自我改进？",
+    "kind": "机制示意",
+    "source": "文件诊断例子 · 模型权重可以冻结",
+    "end": 215.301,
+    "duration": 17.109375
+  },
+  {
+    "anchor": "下一次助手修改工具时",
+    "type": "compare",
+    "heading": "新增诊断参与后续改进",
+    "nodes": [
+      {
+        "title": "工具程序",
+        "detail": "发生变化",
+        "tone": "green"
+      },
+      {
+        "title": "模型权重",
+        "detail": "可以不变",
+        "tone": "blue"
+      },
+      {
+        "title": "下一轮",
+        "detail": "使用详细反馈",
+        "tone": "teal"
+      }
+    ],
+    "note": "系统能力变化 ≠ 通用模型变强",
+    "scene": "s04",
+    "sceneIndex": 3,
+    "index": 2,
+    "id": "s04-b2",
+    "start": 215.301,
+    "chapter": "改动边界",
+    "title": "为什么改工具也可能算系统自我改进？",
+    "kind": "机制示意",
+    "source": "文件诊断例子 · 模型权重可以冻结",
+    "end": 258.998083,
+    "duration": 43.69708300000002
+  },
+  {
+    "anchor": "一个可以检查的闭环",
+    "type": "flow",
+    "heading": "从稳定起点开始",
+    "nodes": [
+      {
+        "title": "稳定版本",
+        "detail": "保存父版本",
+        "tone": "green"
+      },
+      {
+        "title": "候选补丁",
+        "detail": "记录修改内容",
+        "tone": "teal"
+      },
+      {
+        "title": "沙箱运行",
+        "detail": "限制权限与预算",
+        "tone": "rust"
+      }
+    ],
+    "feedback": "每个候选都有来源和边界",
+    "note": "",
+    "scene": "s05",
+    "sceneIndex": 4,
+    "index": 0,
+    "id": "s05-b0",
+    "start": 258.998083,
+    "chapter": "可验证闭环",
+    "title": "最小的改进闭环怎样搭起来？",
+    "kind": "工程实践",
+    "source": "候选、沙箱、外部评测与版本档案",
+    "end": 285.380375,
+    "duration": 26.382292000000007
+  },
+  {
+    "anchor": "外部评测器运行",
+    "type": "flow",
+    "heading": "用证据选择版本",
+    "nodes": [
+      {
+        "title": "新功能",
+        "detail": "是否达到目标",
+        "tone": "blue"
+      },
+      {
+        "title": "旧功能",
+        "detail": "有没有回归",
+        "tone": "teal"
+      },
+      {
+        "title": "成本",
+        "detail": "耗时与费用",
+        "tone": "rust"
+      }
+    ],
+    "feedback": "候选不能随意改写验收标准",
+    "note": "",
+    "scene": "s05",
+    "sceneIndex": 4,
+    "index": 1,
+    "id": "s05-b1",
+    "start": 285.380375,
+    "chapter": "可验证闭环",
+    "title": "最小的改进闭环怎样搭起来？",
+    "kind": "工程实践",
+    "source": "候选、沙箱、外部评测与版本档案",
+    "end": 292.3335,
+    "duration": 6.953125
+  },
+  {
+    "anchor": "通过的候选进入",
+    "type": "compare",
+    "heading": "版本档案保留完整路径",
+    "nodes": [
+      {
+        "title": "选择版本",
+        "detail": "成为下一轮父版本",
+        "tone": "green"
+      },
+      {
+        "title": "失败候选",
+        "detail": "记录原因",
+        "tone": "rust"
+      },
+      {
+        "title": "回滚",
+        "detail": "恢复稳定版本",
+        "tone": "blue"
+      }
+    ],
+    "note": "改进结果要能被下一轮调用",
+    "scene": "s05",
+    "sceneIndex": 4,
+    "index": 2,
+    "id": "s05-b2",
+    "start": 292.3335,
+    "chapter": "可验证闭环",
+    "title": "最小的改进闭环怎样搭起来？",
+    "kind": "工程实践",
+    "source": "候选、沙箱、外部评测与版本档案",
+    "end": 325.558083,
+    "duration": 33.224582999999996
+  },
+  {
+    "anchor": "看到版本从 V0 变成 V1",
+    "type": "compare",
+    "heading": "文件变化还不是递归收益",
+    "nodes": [
+      {
+        "title": "版本差异",
+        "detail": "发生了改动",
+        "tone": "green"
+      },
+      {
+        "title": "任务成绩",
+        "detail": "需要比较",
+        "tone": "blue"
+      },
+      {
+        "title": "后续使用",
+        "detail": "需要证据",
+        "tone": "teal"
+      }
+    ],
+    "note": "存在 V1 不等于系统持续变强",
+    "scene": "s06",
+    "sceneIndex": 5,
+    "index": 0,
+    "id": "s06-b0",
+    "start": 325.558083,
+    "chapter": "可验证闭环",
+    "title": "怎样证明改进真的回流了？",
+    "kind": "证据方法",
+    "source": "固定预算 · 新任务 · 调用记录",
+    "end": 330.976833,
+    "duration": 5.418749999999989
+  },
+  {
+    "anchor": "要判断递归收益",
+    "type": "flow",
+    "heading": "先固定实验条件",
+    "nodes": [
+      {
+        "title": "模型与任务",
+        "detail": "保持可比",
+        "tone": "green"
+      },
+      {
+        "title": "权限与次数",
+        "detail": "预算固定",
+        "tone": "teal"
+      },
+      {
+        "title": "独立任务",
+        "detail": "避免只记住样例",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "同样条件，才知道收益来自哪里",
+    "note": "",
+    "scene": "s06",
+    "sceneIndex": 5,
+    "index": 1,
+    "id": "s06-b1",
+    "start": 330.976833,
+    "chapter": "可验证闭环",
+    "title": "怎样证明改进真的回流了？",
+    "kind": "证据方法",
+    "source": "固定预算 · 新任务 · 调用记录",
+    "end": 355.976833,
+    "duration": 25
+  },
+  {
+    "anchor": "如果 V1 增加了错误定位",
+    "type": "compare",
+    "heading": "在第二轮找到真正的回流",
+    "nodes": [
+      {
+        "title": "读取反馈",
+        "detail": "调用记录可见",
+        "tone": "teal"
+      },
+      {
+        "title": "改变决策",
+        "detail": "缩小修改范围",
+        "tone": "green"
+      },
+      {
+        "title": "新的候选",
+        "detail": "结果和成本可查",
+        "tone": "blue"
+      }
+    ],
+    "note": "改动对象、收益、回流三者都要有证据",
+    "scene": "s06",
+    "sceneIndex": 5,
+    "index": 2,
+    "id": "s06-b2",
+    "start": 355.976833,
+    "chapter": "可验证闭环",
+    "title": "怎样证明改进真的回流了？",
+    "kind": "证据方法",
+    "source": "固定预算 · 新任务 · 调用记录",
+    "end": 390.678083,
+    "duration": 34.701250000000016
+  },
+  {
+    "anchor": "让模型把答案重新检查一遍",
+    "type": "compare",
+    "heading": "一次输出修订不等于持久改进",
+    "nodes": [
+      {
+        "title": "当前回答",
+        "detail": "重新生成",
+        "tone": "teal"
+      },
+      {
+        "title": "模型权重",
+        "detail": "没有更新",
+        "tone": "blue"
+      },
+      {
+        "title": "后续改进",
+        "detail": "尚无证据",
+        "tone": "rust"
+      }
+    ],
+    "note": "Self-Refine 是有用的对照路线",
+    "scene": "s07",
+    "sceneIndex": 6,
+    "index": 0,
+    "id": "s07-b0",
+    "start": 390.678083,
+    "chapter": "证据边界",
+    "title": "哪些演示还不够称为 RSI？",
+    "kind": "概念对照",
+    "source": "答案修订、记忆、重试与版本更新的边界",
+    "end": 403.063,
+    "duration": 12.384916999999973
+  },
+  {
+    "anchor": "把错误记在长期记忆里",
+    "type": "flow",
+    "heading": "不同机制要分别命名",
+    "nodes": [
+      {
+        "title": "上下文",
+        "detail": "当前任务参考",
+        "tone": "green"
+      },
+      {
+        "title": "记忆",
+        "detail": "保存信息",
+        "tone": "teal"
+      },
+      {
+        "title": "重试",
+        "detail": "再次执行相同动作",
+        "tone": "rust"
+      },
+      {
+        "title": "版本更新",
+        "detail": "模型或程序改变",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "名字相似，回流方式可能完全不同",
+    "note": "",
+    "scene": "s07",
+    "sceneIndex": 6,
+    "index": 1,
+    "id": "s07-b1",
+    "start": 403.063,
+    "chapter": "证据边界",
+    "title": "哪些演示还不够称为 RSI？",
+    "kind": "概念对照",
+    "source": "答案修订、记忆、重试与版本更新的边界",
+    "end": 429.78175,
+    "duration": 26.71875
+  },
+  {
+    "anchor": "如果系统每次失败只增加",
+    "type": "compare",
+    "heading": "分数上涨也可能来自错误",
+    "nodes": [
+      {
+        "title": "更多重试",
+        "detail": "成本上升",
+        "tone": "rust"
+      },
+      {
+        "title": "改评测标准",
+        "detail": "题目变简单",
+        "tone": "red"
+      },
+      {
+        "title": "只测原样例",
+        "detail": "可能过拟合",
+        "tone": "teal"
+      }
+    ],
+    "note": "需要外部标准与新任务",
+    "scene": "s07",
+    "sceneIndex": 6,
+    "index": 2,
+    "id": "s07-b2",
+    "start": 429.78175,
+    "chapter": "证据边界",
+    "title": "哪些演示还不够称为 RSI？",
+    "kind": "概念对照",
+    "source": "答案修订、记忆、重试与版本更新的边界",
+    "end": 456.254083,
+    "duration": 26.472332999999992
+  },
+  {
+    "anchor": "开发者可以从一个小工具开始",
+    "type": "flow",
+    "heading": "先把范围缩小",
+    "nodes": [
+      {
+        "title": "选择工具",
+        "detail": "文件编辑或诊断",
+        "tone": "green"
+      },
+      {
+        "title": "定义目标",
+        "detail": "人可以检查",
+        "tone": "teal"
+      },
+      {
+        "title": "冻结版本",
+        "detail": "保留稳定起点",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "不要一开始开放所有代码和权限",
+    "note": "",
+    "scene": "s08",
+    "sceneIndex": 7,
+    "index": 0,
+    "id": "s08-b0",
+    "start": 456.254083,
+    "chapter": "实践路线",
+    "title": "开发者怎样做一次有边界的尝试？",
+    "kind": "实践清单",
+    "source": "有限工具 · 沙箱权限 · 外部验收 · 新任务",
+    "end": 472.128583,
+    "duration": 15.874500000000012
+  },
+  {
+    "anchor": "让 Agent 只能提交补丁",
+    "type": "flow",
+    "heading": "把控制点放在系统外部",
+    "nodes": [
+      {
+        "title": "提交补丁",
+        "detail": "不能直接覆盖主版本",
+        "tone": "teal"
+      },
+      {
+        "title": "沙箱限制",
+        "detail": "网络、文件、时间",
+        "tone": "rust"
+      },
+      {
+        "title": "外部验收",
+        "detail": "通过才合并",
+        "tone": "blue"
+      }
+    ],
+    "feedback": "每轮保存日志、成本和失败原因",
+    "note": "",
+    "scene": "s08",
+    "sceneIndex": 7,
+    "index": 1,
+    "id": "s08-b1",
+    "start": 472.128583,
+    "chapter": "实践路线",
+    "title": "开发者怎样做一次有边界的尝试？",
+    "kind": "实践清单",
+    "source": "有限工具 · 沙箱权限 · 外部验收 · 新任务",
+    "end": 496.034833,
+    "duration": 23.90625
+  },
+  {
+    "anchor": "普通使用者不需要搭建这个循环",
+    "type": "compare",
+    "heading": "把口号变成可检查的行为",
+    "nodes": [
+      {
+        "title": "改了什么？",
+        "detail": "对象明确",
+        "tone": "green"
+      },
+      {
+        "title": "谁来验收？",
+        "detail": "证据独立",
+        "tone": "blue"
+      },
+      {
+        "title": "怎样回流？",
+        "detail": "影响下一轮",
+        "tone": "teal"
+      }
+    ],
+    "note": "再加一问：跨任务成本是否成立",
+    "scene": "s08",
+    "sceneIndex": 7,
+    "index": 2,
+    "id": "s08-b2",
+    "start": 496.034833,
+    "chapter": "实践路线",
+    "title": "开发者怎样做一次有边界的尝试？",
+    "kind": "实践清单",
+    "source": "有限工具 · 沙箱权限 · 外部验收 · 新任务",
+    "end": 523.208,
+    "duration": 27.173166999999978
+  }
+]

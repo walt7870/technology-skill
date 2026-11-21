@@ -1,0 +1,8 @@
+{
+  "text": "它输出的首先是一个工具调用请求，不是文件内容。",
+  "voice": "preset_ts-004-cn-neutral-000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "a9b418150810c4f0a7d4b9557a25690f",
+  "durationMs": "4640",
+  "contentType": "audio/wav"
+}

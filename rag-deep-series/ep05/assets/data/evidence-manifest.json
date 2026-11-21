@@ -1,0 +1,10 @@
+{
+  "report_sha256": "09693228fb0f3825c0465e1505599bdcbfa87742767d1e41ff6bbf3a50471902",
+  "code_fingerprints": {
+    "experiments/ep05/run.py": "9778620c44d28433a827359d37c2efc6657bffb107d2a05e6a6476b051d8efa6",
+    "experiments/ep05/search.py": "5e42a4ccb0f2770a78b2b9d5ed4bafa0794906de85094a346ed80e4a130c0b3a",
+    "experiments/ep05/encode.py": "754beb340c957544ed0073311d7c72b260f50c9441800adf9edf957ef5a65f9d",
+    "model-config.json": "0c89bd383d227231e55ec94b00ee7721468d3a2aa7ca01aa6e52cad71301919b",
+    "app/local_models.py": "b43443c8aea50a4015aee84153b5e052e8fe20988dd0491dab6d94379e6b5061"
+  }
+}

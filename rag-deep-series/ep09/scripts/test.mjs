@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {verifyLesson} from "../../tools/build-lesson.mjs";
+verifyLesson({scenes:8,cues:48,required:["order_status","returns-current","untrusted-attack","没有明确回应","403","19次"]});
+const e=JSON.parse(fs.readFileSync("assets/data/evidence-snapshot.json"));
+assert.equal(e.report.summary.http_requests,19);
+assert.equal(e.report.summary.real_model_calls,4);
+assert.equal(e.report.successful_order_reads,1);
+assert.equal(e.report.model_records[2].evidence_ids[0],"untrusted-attack");
+assert.ok(e.audit.passed);
+const narration=JSON.parse(fs.readFileSync("assets/data/cues.json")).map(x=>x.narration).join("\n");
+assert.ok(narration.startsWith("今天给我们的客服"));
+assert.ok(narration.includes("没有明确回答能不能帮我直接批准退款"));
+assert.ok(!/参考某|引用某|根据某|arxiv|karpathy|OWASP/.test(narration));
+console.log("PASS: actual 19-request evidence, explicit tool route and preserved answer gap");

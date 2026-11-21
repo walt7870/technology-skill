@@ -1,0 +1,24 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import episodes from './remaining-episodes.mjs';
+import {validateSchedule} from './upload-guards.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const out=path.join(root,'publishing/bilibili');
+const start=process.argv[2];
+if(!/^\d{4}-\d{2}-\d{2}$/.test(start||''))throw Error('Supply future start date YYYY-MM-DD');
+const first=Date.parse(start+'T20:30:00+08:00')/1000;
+const clock=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+const base=JSON.parse(fs.readFileSync(path.join(root,'series/ep02/publishing/bilibili/bilibili-metadata.json')));
+const metadata={...base,collectionId:9235646,sectionId:10326040,copyright:1,noReprint:1,episodes:episodes.map((e,i)=>{
+ const dir=path.join(root,'series',e.ep),timeline=JSON.parse(fs.readFileSync(path.join(dir,'assets/data/timeline.json')));
+ const dtime=first+i*86400,publishAt=new Date(dtime*1000+8*3600000).toISOString().replace('Z','+08:00');
+ const chapters=timeline.scenes.map(s=>`${clock(s.start)} ${s.heading}`).join('\n');
+ const desc=`RSI 递归自我改进系列第 ${e.ep.slice(2)} 集。\n\n${e.summary}\n\n章节：\n${chapters}\n\n资料：\nSelf-Refine：https://arxiv.org/abs/2303.17651\nDGM：https://arxiv.org/abs/2505.22954\nAlphaEvolve：https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/\n\n配套入门博客：https://niuwancheng.cn/blog/docs/ai/rsi/`;
+ return {order:i+3,ep:e.ep,title:`${e.ep.toUpperCase()} ${e.title}`,videoPath:path.join(dir,`output/rsi-${e.ep}.mp4`),coverPath:path.join(dir,`publishing/bilibili/${e.ep}-cover.jpg`),desc,dynamic:`${e.ep.toUpperCase()} ${e.summary}`,dtime,publishAt};
+})};
+validateSchedule(metadata.episodes);
+fs.writeFileSync(path.join(out,'remaining-metadata.json'),JSON.stringify(metadata,null,2)+'\n');
+const preview=`# RSI 后六集 B 站原生日更排期\n\n账号：薛定牛（181407346）；合集：${base.collectionName}（9235646），分区 10326040。\n\nAsia/Shanghai，每日 20:30；投稿间隔 90 秒；分类 tid=231，原创 copyright=1，禁止转载 no_reprint=1；标签：${base.tags.join('、')}。凭据只读取外部文件，不写入投稿包。\n\n`+metadata.episodes.map(e=>`## ${e.ep.toUpperCase()}\n\n标题：${e.title}\n\n定时：${e.publishAt}\n\n成片：${e.videoPath}\n\n封面：${e.coverPath}\n\n简介：\n\n${e.desc}\n\n动态：${e.dynamic}\n`).join('\n');
+fs.writeFileSync(path.join(out,'remaining-preview.md'),preview);
+console.log(metadata.episodes.map(e=>({ep:e.ep,title:e.title,publishAt:e.publishAt,dtime:e.dtime})));

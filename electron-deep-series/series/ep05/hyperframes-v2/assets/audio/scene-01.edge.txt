@@ -1,0 +1,1 @@
+这一集用 DeskLab 刚刚生成的真实产物，说明 Package、Make、Publish 各自交付什么。npm run package 完成 Packaging for arm64 on darwin 后，目录里出现 DeskLab.app。它是可启动的 macOS 应用目录，但还不是给用户下载的 ZIP 或安装器。 这次实际测到的 .app 是 277MB，其中 Contents/Resources/app.asar 只有 1.1MB。先看新出现的文件，再给命令命名，打包过程才不会混成一句已经发布。

@@ -1,0 +1,3 @@
+开场看到的“只有可运行目录，没有安装包”，对应的是流水线停在 Package。Bundler 整理代码和资源，Package 装配 Electron 运行时与应用目录，Make 生成 ZIP 或安装器，Publish 把 Make 产物送到目标服务。每一步都要记录输入、输出和成功条件，绿色终端不能替代产物检查。
+
+DeskLab 这次的判断可以落到路径：看 `out/DeskLab-darwin-arm64` 判断 Package，看 `out/make` 判断 Make，看远端对象和规范 HTTPS 页面判断 Publish。能启动、能分发、已上传、已公开是四个不同状态。后面的 ASAR、原生模块、签名和更新，都建立在这条阶段边界上。

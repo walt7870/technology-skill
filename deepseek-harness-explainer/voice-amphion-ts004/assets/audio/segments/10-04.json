@@ -1,0 +1,8 @@
+{
+  "text": "试用时应采用最小权限、隔离环境，并审查插件与命令。",
+  "voice": "preset_ts-004-cn-neutral-000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "e9176bcdfcb5161588d55e724c75375f",
+  "durationMs": "5280",
+  "contentType": "audio/wav"
+}

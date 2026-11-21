@@ -1,0 +1,12 @@
+{
+  "reviewedAt": "2026-10-07T07:02:41.595Z",
+  "passed": true,
+  "sha256": "5e393e3795eb191b22fef1b19895b4326cf8c634619ec165994665cb51c46a13",
+  "finalStates": 18,
+  "sceneMidpoints": 6,
+  "transitionFrames": 51,
+  "openingReviewed": true,
+  "coverReviewed": true,
+  "asrDifferencesReviewed": true,
+  "notes": "已复核最终编码状态、场景中点、转场前/中/后、开头与封面；短暂交叉淡化属于既有模板动效，稳定状态无裁切遮挡。独立 ASR 差异主要为专名与同音替换，未发现整句遗漏。未进行人工全片试听或真实小白试看片。"
+}

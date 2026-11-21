@@ -1,10 +1,10 @@
 # 制作状态
 
-更新时间：2026-08-09（Asia/Shanghai）
+更新时间：2026-08-15（Asia/Shanghai）
 
 ## 当前目标
 
-完成“前端全链路：从浏览器基础到现代生态”EP01–EP33 的本地基础处理，并准备 B 站合集定时发布包。原主线 EP01–EP30 已完成；根据框架讲解深度反馈，追加 EP31 React、EP32 Vue、EP33 Angular 三集框架专项长视频。当前 33 集均已完成脚本、深度博客、真实配音、真实时间轴、HyperFrames 工程、draft 成片、字幕与语音一致性检查、自动 QA、抽帧复核记录和本地 B 站元数据包。JD 博客已发布并完成 HTTPS 核验。视频全系列仍为 `local-only`；用户已提出 B 站合集与每天 3 集定时发布目标，但实际上传、排期和合集绑定需在确认发布元数据后执行，并以平台侧证据更新状态。
+完成“前端全链路：从浏览器基础到现代生态”EP01–EP33 的本地基础处理，并准备 B 站合集定时发布包。原主线 EP01–EP30 已完成；根据框架讲解深度反馈，追加 EP31 React、EP32 Vue、EP33 Angular 三集框架专项长视频。当前 33 集均已完成脚本、深度博客、真实配音、真实时间轴、HyperFrames 工程、draft 成片、字幕与语音一致性检查、自动 QA、抽帧复核记录和本地 B 站元数据包。JD 博客已发布并完成 HTTPS 核验。B 站 EP01–EP33 上传命令已按 90 秒间隔执行完成，计划发布时间为 2026-08-16 09:30 至 2026-08-30 10:00；是否进入平台定时/审核队列、BV 号和合集成员顺序仍需平台侧核验后才能更新为 `uploaded`、`scheduled` 或 `collection verified`。
 
 ## 已完成
 
@@ -22,20 +22,20 @@
 | EP01–EP33 draft 成片 | `rendered` | `series/epXX/output/epXX-draft.mp4` |
 | EP01–EP33 自动、字幕一致性与抽帧 QA | `QA passed` | `series/epXX/qa/qa-report.md`、`series/epXX/assets/data/narration-caption-consistency.json` |
 | 批量抽帧总览 | 已完成人工抽样复核 | `qa/ep01-ep02-contact-overview.png`、`qa/ep03-ep05-contact-overview.png`、`qa/ep06-ep10-contact-overview.png`、`qa/ep11-ep17-contact-overview.png`、`qa/ep18-ep21-contact-overview.png`、`qa/ep22-ep25-contact-overview.png`、`qa/ep26-ep30-contact-overview.png`、`qa/ep31-ep33-framework-deep-dive-contact-overview.png` |
-| B 站本地发布包 | 已准备，待确认后上传 | `publishing/bilibili/README.md`、`bilibili-metadata.json`、`bilibili-publish-schedule.csv`、`upload-scheduled-drafts.sh`、`covers/epXX.jpg` |
+| B 站发布包与上传命令 | 本地发布包已生成，EP01–EP33 上传命令已执行完成，平台侧状态待核验 | `publishing/bilibili/README.md`、`bilibili-upload-plan.json`、`bilibili-upload-plan.csv`、`upload-scheduled-series.sh`、`logs/`、`covers/epXX.jpg` |
 | JD 博客发布 | 已部署并 HTTPS 核验 | `publishing/blog-jd/publish-report-2026-08-09.md`、`https://www.niuwancheng.cn/blog/docs/devlanguage/front/frontend-foundations-series/` |
 
 ## 分集状态
 
 | 集数 | 主题 | 状态 |
 | --- | --- | --- |
-| EP01–EP04 | 前端边界、浏览器导航、HTML/CSS/JavaScript 分工、DevTools | `rendered`、`QA passed`、`local-only` |
-| EP05–EP10 | 语义 HTML、表单、CSS 层叠与布局、响应式、可访问性 | `rendered`、`QA passed`、`local-only` |
-| EP11–EP17 | JavaScript 语言、DOM、事件循环、Fetch、存储、模块 | `rendered`、`QA passed`、`local-only` |
-| EP18–EP21 | TypeScript、Node、包管理、Vite、Lint、测试 | `rendered`、`QA passed`、`local-only` |
-| EP22–EP25 | 组件、响应式、主流框架、CSR/SSR/SSG/Islands | `rendered`、`QA passed`、`local-only` |
-| EP26–EP30 | 测试、性能、安全、部署监控、AI 辅助开发与学习路线 | `rendered`、`QA passed`、`local-only` |
-| EP31–EP33 | React、Vue、Angular 框架专项深讲 | `rendered`、`QA passed`、`local-only` |
+| EP01–EP04 | 前端边界、浏览器导航、HTML/CSS/JavaScript 分工、DevTools | `rendered`、`QA passed`；上传命令已执行，平台未核验 |
+| EP05–EP10 | 语义 HTML、表单、CSS 层叠与布局、响应式、可访问性 | `rendered`、`QA passed`；上传命令已执行，平台未核验 |
+| EP11–EP17 | JavaScript 语言、DOM、事件循环、Fetch、存储、模块 | `rendered`、`QA passed`；上传命令已执行，平台未核验 |
+| EP18–EP21 | TypeScript、Node、包管理、Vite、Lint、测试 | `rendered`、`QA passed`；上传命令已执行，平台未核验 |
+| EP22–EP25 | 组件、响应式、主流框架、CSR/SSR/SSG/Islands | `rendered`、`QA passed`；上传命令已执行，平台未核验 |
+| EP26–EP30 | 测试、性能、安全、部署监控、AI 辅助开发与学习路线 | `rendered`、`QA passed`；上传命令已执行，平台未核验 |
+| EP31–EP33 | React、Vue、Angular 框架专项深讲 | `rendered`、`QA passed`；上传命令已执行，平台未核验 |
 
 ## 本轮验收记录
 
@@ -46,7 +46,8 @@
 - 抽帧总览已覆盖 EP01–EP33
 - EP31 React：550.784 秒，约 9m11s；EP32 Vue：535.595 秒，约 8m56s；EP33 Angular：553.877 秒，约 9m14s
 - 33/33 篇 canonical 博客已扩展为深度图文稿，包含视频主线、Mermaid 流程/架构图、深入展开、误区边界、排查清单和动手练习；两个历史重复入口已改为合并说明页
-- 33/33 集 B 站发布元数据和封面已生成；排期为 2026-08-10 至 2026-08-20，每天 09:30、14:30、20:30 三集，上传脚本默认每 60 秒提交一集
+- 33/33 集 B 站发布元数据和封面已生成；用户要求 15 天内均匀发完后，发布计划更新为 2026-08-16 09:30 至 2026-08-30 10:00，上传脚本按 90 秒间隔提交
+- EP01–EP31 按原 15 天计划执行上传命令；EP32 原定 2026-08-30 10:30 被 B 站返回“发布时间离当前时间必须≥5分钟且≤15天”拒绝，随后调整为 EP32 2026-08-30 08:30、EP33 2026-08-30 10:00 并补传成功
 - 博客仓库已生成 34 个页面：系列导读 + EP01–EP33；已生成 33 张 SVG 技术流程图；`npm run docs:build` 通过，构建产物包含系列首页、EP31 代表页面和 SVG 资源
 - JD 博客已部署：系列首页、EP01、EP31 和 EP31 SVG 均返回 HTTPS 200，并检出代表性页面内容
 
@@ -54,21 +55,20 @@
 
 - 面向发布版的逐集完整人工听感复核
 - review/final 命名成片
-- 实际上传、排期、发布或合集操作
 - 上传后的平台侧稿件、定时时间、BV 号和合集成员顺序核验
 
 ## 当前边界
 
-- EP01–EP33 当前只能表述为本地 `rendered`、`QA passed`、`local-only`。
-- B 站发布包是本地准备结果，不代表已上传、已定时或已加入合集。
+- EP01–EP33 当前只能表述为本地 `rendered`、`QA passed`；上传命令已完成，但平台侧未核验前不能表述为 `uploaded`、`scheduled` 或已加入合集。
+- B 站发布包和本地命令输出不代表平台侧已上传、已定时或已加入合集。
 - JD 博客已完成线上发布和代表性页面核验；博客状态可表述为 `published`。
 - 生态数据以 2026-08-09 的调研和本地生产快照为准；发布前如涉及版本、框架生态热度或平台规则，需要重新复核一手资料。
 - 主线讲长期稳定的 Web 机制，版本号和工具榜单只进入可独立更新的生态观察内容。
-- 用户已明确目标为 B 站合集发布，并说明 1 分钟左右是上传间隔以降低风控风险；上传前仍需按发布门禁确认标题、简介、标签、分区、封面、合集名和排期。
+- 用户已明确目标为 B 站合集发布，并说明 1 分钟左右是上传间隔以降低风控风险；本轮实际使用 90 秒上传间隔。
 
 ## 建议下一步
 
 1. 按发布目标逐集完整听一遍英文技术术语、停顿和字幕节奏。
 2. 决定是否把 draft 批量提升为 review/final；当前发布包仍指向 `epXX-draft.mp4`。
-3. 确认 `publishing/bilibili/README.md` 中的标题、简介、标签、封面、合集名和排期后，再执行上传、定时和合集绑定。
+3. 登录 B 站创作中心核验 EP01–EP33 是否进入审核/定时队列，记录 BV 号、定时时间、审核状态和合集成员顺序。
 4. B 站视频上传、定时与合集核验完成后，回填博客中的真实 B 站合集/单集链接并重新部署。

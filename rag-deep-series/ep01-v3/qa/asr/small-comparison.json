@@ -1,0 +1,84 @@
+{
+  "scope": "Independent ASR listening triage; source narration WAV, not final MP4 audio; no automatic caption edits",
+  "model_type": "small",
+  "segments": 84,
+  "expected_characters": 2118,
+  "recognized_characters": 2113,
+  "global_string_similarity": 0.9619,
+  "candidate_threshold": 0.9,
+  "candidates": [
+    {
+      "cue": "s03-c0",
+      "start": 138.864,
+      "end": 149.76,
+      "expected": "RAG 的中文是检索增强生成。检索负责找资料，增强负责把资料加入输入，生成负责组织最终回答。",
+      "recognized": "REG的中文是减锁增强生成。减锁负责找资料,增强负责把资料加入输入,生成负责组织最终回答。",
+      "string_similarity": 0.878,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s04-c2",
+      "start": 206.784,
+      "end": 220.008,
+      "expected": "如果允许退货和仅限未使用，被切到两个片段，系统可能只找到前半句，丢掉限制。这是切块问题，不一定是模型太弱。",
+      "recognized": "如果允许退货和紧线位使用被切到两个片段,系统可能只找到前半句丢掉限制。这是切块问题,不一定是模型太弱。",
+      "string_similarity": 0.9362,
+      "reasons": [
+        "negation_characters_differ"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s05-c2",
+      "start": 256.032,
+      "end": 266.928,
+      "expected": "文档向量提前存入索引。用户提问时，再生成问题向量，检索器比较它们，返回相似的候选片段。",
+      "recognized": "文档\"相量\"提前存入所以,用户提问时,在生成问题\"相量\",检索器比较它们,返回相似的候选片段。",
+      "string_similarity": 0.8684,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s08-c1",
+      "start": 379.956,
+      "end": 391.02,
+      "expected": "正确片段已经入库，却找不到，可以检查查询、Embedding 或召回策略。找到了但排得太后，可以比较重排。",
+      "recognized": "证券片段已经入库,却找不到,可以检查查询,领贝顶,或召回策略。找到了蛋牌的太后,可以比较重排。",
+      "string_similarity": 0.7442,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "review_status": "pending_listening"
+    },
+    {
+      "cue": "s11-c1",
+      "start": 527.268,
+      "end": 539.244,
+      "expected": "这就是今天的完整地图。离线把资料解析、切块、建索引；在线找到有效证据，加入输入，再生成可核查的回答。",
+      "recognized": "这就是今天的完整地图,离线把资料解析切快、见索也,再先找到有效证据,加入输入,再生成可和查的回答。",
+      "string_similarity": 0.8605,
+      "reasons": [
+        "string_similarity_below_threshold"
+      ],
+      "review_status": "pending_listening"
+    }
+  ],
+  "limitations": [
+    "String similarity is not WER, CER, pronunciation accuracy or a pass score",
+    "Only whitespace, punctuation and symbols removed; no acronym, phonetic or Chinese-number substitutions",
+    "Segments assigned by temporal midpoint; boundary-crossing segments can create false mismatches",
+    "Negation-character differences are triage only, not complete semantic comparison",
+    "All flags require listening; recognition failures do not prove TTS failures"
+  ],
+  "listening_passed": false,
+  "caption_replacement_allowed": false,
+  "inputs": {
+    "rag-deep-series/ep01-v3/assets/data/timeline.json": "de9287c9ea17a8f61d742cb713ddfe3b01932fe60112e8f218b4f124cbd21545",
+    "rag-deep-series/ep01-v3/qa/asr/whisper-small-zh.json": "187d4fd777474f4f26622cf0f030830d7bd2f4286941452db6f54689d4d5f6b6"
+  }
+}

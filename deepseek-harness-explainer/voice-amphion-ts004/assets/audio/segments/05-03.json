@@ -1,0 +1,8 @@
+{
+  "text": "这里的插件不是模型自动学会新能力，而是运行环境注册服务、事件和可使用的功能。",
+  "voice": "preset_ts-004-cn-neutral-000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "6b1f2cdb9995f40c8dff733711c66874",
+  "durationMs": "9520",
+  "contentType": "audio/wav"
+}

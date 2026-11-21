@@ -1,0 +1,300 @@
+{
+  "verifiedAt": "2026-10-07T07:20:17.755Z",
+  "account": {
+    "mid": 181407346,
+    "name": "薛定牛"
+  },
+  "pagination": [
+    {
+      "status": "is_pubing",
+      "page": 1,
+      "count": 10,
+      "total": 10
+    },
+    {
+      "status": "pubed",
+      "page": 1,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 2,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 3,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 4,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 5,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 6,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 7,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 8,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 9,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 10,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 11,
+      "count": 30,
+      "total": 352
+    },
+    {
+      "status": "pubed",
+      "page": 12,
+      "count": 22,
+      "total": 352
+    },
+    {
+      "status": "not_pubed",
+      "page": 1,
+      "count": 0,
+      "total": 0
+    }
+  ],
+  "episodes": [
+    {
+      "ep": "ep01",
+      "title": "EP01 RSI 递归自我改进：AI 如何改进自己，又会改变什么？",
+      "aid": 117376859244924,
+      "bvid": "BV1BXHe6nET2",
+      "cid": 42428924027,
+      "state": 0,
+      "stateDescription": "开放浏览",
+      "dtime": 0,
+      "ptime": 1791117000,
+      "publishAt": "2026-10-04T20:30:00+08:00",
+      "status": "published",
+      "url": "https://www.bilibili.com/video/BV1BXHe6nET2",
+      "scheduleVerified": true,
+      "publicVerified": true
+    },
+    {
+      "ep": "ep02",
+      "title": "EP02 AI 系统、Agent 与“自己”改了什么？",
+      "aid": 117385868609337,
+      "bvid": "BV19cHW6LESC",
+      "cid": 42472704078,
+      "state": 0,
+      "stateDescription": "开放浏览",
+      "dtime": 0,
+      "ptime": 1791289800,
+      "publishAt": "2026-10-06T20:30:00+08:00",
+      "status": "published",
+      "url": "https://www.bilibili.com/video/BV19cHW6LESC",
+      "scheduleVerified": true,
+      "publicVerified": true
+    },
+    {
+      "ep": "ep03",
+      "title": "EP03 递归反馈如何进入真实软件循环？",
+      "aid": 117398350858850,
+      "bvid": "BV1mepM6hEBa",
+      "cid": 42534832313,
+      "state": -40,
+      "stateDescription": "通过审核，等待发布",
+      "dtime": 1791462600,
+      "ptime": 1791356770,
+      "publishAt": "2026-10-08T20:30:00.000+08:00",
+      "status": "scheduled",
+      "url": "https://www.bilibili.com/video/BV1mepM6hEBa",
+      "scheduleVerified": true
+    },
+    {
+      "ep": "ep04",
+      "title": "EP04 Self-Refine、AlphaEvolve、DGM 的证据边界",
+      "aid": 117398367636244,
+      "bvid": "BV1AwpM6WEUN",
+      "cid": 42534898091,
+      "state": -40,
+      "stateDescription": "通过审核，等待发布",
+      "dtime": 1791549000,
+      "ptime": 1791356948,
+      "publishAt": "2026-10-09T20:30:00.000+08:00",
+      "status": "scheduled",
+      "url": "https://www.bilibili.com/video/BV1AwpM6WEUN",
+      "scheduleVerified": true
+    },
+    {
+      "ep": "ep05",
+      "title": "EP05 评测、目标投机与回滚：分数涨了，能力就涨了吗？",
+      "aid": 117398367640181,
+      "bvid": "BV1PwpM6WEdC",
+      "cid": 42534961924,
+      "state": -40,
+      "stateDescription": "通过审核，等待发布",
+      "dtime": 1791635400,
+      "ptime": 1791357045,
+      "publishAt": "2026-10-10T20:30:00.000+08:00",
+      "status": "scheduled",
+      "url": "https://www.bilibili.com/video/BV1PwpM6WEdC",
+      "scheduleVerified": true
+    },
+    {
+      "ep": "ep06",
+      "title": "EP06 RSI、AGI 与智能爆炸：反馈为何不等于无限加速？",
+      "aid": 117398384412458,
+      "bvid": "BV1PFpM6RESf",
+      "cid": 42535028130,
+      "state": -40,
+      "stateDescription": "通过审核，等待发布",
+      "dtime": 1791721800,
+      "ptime": 1791357226,
+      "publishAt": "2026-10-11T20:30:00.000+08:00",
+      "status": "scheduled",
+      "url": "https://www.bilibili.com/video/BV1PFpM6RESf",
+      "scheduleVerified": true
+    },
+    {
+      "ep": "ep07",
+      "title": "EP07 RSI 会怎样影响软件、科研、企业和普通用户？",
+      "aid": 117398384478649,
+      "bvid": "BV1WFpM6REUZ",
+      "cid": 42535092856,
+      "state": -40,
+      "stateDescription": "通过审核，等待发布",
+      "dtime": 1791808200,
+      "ptime": 1791357369,
+      "publishAt": "2026-10-12T20:30:00.000+08:00",
+      "status": "scheduled",
+      "url": "https://www.bilibili.com/video/BV1WFpM6REUZ",
+      "scheduleVerified": true
+    },
+    {
+      "ep": "ep08",
+      "title": "EP08 如何判断一条“AI 自我升级”消息？",
+      "aid": 117398401194538,
+      "bvid": "BV1ANpM6HEhe",
+      "cid": 42535095759,
+      "state": -40,
+      "stateDescription": "通过审核，等待发布",
+      "dtime": 1791894600,
+      "ptime": 1791357482,
+      "publishAt": "2026-10-13T20:30:00.000+08:00",
+      "status": "scheduled",
+      "url": "https://www.bilibili.com/video/BV1ANpM6HEhe",
+      "scheduleVerified": true
+    }
+  ],
+  "cleanup": {
+    "duplicates": [
+      {
+        "aid": 117385868613464,
+        "bvid": "BV1dcHW6LEck",
+        "state": 0,
+        "stateDescription": "开放浏览",
+        "deleted": false
+      },
+      {
+        "aid": 117385851833340,
+        "bvid": "BV1XwHW6yE13",
+        "state": -100,
+        "stateDescription": "已删除",
+        "deleted": true
+      }
+    ],
+    "pendingDeleteBvids": [
+      "BV1dcHW6LEck"
+    ],
+    "deletionExecutedThisRun": false
+  },
+  "collection": {
+    "id": 9235646,
+    "title": "RSI 递归自我改进：原理、实践与影响",
+    "sectionId": 10326040,
+    "memberCount": 8,
+    "members": [
+      {
+        "aid": 117376859244924,
+        "bvid": "BV1BXHe6nET2",
+        "title": "EP01 RSI 递归自我改进：AI 如何改进自己，又会改变什么？",
+        "order": 1
+      },
+      {
+        "aid": 117385868609337,
+        "bvid": "BV19cHW6LESC",
+        "title": "EP02 AI 系统、Agent 与“自己”改了什么？",
+        "order": 2
+      },
+      {
+        "aid": 117398350858850,
+        "bvid": "BV1mepM6hEBa",
+        "title": "EP03 递归反馈如何进入真实软件循环？",
+        "order": 3
+      },
+      {
+        "aid": 117398367636244,
+        "bvid": "BV1AwpM6WEUN",
+        "title": "EP04 Self-Refine、AlphaEvolve、DGM 的证据边界",
+        "order": 4
+      },
+      {
+        "aid": 117398367640181,
+        "bvid": "BV1PwpM6WEdC",
+        "title": "EP05 评测、目标投机与回滚：分数涨了，能力就涨了吗？",
+        "order": 5
+      },
+      {
+        "aid": 117398384412458,
+        "bvid": "BV1PFpM6RESf",
+        "title": "EP06 RSI、AGI 与智能爆炸：反馈为何不等于无限加速？",
+        "order": 6
+      },
+      {
+        "aid": 117398384478649,
+        "bvid": "BV1WFpM6REUZ",
+        "title": "EP07 RSI 会怎样影响软件、科研、企业和普通用户？",
+        "order": 7
+      },
+      {
+        "aid": 117398401194538,
+        "bvid": "BV1ANpM6HEhe",
+        "title": "EP08 如何判断一条“AI 自我升级”消息？",
+        "order": 8
+      }
+    ],
+    "verifiedCurrentMembers": true,
+    "verified": true,
+    "url": "https://space.bilibili.com/181407346/lists/9235646?type=season",
+    "memberSource": "season/section?id=10326040"
+  },
+  "collectionVerifiedAt": "2026-10-07T07:28:41.232Z"
+}

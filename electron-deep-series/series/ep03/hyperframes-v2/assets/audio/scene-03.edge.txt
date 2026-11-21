@@ -1,0 +1,1 @@
+preload.js 用 contextBridge.exposeInMainWorld() 创建 window.deskLab。runtime 是普通数据，openDemoFile 固定调用 ipcRenderer.invoke('desklab:read-demo-file')。页面只能请求这个已命名 channel，不能自行传一个 channel 字符串去调用未知能力。 暴露一个方法和暴露通用 send 函数差别很大。固定接口把动作、参数和返回值写进契约，审计时可以知道页面能做什么。Preload 把最小能力交给页面，最终授权仍然留在 Main。

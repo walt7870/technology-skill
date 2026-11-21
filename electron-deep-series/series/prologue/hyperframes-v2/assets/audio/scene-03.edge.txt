@@ -1,0 +1,1 @@
+点击打开示例文档后，Renderer 不会直接调用 fs 读取磁盘。它调用 window.deskLab.openDemoFile。Preload 把这个很窄的方法放到页面上，再把请求交给 Main。Main 只接受本地 DeskLab 页面发来的固定 channel，读取固定的 hello.md，最后把文本交回 Renderer。本次日志先记录 ipc-request-accepted，再记录 ipc-response-sent，返回八十五个字节；窗口里的文档面板就是这次返回的可见结果。

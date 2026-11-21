@@ -1,0 +1,5 @@
+output/
+assets/audio/concat.txt
+qa/tmp-*.jpg
+qa/detection.txt
+.hyperframes/cache/

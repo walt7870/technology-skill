@@ -1,0 +1,167 @@
+{
+  "checked_at": "2026-10-04T00:44:11.380383+00:00",
+  "passed": true,
+  "report_sha256": "1d558c7c60e360cbbc8ebe49ed630bdd4ff3d0ef9b867252a7db10b5f7c154c1",
+  "freeze_sha256": "188b6a22fc1ca1fa4b34c6455dd9ff007e306c671271dbb55740d231d8f2850e",
+  "metrics": {
+    "dense3": {
+      "calls": 13,
+      "schema_valid": 7,
+      "search_calls": 13,
+      "generation_seconds": 13.578619166917633,
+      "raw_recall_by_kind": {
+        "local": 1.0,
+        "chain": 0.3333333333333333,
+        "global": 0.25
+      },
+      "lineage_by_kind": {
+        "local": 1.0,
+        "chain": 0.3333333333333333,
+        "global": 0.25
+      },
+      "input_tokens_min_max": [
+        277,
+        369
+      ]
+    },
+    "dense6": {
+      "calls": 13,
+      "schema_valid": 11,
+      "search_calls": 13,
+      "generation_seconds": 23.5052152069984,
+      "raw_recall_by_kind": {
+        "local": 1.0,
+        "chain": 0.41666666666666663,
+        "global": 0.5
+      },
+      "lineage_by_kind": {
+        "local": 1.0,
+        "chain": 0.41666666666666663,
+        "global": 0.5
+      },
+      "input_tokens_min_max": [
+        401,
+        519
+      ]
+    },
+    "graph6": {
+      "calls": 13,
+      "schema_valid": 12,
+      "search_calls": 4,
+      "generation_seconds": 22.12250629294431,
+      "raw_recall_by_kind": {
+        "local": 1.0,
+        "chain": 1.0,
+        "global": 0.5
+      },
+      "lineage_by_kind": {
+        "local": 1.0,
+        "chain": 1.0,
+        "global": 0.5
+      },
+      "input_tokens_min_max": [
+        208,
+        519
+      ]
+    },
+    "multi6": {
+      "calls": 13,
+      "schema_valid": 10,
+      "search_calls": 28,
+      "generation_seconds": 14.198351413942873,
+      "raw_recall_by_kind": {
+        "local": 1.0,
+        "chain": 0.6666666666666666,
+        "global": 0.16666666666666666
+      },
+      "lineage_by_kind": {
+        "local": 1.0,
+        "chain": 0.6666666666666666,
+        "global": 0.16666666666666666
+      },
+      "input_tokens_min_max": [
+        253,
+        319
+      ]
+    },
+    "summary6": {
+      "calls": 13,
+      "schema_valid": 12,
+      "search_calls": 4,
+      "generation_seconds": 22.41475979302777,
+      "raw_recall_by_kind": {
+        "local": 1.0,
+        "chain": 1.0,
+        "global": 0.25
+      },
+      "lineage_by_kind": {
+        "local": 1.0,
+        "chain": 1.0,
+        "global": 1.0
+      },
+      "input_tokens_min_max": [
+        208,
+        735
+      ]
+    }
+  },
+  "format_or_citation_failures": [
+    {
+      "question": "chain-A",
+      "method": "dense3"
+    },
+    {
+      "question": "chain-A",
+      "method": "multi6"
+    },
+    {
+      "question": "chain-B",
+      "method": "dense3"
+    },
+    {
+      "question": "chain-C",
+      "method": "dense3"
+    },
+    {
+      "question": "chain-C",
+      "method": "dense6"
+    },
+    {
+      "question": "chain-D",
+      "method": "dense3"
+    },
+    {
+      "question": "global-2",
+      "method": "dense3"
+    },
+    {
+      "question": "global-2",
+      "method": "multi6"
+    },
+    {
+      "question": "unknown",
+      "method": "dense3"
+    },
+    {
+      "question": "unknown",
+      "method": "dense6"
+    },
+    {
+      "question": "unknown",
+      "method": "graph6"
+    },
+    {
+      "question": "unknown",
+      "method": "multi6"
+    },
+    {
+      "question": "unknown",
+      "method": "summary6"
+    }
+  ],
+  "limits": [
+    "No generation rerun or semantic keyword grader.",
+    "Token counts are stored runtime measurements, not independently retokenized.",
+    "Lineage coverage does not prove model use or factual correctness."
+  ]
+}

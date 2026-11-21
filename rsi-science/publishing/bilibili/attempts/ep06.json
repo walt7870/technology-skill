@@ -1,0 +1,22 @@
+{
+  "ep": "ep06",
+  "title": "EP06 RSI、AGI 与智能爆炸：反馈为何不等于无限加速？",
+  "dtime": 1791721800,
+  "publishAt": "2026-10-11T20:30:00.000+08:00",
+  "videoSha256": "9824d609ba842ad30cc707ad78746d0f1080f43ecfcb5d096f6db0c452338489",
+  "startedAt": "2026-10-07T07:13:42.262Z",
+  "state": "scheduled",
+  "bvid": "BV1PFpM6RESf",
+  "cliExitCode": 0,
+  "finishedAt": "2026-10-07T07:13:46.219Z",
+  "error": null,
+  "aid": 117398384412458,
+  "cid": 42535028130,
+  "stateDescription": "通过审核，等待发布",
+  "ptime": 1791357226,
+  "status": "scheduled",
+  "url": "https://www.bilibili.com/video/BV1PFpM6RESf",
+  "scheduleVerified": true,
+  "previousUncertainty": "Platform rejected request: -509 请求过于频繁，请稍后再试",
+  "verifiedAt": "2026-10-07T07:15:43.353Z"
+}

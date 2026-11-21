@@ -1,0 +1,141 @@
+{
+  "duration": 420.333333,
+  "bytes": 27432933,
+  "sha256": "f9c445b94e8b751ad0ff56e9b6a846873ee35521251b2b1c98c61ec36350f8a2",
+  "blackSegments": 0,
+  "longSilenceSegments": 0,
+  "meanVolumeDb": "-21.9",
+  "maxVolumeDb": "-1.2",
+  "masteringAlignment": [
+    {
+      "at": 21.0152,
+      "lagMs": 0.0,
+      "correlation": 1.0
+    },
+    {
+      "at": 117.68512,
+      "lagMs": 0.0,
+      "correlation": 1.0
+    },
+    {
+      "at": 218.55808,
+      "lagMs": 0.0,
+      "correlation": 1.0
+    },
+    {
+      "at": 319.43104,
+      "lagMs": 0.0,
+      "correlation": 0.99394
+    },
+    {
+      "at": 386.67968,
+      "lagMs": 0.0,
+      "correlation": 0.99999
+    }
+  ],
+  "audioAlignment": [
+    {
+      "at": 21.0152,
+      "lagMs": 21.3125,
+      "correlation": 0.98919
+    },
+    {
+      "at": 117.68512,
+      "lagMs": 21.3125,
+      "correlation": 0.99219
+    },
+    {
+      "at": 218.55808,
+      "lagMs": 21.3125,
+      "correlation": 0.98725
+    },
+    {
+      "at": 319.43104,
+      "lagMs": 21.3125,
+      "correlation": 0.98595
+    },
+    {
+      "at": 386.67968,
+      "lagMs": 21.3125,
+      "correlation": 0.99294
+    }
+  ],
+  "stableStates": 18,
+  "sceneMidpoints": 6,
+  "transitionFrames": 51,
+  "ok": true,
+  "encodedFrameComparison": [
+    {
+      "id": "s01-b0",
+      "meanAbsolutePixelDifference": 2.9714
+    },
+    {
+      "id": "s01-b1",
+      "meanAbsolutePixelDifference": 2.9519
+    },
+    {
+      "id": "s01-b2",
+      "meanAbsolutePixelDifference": 2.8618
+    },
+    {
+      "id": "s02-b0",
+      "meanAbsolutePixelDifference": 3.0707
+    },
+    {
+      "id": "s02-b1",
+      "meanAbsolutePixelDifference": 2.9845
+    },
+    {
+      "id": "s02-b2",
+      "meanAbsolutePixelDifference": 2.8842
+    },
+    {
+      "id": "s03-b0",
+      "meanAbsolutePixelDifference": 2.8902
+    },
+    {
+      "id": "s03-b1",
+      "meanAbsolutePixelDifference": 2.944
+    },
+    {
+      "id": "s03-b2",
+      "meanAbsolutePixelDifference": 3.0107
+    },
+    {
+      "id": "s04-b0",
+      "meanAbsolutePixelDifference": 2.8896
+    },
+    {
+      "id": "s04-b1",
+      "meanAbsolutePixelDifference": 2.7612
+    },
+    {
+      "id": "s04-b2",
+      "meanAbsolutePixelDifference": 2.9621
+    },
+    {
+      "id": "s05-b0",
+      "meanAbsolutePixelDifference": 2.8549
+    },
+    {
+      "id": "s05-b1",
+      "meanAbsolutePixelDifference": 2.822
+    },
+    {
+      "id": "s05-b2",
+      "meanAbsolutePixelDifference": 2.7701
+    },
+    {
+      "id": "s06-b0",
+      "meanAbsolutePixelDifference": 2.7578
+    },
+    {
+      "id": "s06-b1",
+      "meanAbsolutePixelDifference": 2.7799
+    },
+    {
+      "id": "s06-b2",
+      "meanAbsolutePixelDifference": 2.9587
+    }
+  ]
+}

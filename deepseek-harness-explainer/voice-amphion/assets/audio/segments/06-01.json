@@ -1,0 +1,8 @@
+{
+  "text": "底层的 Cordis 提供共享上下文、服务和事件等机制。",
+  "voice": "preset_ts-050-cn-neutral-17000001",
+  "model": "emilia-v4-emilia2-cbinit-langid-step-00056384-20261026-r1",
+  "requestId": "a63517f74ece8f09b473ec3ebcc71c7f",
+  "durationMs": "6400",
+  "contentType": "audio/wav"
+}

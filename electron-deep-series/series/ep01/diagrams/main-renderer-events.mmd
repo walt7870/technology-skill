@@ -1,0 +1,31 @@
+%% EP01 evidence: Main and Renderer are separate lifecycles connected by navigation
+flowchart LR
+    subgraph M["Main · PID 46720"]
+        m0([main-module-loaded])
+        m1[app-ready-event]
+        m2[when-ready-resolved]
+        m3[new BrowserWindow]
+        m4[loadFile]
+    end
+
+    subgraph R["Renderer · PID 46825"]
+        r0[renderer-navigation-start]
+        r1[renderer-dom-ready]
+        r2[renderer-finish-load]
+        r3{DOM probe succeeds?}
+        r4([smoke-ui-observed])
+        r5([white screen / inspect URL])
+    end
+
+    m0 ==> m1 ==> m2 ==> m3 ==> m4 ==> r0 ==> r1 ==> r2 ==> r3
+    r3 -->|yes| r4
+    r3 -.->|no| r5
+
+    classDef main fill:#142c60,stroke:#77a4ff,color:#f4f7ff,stroke-width:2px
+    classDef renderer fill:#123b35,stroke:#67d8b5,color:#e4fff7,stroke-width:2px
+    classDef decision fill:#3b2a12,stroke:#f3b562,color:#fff1d6,stroke-width:2px
+    classDef failure fill:#381b26,stroke:#ff8f9f,color:#ffe5e8,stroke-width:2px
+    class m0,m1,m2,m3,m4 main
+    class r0,r1,r2,r4 renderer
+    class r3 decision
+    class r5 failure

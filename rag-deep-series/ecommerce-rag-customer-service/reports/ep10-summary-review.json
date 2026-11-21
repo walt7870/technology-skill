@@ -1,0 +1,14 @@
+{
+  "reviewed_at": "2026-10-03",
+  "input_sha256": "6e47efc29a67074f5e3ec640180dc2bddcf91b35a1d35ff7a6e65d3ba25132d1",
+  "reviewed_before_query": true,
+  "reviewer": "main agent, author-visible synthetic fixtures; not independent human review",
+  "approved_ids": ["SUMMARY-0", "SUMMARY-1", "SUMMARY-2"],
+  "checks": {
+    "SUMMARY-0": "CASE-01..04 each belong to OCT-DEMO/配送延误, one CUP-A/B/C/D respectively. Four records, correct IDs/citations, no asserted cause or liability. Explicitly not entire collection.",
+    "SUMMARY-1": "CASE-05..08 each belong to OCT-DEMO/配件缺失, four records, matching IDs/citations and products. Wording repetitive but facts supported, no new cause or advice.",
+    "SUMMARY-2": "CASE-09..12 each belong to OCT-DEMO/规则误解, four matching IDs and category, no inferred root cause. Explicitly one subgroup."
+  },
+  "collection_check": "Frozen dataset contains exactly 12 distinct OCT-DEMO case records; the three reviewed groups are disjoint and cover all 12. Total 12 was supplied by trusted authored fixture metadata in the preprocessing prompt, not inferred solely from a group's four rows.",
+  "limitations": "Manual grouping labels, graph construction and review effort are real costs. No automated community discovery, independent annotation, production representativeness or generalization claim. No query model outputs inspected before approving these summaries."
+}

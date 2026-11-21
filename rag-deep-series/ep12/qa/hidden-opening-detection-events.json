@@ -1,0 +1,4 @@
+[
+  "frame=  473 fps=0.0 q=-0.0 size=N/A time=00:00:15.76 bitrate=N/A speed=  31x elapsed=0:00:00.50    \r[blackdetect @ 0x738400e00] black_start:25.866667 black_end:26.166667 black_duration:0.3",
+  "frame=  854 fps=838 q=-0.0 size=N/A time=00:00:28.46 bitrate=N/A speed=27.9x elapsed=0:00:01.01    \rframe= 1403 fps=922 q=-0.0 size=N/A time=00:00:46.76 bitrate=N/A speed=30.7x elapsed=0:00:01.52    \r[blackdetect @ 0x738400e00] black_start:52.266667 black_end:52.5 black_duration:0.233333"
+]

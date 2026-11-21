@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-10-03T11:58:21.502Z",
+  "sourceMetadata": "/Users/niu/project/AI/技术科普/rsi-science/publishing/bilibili/bilibili-metadata.json",
+  "status": "local-prepared-only",
+  "collectionName": "RSI 递归自我改进：原理、实践与影响",
+  "timezone": "Asia/Shanghai",
+  "uploadSpacingSeconds": 90,
+  "publishSlots": [
+    "20:30"
+  ],
+  "episodeCount": 1,
+  "publishDateRange": {
+    "first": "2026-10-04 20:30",
+    "last": "2026-10-04 20:30"
+  },
+  "episodes": [
+    {
+      "order": 1,
+      "ep": "ep01",
+      "title": "EP01 RSI 递归自我改进：AI 如何改进自己，又会改变什么？",
+      "videoPath": "/Users/niu/project/AI/技术科普/rsi-science/output/rsi-science.mp4",
+      "coverPath": "/Users/niu/project/AI/技术科普/rsi-science/publishing/bilibili/ep01-cover.jpg",
+      "desc": "RSI 递归自我改进系列第 01 集。\n\n从文件工具反复失败的例子出发，解释 AI 系统如何提出修改、验证收益，并把改进用于下一轮改进。覆盖研究动机、模型与工具的区别、普通用户与开发者的使用方式，以及软件、科研、企业和用户可能受到的影响。\n\n对照 Self-Refine、AlphaEvolve 与 Darwin Gödel Machine。两轮文件工具案例为机制示意；DGM 的 20%→50% 指论文所选 200 道任务上的实验结果。RSI 不自动等于 AGI 或智能爆炸。\n\n章节：\n00:00 谁来改进 AI\n00:53 模型之外还有什么\n02:08 为什么研究自动改进\n03:18 递归发生在哪里\n04:22 一轮怎样验收\n05:37 第一轮留下什么\n06:47 第二轮怎样接力\n08:00 反思答案算不算\n09:05 哪些部分可以改\n10:19 不同的人怎么用\n11:35 研究证据到哪一步\n13:13 与智能爆炸什么关系\n14:27 软件和 AI 研发会怎样变\n15:42 谁还会受影响\n17:01 什么会让改进走偏\n18:16 怎样判断自我升级\n\n资料：\nDGM：https://arxiv.org/abs/2505.22954\nSelf-Refine：https://arxiv.org/abs/2303.17651\nAlphaEvolve：Google DeepMind 官方介绍与技术报告。",
+      "dynamic": "RSI 递归自我改进：从两轮机制看清 AI 怎样改进自己、收益如何验证、影响有哪些边界。",
+      "publishAt": "2026-10-04 20:30",
+      "dtime": 1791117000,
+      "tid": 231,
+      "tags": "RSI,递归自我改进,人工智能,AI,智能体,大模型,AGI,技术科普"
+    }
+  ]
+}

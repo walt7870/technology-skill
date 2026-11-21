@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-10-04T00:44:11.420843+00:00",
+  "passed": true,
+  "report_sha256": "97a993f580c543c36c8769416313f8ff29156268bc739ca348383755c13bb226",
+  "query_records": 27,
+  "real_calls": 24,
+  "schema_valid": 2,
+  "proposal_calls": 7,
+  "limits": "Stored token measurements not independently retokenized. Structural/ACL/lifecycle evidence, not automated semantic correctness or production security."
+}

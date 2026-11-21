@@ -1,0 +1,3 @@
+同一条实验还能列出 main.js、preload.js、index.html、scripts 和 test-fixtures。Electron 与 Node 的受支持文件 API 能识别 app.asar 加文件名，按归档索引定位内容，应用不需要在启动时先把源码复制出来。
+
+这不表示所有程序都理解这个路径。调用前先区分它是 Electron 的读取 API、原生模块还是外部进程；只有前者的透明读取能力，不能替后两者提供真实目录句柄。

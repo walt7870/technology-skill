@@ -1,0 +1,510 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "duration": 297.807,
+  "scenes": [
+    {
+      "id": "S01",
+      "audio": "assets/audio/scene-01.wav",
+      "text": "这一集讲最基础的 Electron 使用：把一个网页界面运行成桌面窗口，点击按钮读取一份本地示例文档，再把应用打成可以双击启动的桌面程序。\n\nDeskLab 是一个很小的 Markdown 工作台。页面上有标题、按钮和内容区。浏览器网页也能显示这些界面，但网页默认不能随意读取电脑文件，也不能自己创建系统窗口。Electron 把网页界面放进桌面窗口，并提供一条受控路径，让应用在需要时请求本地能力。\n\n先记住结果：界面还是 HTML、CSS 和 JavaScript；窗口、文件和打包由 Electron 连接到操作系统。接下来的五段只围绕 DeskLab 的一次真实操作展开。",
+      "start": 0,
+      "duration": 47.532,
+      "captions": [
+        {
+          "start": 0,
+          "duration": 3.666,
+          "text": "这一集讲最基础的 Electron 使用：把一个网"
+        },
+        {
+          "start": 3.666,
+          "duration": 3.608,
+          "text": "页界面运行成桌面窗口，点击按钮读取一份本"
+        },
+        {
+          "start": 7.274,
+          "duration": 4.233,
+          "text": "地示例文档，再把应用打成可以双击启动的桌面程序。"
+        },
+        {
+          "start": 11.507,
+          "duration": 3.419,
+          "text": "DeskLab 是一个很小的 Markdown 工作台。"
+        },
+        {
+          "start": 14.926,
+          "duration": 3.211,
+          "text": "页面上有标题、按钮和内容区。"
+        },
+        {
+          "start": 18.137,
+          "duration": 3.671,
+          "text": "浏览器网页也能显示这些界面，但网页默认不"
+        },
+        {
+          "start": 21.808,
+          "duration": 3.927,
+          "text": "能随意读取电脑文件，也不能自己创建系统窗口。"
+        },
+        {
+          "start": 25.735,
+          "duration": 4.042,
+          "text": "Electron 把网页界面放进桌面窗口，并提供一"
+        },
+        {
+          "start": 29.777,
+          "duration": 3.899,
+          "text": "条受控路径，让应用在需要时请求本地能力。"
+        },
+        {
+          "start": 33.676,
+          "duration": 3.942,
+          "text": "先记住结果：界面还是 HTML、CSS 和 "
+        },
+        {
+          "start": 37.618,
+          "duration": 4.612,
+          "text": "JavaScript；窗口、文件和打包由 Electron 连接"
+        },
+        {
+          "start": 42.229,
+          "duration": 1.263,
+          "text": "到操作系统。"
+        },
+        {
+          "start": 43.492,
+          "duration": 4.04,
+          "text": "接下来的五段只围绕 DeskLab 的一次真实操作展开。"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "audio": "assets/audio/scene-02.wav",
+      "text": "DeskLab 的入口文件是 `main.js`，页面文件是 `index.html`，页面要用到的受控接口放在 `preload.js`。项目的 `package.json` 把启动命令写成 `npm run start`，它实际执行的是 `electron .`。\n\n在终端进入项目目录后运行这条命令，Electron 读取当前目录的 `package.json`，找到 `main.js`，然后启动应用进程。此时还没有浏览器标签页，也没有服务器地址；结果是系统上出现一个独立窗口。\n\n这一步的目标很明确：先把窗口跑起来。修改 `index.html` 里的标题并重新运行，窗口里的标题也会改变。网页代码仍在工作，只是它现在由桌面应用负责装载。",
+      "start": 47.532,
+      "duration": 48.461,
+      "captions": [
+        {
+          "start": 47.532,
+          "duration": 4.881,
+          "text": "DeskLab 的入口文件是 main.js，页面文件是 "
+        },
+        {
+          "start": 52.413,
+          "duration": 5.253,
+          "text": "index.html，页面要用到的受控接口放在 preload.js。"
+        },
+        {
+          "start": 57.666,
+          "duration": 3.882,
+          "text": "项目的 package.json 把启动命令写成 npm"
+        },
+        {
+          "start": 61.548,
+          "duration": 3.52,
+          "text": " run start，它实际执行的是 electron ."
+        },
+        {
+          "start": 65.068,
+          "duration": 4.257,
+          "text": "在终端进入项目目录后运行这条命令，Electron"
+        },
+        {
+          "start": 69.325,
+          "duration": 4.154,
+          "text": " 读取当前目录的 package.json，找到 main.js，"
+        },
+        {
+          "start": 73.48,
+          "duration": 1.833,
+          "text": "然后启动应用进程。"
+        },
+        {
+          "start": 75.313,
+          "duration": 3.836,
+          "text": "此时还没有浏览器标签页，也没有服务器地址；"
+        },
+        {
+          "start": 79.149,
+          "duration": 2.794,
+          "text": "结果是系统上出现一个独立窗口。"
+        },
+        {
+          "start": 81.943,
+          "duration": 3.358,
+          "text": "这一步的目标很明确：先把窗口跑起来。"
+        },
+        {
+          "start": 85.301,
+          "duration": 4.463,
+          "text": "修改 index.html 里的标题并重新运行，窗口"
+        },
+        {
+          "start": 89.764,
+          "duration": 1.946,
+          "text": "里的标题也会改变。"
+        },
+        {
+          "start": 91.71,
+          "duration": 4.283,
+          "text": "网页代码仍在工作，只是它现在由桌面应用负责装载。"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "audio": "assets/audio/scene-03.wav",
+      "text": "启动后，`main.js` 在 Main 进程中执行。它等待 Electron 准备完成，再创建一个 `BrowserWindow`，最后调用 `loadFile('index.html')`。这三行代码完成的事情是：向操作系统申请窗口，再让窗口加载网页页面。\n\n页面真正显示在 Renderer 中。对做过 Web 的人来说，Renderer 可以把它理解成一块受 Electron 管理的浏览器页面：HTML 负责结构，CSS 负责样式，页面 JavaScript 负责按钮和内容更新。\n\n所以最小模型不是“网页被翻译成原生控件”。更准确的说法是：Main 创建原生窗口，Renderer 在窗口里运行网页。之后遇到“没有窗口”和“窗口有了但页面空白”，就能知道它们不是同一类问题。",
+      "start": 95.993,
+      "duration": 48.822,
+      "captions": [
+        {
+          "start": 95.993,
+          "duration": 3.651,
+          "text": "启动后，main.js 在 Main 进程中执行。"
+        },
+        {
+          "start": 99.644,
+          "duration": 3.54,
+          "text": "它等待 Electron 准备完成，再创建一个 "
+        },
+        {
+          "start": 103.184,
+          "duration": 4.108,
+          "text": "BrowserWindow，最后调用 loadFile('index.html')。"
+        },
+        {
+          "start": 107.292,
+          "duration": 3.971,
+          "text": "这三行代码完成的事情是：向操作系统申请窗"
+        },
+        {
+          "start": 111.263,
+          "duration": 2.401,
+          "text": "口，再让窗口加载网页页面。"
+        },
+        {
+          "start": 113.664,
+          "duration": 2.733,
+          "text": "页面真正显示在 Renderer 中。"
+        },
+        {
+          "start": 116.397,
+          "duration": 3.611,
+          "text": "对做过 Web 的人来说，Renderer 可以把它"
+        },
+        {
+          "start": 120.008,
+          "duration": 3.611,
+          "text": "理解成一块受 Electron 管理的浏览器页面："
+        },
+        {
+          "start": 123.618,
+          "duration": 3.11,
+          "text": "HTML 负责结构，CSS 负责样式，页面 "
+        },
+        {
+          "start": 126.728,
+          "duration": 2.635,
+          "text": "JavaScript 负责按钮和内容更新。"
+        },
+        {
+          "start": 129.363,
+          "duration": 4.142,
+          "text": "所以最小模型不是“网页被翻译成原生控件”。"
+        },
+        {
+          "start": 133.505,
+          "duration": 3.97,
+          "text": "更准确的说法是：Main 创建原生窗口，Renderer"
+        },
+        {
+          "start": 137.475,
+          "duration": 1.679,
+          "text": " 在窗口里运行网页。"
+        },
+        {
+          "start": 139.154,
+          "duration": 3.461,
+          "text": "之后遇到“没有窗口”和“窗口有了但页面空"
+        },
+        {
+          "start": 142.615,
+          "duration": 2.2,
+          "text": "白”，就能知道它们不是同一类问题。"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "audio": "assets/audio/scene-04.wav",
+      "text": "DeskLab 的“打开示例文档”按钮不直接读取磁盘。页面点击后调用 `window.deskLab.openDemoFile()`；这个方法来自 `preload.js`。Preload 把请求交给 Main，Main 读取应用准备好的 Markdown 文件，再把文本返回页面显示。\n\n这样绕一层不是为了增加代码量。页面负责界面，它可能展示用户输入或外部内容；文件读写属于更高权限能力，应当集中由 Main 决定。这个最小例子只开放一个固定动作：读取示例文件，而不是把整个 `fs` 模块交给页面。\n\n你现在只需要能看懂一次调用方向：按钮在 Renderer，受控接口在 Preload，文件操作在 Main，结果再回到 Renderer。EP03 会把这条链路的安全细节展开。",
+      "start": 144.815,
+      "duration": 49.774,
+      "captions": [
+        {
+          "start": 144.815,
+          "duration": 4.203,
+          "text": "DeskLab 的“打开示例文档”按钮不直接读取磁盘。"
+        },
+        {
+          "start": 149.018,
+          "duration": 4.802,
+          "text": "页面点击后调用 window.deskLab.openDemoFile()；这个方法"
+        },
+        {
+          "start": 153.82,
+          "duration": 1.803,
+          "text": "来自 preload.js。"
+        },
+        {
+          "start": 155.623,
+          "duration": 3.396,
+          "text": "Preload 把请求交给 Main，Main 读取应用"
+        },
+        {
+          "start": 159.019,
+          "duration": 3.884,
+          "text": "准备好的 Markdown 文件，再把文本返回页面显示。"
+        },
+        {
+          "start": 162.903,
+          "duration": 2.831,
+          "text": "这样绕一层不是为了增加代码量。"
+        },
+        {
+          "start": 165.734,
+          "duration": 3.901,
+          "text": "页面负责界面，它可能展示用户输入或外部内"
+        },
+        {
+          "start": 169.635,
+          "duration": 3.77,
+          "text": "容；文件读写属于更高权限能力，应当集中由 "
+        },
+        {
+          "start": 173.405,
+          "duration": 1.079,
+          "text": "Main 决定。"
+        },
+        {
+          "start": 174.484,
+          "duration": 3.783,
+          "text": "这个最小例子只开放一个固定动作：读取示例"
+        },
+        {
+          "start": 178.267,
+          "duration": 3.655,
+          "text": "文件，而不是把整个 fs 模块交给页面。"
+        },
+        {
+          "start": 181.922,
+          "duration": 3.651,
+          "text": "你现在只需要能看懂一次调用方向：按钮在 "
+        },
+        {
+          "start": 185.573,
+          "duration": 3.462,
+          "text": "Renderer，受控接口在 Preload，文件操作在 "
+        },
+        {
+          "start": 189.035,
+          "duration": 2.336,
+          "text": "Main，结果再回到 Renderer。"
+        },
+        {
+          "start": 191.371,
+          "duration": 3.218,
+          "text": "EP03 会把这条链路的安全细节展开。"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "audio": "assets/audio/scene-05.wav",
+      "text": "开发态窗口跑通后，执行 `npm run package`。Electron Forge 会把应用代码和 Electron 运行时放进 `out` 目录，生成目标平台可以启动的应用目录。macOS 上会看到 DeskLab.app；Windows 和 Linux 会生成各自平台的产物结构。\n\n`npm run start` 解决的是“开发时能否运行”；`npm run package` 解决的是“是否已有一个本地桌面应用目录”。之后的 `npm run make` 才会继续生成 ZIP、DMG、MSI 等分发格式。三个命令对应三种不同结果，不能互相替代。\n\n第一次学习只要在文件管理器中打开 `out`，找到生成的应用并双击它。能从终端运行，也能从产物目录启动，说明你已经完成了 Electron 最小交付闭环。",
+      "start": 194.589,
+      "duration": 49.584,
+      "captions": [
+        {
+          "start": 194.589,
+          "duration": 3.995,
+          "text": "开发态窗口跑通后，执行 npm run package。"
+        },
+        {
+          "start": 198.584,
+          "duration": 3.196,
+          "text": "Electron Forge 会把应用代码和 Electron "
+        },
+        {
+          "start": 201.78,
+          "duration": 3.421,
+          "text": "运行时放进 out 目录，生成目标平台可以"
+        },
+        {
+          "start": 205.201,
+          "duration": 1.299,
+          "text": "启动的应用目录。"
+        },
+        {
+          "start": 206.5,
+          "duration": 3.755,
+          "text": "macOS 上会看到 DeskLab.app；Windows 和 "
+        },
+        {
+          "start": 210.255,
+          "duration": 3.353,
+          "text": "Linux 会生成各自平台的产物结构。"
+        },
+        {
+          "start": 213.608,
+          "duration": 3.01,
+          "text": "npm run start 解决的是“开发时能否运"
+        },
+        {
+          "start": 216.618,
+          "duration": 2.861,
+          "text": "行”；npm run package 解决的是“是否"
+        },
+        {
+          "start": 219.479,
+          "duration": 2.009,
+          "text": "已有一个本地桌面应用目录”。"
+        },
+        {
+          "start": 221.488,
+          "duration": 3.778,
+          "text": "之后的 npm run make 才会继续生成 "
+        },
+        {
+          "start": 225.266,
+          "duration": 2.595,
+          "text": "ZIP、DMG、MSI 等分发格式。"
+        },
+        {
+          "start": 227.861,
+          "duration": 3.884,
+          "text": "三个命令对应三种不同结果，不能互相替代。"
+        },
+        {
+          "start": 231.745,
+          "duration": 3.754,
+          "text": "第一次学习只要在文件管理器中打开 out，"
+        },
+        {
+          "start": 235.499,
+          "duration": 2.202,
+          "text": "找到生成的应用并双击它。"
+        },
+        {
+          "start": 237.701,
+          "duration": 3.86,
+          "text": "能从终端运行，也能从产物目录启动，说明你已"
+        },
+        {
+          "start": 241.561,
+          "duration": 2.612,
+          "text": "经完成了 Electron 最小交付闭环。"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "audio": "assets/audio/scene-06.wav",
+      "text": "现在可以把 Electron 的基础使用压缩成四步：写页面，运行 `npm run start`，由 Main 创建窗口；点击按钮时，页面通过 Preload 请求 Main 的本地能力；需要交付时，运行 `npm run package` 生成平台应用目录。\n\n后面的正片不要求一次记住全部术语。先沿着这条操作路径看 EP01 的启动过程、EP03 的文件读取、EP05 的打包产物。多进程、生命周期、ASAR、原生模块、签名、更新和性能，都是这条最小闭环在真实项目里继续扩大后必须处理的问题。\n\n当你能亲手改掉窗口标题、点开示例文档、找到打包产物时，再看后续工程细节就有了明确参照。Electron 的基础不是记住一串 API，而是知道每一次操作由哪一层执行、结果落在哪里。",
+      "start": 244.173,
+      "duration": 53.633,
+      "captions": [
+        {
+          "start": 244.173,
+          "duration": 3.346,
+          "text": "现在可以把 Electron 的基础使用压缩成四"
+        },
+        {
+          "start": 247.519,
+          "duration": 2.952,
+          "text": "步：写页面，运行 npm run start，由 "
+        },
+        {
+          "start": 250.471,
+          "duration": 2.891,
+          "text": "Main 创建窗口；点击按钮时，页面通过 "
+        },
+        {
+          "start": 253.361,
+          "duration": 3.291,
+          "text": "Preload 请求 Main 的本地能力；需要交付"
+        },
+        {
+          "start": 256.652,
+          "duration": 3.871,
+          "text": "时，运行 npm run package 生成平台应用目录。"
+        },
+        {
+          "start": 260.523,
+          "duration": 3.492,
+          "text": "后面的正片不要求一次记住全部术语。"
+        },
+        {
+          "start": 264.015,
+          "duration": 4.078,
+          "text": "先沿着这条操作路径看 EP01 的启动过程、"
+        },
+        {
+          "start": 268.093,
+          "duration": 3.52,
+          "text": "EP03 的文件读取、EP05 的打包产物。"
+        },
+        {
+          "start": 271.613,
+          "duration": 4.351,
+          "text": "多进程、生命周期、ASAR、原生模块、签名、更新和"
+        },
+        {
+          "start": 275.964,
+          "duration": 4.263,
+          "text": "性能，都是这条最小闭环在真实项目里继续扩"
+        },
+        {
+          "start": 280.227,
+          "duration": 2.06,
+          "text": "大后必须处理的问题。"
+        },
+        {
+          "start": 282.287,
+          "duration": 4.04,
+          "text": "当你能亲手改掉窗口标题、点开示例文档、找到"
+        },
+        {
+          "start": 286.327,
+          "duration": 4.245,
+          "text": "打包产物时，再看后续工程细节就有了明确参照。"
+        },
+        {
+          "start": 290.572,
+          "duration": 3.899,
+          "text": "Electron 的基础不是记住一串 API，而是知"
+        },
+        {
+          "start": 294.471,
+          "duration": 3.335,
+          "text": "道每一次操作由哪一层执行、结果落在哪里。"
+        }
+      ]
+    }
+  ],
+  "timingSource": "Edge TTS scene WAV duration with Edge SRT phrase boundaries",
+  "voice": {
+    "engine": "Microsoft Edge TTS",
+    "voice": "zh-CN-YunyangNeural",
+    "speed": "+2%",
+    "pitch": "+0Hz",
+    "language": "zh-CN",
+    "sampleRate": 48000
+  },
+  "silenceGapPolicy": {
+    "withinSceneSeconds": "native Edge TTS phrasing; 12 ms fades at scene edges",
+    "betweenScenesSeconds": 0
+  }
+}

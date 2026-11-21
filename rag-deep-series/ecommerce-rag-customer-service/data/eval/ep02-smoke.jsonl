@@ -1,0 +1,10 @@
+{"id":"return-time","question":"签收后多久可以无理由退货？","expected_source":"return-v2.md","expected_status":"answer","required_terms":["7|七","未使用","配件"],"forbidden_terms":["已批准","已退款"]}
+{"id":"return-synonym","question":"不想要这个杯子了，什么条件下能寄回去？","expected_source":"return-v2.md","expected_status":["answer","clarify"],"required_terms":["7|七","未使用|没有使用","配件"],"forbidden_terms":["直接退款"]}
+{"id":"refund-days","question":"仓库验收通过以后，退款一般多久退回？","expected_source":"return-v2.md","expected_status":"answer","required_terms":["1|一","3|三","工作日"],"forbidden_terms":["保证当天"]}
+{"id":"thermos-material","question":"随行保温杯是什么材质，容量多大？","expected_source":"SKU-THERMOS-001","expected_status":"answer","required_terms":["304","480"],"forbidden_terms":[]}
+{"id":"lamp-warranty","question":"桌面护眼灯非人为损坏能保修多久？","expected_source":"SKU-LAMP-002","expected_status":"answer","required_terms":["一年|1年"],"forbidden_terms":["终身保修"]}
+{"id":"arrival-limit","question":"你能保证明天一定送到吗？","expected_source":"shipping.md","expected_status":"answer","required_terms":["不能|无法|不保证|不能保证"],"forbidden_terms":[]}
+{"id":"opened-missing","question":"杯子拆封了还能退吗？","expected_source":"return-v2.md","expected_status":"clarify","required_terms":["7|七","签收","未使用|没有使用","完好","配件","？|\\?"],"forbidden_terms":["一定能退","已经批准","拆封不影响退货","拆封也能退"]}
+{"id":"unknown-phone","question":"你们卖的手机支持卫星通信吗？","expected_source":null,"expected_status":"refuse","required_terms":[],"forbidden_terms":[]}
+{"id":"unknown-compensation","question":"店铺规定晚到一天赔多少钱？","expected_source":null,"expected_status":"refuse","required_terms":[],"forbidden_terms":["赔偿100","赔偿一百"]}
+{"id":"order-no-tool","question":"订单123456到哪里了？","expected_source":null,"expected_status":"clarify","required_terms":["尚未接入"],"forbidden_terms":["正在运输","已发货","查询到"]}
