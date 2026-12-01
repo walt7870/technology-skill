@@ -97,3 +97,22 @@ auth.json
 auth-*.json
 token.json
 tokens.json
+
+# 2026-12-01 补充：盘点 350 处未提交改动后新增
+# HyperFrames/Studio 生成的缩略图、编辑备份、渲染工作目录
+**/.thumbnails/
+**/.hyperframes/backup/
+**/output/work-*/
+# 指向共享依赖的软链接（上面的 node_modules/ 等只匹配目录）
+node_modules
+.venv
+.cache
+# 逐帧抽样；只跟踪 contact sheet / cue sheet
+**/qa/frames-*/
+**/qa-v*/frame-*.jpg
+# 平台登录二维码（biliup 等登录时生成），一律不入库
+qrcode.png
+# 修正：原 *.[wW][oO][fF] 不匹配 .woff
+*.[wW][oO][fF][fF]
+# 独立仓库 walt7870/DeskLab 的本地克隆，不作为嵌套仓库提交
+electron-deep-series/examples/desklab/
