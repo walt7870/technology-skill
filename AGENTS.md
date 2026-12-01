@@ -1,5 +1,8 @@
 # 技术科普工作区代理规则
 
+> 视频创作总仓：本机 `/Users/niu/project/video-studio`（GitHub 私有 `walt7870/video-studio`）。开工先读总仓 `AGENTS.md`、`sessions/USER-PREFERENCES.md`、`catalog/INDEX.md`；跨品类规范、技能、会话摘要与 T7 存储规则以总仓为准，本文件只补充本工作区细节。
+
+
 ## 进入仓库
 
 先读 `PROJECT_MEMORY.md`，再读 `SERIES_INDEX.md`。从索引选择当前系列，只加载该系列列出的权威文件；不要遍历或一次性读取整个仓库。
