@@ -1,0 +1,38 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'output/rag-ep03-final.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf62.3.100
+  Duration: 00:14:45.93, start: 0.000000, bitrate: 335 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 147 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc62.11.100 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 181 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+      vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+  Stream #0:1 -> #0:1 (aac (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf62.3.100
+  Stream #0:0(und): Video: wrapped_avframe, yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)
+    Metadata:
+      encoder         : Lavc62.11.100 wrapped_avframe
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)
+    Metadata:
+      encoder         : Lavc62.11.100 pcm_s16le
+      handler_name    : SoundHandler
+      vendor_id       : [0][0][0][0]
+frame= 2451 fps=0.0 q=-0.0 size=N/A time=00:01:21.70 bitrate=N/A speed= 162x elapsed=0:00:00.50    frame= 4906 fps=4857 q=-0.0 size=N/A time=00:02:43.53 bitrate=N/A speed= 162x elapsed=0:00:01.01    frame= 7117 fps=4697 q=-0.0 size=N/A time=00:03:57.23 bitrate=N/A speed= 157x elapsed=0:00:01.51    frame= 9451 fps=4681 q=-0.0 size=N/A time=00:05:15.03 bitrate=N/A speed= 156x elapsed=0:00:02.01    frame=11769 fps=4663 q=-0.0 size=N/A time=00:06:32.30 bitrate=N/A speed= 155x elapsed=0:00:02.52    frame=14094 fps=4653 q=-0.0 size=N/A time=00:07:49.80 bitrate=N/A speed= 155x elapsed=0:00:03.02    frame=16372 fps=4632 q=-0.0 size=N/A time=00:09:05.73 bitrate=N/A speed= 154x elapsed=0:00:03.53    frame=18722 fps=4635 q=-0.0 size=N/A time=00:10:24.06 bitrate=N/A speed= 155x elapsed=0:00:04.03    frame=21031 fps=4628 q=-0.0 size=N/A time=00:11:41.03 bitrate=N/A speed= 154x elapsed=0:00:04.54    frame=23256 fps=4606 q=-0.0 size=N/A time=00:12:55.20 bitrate=N/A speed= 154x elapsed=0:00:05.04    frame=25670 fps=4621 q=-0.0 size=N/A time=00:14:15.66 bitrate=N/A speed= 154x elapsed=0:00:05.55    [out#0/null @ 0xa58c30300] video:10797KiB audio:166116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=26578 fps=4634 q=-0.0 Lsize=N/A time=00:14:45.93 bitrate=N/A speed= 154x elapsed=0:00:05.73    
